@@ -1,0 +1,102 @@
+% Four complementary SC current-steering lanes, differential accumulator,
+% and a held differential transconductor that drives the StrongARM trim ports.
+% z_j is a bipolar product bit: z=1 means +1, z=0 means -1.
+\newcommand{\sclane}[3]{%
+\begin{scope}[shift={(#2,0)}]
+\node[font=\large\bfseries,align=center] at (3.25,25.2) {lane #3};
+\node[font=\scriptsize,align=center] at (3.25,24.2) {$z_{#3}[t]=C_{#3}[t]\,D_{#3}[t]$};
+% Top enable and source current.
+\node[pmos] (#1PE) at (3.25,21.8) {$P_{E#3}$};
+\draw (#1PE.S) -- ++(0,1.25) node[vdd] {VDD};
+\draw (#1PE.G) -- ++(-1.0,0) node[left,font=\scriptsize] {$\overline{E_A}$};
+\node[pmos] (#1PS) at (3.25,19.2) {$P_{S#3}$};
+\draw (#1PE.D) -- (#1PS.S);
+\draw (#1PS.G) -- ++(-1.0,0) node[left,font=\scriptsize\ttfamily] {B\_SCP};
+% PMOS steering pair.
+\node[pmos,xscale=-1] (#1PP) at (1.55,16.2) {$P_{+#3}$};
+\node[pmos] (#1PN) at (4.95,16.2) {$P_{-#3}$};
+\draw (#1PP.S) -- (1.55,17.8) -- (3.25,17.8) -- (#1PS.D);
+\draw (#1PN.S) -- (4.95,17.8) -- (3.25,17.8);
+\draw (#1PP.G) -- ++(-.75,0) node[left,font=\scriptsize] {$\overline z_{#3}$};
+\draw (#1PN.G) -- ++(.75,0) node[right,font=\scriptsize] {$z_{#3}$};
+\draw (#1PP.D) -- (1.55,14.2) node[ocirc] {} node[left,font=\scriptsize] {$A+$};
+\draw (#1PN.D) -- (4.95,14.2) node[ocirc] {} node[right,font=\scriptsize] {$A-$};
+% NMOS steering pair.
+\node[nmos] (#1NP) at (1.55,9.2) {$N_{+#3}$};
+\node[nmos,xscale=-1] (#1NN) at (4.95,9.2) {};
+\node[left] at (4.35,9.2) {$N_{-#3}$};
+\draw (#1NP.D) -- (1.55,11.2) node[ocirc] {} node[left,font=\scriptsize] {$A+$};
+\draw (#1NN.D) -- (4.95,11.2) node[ocirc] {} node[right,font=\scriptsize] {$A-$};
+\draw (#1NP.G) -- ++(-.75,0) node[left,font=\scriptsize] {$\overline z_{#3}$};
+\draw (#1NN.G) -- ++(.75,0) node[right,font=\scriptsize] {$z_{#3}$};
+\draw (#1NP.S) -- (1.55,7.5) -- (3.25,7.5);
+\draw (#1NN.S) -- (4.95,7.5) -- (3.25,7.5);
+% Bottom sink current and enable.
+\node[nmos] (#1NS) at (3.25,5.55) {$N_{S#3}$};
+\draw (#1NS.D) -- (3.25,7.5);
+\draw (#1NS.G) -- ++(-1.0,0) node[left,font=\scriptsize\ttfamily] {B\_SCN};
+\node[nmos] (#1NE) at (3.25,2.85) {$N_{E#3}$};
+\draw (#1NS.S) -- (#1NE.D);
+\draw (#1NE.G) -- ++(-1.0,0) node[left,font=\scriptsize] {$E_A$};
+\draw (#1NE.S) -- ++(0,-1.15) node[ground] {};
+\node[font=\scriptsize,align=center] at (3.25,.5) {$I_{\mathrm{SC},#3}=k_{#3}I_{\mathrm{SC}}$\\matched source/sink};
+\end{scope}}
+
+\sclane{SCa}{0}{0}
+\sclane{SCb}{7.0}{1}
+\sclane{SCc}{14.0}{2}
+\sclane{SCd}{21.0}{3}
+
+% Differential integrate-and-hold nodes.
+\ttl{29.0}{25.2}{Differential SC accumulator / hold}
+\coordinate (ACCP) at (33.0,14.2);
+\coordinate (ACCN) at (41.0,14.2);
+\draw (ACCP) node[circ] {} -- ++(-2.2,0) node[ocirc] {} node[left,font=\ttfamily] {A+};
+\draw (ACCN) node[circ] {} -- ++(2.2,0) node[ocirc] {} node[right,font=\ttfamily] {A-};
+\draw (ACCP) to[C,l_=$C_{A+}$] (33.0,8.2) -- (37.0,8.2) node[ocirc] {} node[right,font=\ttfamily] {VCM};
+\draw (ACCN) to[C,l=$C_{A-}$] (41.0,8.2) -- (37.0,8.2);
+\fill (37.0,8.2) circle(1.2pt);
+\tgv{RAP}{33.0}{18.2}{R_A}
+\tgv{RAN}{41.0}{18.2}{R_A}
+\draw (RAPB) -- (ACCP);\draw (RANB) -- (ACCN);
+\draw (RAPT) -- (33.0,21.0) -- (37.0,21.0) node[circ] {} -- (41.0,21.0) -- (RANT);
+\draw (37.0,21.0) -- ++(0,1.0) node[ocirc] {} node[above,font=\ttfamily] {VCM};
+\node[align=center,font=\scriptsize,text width=10cm] at (37.0,4.7) {Reset both nodes to VCM. During $E_A$, the four complementary bridges integrate zero-common-mode differential charge. Disable $E_A$ before enabling the held-output transconductor.};
+
+% Complementary, approximately zero-common-mode held transconductor.
+\ttl{47.0}{25.2}{Held slow-correction transconductor}
+\node[pmos] (HPE) at (57.0,22.4) {$P_{EH}$};
+\draw (HPE.S) -- ++(0,1.2) node[vdd] {VDD};
+\draw (HPE.G) -- ++(-1.0,0) node[left,font=\scriptsize] {$\overline{E_H}$};
+\node[pmos] (HPS) at (57.0,19.6) {$P_H$};
+\draw (HPE.D) -- (HPS.S);\draw (HPS.G) -- ++(-1.0,0) node[left,font=\scriptsize\ttfamily] {B\_SCP};
+\node[pmos,xscale=-1] (HPPL) at (53.0,16.2) {$P_{HL}$};
+\node[pmos] (HPPN) at (61.0,16.2) {$P_{HN}$};
+\draw (HPPL.S) to[R,l_=$R_{HP}$] (53.0,18.0) -- (57.0,18.0) -- (HPS.D);
+\draw (HPPN.S) to[R,l=$R_{HN}$] (61.0,18.0) -- (57.0,18.0);
+\draw (HPPL.G) -- (50.5,16.2) node[ocirc] {} node[left,font=\ttfamily] {A-};
+\draw (HPPN.G) -- (63.5,16.2) node[ocirc] {} node[right,font=\ttfamily] {A+};
+\draw (HPPL.D) -- (53.0,13.5) node[circ] {} -- (49.5,13.5) node[ocirc] {} node[left,font=\bfseries] {LP};
+\draw (HPPN.D) -- (61.0,13.5) node[circ] {} -- (64.5,13.5) node[ocirc] {} node[right,font=\bfseries] {LN};
+
+\node[nmos] (HNPL) at (53.0,9.8) {$N_{HL}$};
+\node[nmos,xscale=-1] (HNPN) at (61.0,9.8) {};
+\node[left] at (60.4,9.8) {$N_{HN}$};
+\draw (HNPL.D) -- (53.0,13.5);\draw (HNPN.D) -- (61.0,13.5);
+\draw (HNPL.G) -- (50.5,9.8) node[ocirc] {} node[left,font=\ttfamily] {A-};
+\draw (HNPN.G) -- (63.5,9.8) node[ocirc] {} node[right,font=\ttfamily] {A+};
+\draw (HNPL.S) to[R,l_=$R_{NL}$] (53.0,7.7) -- (57.0,7.7);
+\draw (HNPN.S) to[R,l=$R_{NN}$] (61.0,7.7) -- (57.0,7.7);
+\node[nmos] (HNS) at (57.0,5.8) {$N_H$};
+\draw (HNS.D) -- (57.0,7.7);\draw (HNS.G) -- ++(-1.0,0) node[left,font=\scriptsize\ttfamily] {B\_SCN};
+\node[nmos] (HNE) at (57.0,3.1) {$N_{EH}$};
+\draw (HNS.S) -- (HNE.D);\draw (HNE.G) -- ++(-1.0,0) node[left,font=\scriptsize] {$E_H$};
+\draw (HNE.S) -- ++(0,-1.15) node[ground] {};
+\node[align=center,font=\scriptsize,text width=14cm] at (57.0,.6) {$A+>A-$ sources LP and sinks LN. Matched complementary branches ideally add differential trim with zero net common-mode current. $E_H$ is asserted only during entropy sensing.};
+
+% A compact formula box.
+\node[draw,rounded corners=1mm,anchor=north west,align=left,font=\normalsize,text width=8.5cm,inner sep=3mm] at (66.0,23.5) {
+$z_j[t]\in\{-1,+1\}$ is the deterministic SC product.\\[1mm]
+$\Delta V_A \approx \dfrac{2T_{SC}}{C_A}\sum_j I_{SC,j}\sum_t z_j[t]$.\\[1mm]
+$I_{H,LP}-I_{H,LN}\approx-G_H\Delta V_A$.\\[1mm]
+Reset $\rightarrow$ accumulate $\rightarrow$ isolate $\rightarrow$ hold during comparison.};

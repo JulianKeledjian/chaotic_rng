@@ -1,0 +1,8 @@
+scenario: transient
+samples: 256
+training: 128
+waveform_samples: 16
+stream: 128
+dac: direct
+sng: mux
+initial_weights: [0.001, 0.002, -0.001, 0.001, 0.005, -0.004, 0.003, -0.002]

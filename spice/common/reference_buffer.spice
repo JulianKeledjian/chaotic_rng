@@ -1,0 +1,4 @@
+* Same topology as the state isolation buffer, used for VRP/VCM/VRN.
+.subckt REFERENCE_BUFFER IN OUT BN VDD VSS
+XBUF IN OUT BN VDD VSS UNITY_BUFFER
+.ends REFERENCE_BUFFER

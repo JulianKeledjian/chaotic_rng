@@ -1,0 +1,82 @@
+{
+ "rows": [
+  {
+   "model": "cap_mim_2f0_m4m5_noshield",
+   "quantity": "area_um2",
+   "schematic": 151934.022,
+   "layout": 151934.005,
+   "match": true
+  },
+  {
+   "model": "cap_mim_2f0_m4m5_noshield",
+   "quantity": "count",
+   "schematic": 48.0,
+   "layout": 48,
+   "match": true
+  },
+  {
+   "model": "nfet_03v3",
+   "quantity": "W@L=0.28",
+   "schematic": 2465.5,
+   "layout": 2465.5,
+   "match": true
+  },
+  {
+   "model": "nfet_03v3",
+   "quantity": "W@L=0.56",
+   "schematic": 40.0,
+   "layout": 40.0,
+   "match": true
+  },
+  {
+   "model": "nfet_03v3",
+   "quantity": "count",
+   "schematic": 3136.0,
+   "layout": 3136,
+   "match": true
+  },
+  {
+   "model": "pfet_03v3",
+   "quantity": "W@L=0.28",
+   "schematic": 198.0,
+   "layout": 198.0,
+   "match": true
+  },
+  {
+   "model": "pfet_03v3",
+   "quantity": "W@L=0.56",
+   "schematic": 80.0,
+   "layout": 80.0,
+   "match": true
+  },
+  {
+   "model": "pfet_03v3",
+   "quantity": "count",
+   "schematic": 47.0,
+   "layout": 47,
+   "match": true
+  },
+  {
+   "model": "ppolyf_u_1k",
+   "quantity": "L_um",
+   "schematic": 1015.107,
+   "layout": 1015.09,
+   "match": true
+  },
+  {
+   "model": "ppolyf_u_1k",
+   "quantity": "W_um",
+   "schematic": 28.0,
+   "layout": 28.0,
+   "match": true
+  },
+  {
+   "model": "ppolyf_u_1k",
+   "quantity": "count",
+   "schematic": 28.0,
+   "layout": 28,
+   "match": true
+  }
+ ],
+ "all_sizes_match": true
+}

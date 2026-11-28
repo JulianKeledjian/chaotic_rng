@@ -1,0 +1,77 @@
+"""Selected architecture must contain one analogue source and no SC circuit."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from build_digital_system import build, TOP
+from gf180_port import audit_dimensions
+from rng_spi import frame, RNG, tails, noise_monitor, TAIL_AM_BM, DEFAULT_TAILS
+
+
+class DigitalExportTests(unittest.TestCase):
+    def test_reduced_hierarchy_and_exact_rtl_pin_binding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)
+            manifest=build(out)
+            self.assertEqual(build(out,check=True),manifest)
+            text=(out/"chaotic_rng_analog.spice").read_text()
+            for removed in ("SC_SLOW_TRIM","SC_LANE","HELD_GM","BIAS_REFS_V5","V5_CORE"):
+                self.assertNotIn(removed,text)
+            self.assertEqual(list(manifest["entry_points"]),[TOP])
+            self.assertEqual(len(manifest["entry_points"][TOP]),97)
+            gates=manifest["control_bus"]
+            self.assertEqual(len(gates),72)
+            self.assertEqual([gates[str(i)] for i in (0,1,21,23,65,66)],
+                             ["PC_B","PHI_L","PHI_U","ACT_U","ET","ET_B"])
+            # Segmented trim DAC: 5 binary bits, top 4 bits as 15 thermometer segments.
+            self.assertEqual([gates[str(i)] for i in range(25,65)],
+                             [f"SP{k}" for k in range(5)]+[f"SPT{j}" for j in range(15)]+
+                             [f"SN{k}" for k in range(5)]+[f"SNT{j}" for j in range(15)])
+            self.assertIn("SEGMENTED_TRIM_DAC",text)
+            self.assertIn("XINT D_P D_N W_P W_N PHI_UG PHI_UG_B ACT_UG ACT_UG_B",text)  # fold one-shot gates the integration
+            self.assertNotIn("BINARY_TRIM_DAC",text)
+            audit=audit_dimensions(text,(TOP,))[TOP]
+            self.assertEqual(audit["mos_instances"],229)  # +28 FOLD_TIMER, +5 power gate (rev 10)
+            self.assertEqual(audit["parallel_mos_units"],3216)
+            wrapper=(out/"chaotic_rng_system.v").read_text()
+            for i,pin in gates.items():
+                self.assertIn(f".{pin}(analog_ctrl[{i}])",wrapper)
+            (out/"chaotic_rng_analog.spice").write_text(text+"* stale\n")
+            with self.assertRaises(ValueError):build(out,check=True)
+
+
+class SPIHostTests(unittest.TestCase):
+    def test_frame_encoding_and_signed_coefficient_transfer(self):
+        self.assertEqual(frame(0x24,0xff80,True),bytes.fromhex("a400ff8000000000"))
+        self.assertEqual(frame(0),bytes(8))
+        for address,value in ((128,0),(0,-1),(0,1<<24)):
+            with self.assertRaises(ValueError):frame(address,value)
+        transfers=[]
+        def exchange(data):
+            transfers.append(data)
+            return bytes(8)
+        driver=RNG(exchange)
+        driver.coefficient(4,-128)
+        self.assertEqual(transfers[-1],frame(0x24,0xff80,True))
+        with self.assertRaises(ValueError):driver.coefficient(4,16385)
+        driver.coefficient(0,32512)                    # w0 bound: +/-127 codes
+        with self.assertRaises(ValueError):driver.coefficient(0,32513)
+        with self.assertRaises(ValueError):driver.coefficient(1,25601)
+        driver.stage(13,tails(first_fold=TAIL_AM_BM))   # revision-8 words are stageable
+        with self.assertRaises(ValueError):driver.stage(27,0)
+        self.assertEqual(tails(),DEFAULT_TAILS)
+        self.assertEqual(tails(first_fold=TAIL_AM_BM),0x4a14a1)
+        self.assertEqual(noise_monitor(),0x3d1898)
+
+    def test_pending_rejected_commit_and_acknowledgement(self):
+        def driver(replies):
+            values=iter(replies)
+            return RNG(lambda request:bytes(4)+next(values).to_bytes(4,"big"))
+        with self.assertRaises(RuntimeError):driver([1]).stage(0,0)
+        with self.assertRaises(ValueError):driver([0,0,2]).commit()
+        driver([0,0,1,4]).commit()
+
+
+if __name__=="__main__":unittest.main()

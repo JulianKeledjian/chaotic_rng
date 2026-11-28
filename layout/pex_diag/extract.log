@@ -1,0 +1,469 @@
+
+Magic 8.3.683 revision 683 - Compiled on Sat Oct 24 09:01:28 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=1048576]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "extract.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "$$$CONTEXT_INFO$$$".
+Reading "cap_mim$7".
+Reading "cap_mim$6".
+Reading "cap_mim$5".
+Reading "ppolyf_u_high_Rs_resistor$5".
+Reading "nfet$23".
+Reading "pfet$9".
+Reading "pfet$8".
+Reading "diode_nd2ps".
+Reading "nfet$22".
+Reading "nfet$21".
+Reading "nfet$20".
+Reading "nfet$19".
+Reading "nfet$18".
+Reading "nfet$17".
+Reading "nfet$16".
+Reading "nfet$15".
+Reading "nfet$14".
+Reading "nfet$13".
+Reading "nfet$12".
+Reading "nfet$11".
+Reading "cap_mim$4".
+Reading "nfet$10".
+Reading "pfet$7".
+Reading "pfet$6".
+Reading "pfet$5".
+Reading "cap_mim$3".
+Reading "nfet$9".
+Reading "nfet$8".
+Reading "nfet$7".
+Reading "ppolyf_u_high_Rs_resistor$4".
+Reading "nfet$6".
+Reading "nfet$5".
+Reading "pfet$4".
+Reading "pfet$3".
+Reading "cap_mim$2".
+Reading "pfet$2".
+Reading "nfet$4".
+Reading "cap_mim$1".
+Reading "ppolyf_u_high_Rs_resistor$3".
+Reading "nfet$3".
+Reading "nfet$2".
+Reading "pfet$1".
+Reading "cap_mim".
+Reading "pfet".
+Reading "nfet$1".
+Reading "nfet".
+Reading "ppolyf_u_high_Rs_resistor$2".
+Reading "ppolyf_u_high_Rs_resistor$1".
+Reading "ppolyf_u_high_Rs_resistor".
+Reading "XCC_0_243".
+Reading "BUFRZ_242".
+Reading "BUFTAIL_241".
+Reading "BUFPAIR_240".
+Reading "BUFOP_239".
+Reading "BUFMIR_238".
+Reading "XCC_0_237".
+Reading "BUFRZ_236".
+Reading "BUFTAIL_235".
+Reading "BUFPAIR_234".
+Reading "BUFOP_233".
+Reading "BUFMIR_232".
+Reading "XCT0_0_231".
+Reading "XCT1_0_230".
+Reading "XCT2_0_229".
+Reading "XCT_0_228".
+Reading "TMRR_227".
+Reading "TMRINVN_226".
+Reading "TMRINVP_225".
+Reading "TMRINVN_224".
+Reading "TMRINVP_223".
+Reading "TMRINVN_222".
+Reading "TMRINVP_221".
+Reading "TMRNANDN_220".
+Reading "TMRNANDP_219".
+Reading "TMRNANDN_218".
+Reading "TMRNANDP_217".
+Reading "TMRNANDN_216".
+Reading "TMRNANDP_215".
+Reading "TMRNANDN_214".
+Reading "TMRNANDP_213".
+Reading "TMRT2_212".
+Reading "TMRT1_211".
+Reading "TMRT0_210".
+Reading "TMRRST_209".
+Reading "TMRSW_208".
+Reading "TMRTAIL_207".
+Reading "TMRMIR_206".
+Reading "TMRPAIR_205".
+Reading "ANTD_204".
+Reading "ANTD_203".
+Reading "ANTD_202".
+Reading "ANTD_201".
+Reading "ANTD_200".
+Reading "ANTD_199".
+Reading "ANTD_198".
+Reading "ANTD_197".
+Reading "ANTD_196".
+Reading "DFIXMI_195".
+Reading "DFIXSW_194".
+Reading "DMIB4_193".
+Reading "DDMPB4_192".
+Reading "DSWB4_191".
+Reading "DMIB3_190".
+Reading "DDMPB3_189".
+Reading "DSWB3_188".
+Reading "DMIB2_187".
+Reading "DDMPB2_186".
+Reading "DSWB2_185".
+Reading "DMIB1_184".
+Reading "DDMPB1_183".
+Reading "DSWB1_182".
+Reading "DMIB0_181".
+Reading "DDMPB0_180".
+Reading "DSWB0_179".
+Reading "DMIT14_178".
+Reading "DDMPT14_177".
+Reading "DSWT14_176".
+Reading "DMIT13_175".
+Reading "DDMPT13_174".
+Reading "DSWT13_173".
+Reading "DMIT12_172".
+Reading "DDMPT12_171".
+Reading "DSWT12_170".
+Reading "DMIT11_169".
+Reading "DDMPT11_168".
+Reading "DSWT11_167".
+Reading "DMIT10_166".
+Reading "DDMPT10_165".
+Reading "DSWT10_164".
+Reading "DMIT9_163".
+Reading "DDMPT9_162".
+Reading "DSWT9_161".
+Reading "DMIT8_160".
+Reading "DDMPT8_159".
+Reading "DSWT8_158".
+Reading "DMIT7_157".
+Reading "DDMPT7_156".
+Reading "DSWT7_155".
+Reading "DMIT6_154".
+Reading "DDMPT6_153".
+Reading "DSWT6_152".
+Reading "DMIT5_151".
+Reading "DDMPT5_150".
+Reading "DSWT5_149".
+Reading "DMIT4_148".
+Reading "DDMPT4_147".
+Reading "DSWT4_146".
+Reading "DMIT3_145".
+Reading "DDMPT3_144".
+Reading "DSWT3_143".
+Reading "DMIT2_142".
+Reading "DDMPT2_141".
+Reading "DSWT2_140".
+Reading "DMIT1_139".
+Reading "DDMPT1_138".
+Reading "DSWT1_137".
+Reading "DMIT0_136".
+Reading "DDMPT0_135".
+Reading "DSWT0_134".
+Reading "XCPCM_0_133".
+Reading "XRS2_0_132".
+Reading "XRR2_0_131".
+Reading "XRR1_0_130".
+Reading "XRS1_0_129".
+Reading "TAIL_128".
+Reading "REFPAIR_127".
+Reading "SIGPAIR_126".
+Reading "CLAMPN_125".
+Reading "TGUNN_124".
+Reading "TGUPN_123".
+Reading "CLAMPP_122".
+Reading "TGUNP_121".
+Reading "TGUPP_120".
+Reading "CMLOAD_119".
+Reading "CEN_118".
+Reading "CSN_117".
+Reading "CEP_116".
+Reading "CSP_115".
+Reading "MIMDUM_114".
+Reading "MIMDUM_113".
+Reading "XCLN_0_112".
+Reading "XCLP_0_111".
+Reading "MIBH_110".
+Reading "MIBM_109".
+Reading "MIBL_108".
+Reading "MIAH_107".
+Reading "MIAM_106".
+Reading "MIAL_105".
+Reading "SWBH_104".
+Reading "SWB_103".
+Reading "SWAH_102".
+Reading "SWA_101".
+Reading "XRAN_0_100".
+Reading "XRBN_0_99".
+Reading "XRBP_0_98".
+Reading "XRAM_0_97".
+Reading "INR_96".
+Reading "INL_95".
+Reading "INVNR_94".
+Reading "INVNL_93".
+Reading "TGNR_92".
+Reading "TGNL_91".
+Reading "REGNR_90".
+Reading "REGNL_89".
+Reading "INVPR_88".
+Reading "INVPL_87".
+Reading "TGPR_86".
+Reading "TGPL_85".
+Reading "PRER_84".
+Reading "REGP_83".
+Reading "PREL_82".
+Reading "MIMDUM_81".
+Reading "MIMDUM_80".
+Reading "MIMDUM_79".
+Reading "MIMDUM_78".
+Reading "XCH0N_0_77".
+Reading "XCH1P_0_76".
+Reading "XCH1N_0_75".
+Reading "XCH0P_0_74".
+Reading "BKW1Np_73".
+Reading "BK1Np_72".
+Reading "BKW1Nn_71".
+Reading "BK1Nn_70".
+Reading "BKW1Pp_69".
+Reading "BK1Pp_68".
+Reading "BKW1Pn_67".
+Reading "BK1Pn_66".
+Reading "BKW0Np_65".
+Reading "BK0Np_64".
+Reading "BKW0Nn_63".
+Reading "BK0Nn_62".
+Reading "BKW0Pp_61".
+Reading "BK0Pp_60".
+Reading "BKW0Pn_59".
+Reading "BK0Pn_58".
+Reading "XCC_0_57".
+Reading "BUFRZ_56".
+Reading "BUFTAIL_55".
+Reading "BUFPAIR_54".
+Reading "BUFOP_53".
+Reading "BUFMIR_52".
+Reading "XCC_0_51".
+Reading "BUFRZ_50".
+Reading "BUFTAIL_49".
+Reading "BUFPAIR_48".
+Reading "BUFOP_47".
+Reading "BUFMIR_46".
+Reading "XCC_0_45".
+Reading "BUFRZ_44".
+Reading "BUFTAIL_43".
+Reading "BUFPAIR_42".
+Reading "BUFOP_41".
+Reading "BUFMIR_40".
+Reading "XDEC_VRN_0_39".
+Reading "XDEC_VCM_0_38".
+Reading "XDEC_VRP_0_37".
+Reading "XCBT_0_36".
+Reading "XCBP_0_35".
+Reading "XCBN_0_34".
+Reading "BPP_33".
+Reading "BNMIR_32".
+Reading "MBT_31".
+Reading "MBT_30".
+Reading "MBT_29".
+Reading "MBT_28".
+Reading "MBT_27".
+Reading "MBT_26".
+Reading "MBT_25".
+Reading "MBT_24".
+Reading "MBT_23".
+Reading "MBT_22".
+Reading "MBT_21".
+Reading "MBT_20".
+Reading "MBT_19".
+Reading "MBT_18".
+Reading "MBT_17".
+Reading "MBT_16".
+Reading "XRRC2_0_15".
+Reading "XRRC1_0_14".
+Reading "XRBN_0_13".
+Reading "XRBT_3_12".
+Reading "XRBT_2_11".
+Reading "XRBT_1_10".
+Reading "XRBT_0_9".
+Reading "XRRN_0_8".
+Reading "XRRP_3_7".
+Reading "XRRN_1_6".
+Reading "XRRP_2_5".
+Reading "XRRN_2_4".
+Reading "XRRP_1_3".
+Reading "XRRN_3_2".
+Reading "XRRP_0_1".
+Reading "CHAOTIC_RNG_ANALOG".
+The box isn't in a window on the edit cell.
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Extraction style is now "ngspice()"
+Extracting CHAOTIC_RNG_ANALOG_FLAT into /work/chaotic_rng/layout/pex_diag/ext/CHAOTIC_RNG_ANALOG_FLAT.ext:
+Processing CHAOTIC_RNG_ANALOG_FLAT
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Device pdiodec does not have a compatible substrate node!
+Processing cell CHAOTIC_RNG_ANALOG_FLAT for resistance extraction.
+Extracting a_36720_9204#
+Extracting a_37680_9604#
+Extracting a_39280_7044#
+Extracting a_38960_4964#
+Extracting VSS
+Warning:  Orphaned node "VSS" arbitrarily attached to "VSS.n0"
+Extracting VDD
+Extracting SPT14
+Extracting SNT14
+Extracting LP
+Extracting XDAC_XT14_NC
+Extracting LN
+Extracting ET_B
+Extracting BT
+Extracting VCM
+Extracting SPT12
+Extracting SNT12
+Extracting XDAC_XT12_NC
+Extracting SPT10
+Extracting SNT10
+Extracting XDAC_XT10_NC
+Extracting SPT8
+Extracting SNT8
+Extracting XDAC_XT8_NC
+Extracting SPT6
+Extracting SNT6
+Extracting XDAC_XT6_NC
+Extracting SPT4
+Extracting SNT4
+Extracting XDAC_XT4_NC
+Extracting XLATCH_ON
+Extracting XLATCH_OP
+Extracting PHI_L_B
+Extracting PC_B
+Extracting SPT2
+Extracting SNT2
+Extracting XDAC_XT2_NC
+Extracting D_P
+Extracting D_N
+Extracting SPT0
+Extracting SNT0
+Extracting XDAC_XT0_NC
+Extracting SN3
+Extracting SP3
+Extracting SN4
+Extracting SP4
+Extracting XDAC_X3_NC
+Extracting XDAC_X4_NC
+Extracting H_P
+Extracting H_N
+Extracting P0B
+Extracting H0B
+Extracting P1B
+Extracting H1B
+Extracting VRP
+Extracting B0P
+Extracting HS_P
+Extracting W0B
+Extracting SN2
+Extracting SP2
+Extracting W_P
+Extracting VRN
+Extracting B0N
+Extracting HS_N
+Extracting W_N
+Extracting B1P
+Extracting W1B
+Extracting B1N
+Extracting P0
+Extracting H0
+Extracting P1
+Extracting H1
+Extracting W0
+Extracting W1
+Extracting E_AL
+Extracting E_AM
+Extracting E_BL
+Extracting E_BM
+Extracting E_AH
+Extracting SNT1
+Extracting SPT1
+Extracting XDAC_XT1_NC
+Extracting E_BH
+Extracting XTMR_NM
+Extracting PHI_U_B
+Extracting XTMR_EXP
+Extracting XTMR_STOP_B
+Extracting XTMR_OC
+Extracting BN
+Extracting SNT3
+Extracting SPT3
+Extracting XDAC_XT3_NC
+Extracting B_CM
+Extracting XINT_NSIG
+Extracting BP
+Extracting SNT5
+Extracting SPT5
+Extracting XDAC_XT5_NC
+Extracting XTMR_RAMP
+Extracting XBUFP_NR
+Extracting SNT7
+Extracting SPT7
+Extracting XBUFN_NR
+Extracting XDAC_XT7_NC
+Extracting XBUFP_NL
+Extracting XBUFN_NL
+Extracting SNT9
+Extracting SPT9
+Extracting XDAC_XT9_NC
+Extracting SNT11
+Extracting SPT11
+Extracting XDAC_XT11_NC
+Extracting SNT13
+Extracting SPT13
+Extracting XDAC_XT13_NC
+Extracting XBIAS_VRP_RAW
+Extracting XBIAS_VCM_RAW
+Extracting XBIAS_VRN_RAW
+Extracting XBIAS_XBRP_XBUF_NR
+Extracting XBIAS_XBRC_XBUF_NR
+Extracting XBIAS_XBRN_XBUF_NR
+Extracting XBIAS_XBRP_XBUF_NL
+Extracting XBIAS_XBRC_XBUF_NL
+Extracting XBIAS_XBRN_XBUF_NL
+Total Nets: 222
+Nets extracted: 123 (0.554054)
+Nets output: 8 (0.036036)
+exttospice finished.

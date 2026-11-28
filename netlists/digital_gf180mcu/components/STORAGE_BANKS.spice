@@ -1,0 +1,66 @@
+* STORAGE_BANKS — Two differential 200 fF/side state banks with preset/hold/write switches
+* Extracted verbatim from ../chaotic_rng_analog.spice by scripts/split_analog_netlist.py.
+* Use with ../gf180_models.inc. Do not edit; regenerate from the library.
+* GF180MCU-D analogue circuit; use with gf180_models.inc.
+* 3.3 V MOS, 1 kohm/square poly resistors, M4/M5 2 fF/um2 MIM.
+* Digital correction architecture: one V4 physical core, no analogue SC path.
+* Junction geometry is a pre-layout estimate, not extracted parasitics.
+
+.param VDD_NOM=3.3
+.param LMIN=0.28u
+.param WN_UNIT=1u
+.param WP_UNIT=2u
+.param W_REGEN_N=2.5u
+.param W_REGEN_P=5u
+.param W_INPUT=4u
+.param W_SWITCH=2u
+.param W_TAIL=2u
+.param R_DEG=2k
+.param C_STATE=200f
+.param C_LATCH=60f
+.param C_COMP=100f
+.param R_ZERO=5k
+.param C_CM=200f
+.param R_CM_DEG=2k
+.param C_ACC=2p
+.param R_HOLD_DEG=2k
+.param R_BIAS=30k
+.param R_TRIM=320k
+.param R_SC=1.8Meg
+.param R_REF=10k
+
+.subckt GF180_NMOS D G S B params: W=1u L=.28u MULT=1
+XM D G S B nfet_03v3 w={W} l={L} nf=1 m={MULT}
++ ad={W*.18u} as={W*.18u} pd={2*(W+.18u)} ps={2*(W+.18u)}
++ nrd={.18u/W} nrs={.18u/W} sa=0 sb=0 sd=0
+.ends GF180_NMOS
+
+.subckt GF180_PMOS D G S B params: W=1u L=.28u MULT=1
+XM D G S B pfet_03v3 w={W} l={L} nf=1 m={MULT}
++ ad={W*.18u} as={W*.18u} pd={2*(W+.18u)} ps={2*(W+.18u)}
++ nrd={.18u/W} nrs={.18u/W} sa=0 sb=0 sd=0
+.ends GF180_PMOS
+
+.subckt TG A B EN ENB VDD VSS params: WN={W_SWITCH} WP={2*W_SWITCH} L={LMIN}
+XMN0 A EN B VSS GF180_NMOS W={WN} L={L} MULT={1}
+XMP0 A ENB B VDD GF180_PMOS W={WP} L={L} MULT={1}
+.ends TG
+
+.subckt STORAGE_BANKS VRP VRN HS_P HS_N W_P W_N B0P B0N B1P B1N P0 P0B H0 H0B W0 W0B P1 P1B H1 H1B W1 W1B VDD VSS
+XP0P VRP B0P P0 P0B VDD VSS TG
+XP0N VRN B0N P0 P0B VDD VSS TG
+XCH0P_0 B0P VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
+XCH0N_0 B0N VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
+XH0P B0P HS_P H0 H0B VDD VSS TG
+XH0N B0N HS_N H0 H0B VDD VSS TG
+XW0P B0P W_P W0 W0B VDD VSS TG
+XW0N B0N W_N W0 W0B VDD VSS TG
+XP1P VRP B1P P1 P1B VDD VSS TG
+XP1N VRN B1N P1 P1B VDD VSS TG
+XCH1P_0 B1P VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
+XCH1N_0 B1N VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
+XH1P B1P HS_P H1 H1B VDD VSS TG
+XH1N B1N HS_N H1 H1B VDD VSS TG
+XW1P B1P W_P W1 W1B VDD VSS TG
+XW1N B1N W_N W1 W1B VDD VSS TG
+.ends STORAGE_BANKS

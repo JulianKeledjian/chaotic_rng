@@ -1,0 +1,372 @@
+violation type: Horizontal congestion
+	srcs: net:digital._00094_ net:digital._01104_ net:digital._01252_ net:digital._01253_ net:digital._01254_ net:digital._01825_ net:digital._03230_ net:digital._03570_ net:digital._06919_ net:digital._08308_ net:digital._08379_ net:digital._08396_ net:digital.correction.accepted\[11\] net:digital.correction.accepted\[2\] net:digital.registers.shadow\[7\]\[15\] net:net304 net:net2102 net:net2220
+	comment: capacity:15 usage:18 overflow:3
+	bbox = (176.4000, 840.0000) - (184.8000, 848.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00301_ net:digital._00343_ net:digital._01801_ net:digital._08319_ net:digital._08333_ net:digital._08345_ net:digital._08384_ net:digital._08419_ net:digital._08424_ net:digital._10959_ net:digital.cfg\[626\] net:digital.health.ones\[8\] net:net420 net:net847 net:net1233
+	comment: capacity:12 usage:15 overflow:3
+	bbox = (176.4000, 915.6000) - (184.8000, 924.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00094_ net:digital._00417_ net:digital._01252_ net:digital._01253_ net:digital._01254_ net:digital._01825_ net:digital._03230_ net:digital._03570_ net:digital._08308_ net:digital._08379_ net:digital._08396_ net:digital.registers.shadow\[7\]\[15\] net:net386 net:net304 net:net2102 net:net2258
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (168.0000, 840.0000) - (176.4000, 848.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00943_ net:digital._01303_ net:digital._01791_ net:digital._03228_ net:digital._06491_ net:digital._08343_ net:digital._08421_ net:digital._08439_ net:digital._08489_ net:digital._10731_ net:digital.cfg\[624\] net:digital.cfg\[634\] net:net720 net:net918 net:net1275 net:net1442
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (260.4000, 873.6000) - (268.8000, 882.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01049_ net:digital._01070_ net:digital._01644_ net:digital._06371_ net:digital._08310_ net:digital._08312_ net:digital._08353_ net:digital._08398_ net:digital._08404_ net:digital._08422_ net:digital._08452_ net:digital.registers.shadow\[26\]\[2\] net:clknet_leaf_25_clk net:net1250 net:net1479 net:net1696 net:net1802
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (260.4000, 848.4000) - (268.8000, 856.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00935_ net:digital._01136_ net:digital._01884_ net:digital._04231_ net:digital._04278_ net:digital._06732_ net:digital._10515_ net:digital.registers.shadow\[14\]\[11\] net:digital.registers.shadow\[15\]\[12\] net:digital.registers.shadow\[9\]\[3\] net:digital.registers.shadow\[9\]\[9\] net:digital.sequencer.ticks\[4\] net:net298 net:net376 net:net1434 net:net2357
+	comment: capacity:14 usage:16 overflow:2
+	bbox = (176.4000, 781.2000) - (184.8000, 789.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00093_ net:digital._00414_ net:digital._01129_ net:digital._03228_ net:digital._03232_ net:digital._07999_ net:digital._08439_ net:digital._08502_ net:digital._10731_ net:digital.correction.accepted\[5\] net:digital.registers.shadow\[5\]\[10\] net:net381 net:net720 net:net759 net:net836 net:net1669 net:net2115 net:net2221
+	comment: capacity:16 usage:18 overflow:2
+	bbox = (176.4000, 873.6000) - (184.8000, 882.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01051_ net:digital._01251_ net:digital._01811_ net:digital._06078_ net:digital._08414_ net:digital._08416_ net:digital._08425_ net:digital._08428_ net:digital._08975_ net:digital.address\[1\] net:digital.health.position\[3\] net:digital.registers.data_i\[4\] net:digital.registers.shadow\[5\]\[12\] net:net10 net:net379 net:net378 net:net677 net:net804 net:net2347
+	comment: capacity:17 usage:19 overflow:2
+	bbox = (176.4000, 882.0000) - (184.8000, 890.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01589_ net:digital._03999_ net:digital._04344_ net:digital._04576_ net:digital._04577_ net:digital.cfg\[229\] net:digital.cfg\[272\] net:digital.cfg\[341\] net:digital.cfg\[372\] net:digital.registers.shadow\[14\]\[10\] net:digital.registers.shadow\[9\]\[4\] net:net11 net:net423 net:net385 net:net352 net:net1685
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (176.4000, 697.2000) - (184.8000, 705.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00285_ net:digital._00287_ net:digital._00340_ net:digital._03555_ net:digital._08325_ net:digital._08326_ net:digital._08337_ net:digital._08370_ net:digital._08372_ net:digital._08373_ net:digital._08397_ net:digital._08441_ net:digital.health.position\[2\] net:digital.registers.shadow\[26\]\[9\] net:net328 net:net738 net:net1052 net:net2459
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (193.2000, 932.4000) - (201.6000, 940.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00286_ net:digital._00287_ net:digital._00348_ net:digital._03557_ net:digital._06429_ net:digital._08305_ net:digital._08325_ net:digital._08349_ net:digital._08448_ net:digital._08455_ net:digital._10589_ net:digital.health.agree\[8\]
+	comment: capacity:11 usage:12 overflow:1
+	bbox = (218.4000, 940.8000) - (226.8000, 949.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00299_ net:digital._01247_ net:digital._01250_ net:digital._01302_ net:digital._01615_ net:digital._07874_ net:digital._08367_ net:digital.cfg\[628\] net:digital.health.ones\[0\] net:digital.health.ones\[3\] net:digital.registers.shadow\[26\]\[4\] net:digital.registers.shadow\[7\]\[10\] net:net10 net:net336 net:net738 net:net1581 net:net2367
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (260.4000, 882.0000) - (268.8000, 890.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._03556_ net:digital._03557_ net:digital._03574_ net:digital._04874_ net:digital._04875_ net:digital._04876_ net:digital._06375_ net:digital._08349_ net:digital._08397_ net:digital._10589_ net:digital.health.agree\[2\] net:digital.health.agree\[7\]
+	comment: capacity:11 usage:12 overflow:1
+	bbox = (168.0000, 940.8000) - (176.4000, 949.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01066_ net:digital._01129_ net:digital._01793_ net:digital._03233_ net:digital._04343_ net:digital._06344_ net:digital._06923_ net:digital.cfg\[366\] net:digital.health.run_length\[0\] net:digital.registers.data_i\[2\] net:digital.registers.shadow\[15\]\[14\] net:digital.registers.shadow\[9\]\[7\] net:digital.registers.shadow\[9\]\[8\] net:clknet_leaf_23_clk net:net746 net:net1560
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (176.4000, 789.6000) - (184.8000, 798.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01125_ net:digital._01310_ net:digital._07874_ net:digital._08415_ net:digital.health.run_length\[1\] net:digital.registers.data_i\[0\] net:digital.registers.shadow\[15\]\[10\] net:digital.registers.shadow\[15\]\[15\] net:digital.registers.shadow\[9\]\[10\] net:net423 net:net340 net:net375 net:net1035 net:net1669 net:net1993 net:net2197 net:net2206 net:net2214
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (168.0000, 806.4000) - (176.4000, 814.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01791_ net:digital._06369_ net:digital._07999_ net:digital._08340_ net:digital._08342_ net:digital._08344_ net:digital._08369_ net:digital._08377_ net:digital._08386_ net:digital._08393_ net:digital.health.ones\[3\] net:net336 net:net304 net:clknet_leaf_22_clk net:net599 net:net760 net:net924 net:net1017
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (193.2000, 898.8000) - (201.6000, 907.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00345_ net:digital._01791_ net:digital._08340_ net:digital._08342_ net:digital._08344_ net:digital._08360_ net:digital._08369_ net:digital._08372_ net:digital._08374_ net:digital._08377_ net:digital._08386_ net:digital._08417_ net:digital._08510_ net:digital.cfg\[628\] net:digital.health.ones\[3\] net:net599 net:net924 net:net1017
+	comment: capacity:15 usage:18 overflow:3
+	bbox = (176.4000, 898.8000) - (184.8000, 907.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00348_ net:digital._03226_ net:digital._03234_ net:digital._06752_ net:digital._08326_ net:digital._08337_ net:digital._08370_ net:digital._08373_ net:digital._08441_ net:digital._08503_ net:net328 net:net738 net:net974 net:net1052 net:net1176 net:net2459
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (168.0000, 932.4000) - (176.4000, 940.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00343_ net:digital._00414_ net:digital._01309_ net:digital._03229_ net:digital._06271_ net:digital._06911_ net:digital._08304_ net:digital._08414_ net:digital._08432_ net:digital._08446_ net:digital._08452_ net:digital.correction.accepted\[4\] net:digital.registers.data_i\[7\] net:digital.spi.rx\[25\] net:clknet_leaf_22_clk net:net1049 net:net1163 net:net1197 net:net1945
+	comment: capacity:18 usage:19 overflow:1
+	bbox = (184.8000, 856.8000) - (193.2000, 865.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00340_ net:digital._06429_ net:digital._06432_ net:digital._08306_ net:digital._08318_ net:digital._08322_ net:digital._08325_ net:digital._08329_ net:digital._08350_ net:digital._08376_ net:digital._08421_ net:digital._08504_ net:digital.health.agree\[6\] net:digital.health.agree\[8\] net:digital.health.ones\[7\] net:net912 net:net929
+	comment: capacity:15 usage:17 overflow:2
+	bbox = (168.0000, 924.0000) - (176.4000, 932.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00283_ net:digital._00340_ net:digital._03226_ net:digital._06429_ net:digital._06430_ net:digital._06432_ net:digital._08306_ net:digital._08318_ net:digital._08324_ net:digital._08350_ net:digital._08376_ net:digital.health.agree\[2\] net:digital.health.agree\[6\] net:digital.health.agree\[8\] net:net734 net:net929 net:net974 net:net1176
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (184.8000, 924.0000) - (193.2000, 932.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01065_ net:digital._01252_ net:digital._01307_ net:digital._04408_ net:digital._08379_ net:digital._08416_ net:digital._08428_ net:digital._08449_ net:digital._08501_ net:digital.address\[2\] net:digital.correction.accepted\[11\] net:digital.correction.accepted\[1\] net:digital.registers.shadow\[6\]\[12\] net:digital.registers.shadow\[6\]\[9\] net:net373 net:net690 net:net2258
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (218.4000, 831.6000) - (226.8000, 840.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._03232_ net:digital._04283_ net:digital._04478_ net:digital._04521_ net:digital._06917_ net:digital._08307_ net:digital._10550_ net:digital._10670_ net:digital.cfg\[271\] net:digital.cfg\[345\] net:digital.registers.data_i\[15\] net:digital.registers.shadow\[11\]\[9\] net:digital.registers.shadow\[9\]\[6\] net:net1680 net:net1919
+	comment: capacity:14 usage:15 overflow:1
+	bbox = (218.4000, 714.0000) - (226.8000, 722.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01064_ net:digital._01067_ net:digital._01634_ net:digital._02057_ net:digital._08380_ net:digital._08416_ net:digital._08428_ net:digital._08459_ net:digital.cfg\[629\] net:digital.correction.accepted\[11\] net:digital.correction.accepted\[1\] net:digital.correction.accepted\[2\] net:digital.registers.shadow\[15\]\[6\] net:digital.registers.shadow\[5\]\[10\] net:net420 net:net690 net:net1781
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (260.4000, 831.6000) - (268.8000, 840.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00017_ net:digital._01722_ net:digital._01823_ net:digital._03237_ net:digital._06345_ net:digital._06417_ net:digital._07872_ net:digital._08307_ net:digital._08338_ net:digital._08405_ net:digital._08507_ net:digital._08977_ net:digital.cfg\[624\] net:digital.health.run_length\[2\] net:net338 net:net1867
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (176.4000, 814.8000) - (184.8000, 823.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00299_ net:digital._00945_ net:digital._01247_ net:digital._01250_ net:digital._01302_ net:digital._01615_ net:digital._07874_ net:digital._08445_ net:digital.health.ones\[0\] net:digital.health.ones\[3\] net:digital.registers.data_i\[4\] net:digital.registers.shadow\[7\]\[10\] net:net10 net:net298 net:net336 net:net738 net:net1581 net:net2112
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (268.8000, 882.0000) - (277.2000, 890.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._04208_ net:digital._06912_ net:digital._07869_ net:digital._07878_ net:digital._07881_ net:digital.cfg\[631\] net:digital.registers.shadow\[14\]\[9\] net:digital.registers.shadow\[4\]\[5\] net:digital.registers.shadow\[7\]\[13\] net:digital.registers.shadow\[8\]\[0\] net:digital.registers.shadow\[8\]\[3\] net:digital.sequencer.ticks\[4\] net:net341 net:net2304 net:net2345
+	comment: capacity:14 usage:15 overflow:1
+	bbox = (260.4000, 772.8000) - (268.8000, 781.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00286_ net:digital._00303_ net:digital._01098_ net:digital._01100_ net:digital._08306_ net:digital._08333_ net:digital._08362_ net:digital._08384_ net:digital._10959_ net:digital._10968_ net:digital.correction.lfsr\[2\]\[8\] net:digital.health.agree\[5\] net:net530
+	comment: capacity:12 usage:13 overflow:1
+	bbox = (268.8000, 915.6000) - (277.2000, 924.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01057_ net:digital._01102_ net:digital._08333_ net:digital.cfg\[630\] net:digital.health.agree\[7\] net:digital.health.agree\[9\] net:digital.health.position\[2\] net:digital.registers.shadow\[5\]\[9\] net:digital.registers.shadow\[7\]\[9\] net:net380 net:net370 net:net721 net:net821 net:net845 net:net937 net:net2167 net:net2439
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (260.4000, 907.2000) - (268.8000, 915.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01050_ net:digital._01306_ net:digital._03554_ net:digital._03578_ net:digital._04873_ net:digital._06491_ net:digital._08346_ net:digital._08358_ net:digital._08393_ net:digital._08412_ net:digital._08445_ net:digital._08456_ net:digital._08459_ net:digital._08462_ net:digital._08489_ net:digital.spi.rx\[26\] net:net1877 net:net2367
+	comment: capacity:15 usage:18 overflow:3
+	bbox = (176.4000, 890.4000) - (184.8000, 898.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00404_ net:digital._00417_ net:digital._01065_ net:digital._01123_ net:digital._01255_ net:digital._01307_ net:digital._06918_ net:digital._08468_ net:digital._08501_ net:digital.cfg\[627\] net:digital.correction.accepted\[0\] net:digital.correction.accepted\[1\] net:digital.health.run_length\[6\] net:digital.registers.shadow\[6\]\[12\] net:digital.spi.rx\[23\] net:net389 net:net690 net:net2258
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (176.4000, 831.6000) - (184.8000, 840.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00283_ net:digital._00301_ net:digital._00345_ net:digital._06491_ net:digital._08322_ net:digital._08329_ net:digital._08333_ net:digital._08345_ net:digital._08374_ net:digital._08384_ net:digital._08419_ net:digital._10959_ net:digital.cfg\[626\] net:net847 net:net1233
+	comment: capacity:14 usage:15 overflow:1
+	bbox = (193.2000, 915.6000) - (201.6000, 924.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00339_ net:digital._00340_ net:digital._00347_ net:digital._06429_ net:digital._06432_ net:digital._08306_ net:digital._08318_ net:digital._08322_ net:digital._08325_ net:digital._08329_ net:digital._08350_ net:digital._08376_ net:digital._08421_ net:digital.health.agree\[6\] net:digital.health.agree\[8\] net:digital.health.ones\[7\] net:net912 net:net929
+	comment: capacity:16 usage:18 overflow:2
+	bbox = (176.4000, 924.0000) - (184.8000, 932.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00299_ net:digital._01096_ net:digital._01251_ net:digital._01306_ net:digital._08378_ net:digital._08975_ net:digital.cfg\[624\] net:digital.health.ones\[0\] net:digital.health.ones\[3\] net:digital.registers.data_i\[4\] net:digital.registers.shadow\[5\]\[12\] net:net10 net:net677 net:net760 net:net2127 net:net2347 net:net2367
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (218.4000, 882.0000) - (226.8000, 890.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00339_ net:digital._01798_ net:digital._08315_ net:digital._08321_ net:digital._08335_ net:digital._08513_ net:digital.health.agree\[1\] net:digital.health.agree\[3\] net:digital.health.agree\[4\] net:digital.health.ones\[0\] net:digital.health.position\[8\] net:net420 net:net380 net:net721 net:net821 net:net937 net:net948 net:net2454
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (184.8000, 907.2000) - (193.2000, 915.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00285_ net:digital._00287_ net:digital._00306_ net:digital._01053_ net:digital._01650_ net:digital._06430_ net:digital._08326_ net:digital._08337_ net:digital._08344_ net:digital._08351_ net:digital._08385_ net:digital._08397_ net:digital._08441_ net:net328 net:net735 net:net1052
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (260.4000, 932.4000) - (268.8000, 940.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01052_ net:digital._01301_ net:digital._01811_ net:digital._08328_ net:digital._08365_ net:digital._08382_ net:digital._08404_ net:digital._08438_ net:digital._08453_ net:digital.health.position\[3\] net:clknet_leaf_22_clk net:net847
+	comment: capacity:11 usage:12 overflow:1
+	bbox = (218.4000, 865.2000) - (226.8000, 873.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00287_ net:digital._00341_ net:digital._00344_ net:digital._02033_ net:digital._03555_ net:digital._03575_ net:digital._04154_ net:digital._08305_ net:digital._08323_ net:digital._08327_ net:digital._08351_ net:digital._08352_ net:digital._08431_ net:digital._08448_ net:digital._08487_ net:digital._08551_ net:digital.health.ones\[9\] net:digital.health.position\[2\] net:digital.spi.rx\[28\] net:net336 net:net370 net:net734
+	comment: capacity:21 usage:22 overflow:1
+	bbox = (176.4000, 949.2000) - (184.8000, 960.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00301_ net:digital._00345_ net:digital._08306_ net:digital._08322_ net:digital._08384_ net:digital._08419_ net:digital._10959_ net:digital.health.agree\[1\] net:digital.health.agree\[6\] net:net734 net:net738 net:net1233
+	comment: capacity:11 usage:12 overflow:1
+	bbox = (218.4000, 915.6000) - (226.8000, 924.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01050_ net:digital._03554_ net:digital._03578_ net:digital._04873_ net:digital._08346_ net:digital._08358_ net:digital._08412_ net:digital._08426_ net:digital._08428_ net:digital._08429_ net:digital._08445_ net:digital._08456_ net:digital._08459_ net:digital._08461_ net:digital._08489_ net:digital.spi.rx\[26\]
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (168.0000, 890.4000) - (176.4000, 898.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01798_ net:digital._06430_ net:digital._08315_ net:digital._08321_ net:digital._08335_ net:digital._08513_ net:digital.health.agree\[1\] net:digital.health.agree\[3\] net:digital.health.agree\[4\] net:digital.health.ones\[0\] net:net380 net:net373 net:net721 net:net779 net:net821 net:net937 net:net948 net:net2454
+	comment: capacity:15 usage:18 overflow:3
+	bbox = (176.4000, 907.2000) - (184.8000, 915.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01047_ net:digital._01310_ net:digital._03554_ net:digital._08417_ net:digital._08977_ net:digital.address\[0\] net:digital.correction.accepted\[0\] net:digital.registers.shadow\[15\]\[13\] net:digital.registers.wide\[5\] net:digital.spi.mosi_sync\[1\] net:net1019 net:net1035 net:net1112 net:net1470 net:net2197 net:net2206 net:net2214
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (218.4000, 806.4000) - (226.8000, 814.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00935_ net:digital._01136_ net:digital._01884_ net:digital._04231_ net:digital._04278_ net:digital._06732_ net:digital._06733_ net:digital.registers.shadow\[14\]\[11\] net:digital.registers.shadow\[9\]\[9\] net:digital.sequencer.ticks\[4\] net:net298 net:net376 net:net1434 net:net1610 net:net2357
+	comment: capacity:13 usage:15 overflow:2
+	bbox = (168.0000, 781.2000) - (176.4000, 789.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01094_ net:digital._06912_ net:digital._06914_ net:digital._06921_ net:digital._06928_ net:digital._08314_ net:digital._08430_ net:digital._08972_ net:digital.spi.mosi_sync\[1\] net:net281 net:net315 net:net434 net:net885 net:net1019
+	comment: capacity:12 usage:14 overflow:2
+	bbox = (168.0000, 823.2000) - (176.4000, 831.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00301_ net:digital._00347_ net:digital._08319_ net:digital._08333_ net:digital._08345_ net:digital._08384_ net:digital._08419_ net:digital._08424_ net:digital._10959_ net:digital.cfg\[626\] net:digital.health.ones\[8\] net:net847 net:net1233
+	comment: capacity:12 usage:13 overflow:1
+	bbox = (168.0000, 915.6000) - (176.4000, 924.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01125_ net:digital._01310_ net:digital._04464_ net:digital._07874_ net:digital._08415_ net:digital.health.run_length\[1\] net:digital.registers.data_i\[0\] net:digital.registers.shadow\[16\]\[10\] net:digital.registers.shadow\[9\]\[10\] net:net340 net:net375 net:net1035 net:net1669 net:net1993 net:net2197 net:net2206 net:net2214
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (176.4000, 806.4000) - (184.8000, 814.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01174_ net:digital._03235_ net:digital._03409_ net:digital._06924_ net:digital._08480_ net:digital._08967_ net:digital._08969_ net:digital._10586_ net:digital.cfg\[362\] net:digital.cfg\[369\] net:digital.health.position\[4\] net:digital.registers.shadow\[14\]\[9\] net:digital.registers.shadow\[15\]\[9\] net:digital.registers.shadow\[9\]\[5\] net:net389 net:net1484 net:net2407
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (176.4000, 756.0000) - (184.8000, 764.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01251_ net:digital._06078_ net:digital._06491_ net:digital._07872_ net:digital._08414_ net:digital._08416_ net:digital._08425_ net:digital._08975_ net:digital.address\[1\] net:digital.correction.accepted\[5\] net:digital.health.position\[3\] net:digital.registers.data_i\[4\] net:digital.registers.shadow\[5\]\[12\] net:net10 net:net379 net:net677 net:net804
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (168.0000, 882.0000) - (176.4000, 890.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01051_ net:digital._01249_ net:digital._03228_ net:digital._06369_ net:digital._08340_ net:digital._08343_ net:digital._08360_ net:digital._08425_ net:digital._08439_ net:digital._08489_ net:digital._10731_ net:digital.address\[3\] net:digital.cfg\[625\] net:digital.registers.shadow\[5\]\[10\] net:net720 net:net918
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (218.4000, 873.6000) - (226.8000, 882.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00287_ net:digital._00341_ net:digital._00344_ net:digital._02033_ net:digital._03555_ net:digital._03575_ net:digital._04154_ net:digital._08305_ net:digital._08323_ net:digital._08327_ net:digital._08351_ net:digital._08352_ net:digital._08431_ net:digital._08448_ net:digital._08455_ net:digital._08487_ net:digital._08551_ net:digital.health.ones\[9\] net:digital.health.position\[2\] net:digital.spi.rx\[28\] net:net336 net:net370 net:net734
+	comment: capacity:21 usage:23 overflow:2
+	bbox = (168.0000, 949.2000) - (176.4000, 960.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01122_ net:digital._04278_ net:digital._07847_ net:digital._07879_ net:digital._07883_ net:digital._08468_ net:digital._08972_ net:digital._10515_ net:digital.registers.shadow\[14\]\[11\] net:digital.sequencer.ticks\[4\] net:net298 net:clknet_leaf_23_clk net:net1056 net:net2357
+	comment: capacity:13 usage:14 overflow:1
+	bbox = (218.4000, 781.2000) - (226.8000, 789.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01133_ net:digital._01721_ net:digital._01826_ net:digital._04862_ net:digital._06683_ net:digital._08317_ net:digital._08395_ net:digital._08469_ net:digital._08976_ net:digital._10610_ net:digital.cfg\[367\] net:digital.cfg\[368\] net:digital.registers.shadow\[15\]\[13\] net:digital.registers.shadow\[15\]\[6\] net:net1609 net:net2080
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (176.4000, 798.0000) - (184.8000, 806.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00307_ net:digital._01795_ net:digital._08329_ net:digital._08335_ net:digital._08342_ net:digital._08350_ net:digital._08366_ net:digital._08419_ net:digital._08455_ net:digital.cfg\[628\] net:digital.health.agree\[3\] net:digital.health.agree\[7\] net:net644 net:net929 net:net974 net:net1176 net:net2234
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (268.8000, 924.0000) - (277.2000, 932.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00343_ net:digital._08315_ net:digital._08335_ net:digital.health.agree\[1\] net:digital.health.agree\[3\] net:digital.health.agree\[4\] net:digital.health.ones\[0\] net:net420 net:net380 net:net373 net:net700 net:net721 net:net779 net:net821 net:net937 net:net948 net:net2454
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (168.0000, 907.2000) - (176.4000, 915.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01042_ net:digital._01611_ net:digital._03237_ net:digital._06649_ net:digital._06655_ net:digital._06914_ net:digital._08363_ net:digital._08551_ net:digital.address\[1\] net:digital.health.position\[9\] net:digital.registers.shadow\[5\]\[14\] net:digital.registers.shadow\[7\]\[14\] net:digital.registers.shadow\[7\]\[15\] net:net1263 net:net1280 net:net1301
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (260.4000, 814.8000) - (268.8000, 823.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00343_ net:digital._01041_ net:digital._01072_ net:digital._01248_ net:digital._01305_ net:digital._02051_ net:digital._08328_ net:digital._08355_ net:digital._08446_ net:digital.cfg\[625\] net:digital.registers.shadow\[5\]\[8\] net:net423 net:net359 net:net869 net:net1049 net:net2270 net:net2369
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (268.8000, 856.8000) - (277.2000, 865.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._03236_ net:digital._04169_ net:digital._04227_ net:digital._04411_ net:digital._04513_ net:digital._04515_ net:digital._06432_ net:digital._10545_ net:digital._10585_ net:digital._10668_ net:digital.cfg\[275\] net:digital.registers.shadow\[10\]\[8\] net:digital.registers.shadow\[11\]\[8\] net:net382 net:net381 net:net1575
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (218.4000, 722.4000) - (226.8000, 730.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01309_ net:digital._03229_ net:digital._06271_ net:digital._06317_ net:digital._06413_ net:digital._06911_ net:digital._06927_ net:digital._08304_ net:digital._08411_ net:digital._08432_ net:digital._08446_ net:digital._08452_ net:digital.correction.accepted\[4\] net:digital.correction.accepted\[6\] net:digital.registers.data_i\[7\] net:digital.spi.rx\[25\] net:net1049 net:net1163 net:net1945
+	comment: capacity:17 usage:19 overflow:2
+	bbox = (168.0000, 856.8000) - (176.4000, 865.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01188_ net:digital._01547_ net:digital._01554_ net:digital._04861_ net:digital._08970_ net:digital._10544_ net:digital._10577_ net:digital._10680_ net:digital._10719_ net:digital.cfg\[361\] net:digital.correction.accepted\[10\] net:digital.registers.shadow\[14\]\[3\] net:digital.registers.shadow\[15\]\[11\] net:digital.registers.shadow\[9\]\[15\] net:digital.registers.shadow\[9\]\[6\] net:net1587 net:net1862
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (168.0000, 747.6000) - (176.4000, 756.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00945_ net:digital._01103_ net:digital._01614_ net:digital._01647_ net:digital._06368_ net:digital._08393_ net:digital._08445_ net:digital._08456_ net:digital._08510_ net:digital.cfg\[632\] net:digital.registers.data_i\[4\] net:net1877 net:net2112 net:net2127 net:net2330 net:net2376
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (260.4000, 890.4000) - (268.8000, 898.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01121_ net:digital._04465_ net:digital._04862_ net:digital._06923_ net:digital._06924_ net:digital._08480_ net:digital._08967_ net:digital.health.position\[4\] net:digital.health.run_length\[1\] net:digital.registers.shadow\[11\]\[15\] net:digital.registers.shadow\[11\]\[7\] net:digital.registers.shadow\[14\]\[9\] net:digital.registers.shadow\[9\]\[5\] net:clknet_3_2__leaf_clk net:net975 net:net1830 net:net1862
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (218.4000, 756.0000) - (226.8000, 764.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._03555_ net:digital._04875_ net:digital._06241_ net:digital._08325_ net:digital._08326_ net:digital._08337_ net:digital._08370_ net:digital._08372_ net:digital._08373_ net:digital._08397_ net:digital._08441_ net:digital._08503_ net:digital.health.position\[2\] net:digital.registers.shadow\[26\]\[9\] net:net328 net:net738 net:net1052 net:net2459
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (184.8000, 932.4000) - (193.2000, 940.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00094_ net:digital._00415_ net:digital._00417_ net:digital._01065_ net:digital._01307_ net:digital._08417_ net:digital._08428_ net:digital._08449_ net:digital._08468_ net:digital._08501_ net:digital.cfg\[627\] net:digital.correction.accepted\[0\] net:digital.correction.accepted\[11\] net:digital.correction.accepted\[1\] net:digital.registers.shadow\[6\]\[12\] net:digital.spi.rx\[23\] net:net373 net:net690 net:net2258
+	comment: capacity:18 usage:19 overflow:1
+	bbox = (184.8000, 831.6000) - (193.2000, 840.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00300_ net:digital._00415_ net:digital._01047_ net:digital._01068_ net:digital._06650_ net:digital._07534_ net:digital._07847_ net:digital._07871_ net:digital._07872_ net:digital._08449_ net:digital._08977_ net:digital.address\[0\] net:digital.correction.accepted\[0\] net:digital.spi.mosi_sync\[1\] net:net586 net:net1035 net:net1470 net:net2206
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (260.4000, 806.4000) - (268.8000, 814.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01066_ net:digital._01793_ net:digital._03233_ net:digital._04343_ net:digital._06344_ net:digital._06923_ net:digital._10515_ net:digital.cfg\[366\] net:digital.health.run_length\[0\] net:digital.registers.data_i\[2\] net:digital.registers.shadow\[15\]\[12\] net:digital.registers.shadow\[15\]\[14\] net:digital.registers.shadow\[9\]\[7\] net:clknet_leaf_23_clk net:net746 net:net1560
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (168.0000, 789.6000) - (176.4000, 798.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01174_ net:digital._06682_ net:digital._06731_ net:digital._07986_ net:digital._08316_ net:digital._08483_ net:digital._08508_ net:digital._10517_ net:digital._10535_ net:digital._10580_ net:digital.cfg\[230\] net:digital.cfg\[369\] net:digital.cfg\[370\] net:digital.registers.data_i\[15\] net:net388 net:net1452
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (168.0000, 764.4000) - (176.4000, 772.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._03556_ net:digital._03557_ net:digital._03574_ net:digital._04874_ net:digital._04875_ net:digital._04876_ net:digital._06375_ net:digital._08349_ net:digital._08397_ net:digital._08455_ net:digital._10589_ net:digital.health.agree\[2\] net:digital.health.agree\[7\]
+	comment: capacity:11 usage:13 overflow:2
+	bbox = (176.4000, 940.8000) - (184.8000, 949.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01050_ net:digital._01306_ net:digital._01801_ net:digital._03554_ net:digital._08346_ net:digital._08358_ net:digital._08360_ net:digital._08412_ net:digital._08421_ net:digital._08445_ net:digital._08456_ net:digital._08462_ net:digital._08489_ net:digital.cfg\[628\] net:digital.spi.rx\[26\] net:net315 net:net912 net:net1877
+	comment: capacity:17 usage:18 overflow:1
+	bbox = (184.8000, 890.4000) - (193.2000, 898.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00091_ net:digital._00415_ net:digital._06159_ net:digital._07999_ net:digital._08371_ net:digital._08402_ net:digital._08413_ net:digital._08422_ net:digital._08449_ net:digital._08966_ net:digital.correction.accepted\[11\] net:net387 net:clknet_leaf_22_clk net:net975 net:net979 net:net980 net:net1112 net:net1250 net:net1949
+	comment: capacity:16 usage:19 overflow:3
+	bbox = (168.0000, 848.4000) - (176.4000, 856.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00348_ net:digital._03226_ net:digital._03234_ net:digital._06241_ net:digital._06752_ net:digital._08326_ net:digital._08337_ net:digital._08370_ net:digital._08373_ net:digital._08441_ net:digital._08503_ net:digital.registers.shadow\[26\]\[9\] net:net328 net:net738 net:net974 net:net1052 net:net1176 net:net2459
+	comment: capacity:16 usage:18 overflow:2
+	bbox = (176.4000, 932.4000) - (184.8000, 940.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01179_ net:digital._04283_ net:digital._08496_ net:digital._10545_ net:digital._10585_ net:digital._10679_ net:digital.cfg\[275\] net:digital.cfg\[278\] net:digital.registers.shadow\[10\]\[6\] net:digital.registers.shadow\[10\]\[8\] net:digital.registers.shadow\[14\]\[7\] net:net423 net:net315 net:net381 net:clknet_leaf_17_clk net:net1602 net:net1630
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (176.4000, 722.4000) - (184.8000, 730.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01104_ net:digital._01253_ net:digital._01254_ net:digital._03229_ net:digital._03230_ net:digital._08364_ net:digital._08411_ net:digital._08413_ net:digital._08432_ net:digital.correction.accepted\[2\] net:digital.correction.accepted\[3\] net:digital.health.position\[9\] net:net660 net:net759 net:net2220
+	comment: capacity:14 usage:15 overflow:1
+	bbox = (218.4000, 840.0000) - (226.8000, 848.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01309_ net:digital._03229_ net:digital._06271_ net:digital._06317_ net:digital._06413_ net:digital._06911_ net:digital._08304_ net:digital._08411_ net:digital._08432_ net:digital._08446_ net:digital._08452_ net:digital.correction.accepted\[4\] net:digital.correction.accepted\[6\] net:digital.registers.data_i\[7\] net:digital.spi.rx\[25\] net:net1049 net:net1163 net:net1945
+	comment: capacity:16 usage:18 overflow:2
+	bbox = (176.4000, 856.8000) - (184.8000, 865.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01133_ net:digital._01721_ net:digital._01826_ net:digital._04862_ net:digital._06683_ net:digital._08317_ net:digital._08395_ net:digital._08469_ net:digital._08976_ net:digital._10610_ net:digital.cfg\[219\] net:digital.cfg\[367\] net:digital.cfg\[368\] net:digital.registers.shadow\[15\]\[13\] net:digital.registers.shadow\[15\]\[6\] net:net1609 net:net2080
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (168.0000, 798.0000) - (176.4000, 806.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00404_ net:digital._01065_ net:digital._01123_ net:digital._06918_ net:digital._06919_ net:digital._08468_ net:digital._08501_ net:digital.cfg\[20\] net:digital.cfg\[627\] net:digital.correction.accepted\[0\] net:digital.correction.accepted\[1\] net:digital.correction.accepted\[2\] net:digital.health.run_length\[6\] net:digital.registers.shadow\[6\]\[12\] net:digital.spi.rx\[23\] net:net389 net:net690
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (168.0000, 831.6000) - (176.4000, 840.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00413_ net:digital._01052_ net:digital._06318_ net:digital._06348_ net:digital._08398_ net:digital._08404_ net:digital._08438_ net:digital._08453_ net:digital.cfg\[625\] net:net390 net:net391 net:net660 net:net899 net:net1175
+	comment: capacity:12 usage:14 overflow:2
+	bbox = (168.0000, 865.2000) - (176.4000, 873.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01052_ net:digital._06318_ net:digital._06348_ net:digital._08398_ net:digital._08404_ net:digital._08438_ net:digital._08453_ net:digital.cfg\[625\] net:net390 net:net391 net:clknet_leaf_22_clk net:net660 net:net899 net:net910 net:net1175
+	comment: capacity:12 usage:15 overflow:3
+	bbox = (176.4000, 865.2000) - (184.8000, 873.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00093_ net:digital._00414_ net:digital._03228_ net:digital._03232_ net:digital._06920_ net:digital._06926_ net:digital._07884_ net:digital._08439_ net:digital._08502_ net:digital._10731_ net:digital.registers.shadow\[5\]\[10\] net:net381 net:net720 net:net759 net:net836 net:net2115 net:net2221
+	comment: capacity:15 usage:17 overflow:2
+	bbox = (168.0000, 873.6000) - (176.4000, 882.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01040_ net:digital._01645_ net:digital._01646_ net:digital._01807_ net:digital._08390_ net:digital._08391_ net:digital._08513_ net:clknet_leaf_26_clk net:net599 net:net734 net:net1017 net:net1435 net:net1950 net:net2111 net:net2223 net:net2393
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (268.8000, 898.8000) - (277.2000, 907.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01097_ net:digital._01251_ net:digital._01811_ net:digital._06078_ net:digital._08416_ net:digital._08975_ net:digital.address\[1\] net:digital.health.position\[3\] net:digital.registers.data_i\[4\] net:digital.registers.shadow\[5\]\[12\] net:net10 net:net379 net:net378 net:net677 net:net804 net:net2127 net:net2251 net:net2347 net:net2367
+	comment: capacity:18 usage:19 overflow:1
+	bbox = (184.8000, 882.0000) - (193.2000, 890.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01064_ net:digital._04872_ net:digital._06348_ net:digital._06371_ net:digital._08312_ net:digital._08371_ net:digital._08377_ net:digital._08398_ net:digital._08422_ net:digital._08452_ net:digital._08459_ net:net290 net:net836 net:net1250 net:net1479 net:net1949
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (218.4000, 848.4000) - (226.8000, 856.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01067_ net:digital._01255_ net:digital._06921_ net:digital._06928_ net:digital._07534_ net:digital._07870_ net:digital.cfg\[627\] net:digital.registers.shadow\[6\]\[10\] net:net281 net:net384 net:net1588 net:net1710 net:net2154
+	comment: capacity:12 usage:13 overflow:1
+	bbox = (218.4000, 823.2000) - (226.8000, 831.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00345_ net:digital._08340_ net:digital._08342_ net:digital._08344_ net:digital._08359_ net:digital._08369_ net:digital._08372_ net:digital._08374_ net:digital._08377_ net:digital._08386_ net:digital._08417_ net:digital._08510_ net:digital.health.ones\[3\] net:clknet_leaf_22_clk net:net599 net:net924 net:net1017
+	comment: capacity:16 usage:17 overflow:1
+	bbox = (168.0000, 898.8000) - (176.4000, 907.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00307_ net:digital._01795_ net:digital._08325_ net:digital._08329_ net:digital._08335_ net:digital._08342_ net:digital._08350_ net:digital._08419_ net:digital._08455_ net:digital.health.agree\[3\] net:digital.health.agree\[4\] net:net644 net:net929 net:net974 net:net1176 net:net2234
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (260.4000, 924.0000) - (268.8000, 932.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._01807_ net:digital._06368_ net:digital._06491_ net:digital._07999_ net:digital._08315_ net:digital._08318_ net:digital._08333_ net:digital._08344_ net:digital.cfg\[634\] net:digital.registers.data_i\[7\] net:net336 net:net304 net:net599 net:net912 net:net924 net:net1017
+	comment: capacity:15 usage:16 overflow:1
+	bbox = (218.4000, 898.8000) - (226.8000, 907.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:digital._00091_ net:digital._00415_ net:digital._03225_ net:digital._06159_ net:digital._08371_ net:digital._08402_ net:digital._08413_ net:digital._08422_ net:digital._08449_ net:digital._08966_ net:digital.correction.accepted\[3\] net:net290 net:net975 net:net979 net:net1112 net:net1162 net:net1250 net:net1949
+	comment: capacity:15 usage:18 overflow:3
+	bbox = (176.4000, 848.4000) - (184.8000, 856.8000) on Layer -
+violation type: Vertical congestion
+	srcs: net:digital._01193_ net:digital._01542_ net:digital._01882_ net:digital._07989_ net:digital._08655_ net:digital._10519_ net:digital._10524_ net:digital._10554_ net:digital._10570_ net:digital._10602_ net:digital._10611_ net:digital._10623_ net:digital._10625_ net:digital._10629_ net:digital.cfg\[291\] net:digital.cfg\[347\] net:digital.cfg\[349\] net:digital.registers.shadow\[12\]\[3\] net:net315 net:net299 net:net1228 net:net1787 net:net2224
+	comment: capacity:22 usage:23 overflow:1
+	bbox = (58.8000, 697.2000) - (67.2000, 705.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:digital._01191_ net:digital._01203_ net:digital._01879_ net:digital._01882_ net:digital._01889_ net:digital._07989_ net:digital._08656_ net:digital._10519_ net:digital._10535_ net:digital._10566_ net:digital._10571_ net:digital._10615_ net:digital._10622_ net:digital._10754_ net:digital.cfg\[296\] net:digital.cfg\[298\] net:digital.cfg\[301\] net:net663 net:net1748 net:net1797 net:net1869 net:net2277 net:net2361
+	comment: capacity:22 usage:23 overflow:1
+	bbox = (67.2000, 672.0000) - (75.6000, 680.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:digital._01193_ net:digital._01215_ net:digital._01227_ net:digital._01542_ net:digital._01543_ net:digital._08655_ net:digital._10516_ net:digital._10570_ net:digital._10590_ net:digital._10602_ net:digital._10611_ net:digital._10629_ net:digital._10642_ net:digital.cfg\[291\] net:digital.cfg\[347\] net:digital.cfg\[349\] net:digital.registers.shadow\[12\]\[2\] net:digital.registers.shadow\[12\]\[3\] net:net1787 net:net1886 net:net2027 net:net2045 net:net2224
+	comment: capacity:22 usage:23 overflow:1
+	bbox = (58.8000, 672.0000) - (67.2000, 680.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:digital._01195_ net:digital._10564_ net:digital._10623_ net:digital.cfg\[297\] net:digital.cfg\[350\] net:digital.registers.shadow\[12\]\[9\]
+	comment: capacity:5 usage:6 overflow:1
+	bbox = (84.0000, 672.0000) - (92.4000, 680.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:digital.registers.shadow\[9\]\[10\] net:digital.registers.shadow\[9\]\[3\] net:digital.registers.shadow\[9\]\[8\] net:net423
+	comment: capacity:3 usage:4 overflow:1
+	bbox = (176.4000, 798.0000) - (184.8000, 806.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:digital._07423_ net:digital._10639_ net:digital._10670_ net:digital.cfg\[251\] net:digital.cfg\[343\] net:net2107
+	comment: capacity:5 usage:6 overflow:1
+	bbox = (84.0000, 714.0000) - (92.4000, 722.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:digital._01193_ net:digital._01542_ net:digital._01543_ net:digital._01882_ net:digital._06347_ net:digital._08655_ net:digital._10519_ net:digital._10524_ net:digital._10551_ net:digital._10554_ net:digital._10570_ net:digital._10590_ net:digital._10602_ net:digital._10611_ net:digital._10629_ net:digital.cfg\[291\] net:digital.cfg\[347\] net:digital.cfg\[349\] net:digital.registers.shadow\[12\]\[2\] net:digital.registers.shadow\[12\]\[3\] net:net299 net:net1787 net:net1886 net:net2224
+	comment: capacity:22 usage:24 overflow:2
+	bbox = (58.8000, 688.8000) - (67.2000, 697.2000) on Layer -

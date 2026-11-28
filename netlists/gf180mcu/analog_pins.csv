@@ -1,0 +1,317 @@
+subcircuit,position,pin,role,usage
+SINGLE_LATCH_DFE_V4,1,LATCH_P,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V4,2,LATCH_N,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V4,3,PC_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,4,PHI_L,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,5,PHI_L_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,6,E_AL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,7,E_AM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,8,E_AH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,9,E_BL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,10,E_BM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,11,E_BH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,12,P0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,13,P0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,14,H0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,15,H0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,16,W0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,17,W0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,18,P1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,19,P1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,20,H1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,21,H1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,22,W1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,23,W1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,24,PHI_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,25,PHI_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,26,ACT_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,27,ACT_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,28,SP0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,29,SP1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,30,SP2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,31,SP3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,32,SP4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,33,SP5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,34,SP6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,35,SP7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,36,SP8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,37,SN0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,38,SN1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,39,SN2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,40,SN3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,41,SN4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,42,SN5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,43,SN6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,44,SN7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,45,SN8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,46,ET,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,47,ET_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4,48,B0P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,49,B0N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,50,B1P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,51,B1N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,52,HS_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,53,HS_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,54,H_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,55,H_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,56,D_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,57,D_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,58,LP,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,59,LN,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,60,W_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,61,W_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,62,B_CM,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4,63,BN,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V4,64,BP,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V4,65,BT,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V4,66,VRP,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V4,67,VCM,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V4,68,VRN,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V4,69,VDD,supply,Supply terminal; all MOS bulk connections are explicit.
+SINGLE_LATCH_DFE_V4,70,VSS,supply,Supply terminal; all MOS bulk connections are explicit.
+SINGLE_LATCH_DFE_V4_CORE,1,LATCH_P,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V4_CORE,2,LATCH_N,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V4_CORE,3,PC_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,4,PHI_L,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,5,PHI_L_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,6,E_AL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,7,E_AM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,8,E_AH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,9,E_BL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,10,E_BM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,11,E_BH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,12,P0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,13,P0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,14,H0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,15,H0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,16,W0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,17,W0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,18,P1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,19,P1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,20,H1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,21,H1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,22,W1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,23,W1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,24,PHI_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,25,PHI_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,26,ACT_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,27,ACT_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,28,SP0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,29,SP1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,30,SP2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,31,SP3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,32,SP4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,33,SP5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,34,SP6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,35,SP7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,36,SP8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,37,SN0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,38,SN1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,39,SN2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,40,SN3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,41,SN4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,42,SN5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,43,SN6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,44,SN7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,45,SN8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,46,ET,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,47,ET_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V4_CORE,48,B0P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,49,B0N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,50,B1P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,51,B1N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,52,HS_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,53,HS_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,54,H_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,55,H_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,56,D_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,57,D_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,58,LP,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,59,LN,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,60,W_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,61,W_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,62,B_CM,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V4_CORE,63,BN,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V4_CORE,64,BP,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V4_CORE,65,BT,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V4_CORE,66,VRP,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V4_CORE,67,VCM,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V4_CORE,68,VRN,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V4_CORE,69,VDD,supply,Supply terminal; all MOS bulk connections are explicit.
+SINGLE_LATCH_DFE_V4_CORE,70,VSS,supply,Supply terminal; all MOS bulk connections are explicit.
+SINGLE_LATCH_DFE_V5,1,LATCH_P,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V5,2,LATCH_N,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V5,3,PC_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,4,PHI_L,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,5,PHI_L_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,6,E_AL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,7,E_AM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,8,E_AH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,9,E_BL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,10,E_BM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,11,E_BH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,12,P0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,13,P0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,14,H0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,15,H0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,16,W0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,17,W0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,18,P1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,19,P1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,20,H1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,21,H1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,22,W1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,23,W1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,24,PHI_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,25,PHI_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,26,ACT_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,27,ACT_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,28,SP0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,29,SP1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,30,SP2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,31,SP3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,32,SP4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,33,SP5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,34,SP6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,35,SP7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,36,SP8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,37,SN0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,38,SN1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,39,SN2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,40,SN3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,41,SN4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,42,SN5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,43,SN6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,44,SN7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,45,SN8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,46,ET,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,47,ET_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,48,Z0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,49,Z0_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,50,Z1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,51,Z1_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,52,Z2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,53,Z2_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,54,Z3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,55,Z3_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,56,E_A,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,57,E_A_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,58,R_A,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,59,R_A_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,60,E_H,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,61,E_H_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5,62,B0P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,63,B0N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,64,B1P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,65,B1N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,66,HS_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,67,HS_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,68,H_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,69,H_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,70,D_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,71,D_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,72,LP,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,73,LN,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,74,W_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,75,W_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,76,B_CM,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,77,A_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,78,A_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5,79,BN,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,80,BP,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,81,BT,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,82,BSCN,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,83,BSCP,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,84,VRP,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,85,VCM,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,86,VRN,analog_output,"Generated on chip; observe at high impedance, do not voltage-clamp."
+SINGLE_LATCH_DFE_V5,87,VDD,supply,Supply terminal; all MOS bulk connections are explicit.
+SINGLE_LATCH_DFE_V5,88,VSS,supply,Supply terminal; all MOS bulk connections are explicit.
+SINGLE_LATCH_DFE_V5_CORE,1,LATCH_P,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V5_CORE,2,LATCH_N,digital_output,Dynamic decision rail; capture externally before reset.
+SINGLE_LATCH_DFE_V5_CORE,3,PC_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,4,PHI_L,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,5,PHI_L_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,6,E_AL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,7,E_AM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,8,E_AH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,9,E_BL,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,10,E_BM,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,11,E_BH,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,12,P0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,13,P0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,14,H0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,15,H0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,16,W0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,17,W0B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,18,P1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,19,P1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,20,H1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,21,H1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,22,W1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,23,W1B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,24,PHI_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,25,PHI_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,26,ACT_U,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,27,ACT_U_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,28,SP0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,29,SP1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,30,SP2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,31,SP3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,32,SP4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,33,SP5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,34,SP6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,35,SP7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,36,SP8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,37,SN0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,38,SN1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,39,SN2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,40,SN3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,41,SN4,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,42,SN5,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,43,SN6,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,44,SN7,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,45,SN8,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,46,ET,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,47,ET_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,48,Z0,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,49,Z0_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,50,Z1,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,51,Z1_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,52,Z2,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,53,Z2_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,54,Z3,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,55,Z3_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,56,E_A,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,57,E_A_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,58,R_A,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,59,R_A_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,60,E_H,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,61,E_H_B,digital_input,External sequencer drives 0/VDD; follow analogue timing contract.
+SINGLE_LATCH_DFE_V5_CORE,62,B0P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,63,B0N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,64,B1P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,65,B1N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,66,HS_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,67,HS_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,68,H_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,69,H_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,70,D_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,71,D_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,72,LP,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,73,LN,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,74,W_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,75,W_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,76,B_CM,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,77,A_P,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,78,A_N,analog_monitor,Internal state/current node exposed for high-impedance observation.
+SINGLE_LATCH_DFE_V5_CORE,79,BN,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,80,BP,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,81,BT,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,82,BSCN,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,83,BSCP,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,84,VRP,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,85,VCM,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,86,VRN,analog_input,Drive from an external bias/reference source.
+SINGLE_LATCH_DFE_V5_CORE,87,VDD,supply,Supply terminal; all MOS bulk connections are explicit.
+SINGLE_LATCH_DFE_V5_CORE,88,VSS,supply,Supply terminal; all MOS bulk connections are explicit.

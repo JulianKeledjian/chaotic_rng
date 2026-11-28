@@ -1,0 +1,10 @@
+# Implementation BEFORE alignment (UPDATE=1, original trim DAC, original RTL),
+# study disturbance law, 2048 acquisitions, TRAIN_SAMPLES=1024.
+# NAME | run_cosim.py arguments
+pre_u1_nominal_I0 | model/configs/implementation/gf180_update1.yaml --mode 0 --samples 2048 --train 1024
+pre_u1_nominal_I1 | model/configs/implementation/gf180_update1.yaml --mode 1 --samples 2048 --train 1024
+pre_u1_nominal_I2 | model/configs/implementation/gf180_update1.yaml --mode 2 --samples 2048 --train 1024
+pre_u1_nominal_I3 | model/configs/implementation/gf180_update1.yaml --mode 3 --samples 2048 --train 1024
+pre_u1_slow_memory_I1 | model/configs/implementation/gf180_update1.yaml --mode 1 --samples 2048 --train 1024 --set scenario=slow_memory theta1=0.0004 theta2=-0.0002 beta=[0.006,-0.005,0.004,-0.003]
+pre_u1_slow_memory_I2 | model/configs/implementation/gf180_update1.yaml --mode 2 --samples 2048 --train 1024 --set scenario=slow_memory theta1=0.0004 theta2=-0.0002 beta=[0.006,-0.005,0.004,-0.003]
+pre_u3_nominal_I2 | model/configs/implementation/gf180_update3.yaml --mode 2 --samples 2048 --train 1024

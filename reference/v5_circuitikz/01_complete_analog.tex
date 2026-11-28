@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=1189mm,paperheight=841mm,margin=12mm,headheight=16pt,headsep=5mm,footskip=7mm]{geometry}
+\input{common.tex}
+\fancyfoot[R]{\small SHEET 01 / 04}
+\begin{document}
+{\fontsize{26}{30}\selectfont\bfseries 01 / Complete analogue system with binary and stochastic correction paths}\par
+{\large The chaotic state path and the single StrongARM are unchanged from S4. The new optional SC slow path is added at the same LP/LN trim ports; all static bias/reference generation is on sheet 04.}\vspace{6mm}
+\begin{center}
+\begin{circuitikz}[line width=.6pt]
+\path[use as bounding box] (0,0) rectangle (114,75.5);
+\panel{0}{74.5}{A / Two differential storage banks}{33.5}
+\begin{scope}[shift={(0,51)},scale=0.88,transform shape]
+\input{circuits/banks.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=33.5cm,font=\large,inner sep=0pt] at (0,49.5) {$C_{0+}=C_{0-}=C_{1+}=C_{1-}=200\,\mathrm{fF}$ per side. H switches read the held bank; W switches connect the destination. All 12 transmission gates are expanded into NMOS and PMOS devices.};
+
+\panel{0}{45.7}{B / Stored-state isolation / gate drivers}{33.5}
+\begin{scope}[shift={(0,26.8)},scale=0.88,transform shape]
+\input{circuits/state_buffers.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=33.5cm,font=\large,inner sep=0pt] at (0,27.3) {HS$\pm$ are the selected storage nodes; H$\pm$ drive both input pairs. The drawn active buffers are the S4 isolation option; a passive local gate-hold alternative remains a valid implementation experiment.};
+
+\panel{35.2}{74.5}{C / One StrongARM-derived latch + normal and anti-parallel pairs}{41.5}
+\begin{scope}[shift={(38.3,37.5)},scale=1.0,transform shape]
+\input{circuits/latch.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=40.5cm,font=\large,inner sep=0pt] at (36,35.8) {\textbf{This remains one physical latch.} The cross-coupled core, four reset devices, normal pair, anti-parallel pair, selectable tails, output inverters and route transmission gates are continuous. Sheet 02 enlarges this same circuit. LP/LN receive the algebraic sum of the fast binary and optional held SC correction currents.};
+
+\panel{80}{74.5}{D / Integration path and common-mode control}{33.5}
+\begin{scope}[shift={(80,54)},scale=0.88,transform shape]
+\input{circuits/integration_cmfb.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=33.5cm,font=\large,inner sep=0pt] at (80,53.5) {$ACT_U$ enables both equal PMOS sourcing paths and the common-mode detector. W$\pm$ are the write buses at the selected destination bank. This physical fold is independent of the entropy DFE and is not modified by the SC experiment.};
+
+\panel{80}{49.5}{E / Hybrid additive correction: binary fast path + SC slow path}{33.5}
+\begin{scope}[shift={(79.9,29.6)},scale=0.82,transform shape]
+\input{circuits/hybrid_trim_top.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=33.5cm,font=\large,inner sep=0pt] at (80,28.3) {The binary current DAC is retained for the reference design and low-latency terms. Four deterministic SC product lanes integrate onto $C_{A+}/C_{A-}$; a complementary held transconductor applies the slow correction only during entropy sensing. Sheet 03 expands every trim transistor.};
+
+% Principal analogue paths.
+\draw[line width=.9pt,preaction={draw=white,line width=2.8pt}]
+  (HOLDP) -- (14.4,35.336) -- (14.4,43.6) -- (34.5,43.6) -- (34.5,50.5) -- (COREHP);
+\draw[line width=.9pt,preaction={draw=white,line width=2.8pt}]
+  (HOLDN) -- (35.3,35.336) -- (35.3,36.65) -- (56.3,36.65) -- (COREHN);
+\node[above,font=\normalsize] at (29.5,43.6) {H+};
+\node[above,font=\normalsize] at (43,36.65) {H-};
+\draw[line width=.9pt,preaction={draw=white,line width=2.8pt}]
+  (COREDP) -- (77.5,54.8) -- (77.5,66.144) -- (INTDP);
+\draw[line width=.9pt,preaction={draw=white,line width=2.8pt}]
+  (COREDN) -- (78.5,53.0) -- (78.5,58.84) -- (INTDN);
+\fill (COREDP) circle(1.4pt);
+\node[above,font=\normalsize] at (75.8,54.8) {D+};
+
+\panel{0}{22.8}{F / Digital control, adaptive features, stochastic arithmetic and gate decoding}{113.5}
+\node[dblock,anchor=north west,text width=26cm] (RTL) at (1,20.9) {
+{\Large\bfseries controller + adaptive coefficient bank}\\[2mm]
+\textbf{Inputs:} clk, reset, dual latch rails, enables and configuration bus\\[1mm]
+\textbf{Functions:} phase schedule, static Q/R capture, short taps, block sums, adaptive coefficients, calibration, health and telemetry\\[1mm]
+\textbf{Outputs:} coarse/raw bits, bank/tail/route controls, fast trim code and SC job descriptor};
+\node[dblock,anchor=north west,text width=25cm] (SC) at (30,20.9) {
+{\Large\bfseries deterministic SC engine}\\[2mm]
+MUX-chain or threshold SNG; public LFSR state/phase; history replay or encoded averages; XNOR products; tags/valid; product streams $z_{3:0}$ and complements.\\[2mm]
+No LFSR or stochastic-control entropy is credited.};
+\node[dblock,anchor=north west,text width=25cm] (DEC) at (58,20.9) {
+{\Large\bfseries physical-gate decoder / drivers}\\[2mm]
+Latch/reset/routes; tail L/M/H selection; bank TGs; integration CMFB; binary DAC switches; SC reset/accumulate/hold enables.\\[2mm]
+Break-before-make and accumulator interlocks are registered.};
+\draw[->,line width=1.1pt] (RTL.east) -- (SC.west) node[midway,above] {coefficients / features};
+\draw[->,line width=1.1pt] (SC.east) -- (DEC.west) node[midway,above] {$z_j$, valid, phase};
+\node[anchor=north west,align=left,text width=28cm,font=\large,inner sep=0pt] at (86,20.5) {\textbf{Correction operating modes}\\[1mm]
+\textbf{Binary reference:} all terms return through the weighted DAC; SC path disabled.\\[1mm]
+\textbf{Hybrid:} fast terms use the binary DAC; block-average products use the SC accumulator and held transconductor.\\[1mm]
+\textbf{Full SC experiment:} the same SC hardware may be time-multiplexed; binary DAC can be disabled.\\[1mm]
+The applied correction is fixed for the complete StrongARM entropy-decision aperture.};
+\draw[->] (5,21.6) -- (5,20.9);\node[above,font=\normalsize\ttfamily] at (5,21.6) {clk / reset};
+\draw[->] (17,21.6) -- (17,20.9);\node[above,font=\normalsize\ttfamily] at (17,21.6) {latch rails};
+\draw[->] ([xshift=-6cm]RTL.south) -- ++(0,-.9) node[below,font=\normalsize] {raw / valid / health};
+\draw[->] ([xshift=6cm]RTL.south) -- ++(0,-.9) node[below,font=\normalsize] {config / telemetry};
+\draw[->] (DEC.south) -- ++(0,-.9) node[below,font=\normalsize] {registered analogue controls};
+
+\draw[black!35] (0,8.1)--(113.5,8.1);
+\node[anchor=north west,align=left,text width=35cm,font=\large,inner sep=0pt] at (0,7.2) {\textbf{Physical fold - unchanged from S4}\\[1mm]
+$i_\Delta=(g_A-g_B)(H_+-H_-)$.\\
+For $Q=1$: H/L; for $Q=0$: L/H.\\
+$C_B\,dy/dt=-(g_H-g_L)|x|$, $y(0)=V_R$.\\
+$x_{n+1}=V_R-a|x_n|$, $a=(g_H-g_L)T_U/C_B$.\\
+The entropy correction never enters the storage-bank update.};
+\node[anchor=north west,align=left,text width=35cm,font=\large,inner sep=0pt] at (39,7.2) {\textbf{Hybrid trim sequence}\\[1mm]
+1. Reset $A+/A-$ to VCM.\\
+2. Disable the held output and accumulate the programmed deterministic product window.\\
+3. Disable all SC current cells and allow a guard interval.\\
+4. Enable the held transconductor and binary fast DAC.\\
+5. Evaluate and capture the StrongARM; then disable both trims.};
+\node[anchor=north west,align=left,text width=35.5cm,font=\large,inner sep=0pt] at (78,7.2) {\textbf{What changed relative to S4}\\[1mm]
+Unchanged: banks, isolation option, latch, opposing pairs, tails, integration router and CMFB.\\[1mm]
+Added: four complementary SC current-steering cells, differential accumulator/hold capacitors, held complementary transconductor, SC bias mirrors and associated registered controls.\\[1mm]
+Device sizing, mismatch, current compliance, SC ripple and entropy impact remain validation items.};
+\end{circuitikz}
+\end{center}
+\end{document}

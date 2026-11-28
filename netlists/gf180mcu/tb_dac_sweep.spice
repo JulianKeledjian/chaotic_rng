@@ -1,0 +1,42 @@
+* GF180 all-code DAC sweep; ideal sources model only external control/clamps.
+.include gf180_models.inc
+.include chaotic_rng_analog.spice
+VDD VDD 0 {VDD_NOM}
+XBIAS VDD 0 BN BP BT VRP VCM VRN BIAS_REFS_V4
+VLP VCM LP 0
+VLN VCM LN 0
+VCODE CODE 0 0
+VENABLE ENABLE 0 0
+BET ET 0 V={VDD_NOM*v(ENABLE)}
+BETB ETB 0 V={VDD_NOM*(1-v(ENABLE))}
+BSP0 SP0 0 V={v(ET)*(1-(floor((v(CODE)+256)/1)-2*floor((v(CODE)+256)/2)))}
+BSN0 SN0 0 V={v(ET)*(floor((v(CODE)+256)/1)-2*floor((v(CODE)+256)/2))}
+BSP1 SP1 0 V={v(ET)*(1-(floor((v(CODE)+256)/2)-2*floor((v(CODE)+256)/4)))}
+BSN1 SN1 0 V={v(ET)*(floor((v(CODE)+256)/2)-2*floor((v(CODE)+256)/4))}
+BSP2 SP2 0 V={v(ET)*(1-(floor((v(CODE)+256)/4)-2*floor((v(CODE)+256)/8)))}
+BSN2 SN2 0 V={v(ET)*(floor((v(CODE)+256)/4)-2*floor((v(CODE)+256)/8))}
+BSP3 SP3 0 V={v(ET)*(1-(floor((v(CODE)+256)/8)-2*floor((v(CODE)+256)/16)))}
+BSN3 SN3 0 V={v(ET)*(floor((v(CODE)+256)/8)-2*floor((v(CODE)+256)/16))}
+BSP4 SP4 0 V={v(ET)*(1-(floor((v(CODE)+256)/16)-2*floor((v(CODE)+256)/32)))}
+BSN4 SN4 0 V={v(ET)*(floor((v(CODE)+256)/16)-2*floor((v(CODE)+256)/32))}
+BSP5 SP5 0 V={v(ET)*(1-(floor((v(CODE)+256)/32)-2*floor((v(CODE)+256)/64)))}
+BSN5 SN5 0 V={v(ET)*(floor((v(CODE)+256)/32)-2*floor((v(CODE)+256)/64))}
+BSP6 SP6 0 V={v(ET)*(1-(floor((v(CODE)+256)/64)-2*floor((v(CODE)+256)/128)))}
+BSN6 SN6 0 V={v(ET)*(floor((v(CODE)+256)/64)-2*floor((v(CODE)+256)/128))}
+BSP7 SP7 0 V={v(ET)*(1-(floor((v(CODE)+256)/128)-2*floor((v(CODE)+256)/256)))}
+BSN7 SN7 0 V={v(ET)*(floor((v(CODE)+256)/128)-2*floor((v(CODE)+256)/256))}
+BSP8 SP8 0 V={v(ET)*(1-(floor((v(CODE)+256)/256)-2*floor((v(CODE)+256)/512)))}
+BSN8 SN8 0 V={v(ET)*(floor((v(CODE)+256)/256)-2*floor((v(CODE)+256)/512))}
+XDAC LP LN VCM SP0 SP1 SP2 SP3 SP4 SP5 SP6 SP7 SP8
++ SN0 SN1 SN2 SN3 SN4 SN5 SN6 SN7 SN8 ET ETB BT VDD 0 BINARY_TRIM_DAC
+.options reltol=1e-7 abstol=1e-16 vntol=1e-8
+.dc VCODE -200 200 1 VENABLE 0 1 1
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata tb_dac_sweep.csv v(CODE) v(ENABLE) i(VLP) i(VLN)
+quit
+.endc
+.end

@@ -1,0 +1,27 @@
+rm -f /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/1_* /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/mem*.json
+rm -f /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/synth_*
+rm -f /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/1_*
+rm -f 
+rm -f /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/clock_period.txt
+rm -f /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_*floorplan*.odb /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_floorplan.sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_*.v /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_*.def
+rm -f /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/2_*
+rm -f /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/2_*
+rm -f /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_*place*.odb
+rm -f /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_place.sdc
+rm -f /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_*.def /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_*.v
+rm -f /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/3_*
+rm -f /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/3_*
+rm -rf /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/4_*cts*.odb /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/4_cts.sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/4_*.v /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/4_*.def
+rm -f  /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/4_*
+rm -rf /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/4_*
+rm -rf /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/route.guide /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/output_guide.mod /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/updated_clks.sdc
+rm -rf /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_*.odb /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_route.sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_*.def /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_*.v
+rm -f  /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/5_*
+rm -f  /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/5_*
+rm -rf /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_*.gds /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_*.oas /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_*.odb /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_*.v /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_*.def /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_*.sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_*.spef
+rm -rf /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/6_*.rpt
+rm -f  /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/6_*
+rm -f /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/design-dir.txt
+rm -f /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/metadata*.*
+rm -f /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/chaotic_rng_macro.lib /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/chaotic_rng_macro.lef
+rm -rf /work/chaotic_rng/pnr/run/objects/gf180/chaotic_rng/base

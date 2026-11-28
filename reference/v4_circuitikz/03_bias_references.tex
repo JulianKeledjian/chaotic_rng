@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=594mm,paperheight=420mm,margin=12mm,headheight=16pt,headsep=5mm,footskip=7mm]{geometry}
+\input{common.tex}
+\fancyfoot[R]{\small SHEET 03 / 03}
+\begin{document}
+{\fontsize{26}{30}\selectfont\bfseries 03 / Static bias and buffered references}\par
+{\large All external analogue reference nets on sheet 01 are generated here. Supply rails VDD and VSS are the only external analogue sources.}\vspace{6mm}
+\begin{center}
+\begin{circuitikz}[line width=.6pt]
+\path[use as bounding box] (0,0) rectangle (56,34);
+\begin{scope}[shift={(0,16.4)},scale=0.81,transform shape]
+\input{circuits/bias_generators.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=22cm,font=\normalsize,inner sep=0pt] at (33,31.5) {\textbf{Static references retained from S3}\\[2mm]
+Main bias: resistor-fed, diode-connected NMOS generates B\_N. A mirrored current and diode-connected PMOS generate B\_P.\\[2mm]
+Trim bias: resistor-fed $1024\times$ device generates B\_T; same-length scaled devices in the DAC generate $2^k I_u$.\\[2mm]
+The 17:1:1:17 ladder gives nominally 0.95/0.90/0.85 V at VDD=1.8 V. All three taps are buffered below.\\[2mm]
+$V_R=\mathrm{VRP}-\mathrm{VRN}=VDD/18$ nominally; these are supply-dependent references, not a bandgap.};
+\draw[black!35] (0,17.1)--(55.5,17.1);
+\begin{scope}[shift={(0,0)},scale=0.98,transform shape]
+\input{circuits/reference_buffers.tex}
+\end{scope}
+\end{circuitikz}
+\end{center}
+\end{document}

@@ -1,0 +1,16 @@
+{
+  "description": "Parameter overrides applied only to the digital-correction system macro (netlists/digital_gf180mcu). The retained V4/V5 reference libraries keep configs/gf180mcu.json unchanged.",
+  "parameters": {
+    "R_TRIM": "320k",
+    "C_STATE": "0.6p"
+  },
+  "rationale": {
+    "R_TRIM": "Trim DAC unit current reduced 4.9x (80k -> 320k; 129 nA -> 26.6 nA per code) so one DAC code is 0.33 mV referred to an M-pair input instead of 1.71 mV (+/-200 codes = +/-65 mV, model +/-80 mV). This restores the behavioural model's noise-shaping result at the study's 3 mV noise assumption. See docs/MODEL_IMPLEMENTATION.md.",
+    "reference_decoupling_F": "User layout constraint (2026-11-22): decoupling capacitors at most 1 pF each on VRP/VCM/VRN (was 100 pF, 33 x 9 pF MIM segments, 38 % of the pass-2 layout area).",
+    "C_STATE": "Storage banks 0.6 pF per side with the fold one-shot (FOLD_TIMER, docs/AUDIT_2026-11.md \u00a710): the one-shot sets a ~19.5 ns fold (200 fF-equivalent 7.5 ns), so the map no longer depends on the digital clock. 0.6 pF keeps the charge-sharing ratio at 0.969 (Lyapunov 0.61 vs 0.49 at 200 fF; rng_fold_sc study, \u00a79) at 18 % of the step-1 3.333 pF area. Step 1 used 3.333 pF (UPDATE 1 x 100 ns clock-counted fold).",
+    "FOLD_TIMER": "spice/common/fold_timer.spice: replica-biased (BP) ramp, C_TMR0 360 fF + 3-bit x 60 fF trim, inverter threshold; TMR_EN low gives the clock-counted fold."
+  },
+  "profile": {
+    "reference_decoupling_F": 1e-12
+  }
+}

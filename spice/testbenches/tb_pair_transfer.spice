@@ -1,0 +1,36 @@
+* Clamped-drain pair-current characterization, independent of the CMFB loop.
+.title tb_pair_transfer
+.include spice/common/design_params.inc
+.include spice/common/generic_cmos_models.spice
+.include spice/common/primitives.spice
+.include spice/common/strongarm_ap.spice
+* Resolve nA-level symmetry residuals below the regression tolerance.
+.options reltol=1e-7 abstol=1e-14 vntol=1e-8
+VDD VDD 0 {VDD_NOM}
+VBN BN 0 0.65
+VVCM VCM 0 0.9
+VDIFF DIFF 0 0
+EHP HP VCM DIFF 0 0.5
+EHN HN VCM DIFF 0 -0.5
+VDP1 VCM DP1 0
+VDN1 VCM DN1 0
+VDP2 VCM DP2 0
+VDN2 VCM DN2 0
+VDP3 VCM DP3 0
+VDN3 VCM DN3 0
+XHL HP HN DP1 DN1 LP1 LN1 QP1 QN1 0 0 VDD
++ 0 0 VDD VDD 0 0 BN VDD 0 STRONGARM_AP
+XLH HP HN DP2 DN2 LP2 LN2 QP2 QN2 0 0 VDD
++ VDD 0 0 0 0 VDD BN VDD 0 STRONGARM_AP
+XMM HP HN DP3 DN3 LP3 LN3 QP3 QN3 0 0 VDD
++ 0 VDD 0 0 VDD 0 BN VDD 0 STRONGARM_AP
+.dc VDIFF -0.12 0.12 0.005
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata results/tb_pair_transfer.csv v(DIFF) i(VDP1) i(VDN1) i(VDP2) i(VDN2) i(VDP3) i(VDN3)
+quit
+.endc
+.end

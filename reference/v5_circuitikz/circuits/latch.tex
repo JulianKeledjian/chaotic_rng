@@ -1,0 +1,118 @@
+% ONE physical latch. Reused as a drawing on sheets 01 and 02.
+% Conventional top-to-bottom layout: VDD, P regeneration, N regeneration,
+% sensing nodes and reset, route gates, both input pairs, selectable tails.
+\draw (0,34) -- (36,34);\draw (18,34) -- (18,35) node[vdd] {VDD};
+\node[pmos,xscale=-1] (RPP) at (12,31) {};\node[left] at (11.4,31) {$P_P$};
+\node[pmos] (RPN) at (24,31) {$P_N$};
+\node[nmos,xscale=-1] (RNP) at (12,26) {};\node[left] at (11.4,26) {$N_P$};
+\node[nmos] (RNN) at (24,26) {$N_N$};
+\draw (RPP.S) -- (12,34) node[circ] {};\draw (RPN.S) -- (24,34) node[circ] {};
+\draw (RPP.D) -- (RNP.D);\draw (RPN.D) -- (RNN.D);
+\draw (RPP.G) -- (16,31) -- (16,26) -- (RNP.G);
+\draw (RPN.G) -- (20,31) -- (20,26) -- (RNN.G);
+% Physically drawn opposite-output cross-couplings. White underlay breaks crossings.
+\draw[preaction={draw=white,line width=2.5pt}] (12,28.5) -- (13.6,28.5) -- (20,29.7) node[circ] {};
+\draw[preaction={draw=white,line width=2.5pt}] (24,28.5) -- (22.4,28.5) -- (16,29.7) node[circ] {};
+\fill (12,28.5) circle(1.5pt);\fill (24,28.5) circle(1.5pt);
+\node[above left] at (12,28.5) {OP};\node[above right] at (24,28.5) {ON};
+\node[font=\scriptsize,fill=white,inner sep=2pt] at (18,24.9) {opposite-output gate connections};
+\node[pmos] (PR2) at (4,31) {};
+\node[right] at (4.6,31) {$P_{R2}$};
+\draw (PR2.S) -- (4,34) node[circ] {};\draw (PR2.D) -- (4,23) -- (12,23);
+\draw (PR2.G) -- ++(-1.0,0) node[left] {$\overline{PC}$};
+\node[pmos] (PR0) at (8,31) {};
+\node[right] at (8.6,31) {$P_{R0}$};
+\draw (PR0.S) -- (8,34) node[circ] {};\draw (PR0.D) -- (8,28.5) -- (12,28.5);
+\draw (PR0.G) -- ++(-1.0,0) node[left] {$\overline{PC}$};
+\node[pmos,xscale=-1] (PR1) at (28,31) {};
+\node[left] at (27.4,31) {$P_{R1}$};
+\draw (PR1.S) -- (28,34) node[circ] {};\draw (PR1.D) -- (28,28.5) -- (24,28.5);
+\draw (PR1.G) -- ++(1.0,0) node[right] {$\overline{PC}$};
+\node[pmos,xscale=-1] (PR3) at (32,31) {};
+\node[left] at (31.4,31) {$P_{R3}$};
+\draw (PR3.S) -- (32,34) node[circ] {};\draw (PR3.D) -- (32,23) -- (24,23);
+\draw (PR3.G) -- ++(1.0,0) node[right] {$\overline{PC}$};
+
+\draw (RNP.S) -- (12,23) node[circ] {} -- (12,22);
+\draw (RNN.S) -- (24,23) node[circ] {} -- (24,22);
+\draw (4,23) -- (1.1,23) node[ocirc] {} node[above,align=center] {LP\\trim port};\fill (4,23) circle(1.3pt);
+\draw (32,23) -- (34.9,23) node[ocirc] {} node[above,align=center] {LN\\trim port};\fill (32,23) circle(1.3pt);
+\draw (12,23) -- (9,23) to[C,l_=$C_{LP}$] (9,20.8) node[ground] {};
+\draw (24,23) -- (27,23) to[C,l=$C_{LN}$] (27,20.8) node[ground] {};
+\tgv{TLP}{12}{20}{\Phi_L}
+\tgv{TLN}{24}{20}{\Phi_L}
+\draw (12,22) -- (TLPT);\draw (24,22) -- (TLNT);
+\draw (TLPB) -- (12,17.3);\draw (TLNB) -- (24,15.5);
+% Full CMOS output buffers. Their inputs are wired to OP and ON.
+\node[pmos,xscale=-1] (OPP) at (0,30.4) {};\node[left] at (-.6,30.4) {$P_{OP}$};
+\node[nmos,xscale=-1] (ONP) at (0,26.6) {};\node[left] at (-.6,26.6) {$N_{OP}$};
+\draw (OPP.S) -- (0,34);\draw (ONP.S) -- (0,25.3) node[ground] {};
+\draw (OPP.D) -- (ONP.D);\draw (OPP.G) -- (1.8,30.4) -- (1.8,26.6) -- (ONP.G);
+\draw[preaction={draw=white,line width=2.5pt}] (12,28.5) -- (1.8,28.5) node[circ] {};
+\fill (8,28.5) circle(1.4pt);\fill (12,28.5) circle(1.4pt);
+\draw (0,28.5) node[circ] {} -- (-2.4,28.5) node[ocirc] {} node[above,align=center,font=\scriptsize\ttfamily] {latch\_p\_i};
+\node[pmos] (OPN) at (36,30.4) {$P_{ON}$};\node[nmos] (ONN) at (36,26.6) {$N_{ON}$};
+\draw (OPN.S) -- (36,34);\draw (ONN.S) -- (36,25.3) node[ground] {};
+\draw (OPN.D) -- (ONN.D);\draw (OPN.G) -- (34.2,30.4) -- (34.2,26.6) -- (ONN.G);
+\draw[preaction={draw=white,line width=2.5pt}] (24,28.5) -- (34.2,28.5) node[circ] {};
+\fill (28,28.5) circle(1.4pt);\fill (24,28.5) circle(1.4pt);
+\draw (36,28.5) node[circ] {} -- (38.4,28.5) node[ocirc] {} node[above,align=center,font=\scriptsize\ttfamily] {latch\_n\_i};
+\node[nmos] (MAplus) at (7,13) {};\node[right] at (7.6,13) {$M_{A+}$};
+\draw (MAplus.G) -- ++(-1.4,0) node[above,font=\bfseries] {H+};
+\draw (MAplus.S) to[R,l_=$R_{DA+}$] (7,10.4);
+\node[nmos,xscale=-1] (MAminus) at (15,13) {};\node[left] at (14.4,13) {$M_{A-}$};
+\draw (MAminus.G) -- ++(1.4,0) ;
+\draw (MAminus.S) to[R,l_=$R_{DA-}$] (15,10.4);
+\node[nmos] (MBplus) at (21,13) {};\node[right] at (21.6,13) {$M_{B+}$};
+\draw (MBplus.G) -- ++(-1.4,0) ;
+\draw (MBplus.S) to[R,l_=$R_{DB+}$] (21,10.4);
+\node[nmos,xscale=-1] (MBminus) at (29,13) {};\node[left] at (28.4,13) {$M_{B-}$};
+\draw (MBminus.G) -- ++(1.4,0) node[right,font=\bfseries] {H+};
+\draw (MBminus.S) to[R,l_=$R_{DB-}$] (29,10.4);
+
+\draw (MAminus.D) -- (15,15.5) -- (34.5,15.5) node[ocirc] {} node[above] {D-};
+\draw (MBminus.D) -- (29,15.5) node[circ] {};\fill (24,15.5) circle(1.4pt);
+\draw (MAplus.D) -- (7,17.3) -- (21,17.3);\fill (12,17.3) circle(1.4pt);
+\draw[preaction={draw=white,line width=2.5pt}] (MBplus.D) -- (21,17.3);
+\draw (7,17.3) -- (1.5,17.3) node[ocirc] {} node[left] {D+};\fill (7,17.3) circle(1.4pt);
+\node[font=\scriptsize,align=center] at (3.2,19.5) {D+/D- also feed the\ integration routes on sheet 01.};
+\node[font=\scriptsize,align=center] at (31.8,18.3) {Gates of pair B are reversed.\ Same output-current summing nodes.};
+\draw (7,10.4) -- (15,10.4);\draw (11,10.4) node[circ] {} -- (11,9.5) node[above right] {TA};
+\draw (21,10.4) -- (29,10.4);\draw (25,10.4) node[circ] {} -- (25,9.5) node[above right] {TB};
+\draw (5,9.5) -- (15,9.5);\fill (11,9.5) circle(1.4pt);
+\draw (22,9.5) -- (32,9.5);\fill (25,9.5) circle(1.4pt);
+\node[nmos] (SAL) at (5,8) {$N_{SAL}$};\node[nmos] (IAL) at (5,4.8) {$N_{IAL}$};
+\draw (SAL.D) -- (5,9.5);\draw (SAL.S) -- (IAL.D);\draw (IAL.S) -- (5,3.2) node[ground] {};
+\draw (SAL.G) -- ++(-.9,0) node[left] {$e_{AL}$};\draw (IAL.G) -- ++(-.9,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\node[align=center] at (5,2.2) {$I_{AL}$\\L};
+\node[nmos] (SAM) at (10,8) {$N_{SAM}$};\node[nmos] (IAM) at (10,4.8) {$N_{IAM}$};
+\draw (SAM.D) -- (10,9.5);\draw (SAM.S) -- (IAM.D);\draw (IAM.S) -- (10,3.2) node[ground] {};
+\draw (SAM.G) -- ++(-.9,0) node[left] {$e_{AM}$};\draw (IAM.G) -- ++(-.9,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\node[align=center] at (10,2.2) {$I_{AM}$\\M};
+\node[nmos] (SAH) at (15,8) {$N_{SAH}$};\node[nmos] (IAH) at (15,4.8) {$N_{IAH}$};
+\draw (SAH.D) -- (15,9.5);\draw (SAH.S) -- (IAH.D);\draw (IAH.S) -- (15,3.2) node[ground] {};
+\draw (SAH.G) -- ++(-.9,0) node[left] {$e_{AH}$};\draw (IAH.G) -- ++(-.9,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\node[align=center] at (15,2.2) {$I_{AH}$\\H};
+\node[nmos] (SBL) at (22,8) {$N_{SBL}$};\node[nmos] (IBL) at (22,4.8) {$N_{IBL}$};
+\draw (SBL.D) -- (22,9.5);\draw (SBL.S) -- (IBL.D);\draw (IBL.S) -- (22,3.2) node[ground] {};
+\draw (SBL.G) -- ++(-.9,0) node[left] {$e_{BL}$};\draw (IBL.G) -- ++(-.9,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\node[align=center] at (22,2.2) {$I_{BL}$\\L};
+\node[nmos] (SBM) at (27,8) {$N_{SBM}$};\node[nmos] (IBM) at (27,4.8) {$N_{IBM}$};
+\draw (SBM.D) -- (27,9.5);\draw (SBM.S) -- (IBM.D);\draw (IBM.S) -- (27,3.2) node[ground] {};
+\draw (SBM.G) -- ++(-.9,0) node[left] {$e_{BM}$};\draw (IBM.G) -- ++(-.9,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\node[align=center] at (27,2.2) {$I_{BM}$\\M};
+\node[nmos] (SBH) at (32,8) {$N_{SBH}$};\node[nmos] (IBH) at (32,4.8) {$N_{IBH}$};
+\draw (SBH.D) -- (32,9.5);\draw (SBH.S) -- (IBH.D);\draw (IBH.S) -- (32,3.2) node[ground] {};
+\draw (SBH.G) -- ++(-.9,0) node[left] {$e_{BH}$};\draw (IBH.G) -- ++(-.9,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\node[align=center] at (32,2.2) {$I_{BH}$\\H};
+
+\node[font=\large\bfseries,align=center] at (10,0.5) {PAIR A / NORMAL};
+\node[font=\large\bfseries,align=center] at (27,0.5) {PAIR B / ANTI-PARALLEL};
+
+\coordinate (COREHP) at ($(MAplus.G)+(-1.4,0)$);
+\coordinate (COREHN) at (18,13);
+\coordinate (COREDP) at (21,17.3);
+\coordinate (COREDN) at (34.5,15.5);
+\draw (MAminus.G) -- (MBplus.G);
+\fill (18,13) circle(1.3pt);
+\node[above,font=\bfseries] at (18,13) {H-};

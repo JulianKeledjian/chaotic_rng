@@ -1,0 +1,46 @@
+* V5 stochastic slow-correction accumulator and held-gm smoke test.
+.title tb_sc_slow_trim_v5
+.include spice/common/design_params.inc
+.include spice/common/generic_cmos_models.spice
+.include spice/common/primitives.spice
+.include spice/v5/sc_slow_trim.spice
+VDD VDD 0 {VDD_NOM}
+VVCM VCM 0 0.90
+* Low-current external fixture biases; not calibrated PDK operating points.
+* The original 0.65/1.15 V fixture saturated C_ACC during its 16 ns window.
+VBSCN BSCN 0 0.47
+VBSCP BSCP 0 1.328
+* Reset, accumulate, guard, then hold.
+VRA RA 0 PULSE({VDD_NOM} 0 0.8n 20p 20p 30n 50n)
+VRAB RAB 0 PULSE(0 {VDD_NOM} 0.8n 20p 20p 30n 50n)
+VEA EA 0 PULSE(0 {VDD_NOM} 1n 20p 20p 16n 50n)
+VEAB EAB 0 PULSE({VDD_NOM} 0 1n 20p 20p 16n 50n)
+VEH EH 0 PULSE(0 {VDD_NOM} 18n 20p 20p 8n 50n)
+VEHB EHB 0 PULSE({VDD_NOM} 0 18n 20p 20p 8n 50n)
+* Four deterministic product streams with different means.
+* z0: 75% ones, z1: 50%, z2: 25%, z3: constant one.
+VZ0 Z0 0 PULSE(0 {VDD_NOM} 1n 10p 10p 0.75n 1n)
+VZ0B Z0B 0 PULSE({VDD_NOM} 0 1n 10p 10p 0.75n 1n)
+VZ1 Z1 0 PULSE(0 {VDD_NOM} 1n 10p 10p 0.5n 1n)
+VZ1B Z1B 0 PULSE({VDD_NOM} 0 1n 10p 10p 0.5n 1n)
+VZ2 Z2 0 PULSE(0 {VDD_NOM} 1n 10p 10p 0.25n 1n)
+VZ2B Z2B 0 PULSE({VDD_NOM} 0 1n 10p 10p 0.25n 1n)
+VZ3 Z3 0 {VDD_NOM}
+VZ3B Z3B 0 0
+* Clamp LP/LN through zero-volt sources so their differential currents are observable.
+VLPC LPCL 0 0.90
+VLNC LNCL 0 0.90
+VSLP LPCL LP 0
+VSLN LNCL LN 0
+XSC LP LN VCM AP AN Z0 Z0B Z1 Z1B Z2 Z2B Z3 Z3B
++ EA EAB RA RAB EH EHB BSCN BSCP VDD 0 SC_SLOW_TRIM
+.tran 5p 28n uic
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata results/tb_sc_slow_trim_v5.csv v(AP) v(AN) v(AP,AN) i(VSLP) i(VSLN) v(RA) v(RAB) v(EA) v(EAB) v(EH) v(EHB) v(Z0) v(Z0B) v(Z1) v(Z1B) v(Z2) v(Z2B) v(Z3) v(Z3B)
+quit
+.endc
+.end

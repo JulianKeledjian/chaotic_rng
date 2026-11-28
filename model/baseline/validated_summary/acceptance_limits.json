@@ -1,0 +1,5 @@
+{
+  "correction_rms_volts": 0.001,
+  "entropy_degradation_bits": 0.05,
+  "throughput_ratio_min": 0.5
+}

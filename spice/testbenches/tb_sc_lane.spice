@@ -1,0 +1,25 @@
+* One SC lane at both Boolean polarities, with accumulator nodes clamped.
+.title tb_sc_lane
+.include spice/common/design_params.inc
+.include spice/common/generic_cmos_models.spice
+.include spice/common/primitives.spice
+.include spice/v5/sc_slow_trim.spice
+VDD VDD 0 {VDD_NOM}
+VVCM VCM 0 0.9
+VBN BN 0 0.47
+VBP BP 0 1.328
+VZ Z 0 0
+EZB ZB VDD Z 0 -1
+VAP VCM AP 0
+VAN VCM AN 0
+XLANE AP AN Z ZB VDD 0 BN BP VDD 0 SC_LANE
+.dc VZ 0 1.8 1.8
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata results/tb_sc_lane.csv v(Z) v(ZB) i(VAP) i(VAN)
+quit
+.endc
+.end

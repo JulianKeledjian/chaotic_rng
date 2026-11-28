@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=594mm,paperheight=420mm,margin=12mm,headheight=16pt,headsep=5mm,footskip=7mm]{geometry}
+\input{common.tex}
+\fancyfoot[R]{\small SHEET 04 / 04}
+\begin{document}
+{\fontsize{26}{30}\selectfont\bfseries 04 / Static bias and buffered references}\par
+{\large Existing pair/integration/binary-DAC references are retained. The S5 stochastic path adds matched PMOS-source and NMOS-sink reference biases.}\vspace{5mm}
+\begin{center}
+\begin{circuitikz}[line width=.6pt]
+\path[use as bounding box] (0,0) rectangle (56,34);
+\begin{scope}[shift={(0,17.0)},scale=0.74,transform shape]
+\input{circuits/bias_generators.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=13cm,font=\normalsize,inner sep=0pt] at (42.5,31.8) {\textbf{Bias contract}\\[1mm]
+B\_N/B\_P: latch tails and integration CMFB.\\
+B\_T: binary weighted trim DAC.\\
+B\_SCN/B\_SCP: complementary SC lanes and held-output transconductor.\\[1mm]
+Matched source/sink currents are a design and calibration requirement, not guaranteed by schematic symmetry.};
+\draw[black!35] (0,17.1)--(55.5,17.1);
+\begin{scope}[shift={(0,0)},scale=0.98,transform shape]
+\input{circuits/reference_buffers.tex}
+\end{scope}
+\end{circuitikz}
+\end{center}
+\end{document}

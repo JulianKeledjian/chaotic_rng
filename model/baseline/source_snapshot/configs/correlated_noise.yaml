@@ -1,0 +1,5 @@
+scenario: correlated_noise
+noise: ar
+rho: 0.9
+samples: 4096
+training: 2048

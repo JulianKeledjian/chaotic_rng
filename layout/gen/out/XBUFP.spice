@@ -1,0 +1,13 @@
+* LVS reference for XBUFP: flattened from /work/chaotic_rng/netlists/digital_gf180mcu/chaotic_rng_analog.spice
+* plus layout-only dummy MIM capacitors tied to VSS (no electrical effect).
+.subckt XBUFP BN HS_P H_P VDD VSS
+MXBUFP_XMPL XBUFP/NL XBUFP/NL VDD VDD pfet_03v3 w=8.0000u l=0.5600u m=1
+MXBUFP_XMPR XBUFP/NR XBUFP/NL VDD VDD pfet_03v3 w=8.0000u l=0.5600u m=1
+MXBUFP_XMNL XBUFP/NL H_P XBUFP/NT VSS nfet_03v3 w=4.0000u l=0.5600u m=1
+MXBUFP_XMNR XBUFP/NR HS_P XBUFP/NT VSS nfet_03v3 w=4.0000u l=0.5600u m=1
+MXBUFP_XMTAIL XBUFP/NT BN VSS VSS nfet_03v3 w=2.0000u l=0.2800u m=1
+MXBUFP_XMOP H_P XBUFP/NR VDD VDD pfet_03v3 w=8.0000u l=0.2800u m=1
+MXBUFP_XMON H_P BN VSS VSS nfet_03v3 w=2.0000u l=0.2800u m=1
+RXBUFP_XRZ_0 XBUFP/NR XBUFP/NZ VSS ppolyf_u_1k l=4.6800u w=1.0000u
+CXBUFP_XCC_0 XBUFP/NZ H_P cap_mim_2f0fF w=6.8500u l=6.8500u
+.ends XBUFP

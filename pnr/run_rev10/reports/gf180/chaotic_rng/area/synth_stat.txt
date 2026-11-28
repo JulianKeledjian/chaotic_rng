@@ -1,0 +1,86 @@
+Found gzip magic in file `/opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz', decompressing using zlib.
+
+20. Printing statistics.
+
+=== chaotic_rng_macro ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+    18835        -    18835        - wires
+    18835        -    18835        - wire bits
+     1949        -     1949        - public wires
+     1949        -     1949        - public wire bits
+       20        -       20        - ports
+       20        -       20        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+    17491 8.15E+05    17491 8.15E+05 cells
+        1 1.09E+05        1 1.09E+05   CHAOTIC_RNG_ANALOG
+      384 3.25E+04      384 3.25E+04   gf180mcu_fd_sc_mcu9t5v0__addf_1
+      948 4.55E+04      948 4.55E+04   gf180mcu_fd_sc_mcu9t5v0__addh_1
+     1464 3.72E+04     1464 3.72E+04   gf180mcu_fd_sc_mcu9t5v0__and2_2
+       46 2.21E+03       46 2.21E+03   gf180mcu_fd_sc_mcu9t5v0__and2_4
+      353  1.1E+04      353  1.1E+04   gf180mcu_fd_sc_mcu9t5v0__and3_2
+        7  395.136        7  395.136   gf180mcu_fd_sc_mcu9t5v0__and3_4
+      232 8.51E+03      232 8.51E+03   gf180mcu_fd_sc_mcu9t5v0__and4_2
+       68 3.26E+03       68 3.26E+03   gf180mcu_fd_sc_mcu9t5v0__aoi211_2
+      538 1.97E+04      538 1.97E+04   gf180mcu_fd_sc_mcu9t5v0__aoi21_2
+        8  541.901        8  541.901   gf180mcu_fd_sc_mcu9t5v0__aoi21_4
+      169    1E+04      169    1E+04   gf180mcu_fd_sc_mcu9t5v0__aoi221_2
+      415 1.87E+04      415 1.87E+04   gf180mcu_fd_sc_mcu9t5v0__aoi22_2
+        2  214.502        2  214.502   gf180mcu_fd_sc_mcu9t5v0__buf_12
+      407 9.19E+03      407 9.19E+03   gf180mcu_fd_sc_mcu9t5v0__buf_2
+       10   282.24       10   282.24   gf180mcu_fd_sc_mcu9t5v0__buf_3
+        7  276.595        7  276.595   gf180mcu_fd_sc_mcu9t5v0__buf_4
+        7  513.677        7  513.677   gf180mcu_fd_sc_mcu9t5v0__buf_8
+      110 2.48E+03      110 2.48E+03   gf180mcu_fd_sc_mcu9t5v0__clkbuf_2
+        1   39.514        1   39.514   gf180mcu_fd_sc_mcu9t5v0__clkbuf_4
+        1   73.382        1   73.382   gf180mcu_fd_sc_mcu9t5v0__clkbuf_8
+     1998 3.38E+04     1998 3.38E+04   gf180mcu_fd_sc_mcu9t5v0__clkinv_2
+        8  180.634        8  180.634   gf180mcu_fd_sc_mcu9t5v0__clkinv_3
+        6  169.344        6  169.344   gf180mcu_fd_sc_mcu9t5v0__clkinv_4
+        2  101.606        2  101.606   gf180mcu_fd_sc_mcu9t5v0__clkinv_8
+     1567  1.5E+05     1567  1.5E+05   gf180mcu_fd_sc_mcu9t5v0__dffrnq_2
+      164 1.71E+04      164 1.71E+04   gf180mcu_fd_sc_mcu9t5v0__dffsnq_2
+      108 1.83E+03      108 1.83E+03   gf180mcu_fd_sc_mcu9t5v0__inv_2
+       10  225.792       10  225.792   gf180mcu_fd_sc_mcu9t5v0__inv_3
+        6  169.344        6  169.344   gf180mcu_fd_sc_mcu9t5v0__inv_4
+        2  101.606        2  101.606   gf180mcu_fd_sc_mcu9t5v0__inv_8
+     1426 6.04E+04     1426 6.04E+04   gf180mcu_fd_sc_mcu9t5v0__mux2_2
+     3176 8.07E+04     3176 8.07E+04   gf180mcu_fd_sc_mcu9t5v0__nand2_2
+      141 6.37E+03      141 6.37E+03   gf180mcu_fd_sc_mcu9t5v0__nand2_4
+      538 1.97E+04      538 1.97E+04   gf180mcu_fd_sc_mcu9t5v0__nand3_2
+       34  2399.04       34  2399.04   gf180mcu_fd_sc_mcu9t5v0__nand3_4
+       82  3.7E+03       82  3.7E+03   gf180mcu_fd_sc_mcu9t5v0__nand4_2
+        1   87.494        1   87.494   gf180mcu_fd_sc_mcu9t5v0__nand4_4
+      444 1.25E+04      444 1.25E+04   gf180mcu_fd_sc_mcu9t5v0__nor2_2
+       80 4.06E+03       80 4.06E+03   gf180mcu_fd_sc_mcu9t5v0__nor2_4
+       54 2.13E+03       54 2.13E+03   gf180mcu_fd_sc_mcu9t5v0__nor3_2
+        4   293.53        4   293.53   gf180mcu_fd_sc_mcu9t5v0__nor3_4
+       10  508.032       10  508.032   gf180mcu_fd_sc_mcu9t5v0__nor4_2
+      166 7.96E+03      166 7.96E+03   gf180mcu_fd_sc_mcu9t5v0__oai211_2
+      498 1.97E+04      498 1.97E+04   gf180mcu_fd_sc_mcu9t5v0__oai21_2
+        5  366.912        5  366.912   gf180mcu_fd_sc_mcu9t5v0__oai21_4
+       75  4656.96       75  4656.96   gf180mcu_fd_sc_mcu9t5v0__oai221_2
+      155 7.87E+03      155 7.87E+03   gf180mcu_fd_sc_mcu9t5v0__oai22_2
+       80 4.06E+03       80 4.06E+03   gf180mcu_fd_sc_mcu9t5v0__oai31_2
+       39 2.42E+03       39 2.42E+03   gf180mcu_fd_sc_mcu9t5v0__oai32_2
+      342 9.65E+03      342 9.65E+03   gf180mcu_fd_sc_mcu9t5v0__or2_2
+       21 1.07E+03       21 1.07E+03   gf180mcu_fd_sc_mcu9t5v0__or2_4
+      165 5.59E+03      165 5.59E+03   gf180mcu_fd_sc_mcu9t5v0__or3_2
+       22 1.37E+03       22 1.37E+03   gf180mcu_fd_sc_mcu9t5v0__or3_4
+      175  6914.88      175  6914.88   gf180mcu_fd_sc_mcu9t5v0__or4_2
+        1    11.29        1    11.29   gf180mcu_fd_sc_mcu9t5v0__tieh
+        1    11.29        1    11.29   gf180mcu_fd_sc_mcu9t5v0__tiel
+       69 3.31E+03       69 3.31E+03   gf180mcu_fd_sc_mcu9t5v0__xnor2_2
+        2  158.054        2  158.054   gf180mcu_fd_sc_mcu9t5v0__xnor3_2
+      622 2.98E+04      622 2.98E+04   gf180mcu_fd_sc_mcu9t5v0__xor2_2
+       14 1.11E+03       14 1.11E+03   gf180mcu_fd_sc_mcu9t5v0__xor3_2
+
+   Chip area for module '\chaotic_rng_macro': 814770.627200
+     of which used for sequential elements: 167498.150400 (20.56%)
+

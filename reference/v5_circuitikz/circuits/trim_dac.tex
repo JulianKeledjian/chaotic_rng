@@ -1,0 +1,70 @@
+
+\ttl{0.09999999999999998}{18.7}{Bit 0: 1 unit}
+\node[nmos,scale=.72] (DS0P) at (0.9,15.6) {};\node[anchor=west,font=\scriptsize] at (1.15,15.9) {$S_{0P}$};\draw (DS0P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS0P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P0}$};\draw (DS0P.S) -- (0.9,13.8);
+\node[nmos,scale=.72] (DS0N) at (2.9499999999999997,15.6) {};\node[anchor=west,font=\scriptsize] at (3.1999999999999997,15.9) {$S_{0N}$};\draw (DS0N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS0N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N0}$};\draw (DS0N.S) -- (2.9499999999999997,13.8);
+\node[nmos,scale=.72] (DS0D) at (5.0,15.6) {};\node[anchor=west,font=\scriptsize] at (5.25,15.9) {$S_{0D}$};\draw (DS0D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS0D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS0D.S) -- (5.0,13.8);
+\draw (0.9,13.8) -- (5.0,13.8);
+\fill (2.95,13.8) circle(1.3pt);\node[nmos,scale=.85] (DI0) at (2.95,12.0) {$N_{T0}$};\draw (DI0.D) -- (2.95,13.8);\draw (DI0.S) -- ++(0,-.65) node[ground] {};\draw (DI0.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (2.95,9.8) {$I=1 I_u$};
+\ttl{7.6}{18.7}{Bit 1: 2 units}
+\node[nmos,scale=.72] (DS1P) at (8.4,15.6) {};\node[anchor=west,font=\scriptsize] at (8.65,15.9) {$S_{1P}$};\draw (DS1P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS1P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P1}$};\draw (DS1P.S) -- (8.4,13.8);
+\node[nmos,scale=.72] (DS1N) at (10.45,15.6) {};\node[anchor=west,font=\scriptsize] at (10.7,15.9) {$S_{1N}$};\draw (DS1N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS1N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N1}$};\draw (DS1N.S) -- (10.45,13.8);
+\node[nmos,scale=.72] (DS1D) at (12.5,15.6) {};\node[anchor=west,font=\scriptsize] at (12.75,15.9) {$S_{1D}$};\draw (DS1D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS1D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS1D.S) -- (12.5,13.8);
+\draw (8.4,13.8) -- (12.5,13.8);
+\fill (10.45,13.8) circle(1.3pt);\node[nmos,scale=.85] (DI1) at (10.45,12.0) {$N_{T1}$};\draw (DI1.D) -- (10.45,13.8);\draw (DI1.S) -- ++(0,-.65) node[ground] {};\draw (DI1.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (10.45,9.8) {$I=2 I_u$};
+\ttl{15.1}{18.7}{Bit 2: 4 units}
+\node[nmos,scale=.72] (DS2P) at (15.9,15.6) {};\node[anchor=west,font=\scriptsize] at (16.15,15.9) {$S_{2P}$};\draw (DS2P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS2P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P2}$};\draw (DS2P.S) -- (15.9,13.8);
+\node[nmos,scale=.72] (DS2N) at (17.95,15.6) {};\node[anchor=west,font=\scriptsize] at (18.2,15.9) {$S_{2N}$};\draw (DS2N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS2N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N2}$};\draw (DS2N.S) -- (17.95,13.8);
+\node[nmos,scale=.72] (DS2D) at (20.0,15.6) {};\node[anchor=west,font=\scriptsize] at (20.25,15.9) {$S_{2D}$};\draw (DS2D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS2D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS2D.S) -- (20.0,13.8);
+\draw (15.9,13.8) -- (20.0,13.8);
+\fill (17.95,13.8) circle(1.3pt);\node[nmos,scale=.85] (DI2) at (17.95,12.0) {$N_{T2}$};\draw (DI2.D) -- (17.95,13.8);\draw (DI2.S) -- ++(0,-.65) node[ground] {};\draw (DI2.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (17.95,9.8) {$I=4 I_u$};
+\ttl{22.6}{18.7}{Bit 3: 8 units}
+\node[nmos,scale=.72] (DS3P) at (23.4,15.6) {};\node[anchor=west,font=\scriptsize] at (23.65,15.9) {$S_{3P}$};\draw (DS3P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS3P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P3}$};\draw (DS3P.S) -- (23.4,13.8);
+\node[nmos,scale=.72] (DS3N) at (25.45,15.6) {};\node[anchor=west,font=\scriptsize] at (25.7,15.9) {$S_{3N}$};\draw (DS3N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS3N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N3}$};\draw (DS3N.S) -- (25.45,13.8);
+\node[nmos,scale=.72] (DS3D) at (27.5,15.6) {};\node[anchor=west,font=\scriptsize] at (27.75,15.9) {$S_{3D}$};\draw (DS3D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS3D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS3D.S) -- (27.5,13.8);
+\draw (23.4,13.8) -- (27.5,13.8);
+\fill (25.45,13.8) circle(1.3pt);\node[nmos,scale=.85] (DI3) at (25.45,12.0) {$N_{T3}$};\draw (DI3.D) -- (25.45,13.8);\draw (DI3.S) -- ++(0,-.65) node[ground] {};\draw (DI3.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (25.45,9.8) {$I=8 I_u$};
+\ttl{30.1}{18.7}{Bit 4: 16 units}
+\node[nmos,scale=.72] (DS4P) at (30.9,15.6) {};\node[anchor=west,font=\scriptsize] at (31.15,15.9) {$S_{4P}$};\draw (DS4P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS4P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P4}$};\draw (DS4P.S) -- (30.9,13.8);
+\node[nmos,scale=.72] (DS4N) at (32.949999999999996,15.6) {};\node[anchor=west,font=\scriptsize] at (33.199999999999996,15.9) {$S_{4N}$};\draw (DS4N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS4N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N4}$};\draw (DS4N.S) -- (32.949999999999996,13.8);
+\node[nmos,scale=.72] (DS4D) at (35.0,15.6) {};\node[anchor=west,font=\scriptsize] at (35.25,15.9) {$S_{4D}$};\draw (DS4D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS4D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS4D.S) -- (35.0,13.8);
+\draw (30.9,13.8) -- (35.0,13.8);
+\fill (32.95,13.8) circle(1.3pt);\node[nmos,scale=.85] (DI4) at (32.95,12.0) {$N_{T4}$};\draw (DI4.D) -- (32.95,13.8);\draw (DI4.S) -- ++(0,-.65) node[ground] {};\draw (DI4.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (32.95,9.8) {$I=16 I_u$};
+\ttl{0.09999999999999998}{8.7}{Bit 5: 32 units}
+\node[nmos,scale=.72] (DS5P) at (0.9,5.6) {};\node[anchor=west,font=\scriptsize] at (1.15,5.8999999999999995) {$S_{5P}$};\draw (DS5P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS5P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P5}$};\draw (DS5P.S) -- (0.9,3.8);
+\node[nmos,scale=.72] (DS5N) at (2.9499999999999997,5.6) {};\node[anchor=west,font=\scriptsize] at (3.1999999999999997,5.8999999999999995) {$S_{5N}$};\draw (DS5N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS5N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N5}$};\draw (DS5N.S) -- (2.9499999999999997,3.8);
+\node[nmos,scale=.72] (DS5D) at (5.0,5.6) {};\node[anchor=west,font=\scriptsize] at (5.25,5.8999999999999995) {$S_{5D}$};\draw (DS5D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS5D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS5D.S) -- (5.0,3.8);
+\draw (0.9,3.8) -- (5.0,3.8);
+\fill (2.95,3.8) circle(1.3pt);\node[nmos,scale=.85] (DI5) at (2.95,2.0) {$N_{T5}$};\draw (DI5.D) -- (2.95,3.8);\draw (DI5.S) -- ++(0,-.65) node[ground] {};\draw (DI5.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (2.95,-0.2) {$I=32 I_u$};
+\ttl{7.6}{8.7}{Bit 6: 64 units}
+\node[nmos,scale=.72] (DS6P) at (8.4,5.6) {};\node[anchor=west,font=\scriptsize] at (8.65,5.8999999999999995) {$S_{6P}$};\draw (DS6P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS6P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P6}$};\draw (DS6P.S) -- (8.4,3.8);
+\node[nmos,scale=.72] (DS6N) at (10.45,5.6) {};\node[anchor=west,font=\scriptsize] at (10.7,5.8999999999999995) {$S_{6N}$};\draw (DS6N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS6N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N6}$};\draw (DS6N.S) -- (10.45,3.8);
+\node[nmos,scale=.72] (DS6D) at (12.5,5.6) {};\node[anchor=west,font=\scriptsize] at (12.75,5.8999999999999995) {$S_{6D}$};\draw (DS6D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS6D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS6D.S) -- (12.5,3.8);
+\draw (8.4,3.8) -- (12.5,3.8);
+\fill (10.45,3.8) circle(1.3pt);\node[nmos,scale=.85] (DI6) at (10.45,2.0) {$N_{T6}$};\draw (DI6.D) -- (10.45,3.8);\draw (DI6.S) -- ++(0,-.65) node[ground] {};\draw (DI6.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (10.45,-0.2) {$I=64 I_u$};
+\ttl{15.1}{8.7}{Bit 7: 128 units}
+\node[nmos,scale=.72] (DS7P) at (15.9,5.6) {};\node[anchor=west,font=\scriptsize] at (16.15,5.8999999999999995) {$S_{7P}$};\draw (DS7P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS7P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P7}$};\draw (DS7P.S) -- (15.9,3.8);
+\node[nmos,scale=.72] (DS7N) at (17.95,5.6) {};\node[anchor=west,font=\scriptsize] at (18.2,5.8999999999999995) {$S_{7N}$};\draw (DS7N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS7N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N7}$};\draw (DS7N.S) -- (17.95,3.8);
+\node[nmos,scale=.72] (DS7D) at (20.0,5.6) {};\node[anchor=west,font=\scriptsize] at (20.25,5.8999999999999995) {$S_{7D}$};\draw (DS7D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS7D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS7D.S) -- (20.0,3.8);
+\draw (15.9,3.8) -- (20.0,3.8);
+\fill (17.95,3.8) circle(1.3pt);\node[nmos,scale=.85] (DI7) at (17.95,2.0) {$N_{T7}$};\draw (DI7.D) -- (17.95,3.8);\draw (DI7.S) -- ++(0,-.65) node[ground] {};\draw (DI7.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (17.95,-0.2) {$I=128 I_u$};
+\ttl{22.6}{8.7}{Bit 8: 256 units}
+\node[nmos,scale=.72] (DS8P) at (23.4,5.6) {};\node[anchor=west,font=\scriptsize] at (23.65,5.8999999999999995) {$S_{8P}$};\draw (DS8P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS8P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{P8}$};\draw (DS8P.S) -- (23.4,3.8);
+\node[nmos,scale=.72] (DS8N) at (25.45,5.6) {};\node[anchor=west,font=\scriptsize] at (25.7,5.8999999999999995) {$S_{8N}$};\draw (DS8N.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LN};\draw (DS8N.G) -- ++(-.25,0) node[left,font=\scriptsize] {$s_{N8}$};\draw (DS8N.S) -- (25.45,3.8);
+\node[nmos,scale=.72] (DS8D) at (27.5,5.6) {};\node[anchor=west,font=\scriptsize] at (27.75,5.8999999999999995) {$S_{8D}$};\draw (DS8D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS8D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS8D.S) -- (27.5,3.8);
+\draw (23.4,3.8) -- (27.5,3.8);
+\fill (25.45,3.8) circle(1.3pt);\node[nmos,scale=.85] (DI8) at (25.45,2.0) {$N_{T8}$};\draw (DI8.D) -- (25.45,3.8);\draw (DI8.S) -- ++(0,-.65) node[ground] {};\draw (DI8.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (25.45,-0.2) {$I=256 I_u$};
+\ttl{30.1}{8.7}{Fixed + branch: 1 unit}
+\node[nmos,scale=.72] (DS9P) at (30.9,5.6) {};\node[anchor=west,font=\scriptsize] at (31.15,5.8999999999999995) {$S_{9P}$};\draw (DS9P.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {LP};\draw (DS9P.G) -- ++(-.25,0) node[left,font=\scriptsize] {$E_T$};\draw (DS9P.S) -- (30.9,3.8);
+\node[nmos,scale=.72] (DS9D) at (35.0,5.6) {};\node[anchor=west,font=\scriptsize] at (35.25,5.8999999999999995) {$S_{9D}$};\draw (DS9D.D) -- ++(0,.65) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};\draw (DS9D.G) -- ++(-.25,0) node[left,font=\scriptsize] {$\overline{E_T}$};\draw (DS9D.S) -- (35.0,3.8);
+\draw (30.9,3.8) -- (35.0,3.8);
+\fill (32.95,3.8) circle(1.3pt);\node[nmos,scale=.85] (DI9) at (32.95,2.0) {$N_{T9}$};\draw (DI9.D) -- (32.95,3.8);\draw (DI9.S) -- ++(0,-.65) node[ground] {};\draw (DI9.G) -- ++(-.7,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+\node[font=\small] at (32.95,-0.2) {$I=1 I_u$};

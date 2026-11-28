@@ -1,0 +1,335 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+    DATABASE MICRONS 2000 ;
+END UNITS
+
+MACRO chaotic_rng_macro
+  FOREIGN chaotic_rng_macro 0 0 ;
+  CLASS BLOCK ;
+  SIZE 960 BY 960 ;
+  PIN BN
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT  210.98 0 211.26 0.52 ;
+    END
+  END BN
+  PIN BP
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT  217.7 0 217.98 0.52 ;
+    END
+  END BP
+  PIN BT
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT  264.74 0 265.02 0.52 ;
+    END
+  END BT
+  PIN VCM
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT  378.98 0 379.26 0.52 ;
+    END
+  END VCM
+  PIN VRN
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT  126.98 0 127.26 0.52 ;
+    END
+  END VRN
+  PIN VRP
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT  162.82 0 163.1 0.52 ;
+    END
+  END VRP
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 30.66 960 30.94 ;
+    END
+  END clk
+  PIN coarse_bit_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 396.9 960 397.18 ;
+    END
+  END coarse_bit_o
+  PIN config_fault_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 409.22 960 409.5 ;
+    END
+  END config_fault_o
+  PIN control_fault_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 362.18 960 362.46 ;
+    END
+  END control_fault_o
+  PIN health_fault_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 531.3 960 531.58 ;
+    END
+  END health_fault_o
+  PIN raw_bit_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 475.3 960 475.58 ;
+    END
+  END raw_bit_o
+  PIN raw_monitor_valid_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 479.78 960 480.06 ;
+    END
+  END raw_monitor_valid_o
+  PIN raw_valid_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 470.82 960 471.1 ;
+    END
+  END raw_valid_o
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 926.66 960 926.94 ;
+    END
+  END rst_n
+  PIN spi_cs_n_i
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 328.58 960 328.86 ;
+    END
+  END spi_cs_n_i
+  PIN spi_miso_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 398.02 960 398.3 ;
+    END
+  END spi_miso_o
+  PIN spi_miso_oe_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 329.7 960 329.98 ;
+    END
+  END spi_miso_oe_o
+  PIN spi_mosi_i
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 927.78 960 928.06 ;
+    END
+  END spi_mosi_i
+  PIN spi_sclk_i
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT  959.48 336.42 960 336.7 ;
+    END
+  END spi_sclk_i
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER Metal5 ;
+        RECT  392.14 286.72 953.68 291.2 ;
+        RECT  392.14 197.12 953.68 201.6 ;
+        RECT  392.14 107.52 953.68 112 ;
+        RECT  6.16 913.92 953.68 918.4 ;
+        RECT  6.16 824.32 953.68 828.8 ;
+        RECT  6.16 734.72 953.68 739.2 ;
+        RECT  6.16 645.12 953.68 649.6 ;
+        RECT  6.16 555.52 953.68 560 ;
+        RECT  6.16 465.92 953.68 470.4 ;
+        RECT  6.16 376.32 953.68 380.8 ;
+        RECT  6.16 286.72 19.24 291.2 ;
+        RECT  6.16 197.12 19.24 201.6 ;
+      LAYER Metal4 ;
+        RECT  896.56 6.16 901.04 951.44 ;
+        RECT  851.76 6.16 856.24 951.44 ;
+        RECT  806.96 6.16 811.44 951.44 ;
+        RECT  762.16 6.16 766.64 951.44 ;
+        RECT  717.36 6.16 721.84 951.44 ;
+        RECT  672.56 6.16 677.04 951.44 ;
+        RECT  627.76 6.16 632.24 951.44 ;
+        RECT  582.96 6.16 587.44 951.44 ;
+        RECT  538.16 6.16 542.64 951.44 ;
+        RECT  493.36 6.16 497.84 951.44 ;
+        RECT  448.56 6.16 453.04 951.44 ;
+        RECT  403.76 6.16 408.24 951.44 ;
+        RECT  358.96 315 363.44 951.44 ;
+        RECT  358.96 6.16 363.44 19.88 ;
+        RECT  314.16 315 318.64 951.44 ;
+        RECT  314.16 6.16 318.64 19.88 ;
+        RECT  269.36 315 273.84 951.44 ;
+        RECT  269.36 6.16 273.84 19.88 ;
+        RECT  224.56 315 229.04 951.44 ;
+        RECT  224.56 6.16 229.04 19.88 ;
+        RECT  179.76 315 184.24 951.44 ;
+        RECT  179.76 6.16 184.24 19.88 ;
+        RECT  134.96 315 139.44 951.44 ;
+        RECT  134.96 6.16 139.44 19.88 ;
+        RECT  90.16 315 94.64 951.44 ;
+        RECT  90.16 6.16 94.64 19.88 ;
+        RECT  45.36 315 49.84 951.44 ;
+        RECT  45.36 6.16 49.84 19.88 ;
+      LAYER Metal5 ;
+        RECT  959.56 946.44 960 951.44 ;
+        RECT  0 946.44 0.44 951.44 ;
+        RECT  0 946.44 960 951.44 ;
+        RECT  959.56 6.16 960 11.16 ;
+        RECT  0 6.16 0.44 11.16 ;
+        RECT  0 6.16 960 11.16 ;
+      LAYER Metal4 ;
+        RECT  948.68 959.72 953.68 960 ;
+        RECT  948.68 0 953.68 0.28 ;
+        RECT  948.68 0 953.68 960 ;
+        RECT  6.16 959.72 11.16 960 ;
+        RECT  6.16 0 11.16 0.28 ;
+        RECT  6.16 0 11.16 960 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER Metal5 ;
+        RECT  392.14 241.92 953.68 246.4 ;
+        RECT  392.14 152.32 953.68 156.8 ;
+        RECT  392.14 62.72 953.68 67.2 ;
+        RECT  6.16 869.12 953.68 873.6 ;
+        RECT  6.16 779.52 953.68 784 ;
+        RECT  6.16 689.92 953.68 694.4 ;
+        RECT  6.16 600.32 953.68 604.8 ;
+        RECT  6.16 510.72 953.68 515.2 ;
+        RECT  6.16 421.12 953.68 425.6 ;
+        RECT  6.16 331.52 953.68 336 ;
+        RECT  6.16 241.92 19.24 246.4 ;
+        RECT  6.16 152.32 19.24 156.8 ;
+        RECT  6.16 62.72 19.24 67.2 ;
+      LAYER Metal4 ;
+        RECT  936.32 6.16 940.8 951.44 ;
+        RECT  891.52 6.16 896 951.44 ;
+        RECT  846.72 6.16 851.2 951.44 ;
+        RECT  801.92 6.16 806.4 951.44 ;
+        RECT  757.12 6.16 761.6 951.44 ;
+        RECT  712.32 6.16 716.8 951.44 ;
+        RECT  667.52 6.16 672 951.44 ;
+        RECT  622.72 6.16 627.2 951.44 ;
+        RECT  577.92 6.16 582.4 951.44 ;
+        RECT  533.12 6.16 537.6 951.44 ;
+        RECT  488.32 6.16 492.8 951.44 ;
+        RECT  443.52 6.16 448 951.44 ;
+        RECT  398.72 6.16 403.2 951.44 ;
+        RECT  353.92 315 358.4 951.44 ;
+        RECT  353.92 6.16 358.4 19.88 ;
+        RECT  309.12 315 313.6 951.44 ;
+        RECT  309.12 6.16 313.6 19.88 ;
+        RECT  264.32 315 268.8 951.44 ;
+        RECT  264.32 6.16 268.8 19.88 ;
+        RECT  219.52 315 224 951.44 ;
+        RECT  219.52 6.16 224 19.88 ;
+        RECT  174.72 315 179.2 951.44 ;
+        RECT  174.72 6.16 179.2 19.88 ;
+        RECT  129.92 315 134.4 951.44 ;
+        RECT  129.92 6.16 134.4 19.88 ;
+        RECT  85.12 315 89.6 951.44 ;
+        RECT  85.12 6.16 89.6 19.88 ;
+        RECT  40.32 315 44.8 951.44 ;
+        RECT  40.32 6.16 44.8 19.88 ;
+      LAYER Metal5 ;
+        RECT  959.56 939.44 960 944.44 ;
+        RECT  0 939.44 0.44 944.44 ;
+        RECT  0 939.44 960 944.44 ;
+        RECT  959.56 13.16 960 18.16 ;
+        RECT  0 13.16 0.44 18.16 ;
+        RECT  0 13.16 960 18.16 ;
+      LAYER Metal4 ;
+        RECT  941.68 959.72 946.68 960 ;
+        RECT  941.68 0 946.68 0.28 ;
+        RECT  941.68 0 946.68 960 ;
+        RECT  13.16 959.72 18.16 960 ;
+        RECT  13.16 0 18.16 0.28 ;
+        RECT  13.16 0 18.16 960 ;
+    END
+  END VSS
+  PIN VDDA
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER Metal5 ;
+        RECT  0 214.74 2 217.74 ;
+    END
+    PORT
+      LAYER Metal5 ;
+        RECT  0 109.94 2 112.94 ;
+    END
+  END VDDA
+  PIN VSSA
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER Metal5 ;
+        RECT  0 222.74 2 225.74 ;
+    END
+    PORT
+      LAYER Metal5 ;
+        RECT  0 117.94 2 120.94 ;
+    END
+  END VSSA
+  OBS
+    LAYER Metal1 ;
+     RECT  0 0 960 960 ;
+    LAYER Metal2 ;
+     RECT  0 0 960 960 ;
+    LAYER Metal3 ;
+     RECT  0 0 960 960 ;
+    LAYER Metal4 ;
+     RECT  0 0 960 960 ;
+    LAYER Metal5 ;
+     RECT  0 0 960 960 ;
+  END
+END chaotic_rng_macro
+END LIBRARY

@@ -1,0 +1,17 @@
+* Transistor-level unity-feedback buffer matching the CircuitikZ topology.
+* IN is the selected floating bank node; OUT drives the input-pair MOS gates.
+.subckt UNITY_BUFFER IN OUT BN VDD VSS params: WDIFF={2*WN_UNIT} WLOAD={2*WP_UNIT} WOUTP={4*WP_UNIT} WTAIL={2*WN_UNIT}
+* PMOS mirror load.
+MPL NL NL VDD VDD PCH W={WLOAD} L={LMIN}
+MPR NR NL VDD VDD PCH W={WLOAD} L={LMIN}
+* NMOS differential pair: feedback on left, input on right.
+MNL NL OUT NT VSS NCH W={WDIFF} L={LMIN}
+MNR NR IN  NT VSS NCH W={WDIFF} L={LMIN}
+MTAIL NT BN VSS VSS NCH W={WTAIL} L={LMIN}
+* PMOS common-source output with NMOS bias sink.
+MOP OUT NR VDD VDD PCH W={WOUTP} L={LMIN}
+MON OUT BN VSS VSS NCH W={2*WN_UNIT} L={LMIN}
+* Series lead compensation from high-gain node to output.
+RZ NR NZ {R_ZERO}
+CC NZ OUT {C_COMP}
+.ends UNITY_BUFFER

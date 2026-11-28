@@ -1,0 +1,310 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
+read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
+read_liberty -corner tc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib.gz
+read_liberty -corner tc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_tc.lib
+read_liberty -corner bc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_3v60.lib.gz
+read_liberty -corner bc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_bc.lib
+read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_place.odb
+read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_place.sdc
+source /opt/orfs/flow/platforms/gf180/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is gf180mcu_fd_sc_mcu9t5v0__clkbuf_16.
+[INFO CTS-0051] Sink buffer is gf180mcu_fd_sc_mcu9t5v0__clkbuf_20.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    gf180mcu_fd_sc_mcu9t5v0__clkbuf_16
+                    gf180mcu_fd_sc_mcu9t5v0__clkbuf_20
+[INFO CTS-0049] Characterization buffer is gf180mcu_fd_sc_mcu9t5v0__clkbuf_20.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 2039 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 2 buffer(s) types.
+[INFO CTS-0201] 1 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 2039.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 50400  dbu (25 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 38 and max clustering diameter of 336.
+[INFO CTS-0019]  Total number of sinks after clustering: 75.
+[INFO CTS-0024]  Normalized sink region: [(1.81517, 1.88887), (37.3798, 38.0655)].
+[INFO CTS-0025]     Width:  35.5646.
+[INFO CTS-0026]     Height: 36.1767.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 38
+    Sub-region size: 35.5646 X 18.0883
+[INFO CTS-0034]     Segment length (rounded): 10.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 19
+    Sub-region size: 17.7823 X 18.0883
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 10
+    Sub-region size: 17.7823 X 9.0442
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 75.
+[INFO CTS-0018]     Created 84 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 84 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:1, 7:1, 8:2, 10:1, 11:1, 12:1, 13:1, 14:1, 17:1, 18:1, 20:1, 21:4, 23:5, 24:4, 25:6, 26:7, 27:11, 28:7, 29:7, 30:7, 32:3, 33:5, 34:2, 35:2, 38:1..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 2113
+[INFO CTS-0100]  Leaf buffers 75
+[INFO CTS-0101]  Average sink wire length 1653.59 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0207]  Dummy loads inserted 74
+estimate_parasitics -placement
+detailed_placement
+[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 505686.59 um^2, Utilization: 55.0%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                   13526
+Diamond Move Success:          13526 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement       6443.0 u
+average displacement        0.4 u
+max displacement           23.0 u
+original HPWL          750040.2 u
+legalized HPWL         767630.1 u
+delta HPWL                    2 %
+
+estimate_parasitics -placement
+repair_timing -setup_margin 3.0 -hold_margin 0.1 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0046] Found 1761 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.543 | -171.186 | digital._24149_/D
+       10 |       0 |      11 |            0 |    +0.1% |  -0.317 | -167.033 | digital._24056_/D
+       20 |       0 |      27 |            0 |    +0.3% |  -0.286 | -163.754 | digital._23983_/D
+       30 |       0 |      44 |            0 |    +0.4% |  -0.279 | -160.902 | digital._23965_/D
+       40 |       0 |      63 |            0 |    +0.6% |  -0.275 | -158.252 | digital._23513_/D
+       50 |       0 |      78 |            0 |    +0.8% |  -0.273 | -155.570 | digital._23229_/D
+       60 |       0 |      96 |            0 |    +1.0% |  -0.272 | -152.457 | digital._23250_/D
+       70 |       0 |     113 |            0 |    +1.1% |  -0.269 | -149.750 | digital._23252_/D
+       80 |       0 |     128 |            0 |    +1.3% |  -0.267 | -147.068 | digital._23350_/D
+       90 |       0 |     146 |            0 |    +1.5% |  -0.265 | -144.540 | digital._23548_/D
+      100 |       0 |     164 |            0 |    +1.7% |  -0.261 | -141.831 | digital._23016_/D
+      110 |       0 |     179 |            0 |    +1.8% |  -0.258 | -139.269 | digital._23861_/D
+      120 |       0 |     197 |            0 |    +2.0% |  -0.253 | -136.703 | digital._23645_/D
+      130 |       0 |     213 |            0 |    +2.2% |  -0.249 | -134.195 | digital._23894_/D
+      140 |       0 |     227 |            0 |    +2.3% |  -0.246 | -131.696 | digital._23555_/D
+      150 |       0 |     243 |            0 |    +2.5% |  -0.242 | -129.202 | digital._23719_/D
+      160 |       0 |     259 |            0 |    +2.6% |  -0.235 | -126.716 | digital._23735_/D
+      170 |       0 |     275 |            0 |    +2.8% |  -0.231 | -123.960 | digital._23857_/D
+      180 |       0 |     286 |            0 |    +2.9% |  -0.226 | -121.556 | digital._23865_/D
+      190 |       0 |     299 |            0 |    +3.0% |  -0.221 | -119.092 | digital._23747_/D
+      200 |       0 |     314 |            0 |    +3.2% |  -0.219 | -116.773 | digital._23302_/D
+      210 |       0 |     328 |            0 |    +3.3% |  -0.216 | -114.484 | digital._23294_/D
+      220 |       0 |     342 |            0 |    +3.5% |  -0.214 | -112.221 | digital._23878_/D
+      230 |       0 |     358 |            0 |    +3.6% |  -0.211 | -109.650 | digital._24048_/D
+      240 |       0 |     369 |            0 |    +3.7% |  -0.208 | -107.454 | digital._23668_/D
+      250 |       0 |     382 |            0 |    +3.9% |  -0.205 | -105.357 | digital._23931_/D
+      260 |       0 |     394 |            0 |    +4.0% |  -0.203 | -103.212 | digital._23333_/D
+      270 |       0 |     408 |            0 |    +4.1% |  -0.201 | -101.244 | digital._23307_/D
+      280 |       0 |     423 |            0 |    +4.3% |  -0.199 | -99.161 | digital._23317_/D
+      290 |       0 |     437 |            0 |    +4.4% |  -0.194 | -97.036 | digital._23313_/D
+      300 |       0 |     453 |            0 |    +4.6% |  -0.190 | -95.112 | digital._24042_/D
+      310 |       0 |     464 |            0 |    +4.7% |  -0.189 | -92.758 | digital._23305_/D
+      320 |       0 |     474 |            0 |    +4.8% |  -0.188 | -90.612 | digital._23277_/D
+      330 |       0 |     486 |            0 |    +4.9% |  -0.181 | -88.478 | digital._23439_/D
+      340 |       0 |     499 |            0 |    +5.0% |  -0.180 | -86.664 | digital._23599_/D
+      350 |       0 |     511 |            0 |    +5.2% |  -0.176 | -84.516 | digital._23717_/D
+      360 |       0 |     525 |            0 |    +5.3% |  -0.176 | -82.774 | digital._23328_/D
+      370 |       0 |     536 |            0 |    +5.4% |  -0.170 | -81.059 | digital._23320_/D
+      380 |       0 |     546 |            0 |    +5.5% |  -0.167 | -79.444 | digital._23746_/D
+      390 |       0 |     557 |            0 |    +5.6% |  -0.165 | -77.875 | digital._23076_/D
+      400 |       0 |     568 |            0 |    +5.7% |  -0.162 | -76.403 | digital._23935_/D
+      410 |       0 |     578 |            0 |    +5.8% |  -0.160 | -74.780 | digital._23885_/D
+      420 |       0 |     589 |            0 |    +5.9% |  -0.160 | -73.206 | digital._23316_/D
+      430 |       0 |     602 |            0 |    +6.1% |  -0.156 | -71.645 | digital._23332_/D
+      440 |       0 |     612 |            0 |    +6.2% |  -0.156 | -70.258 | digital._23332_/D
+      450 |       0 |     623 |            0 |    +6.3% |  -0.151 | -68.736 | digital._23324_/D
+      460 |       0 |     634 |            0 |    +6.4% |  -0.151 | -67.199 | digital._23324_/D
+      470 |       0 |     647 |            0 |    +6.5% |  -0.146 | -65.819 | digital._23469_/D
+      480 |       0 |     659 |            0 |    +6.7% |  -0.144 | -64.233 | digital._23925_/D
+      490 |       0 |     672 |            0 |    +6.8% |  -0.140 | -63.010 | digital._23527_/D
+      500 |       0 |     685 |            0 |    +6.9% |  -0.136 | -61.526 | digital._23393_/D
+      510 |       0 |     696 |            0 |    +7.0% |  -0.134 | -59.823 | digital._23446_/D
+      520 |       0 |     709 |            0 |    +7.2% |  -0.133 | -58.375 | digital._23946_/D
+      530 |       0 |     723 |            0 |    +7.3% |  -0.132 | -56.799 | digital._22206_/D
+      540 |       0 |     735 |            0 |    +7.4% |  -0.131 | -55.585 | digital._23352_/D
+      550 |       0 |     744 |            0 |    +7.5% |  -0.129 | -54.420 | digital._23582_/D
+      560 |       0 |     756 |            0 |    +7.6% |  -0.128 | -52.755 | digital._23168_/D
+      570 |       0 |     766 |            0 |    +7.7% |  -0.126 | -51.634 | digital._23180_/D
+      580 |       0 |     776 |            0 |    +7.8% |  -0.124 | -50.737 | digital._23520_/D
+      590 |       0 |     784 |            0 |    +7.9% |  -0.123 | -49.753 | digital._23157_/D
+      600 |       0 |     798 |            0 |    +8.1% |  -0.120 | -48.201 | digital._22295_/D
+      610 |       0 |     814 |            0 |    +8.2% |  -0.119 | -47.130 | digital._22575_/D
+      620 |       0 |     827 |            0 |    +8.4% |  -0.118 | -46.039 | digital._22201_/D
+      630 |       0 |     835 |            0 |    +8.4% |  -0.117 | -45.342 | digital._23169_/D
+      640 |       0 |     849 |            0 |    +8.6% |  -0.116 | -44.094 | digital._22297_/D
+      650 |       0 |     861 |            0 |    +8.7% |  -0.114 | -42.946 | digital._22290_/D
+      660 |       0 |     875 |            0 |    +8.8% |  -0.113 | -41.911 | digital._22252_/D
+      670 |       0 |     886 |            0 |    +8.9% |  -0.112 | -40.903 | digital._23741_/D
+      680 |       0 |     899 |            0 |    +9.1% |  -0.110 | -39.879 | digital._22272_/D
+      690 |       0 |     913 |            0 |    +9.2% |  -0.108 | -38.682 | digital._23412_/D
+      700 |       0 |     919 |            0 |    +9.3% |  -0.107 | -37.934 | digital._22249_/D
+      710 |       0 |     929 |            0 |    +9.4% |  -0.105 | -37.085 | digital._22399_/D
+      720 |       0 |     943 |            0 |    +9.5% |  -0.103 | -35.809 | digital._23502_/D
+      730 |       0 |     955 |            0 |    +9.6% |  -0.102 | -34.861 | digital._23397_/D
+      740 |       0 |     968 |            0 |    +9.8% |  -0.101 | -33.870 | digital._22279_/D
+      750 |       0 |     980 |            0 |    +9.9% |  -0.100 | -32.808 | digital._22794_/D
+      760 |       0 |     992 |            0 |   +10.0% |  -0.098 | -31.751 | digital._22293_/D
+      770 |       0 |    1001 |            0 |   +10.1% |  -0.097 | -30.892 | digital._23486_/D
+      780 |       0 |    1012 |            0 |   +10.2% |  -0.096 | -29.943 | digital._23740_/D
+      790 |       0 |    1020 |            0 |   +10.3% |  -0.095 | -29.424 | digital._22275_/D
+      800 |       0 |    1031 |            0 |   +10.4% |  -0.094 | -28.404 | digital._23534_/D
+      810 |       0 |    1045 |            0 |   +10.6% |  -0.092 | -27.566 | digital._23608_/D
+      820 |       0 |    1059 |            0 |   +10.7% |  -0.091 | -26.492 | digital._22369_/D
+      830 |       0 |    1068 |            0 |   +10.8% |  -0.089 | -25.746 | digital._23497_/D
+      840 |       0 |    1079 |            0 |   +10.9% |  -0.087 | -24.900 | digital._23176_/D
+      850 |       0 |    1092 |            0 |   +11.0% |  -0.085 | -24.052 | digital._23637_/D
+      860 |       0 |    1100 |            0 |   +11.1% |  -0.084 | -23.377 | digital._22336_/D
+      870 |       0 |    1109 |            0 |   +11.2% |  -0.083 | -22.633 | digital._22472_/D
+      880 |       0 |    1122 |            0 |   +11.3% |  -0.082 | -21.624 | digital._22806_/D
+      890 |       0 |    1134 |            0 |   +11.5% |  -0.081 | -20.786 | digital._23401_/D
+      900 |       0 |    1144 |            0 |   +11.6% |  -0.080 | -20.143 | digital._22551_/D
+      910 |       0 |    1155 |            0 |   +11.7% |  -0.079 | -19.649 | digital._22461_/D
+      920 |       0 |    1168 |            0 |   +11.8% |  -0.078 | -18.943 | digital._23613_/D
+      930 |       0 |    1182 |            0 |   +11.9% |  -0.077 | -18.073 | digital._22193_/D
+      940 |       0 |    1195 |            0 |   +12.1% |  -0.076 | -17.477 | digital._22338_/D
+      950 |       0 |    1211 |            0 |   +12.2% |  -0.074 | -16.728 | digital._23391_/D
+      960 |       0 |    1225 |            0 |   +12.4% |  -0.073 | -16.068 | digital._22479_/D
+      970 |       0 |    1240 |            0 |   +12.5% |  -0.071 | -15.431 | digital._22703_/D
+      980 |       0 |    1253 |            0 |   +12.7% |  -0.069 | -14.604 | digital._22862_/D
+      990 |       0 |    1263 |            0 |   +12.8% |  -0.068 | -13.844 | digital._23614_/D
+     1000 |       0 |    1275 |            0 |   +12.9% |  -0.067 | -13.232 | digital._23128_/D
+     1010 |       0 |    1287 |            0 |   +13.0% |  -0.065 | -12.610 | digital._22328_/D
+     1020 |       0 |    1303 |            0 |   +13.2% |  -0.064 | -12.001 | digital._22333_/D
+     1030 |       0 |    1317 |            0 |   +13.3% |  -0.062 | -11.551 | digital._23118_/D
+     1040 |       0 |    1327 |            0 |   +13.4% |  -0.059 | -10.919 | digital._22199_/D
+     1050 |       0 |    1339 |            0 |   +13.5% |  -0.058 | -10.326 | digital._22570_/D
+     1060 |       0 |    1345 |            0 |   +13.6% |  -0.057 | -10.045 | digital._22364_/D
+     1070 |       0 |    1358 |            0 |   +13.7% |  -0.055 |  -9.338 | digital._23882_/D
+     1080 |       0 |    1368 |            0 |   +13.8% |  -0.054 |  -8.799 | digital._22801_/D
+     1090 |       0 |    1379 |            0 |   +13.9% |  -0.052 |  -8.417 | digital._22260_/D
+     1100 |       0 |    1388 |            0 |   +14.0% |  -0.051 |  -8.032 | digital._22485_/D
+     1110 |       0 |    1399 |            0 |   +14.1% |  -0.050 |  -7.575 | digital._22584_/D
+     1120 |       0 |    1406 |            0 |   +14.2% |  -0.048 |  -7.039 | digital._22694_/D
+     1130 |       0 |    1415 |            0 |   +14.3% |  -0.048 |  -6.476 | digital._22347_/D
+     1140 |       0 |    1426 |            0 |   +14.4% |  -0.047 |  -6.036 | digital._22273_/D
+     1150 |       0 |    1436 |            0 |   +14.5% |  -0.045 |  -5.613 | digital._22834_/D
+     1160 |       0 |    1448 |            0 |   +14.6% |  -0.043 |  -5.265 | digital._22698_/D
+     1170 |       0 |    1456 |            0 |   +14.7% |  -0.042 |  -4.943 | digital._23854_/D
+     1180 |       0 |    1464 |            0 |   +14.8% |  -0.040 |  -4.608 | digital._22371_/D
+     1190 |       0 |    1477 |            0 |   +14.9% |  -0.038 |  -4.256 | digital._22792_/D
+     1200 |       0 |    1489 |            0 |   +15.0% |  -0.037 |  -3.852 | digital._23904_/D
+     1210 |       0 |    1502 |            0 |   +15.2% |  -0.036 |  -3.483 | digital._22464_/D
+     1220 |       0 |    1517 |            0 |   +15.3% |  -0.034 |  -3.102 | digital._23191_/D
+     1230 |       0 |    1529 |            0 |   +15.4% |  -0.033 |  -2.819 | digital._23162_/D
+     1240 |       0 |    1539 |            0 |   +15.5% |  -0.032 |  -2.503 | digital._22374_/D
+     1250 |       0 |    1551 |            0 |   +15.7% |  -0.030 |  -2.254 | digital._22838_/D
+     1260 |       0 |    1562 |            0 |   +15.8% |  -0.028 |  -2.006 | digital._23188_/D
+     1270 |       0 |    1574 |            0 |   +15.9% |  -0.026 |  -1.809 | digital._22984_/D
+     1280 |       0 |    1586 |            0 |   +16.0% |  -0.024 |  -1.566 | digital._23590_/D
+     1290 |       0 |    1598 |            0 |   +16.1% |  -0.022 |  -1.396 | digital._23121_/D
+     1300 |       0 |    1607 |            0 |   +16.2% |  -0.021 |  -1.242 | digital._23914_/D
+     1310 |       0 |    1620 |            0 |   +16.4% |  -0.020 |  -1.035 | digital._23403_/D
+     1320 |       0 |    1629 |            0 |   +16.5% |  -0.018 |  -0.923 | digital._22830_/D
+     1330 |       0 |    1638 |            0 |   +16.5% |  -0.016 |  -0.782 | digital._22453_/D
+     1340 |       0 |    1653 |            0 |   +16.7% |  -0.015 |  -0.623 | digital._22932_/D
+     1350 |       0 |    1663 |            0 |   +16.8% |  -0.014 |  -0.521 | digital._22773_/D
+     1360 |       0 |    1673 |            0 |   +16.9% |  -0.012 |  -0.395 | digital._23271_/D
+     1370 |       0 |    1681 |            0 |   +17.0% |  -0.011 |  -0.303 | digital._22859_/D
+     1380 |       0 |    1691 |            0 |   +17.1% |  -0.009 |  -0.221 | digital._23845_/D
+     1390 |       0 |    1700 |            0 |   +17.2% |  -0.008 |  -0.146 | digital._23532_/D
+     1400 |       0 |    1711 |            0 |   +17.3% |  -0.006 |  -0.089 | digital._22784_/D
+     1410 |       0 |    1718 |            0 |   +17.4% |  -0.005 |  -0.056 | digital._22407_/D
+     1420 |       0 |    1730 |            0 |   +17.5% |  -0.003 |  -0.018 | digital._22976_/D
+     1430 |       0 |    1738 |            0 |   +17.6% |  -0.001 |  -0.005 | digital._22931_/D
+     1440 |       0 |    1749 |            0 |   +17.7% |  -0.000 |  -0.000 | digital._22509_/D
+     1450 |       0 |    1761 |            0 |   +17.8% |   0.003 |   0.000 | digital._24137_/D
+     1460 |       0 |    1772 |            0 |   +17.9% |   0.004 |   0.000 | digital._22664_/D
+     1470 |       0 |    1782 |            0 |   +18.0% |   0.005 |   0.000 | digital._22866_/D
+     1480 |       0 |    1787 |            0 |   +18.0% |   0.007 |   0.000 | digital._22715_/D
+     1490 |       0 |    1795 |            0 |   +18.1% |   0.008 |   0.000 | digital._22620_/D
+     1500 |       0 |    1803 |            0 |   +18.2% |   0.011 |   0.000 | digital._22786_/D
+     1510 |       0 |    1814 |            0 |   +18.3% |   0.013 |   0.000 | digital._22502_/D
+     1520 |       0 |    1826 |            0 |   +18.4% |   0.015 |   0.000 | digital._23933_/D
+     1530 |       0 |    1835 |            0 |   +18.5% |   0.017 |   0.000 | digital._23032_/D
+     1540 |       0 |    1844 |            0 |   +18.6% |   0.019 |   0.000 | digital._22495_/D
+     1550 |       0 |    1854 |            0 |   +18.7% |   0.020 |   0.000 | digital._22854_/D
+     1560 |       0 |    1867 |            0 |   +18.9% |   0.023 |   0.000 | digital._22909_/D
+     1570 |       0 |    1874 |            0 |   +18.9% |   0.025 |   0.000 | digital._22852_/D
+     1580 |       0 |    1886 |            0 |   +19.0% |   0.029 |   0.000 | digital._23784_/D
+     1590 |       0 |    1893 |            0 |   +19.1% |   0.031 |   0.000 | digital._22557_/D
+     1600 |       0 |    1900 |            0 |   +19.2% |   0.034 |   0.000 | digital._22750_/D
+     1610 |       0 |    1907 |            0 |   +19.3% |   0.037 |   0.000 | digital._22562_/D
+     1620 |       0 |    1914 |            0 |   +19.3% |   0.039 |   0.000 | digital._22848_/D
+     1630 |       0 |    1922 |            0 |   +19.4% |   0.041 |   0.000 | digital._23827_/D
+     1640 |       0 |    1931 |            0 |   +19.5% |   0.048 |   0.000 | digital._23061_/D
+     1650 |       0 |    1937 |            0 |   +19.6% |   0.050 |   0.000 | digital._22579_/D
+     1660 |       0 |    1941 |            0 |   +19.6% |   0.054 |   0.000 | digital._22594_/D
+     1670 |       0 |    1951 |            0 |   +19.7% |   0.054 |   0.000 | digital._22594_/D
+     1680 |       0 |    1958 |            0 |   +19.8% |   0.054 |   0.000 | digital._22594_/D
+     1690 |       0 |    1965 |            0 |   +19.8% |   0.054 |   0.000 | digital._22594_/D
+     1700 |       0 |    1974 |            0 |   +19.9% |   0.054 |   0.000 | digital._22594_/D
+     1710 |       0 |    1982 |            0 |   +20.0% |   0.054 |   0.000 | digital._22594_/D
+     1720 |       0 |    1988 |            0 |   +20.1% |   0.054 |   0.000 | digital._22594_/D
+     1730 |       0 |    1992 |            0 |   +20.1% |   0.054 |   0.000 | digital._22594_/D
+     1740 |       0 |    1998 |            0 |   +20.2% |   0.054 |   0.000 | digital._22594_/D
+     1750 |       0 |    2006 |            0 |   +20.3% |  -0.033 |  -0.033 | digital._22914_/D
+     1760 |       0 |    2012 |            0 |   +20.3% |  -0.033 |  -0.033 | digital._22914_/D
+     1770 |       0 |    2022 |            0 |   +20.4% |   0.077 |   0.000 | digital._23618_/D
+    final |       0 |    2029 |            0 |   +20.5% |   0.100 |   0.000 | digital._22467_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 2029 hold buffers.
+Took 10 seconds: repair_timing -setup_margin 3.0 -hold_margin 0.1 -repair_tns 100 -verbose
+detailed_placement
+[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 631672.88 um^2, Utilization: 68.7%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                   15555
+Diamond Move Success:          15555 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement      87741.1 u
+average displacement        4.4 u
+max displacement           98.0 u
+original HPWL          809171.0 u
+legalized HPWL         906398.4 u
+delta HPWL                   12 %
+
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 740765 um^2 81% utilization.
+write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/4_1_cts.odb
+write_sdc -no_timestamp /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/4_cts.sdc
+Elapsed time: 0:21.60[h:]min:sec. CPU time: user 33.61 sys 3.51 (171%). Peak memory: 367848KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+4_1_cts                   .odb           21            359 d4e8a8ebec1391f9ef9f

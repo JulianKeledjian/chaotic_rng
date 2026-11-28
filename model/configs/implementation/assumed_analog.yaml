@@ -1,0 +1,25 @@
+# Implementation twin: RTL arithmetic with the behavioural study's ASSUMED analogue.
+# Isolates the effect of the implemented fixed-point/integer-code correction.
+calibration: assumed (study nominal analogue, code_volts from GF180 referral)
+scenario: nominal
+samples: 8192
+training: 4096
+noise: iid
+sigma: 0.003
+# Digital registers (RTL units: Q8 DAC codes)
+mode: 2
+adapt_fast: true
+adapt_slow: true
+production: true
+fast_step: 5          # 3e-5 V study rate / 1.706 mV per code = 4.5 Q8
+slow_step: 5
+train_samples: 4096
+window_log2: 8
+# Analogue abstraction
+code_volts: 0.001706
+comparator_offset_codes: 0
+epsilon_codes_per_volt: 5.8617  # study epsilon 0.01 V/V
+map_offset: 0.1
+map_slope: 1.8
+map_share: 1
+preset_v: 0.037

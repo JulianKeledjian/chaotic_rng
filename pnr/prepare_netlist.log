@@ -1,0 +1,231 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.64 (git sha1 8449dd470, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3) [the-openroad-project/yosys]
+
+-- Executing script file `/tmp/prep.ys' --
+
+1. Executing Liberty frontend: /opt/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib
+Imported 229 cell types from liberty file.
+
+2. Executing Liberty frontend: layout/pass4/CHAOTIC_RNG_ANALOG.lib
+Imported 1 cell types from liberty file.
+
+3. Executing Verilog-2005 frontend: results/digital_synthesis_gf180/digital_synth.v
+Parsing Verilog input from `results/digital_synthesis_gf180/digital_synth.v' to AST representation.
+Generating RTLIL representation for module `\chaotic_rng_digital_top'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/system/chaotic_rng_macro.v
+Parsing Verilog input from `rtl/system/chaotic_rng_macro.v' to AST representation.
+Generating RTLIL representation for module `\chaotic_rng_macro'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \chaotic_rng_macro
+Used module:     \chaotic_rng_digital_top
+
+5.2. Analyzing design hierarchy..
+Top module:  \chaotic_rng_macro
+Used module:     \chaotic_rng_digital_top
+Removed 0 unused modules.
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/system/chaotic_rng_macro.v:15$3272 in module chaotic_rng_macro.
+Removed a total of 0 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
+     1/1: $0\rst_sync[1:0]
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\chaotic_rng_macro.\rst_sync' using process `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
+  created $adff cell `$procdff$3278' with positive edge clock and positive level reset.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
+Cleaned up 0 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module chaotic_rng_macro.
+<suppressed ~2 debug messages>
+Optimizing module chaotic_rng_digital_top.
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \chaotic_rng_macro..
+Finding unused cells or wires in module \chaotic_rng_digital_top..
+Removed 12 unused cells and 3282 unused wires.
+<suppressed ~14 debug messages>
+
+8. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping chaotic_rng_macro.$procdff$3278 ($adff).
+
+9. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell gf180mcu_fd_sc_mcu9t5v0__dffnq_1 (noninv, pins=3, area=84.67) is a direct match for cell type $_DFF_N_.
+  cell gf180mcu_fd_sc_mcu9t5v0__dffq_1 (noninv, pins=3, area=79.03) is a direct match for cell type $_DFF_P_.
+  cell gf180mcu_fd_sc_mcu9t5v0__dffnrnq_1 (noninv, pins=4, area=90.32) is a direct match for cell type $_DFF_NN0_.
+  cell gf180mcu_fd_sc_mcu9t5v0__dffnsnq_1 (noninv, pins=4, area=101.61) is a direct match for cell type $_DFF_NN1_.
+  cell gf180mcu_fd_sc_mcu9t5v0__dffrnq_1 (noninv, pins=4, area=90.32) is a direct match for cell type $_DFF_PN0_.
+  cell gf180mcu_fd_sc_mcu9t5v0__dffsnq_1 (noninv, pins=4, area=101.61) is a direct match for cell type $_DFF_PN1_.
+  cell gf180mcu_fd_sc_mcu9t5v0__dffnrsnq_1 (noninv, pins=5, area=107.25) is a direct match for cell type $_DFFSR_NNN_.
+  cell gf180mcu_fd_sc_mcu9t5v0__dffrsnq_1 (noninv, pins=5, area=104.43) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    \gf180mcu_fd_sc_mcu9t5v0__dffnq_1 _DFF_N_ (.CLKN( C), .D( D), .Q( Q));
+    \gf180mcu_fd_sc_mcu9t5v0__dffq_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \gf180mcu_fd_sc_mcu9t5v0__dffnrnq_1 _DFF_NN0_ (.CLKN( C), .D( D), .Q( Q), .RN( R));
+    \gf180mcu_fd_sc_mcu9t5v0__dffnsnq_1 _DFF_NN1_ (.CLKN( C), .D( D), .Q( Q), .SETN( R));
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \gf180mcu_fd_sc_mcu9t5v0__dffrnq_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RN( R));
+    \gf180mcu_fd_sc_mcu9t5v0__dffsnq_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SETN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \gf180mcu_fd_sc_mcu9t5v0__dffnrsnq_1 _DFFSR_NNN_ (.CLKN( C), .D( D), .Q( Q), .RN( R), .SETN( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \gf180mcu_fd_sc_mcu9t5v0__dffrsnq_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .RN( R), .SETN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+9.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~12 debug messages>
+Mapping DFF cells in module `\chaotic_rng_macro':
+  mapped 2 $_DFF_PN0_ cells to \gf180mcu_fd_sc_mcu9t5v0__dffrnq_1 cells.
+Mapping DFF cells in module `\chaotic_rng_digital_top':
+
+10. Executing ABC pass (technology mapping using ABC).
+
+10.1. Extracting gate netlist of module `\chaotic_rng_macro' to `<abc-temp-dir>/input.blif'..
+Don't call ABC as there is nothing to map.
+
+10.1.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Removing temp directory.
+
+10.2. Extracting gate netlist of module `\chaotic_rng_digital_top' to `<abc-temp-dir>/input.blif'..
+Don't call ABC as there is nothing to map.
+
+10.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Removing temp directory.
+Removing global temp directory.
+
+11. Executing FLATTEN pass (flatten design).
+Deleting now unused module chaotic_rng_digital_top.
+<suppressed ~1 debug messages>
+
+12. Executing SETUNDEF pass (replace undef values with defined constants).
+
+13. Executing HILOMAP pass (mapping to constant drivers).
+
+14. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \chaotic_rng_macro..
+Removed 1 unused cells and 5272 unused wires.
+<suppressed ~5272 debug messages>
+
+16. Executing INSBUF pass (insert buffer cells for connected wires).
+
+17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \chaotic_rng_macro..
+
+18. Executing CHECK pass (checking for obvious problems).
+Checking module chaotic_rng_macro...
+Found and reported 0 problems.
+
+19. Printing statistics.
+
+=== chaotic_rng_macro ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    12870        - wires
+    12870        - wire bits
+    12870        - public wires
+    12870        - public wire bits
+       20        - ports
+       20        - port bits
+    12858 4.44E+05 cells
+        1        -   CHAOTIC_RNG_ANALOG
+      275  6209.28   gf180mcu_fd_sc_mcu9t5v0__and2_1
+      106 2.99E+03   gf180mcu_fd_sc_mcu9t5v0__and3_1
+       40 1.24E+03   gf180mcu_fd_sc_mcu9t5v0__and4_1
+      151 4.26E+03   gf180mcu_fd_sc_mcu9t5v0__aoi211_1
+      622  1.4E+04   gf180mcu_fd_sc_mcu9t5v0__aoi21_1
+      199 6.18E+03   gf180mcu_fd_sc_mcu9t5v0__aoi221_1
+      158 6.24E+03   gf180mcu_fd_sc_mcu9t5v0__aoi222_1
+      757 1.92E+04   gf180mcu_fd_sc_mcu9t5v0__aoi22_1
+      793 8.95E+03   gf180mcu_fd_sc_mcu9t5v0__clkinv_1
+     1795 1.62E+05   gf180mcu_fd_sc_mcu9t5v0__dffrnq_1
+      170 1.73E+04   gf180mcu_fd_sc_mcu9t5v0__dffsnq_1
+     1101 4.04E+04   gf180mcu_fd_sc_mcu9t5v0__mux2_1
+       11  962.438   gf180mcu_fd_sc_mcu9t5v0__mux4_1
+     2147 3.03E+04   gf180mcu_fd_sc_mcu9t5v0__nand2_1
+      368 7.27E+03   gf180mcu_fd_sc_mcu9t5v0__nand3_1
+      128 3.25E+03   gf180mcu_fd_sc_mcu9t5v0__nand4_1
+      881 1.49E+04   gf180mcu_fd_sc_mcu9t5v0__nor2_1
+      171 3.86E+03   gf180mcu_fd_sc_mcu9t5v0__nor3_1
+      145  4092.48   gf180mcu_fd_sc_mcu9t5v0__nor4_1
+      158 4.46E+03   gf180mcu_fd_sc_mcu9t5v0__oai211_1
+      685 1.55E+04   gf180mcu_fd_sc_mcu9t5v0__oai21_1
+       39 1.32E+03   gf180mcu_fd_sc_mcu9t5v0__oai221_1
+        1   42.336   gf180mcu_fd_sc_mcu9t5v0__oai222_1
+      215  6068.16   gf180mcu_fd_sc_mcu9t5v0__oai22_1
+      197 5.56E+03   gf180mcu_fd_sc_mcu9t5v0__oai31_1
+       29  982.195   gf180mcu_fd_sc_mcu9t5v0__oai32_1
+        1   39.514   gf180mcu_fd_sc_mcu9t5v0__oai33_1
+      158 3.57E+03   gf180mcu_fd_sc_mcu9t5v0__or2_1
+       25   776.16   gf180mcu_fd_sc_mcu9t5v0__or3_1
+       14  513.677   gf180mcu_fd_sc_mcu9t5v0__or4_1
+        1    11.29   gf180mcu_fd_sc_mcu9t5v0__tieh
+        1    11.29   gf180mcu_fd_sc_mcu9t5v0__tiel
+      704 2.38E+04   gf180mcu_fd_sc_mcu9t5v0__xnor2_1
+      165 1.07E+04   gf180mcu_fd_sc_mcu9t5v0__xnor3_1
+      390 1.32E+04   gf180mcu_fd_sc_mcu9t5v0__xor2_1
+       56 3.64E+03   gf180mcu_fd_sc_mcu9t5v0__xor3_1
+
+   Area for cell type \CHAOTIC_RNG_ANALOG is unknown!
+
+   Chip area for module '\chaotic_rng_macro': 444014.323200
+     of which used for sequential elements: 179391.744000 (40.40%)
+
+20. Executing Verilog backend.
+Dumping module `\chaotic_rng_macro'.
+
+End of script. Logfile hash: e994da34a6, time: 3.59s, user: 3.36s, system: 0.14s, MEM: 157.16 MB peak
+Yosys 0.64 (git sha1 8449dd470, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3) [the-openroad-project/yosys]
+Time spent: 46% 4x read_verilog (1 sec), 19% 2x write_verilog (0 sec), ...

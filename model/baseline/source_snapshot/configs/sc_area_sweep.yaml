@@ -1,0 +1,9 @@
+scenario: sc_area_sweep
+noise: iid
+selector: time
+sng: mux
+stages: 8
+stream: 256
+dac: direct
+samples: 4096
+training: 2048

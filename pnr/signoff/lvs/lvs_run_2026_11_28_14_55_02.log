@@ -1,0 +1,2 @@
+28-Nov-2026 14:55:02 | INFO    | Your Klayout version is: KLayout 0.30.7
+28-Nov-2026 14:55:02 | INFO    | Running Global Foundries 180nm MCU /opt/pdk/gf180mcuD/libs.tech/klayout/tech/lvs/gf180mcu.lvs checks on design /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_final.gds on cell chaotic_rng_macro

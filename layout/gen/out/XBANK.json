@@ -1,0 +1,20 @@
+{
+ "target": "XBANK",
+ "bbox_um": [
+  88.83,
+  90.7
+ ],
+ "area_um2": 8057,
+ "devices": 28,
+ "prims": 24,
+ "dummies": 4,
+ "nets_routed": 24,
+ "failed": [],
+ "blocks": {
+  "XBANK": [
+   88.8,
+   74.3
+  ]
+ },
+ "seconds": 0.5
+}

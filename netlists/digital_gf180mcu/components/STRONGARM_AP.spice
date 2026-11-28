@@ -1,0 +1,93 @@
+* STRONGARM_AP — StrongARM latch with two anti-parallel input pairs and L/M/H tail selects
+* Extracted verbatim from ../chaotic_rng_analog.spice by scripts/split_analog_netlist.py.
+* Use with ../gf180_models.inc. Do not edit; regenerate from the library.
+* GF180MCU-D analogue circuit; use with gf180_models.inc.
+* 3.3 V MOS, 1 kohm/square poly resistors, M4/M5 2 fF/um2 MIM.
+* Digital correction architecture: one V4 physical core, no analogue SC path.
+* Junction geometry is a pre-layout estimate, not extracted parasitics.
+
+.param VDD_NOM=3.3
+.param LMIN=0.28u
+.param WN_UNIT=1u
+.param WP_UNIT=2u
+.param W_REGEN_N=2.5u
+.param W_REGEN_P=5u
+.param W_INPUT=4u
+.param W_SWITCH=2u
+.param W_TAIL=2u
+.param R_DEG=2k
+.param C_STATE=200f
+.param C_LATCH=60f
+.param C_COMP=100f
+.param R_ZERO=5k
+.param C_CM=200f
+.param R_CM_DEG=2k
+.param C_ACC=2p
+.param R_HOLD_DEG=2k
+.param R_BIAS=30k
+.param R_TRIM=320k
+.param R_SC=1.8Meg
+.param R_REF=10k
+
+.subckt GF180_PMOS D G S B params: W=1u L=.28u MULT=1
+XM D G S B pfet_03v3 w={W} l={L} nf=1 m={MULT}
++ ad={W*.18u} as={W*.18u} pd={2*(W+.18u)} ps={2*(W+.18u)}
++ nrd={.18u/W} nrs={.18u/W} sa=0 sb=0 sd=0
+.ends GF180_PMOS
+
+.subckt GF180_NMOS D G S B params: W=1u L=.28u MULT=1
+XM D G S B nfet_03v3 w={W} l={L} nf=1 m={MULT}
++ ad={W*.18u} as={W*.18u} pd={2*(W+.18u)} ps={2*(W+.18u)}
++ nrd={.18u/W} nrs={.18u/W} sa=0 sb=0 sd=0
+.ends GF180_NMOS
+
+.subckt TG A B EN ENB VDD VSS params: WN={W_SWITCH} WP={2*W_SWITCH} L={LMIN}
+XMN0 A EN B VSS GF180_NMOS W={WN} L={L} MULT={1}
+XMP0 A ENB B VDD GF180_PMOS W={WP} L={L} MULT={1}
+.ends TG
+
+.subckt INV IN OUT VDD VSS params: WN={WN_UNIT} WP={WP_UNIT} L={LMIN}
+XMP0 OUT IN VDD VDD GF180_PMOS W={WP} L={L} MULT={1}
+XMN0 OUT IN VSS VSS GF180_NMOS W={WN} L={L} MULT={1}
+.ends INV
+
+.subckt OUTBUF IN OUT VDD VSS
+X0 IN OUT VDD VSS INV WN={WN_UNIT} WP={WP_UNIT}
+.ends OUTBUF
+
+.subckt STRONGARM_AP H_P H_N D_P D_N LP LN LATCH_P LATCH_N PC_B PHI_L PHI_L_B E_AL E_AM E_AH E_BL E_BM E_BH BN VDD VSS
+XMPP OP ON VDD VDD GF180_PMOS W={W_REGEN_P} L={LMIN} MULT={1}
+XMPN ON OP VDD VDD GF180_PMOS W={W_REGEN_P} L={LMIN} MULT={1}
+XMNP OP ON LP VSS GF180_NMOS W={W_REGEN_N} L={LMIN} MULT={1}
+XMNN ON OP LN VSS GF180_NMOS W={W_REGEN_N} L={LMIN} MULT={1}
+XMPR0 OP PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
+XMPR1 ON PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
+XMPR2 LP PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
+XMPR3 LN PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
+XCLP_0 LP VSS cap_mim_2f0_m4m5_noshield c_width=5.26e-06 c_length=5.26e-06
+XCLN_0 LN VSS cap_mim_2f0_m4m5_noshield c_width=5.26e-06 c_length=5.26e-06
+XTGLP LP D_P PHI_L PHI_L_B VDD VSS TG
+XTGLN LN D_N PHI_L PHI_L_B VDD VSS TG
+XMAP D_P H_P SAP VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
+XRAM_0 SAP TA VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
+XMAN D_N H_N SAN VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
+XRAN_0 SAN TA VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
+XMBP D_P H_N SBP VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
+XRBP_0 SBP TB VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
+XMBN D_N H_P SBN VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
+XRBN_0 SBN TB VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
+XMSAL TA E_AL NAL VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
+XMIAL NAL BN VSS VSS GF180_NMOS W={1.00*W_TAIL} L={LMIN} MULT={1}
+XMSAM TA E_AM NAM VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
+XMIAM NAM BN VSS VSS GF180_NMOS W={3.25*W_TAIL} L={LMIN} MULT={1}
+XMSAH TA E_AH NAH VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
+XMIAH NAH BN VSS VSS GF180_NMOS W={5.50*W_TAIL} L={LMIN} MULT={1}
+XMSBL TB E_BL NBL VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
+XMIBL NBL BN VSS VSS GF180_NMOS W={1.00*W_TAIL} L={LMIN} MULT={1}
+XMSBM TB E_BM NBM VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
+XMIBM NBM BN VSS VSS GF180_NMOS W={3.25*W_TAIL} L={LMIN} MULT={1}
+XMSBH TB E_BH NBH VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
+XMIBH NBH BN VSS VSS GF180_NMOS W={5.50*W_TAIL} L={LMIN} MULT={1}
+XOP OP LATCH_P VDD VSS OUTBUF
+XON ON LATCH_N VDD VSS OUTBUF
+.ends STRONGARM_AP

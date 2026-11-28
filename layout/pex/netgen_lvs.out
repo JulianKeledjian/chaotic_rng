@@ -1,0 +1,184 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+
+Circuit 1 cell cap_mim_2f0_m4m5_noshield and Circuit 2 cell cap_mim_2f0_m4m5_noshield are black boxes.
+Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_mim_2f0_m4m5_noshield       |Circuit 2: cap_mim_2f0_m4m5_noshield       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0_m4m5_noshield are equivalent.
+
+Class CHAOTIC_RNG_ANALOG (0):  Merged 3080 parallel devices.
+Class CHAOTIC_RNG_ANALOG (0):  Merged 9 series devices.
+Class CHAOTIC_RNG_ANALOG (1):  Merged 2987 parallel devices.
+Class CHAOTIC_RNG_ANALOG (1):  Merged 9 series devices.
+Subcircuit summary:
+Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG              
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (3201->168)                      |nfet_03v3 (3155->168)                      
+pfet_03v3 (108->61)                        |pfet_03v3 (61)                             
+ppolyf_u_1k (29->20)                       |ppolyf_u_1k (29->20)                       
+cap_mim_2f0_m4m5_noshield (22)             |cap_mim_2f0_m4m5_noshield (22)             
+diode_nd2ps_03v3 (9)                       |diode_nd2ps_03v3 (9)                       
+Number of devices: 280                     |Number of devices: 280                     
+Number of nets: 184                        |Number of nets: 184                        
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 3 symmetries.
+
+Subcircuit pins:
+Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG              
+-------------------------------------------|-------------------------------------------
+VRP                                        |VRP                                        
+VRN                                        |VRN                                        
+BN                                         |BN                                         
+B0P                                        |B0P                                        
+B1P                                        |B1P                                        
+B0N                                        |B0N                                        
+B1N                                        |B1N                                        
+HS_N                                       |HS_N                                       
+HS_P                                       |HS_P                                       
+W_N                                        |W_N                                        
+W_P                                        |W_P                                        
+B_CM                                       |B_CM                                       
+VDD                                        |VDD                                        
+BP                                         |BP                                         
+H_N                                        |H_N                                        
+H_P                                        |H_P                                        
+D_P                                        |D_P                                        
+D_N                                        |D_N                                        
+P0                                         |P0                                         
+P1                                         |P1                                         
+P0B                                        |P0B                                        
+P1B                                        |P1B                                        
+H0                                         |H0                                         
+H1                                         |H1                                         
+H0B                                        |H0B                                        
+H1B                                        |H1B                                        
+W0                                         |W0                                         
+W1                                         |W1                                         
+W0B                                        |W0B                                        
+W1B                                        |W1B                                        
+PHI_L                                      |PHI_L                                      
+PHI_L_B                                    |PHI_L_B                                    
+LATCH_N                                    |LATCH_N                                    
+LATCH_P                                    |LATCH_P                                    
+TMR_PG                                     |TMR_PG                                     
+PHI_U                                      |PHI_U                                      
+TMR_EN                                     |TMR_EN                                     
+ACT_U                                      |ACT_U                                      
+SP0                                        |SP0                                        
+SP3                                        |SP3                                        
+SP1                                        |SP1                                        
+SP2                                        |SP2                                        
+SN0                                        |SN0                                        
+SN1                                        |SN1                                        
+SN2                                        |SN2                                        
+SN3                                        |SN3                                        
+ET                                         |ET                                         
+PHI_U_B                                    |PHI_U_B                                    
+VCM                                        |VCM                                        
+ET_B                                       |ET_B                                       
+BT                                         |BT                                         
+LN                                         |LN                                         
+VSS                                        |VSS                                        
+PC_B                                       |PC_B                                       
+E_AL                                       |E_AL                                       
+E_AM                                       |E_AM                                       
+E_AH                                       |E_AH                                       
+E_BL                                       |E_BL                                       
+E_BM                                       |E_BM                                       
+E_BH                                       |E_BH                                       
+ACT_U_B                                    |ACT_U_B                                    
+TMR_T0                                     |TMR_T0                                     
+TMR_T1                                     |TMR_T1                                     
+TMR_T2                                     |TMR_T2                                     
+SP4                                        |SP4                                        
+SPT0                                       |SPT0                                       
+SPT1                                       |SPT1                                       
+SPT2                                       |SPT2                                       
+SPT3                                       |SPT3                                       
+SPT4                                       |SPT4                                       
+SPT5                                       |SPT5                                       
+SPT6                                       |SPT6                                       
+SPT7                                       |SPT7                                       
+SPT8                                       |SPT8                                       
+SPT9                                       |SPT9                                       
+SPT10                                      |SPT10                                      
+SPT11                                      |SPT11                                      
+SPT12                                      |SPT12                                      
+SPT13                                      |SPT13                                      
+SPT14                                      |SPT14                                      
+SN4                                        |SN4                                        
+SNT0                                       |SNT0                                       
+SNT1                                       |SNT1                                       
+SNT2                                       |SNT2                                       
+SNT3                                       |SNT3                                       
+SNT4                                       |SNT4                                       
+SNT5                                       |SNT5                                       
+SNT6                                       |SNT6                                       
+SNT7                                       |SNT7                                       
+SNT8                                       |SNT8                                       
+SNT9                                       |SNT9                                       
+SNT10                                      |SNT10                                      
+SNT11                                      |SNT11                                      
+SNT12                                      |SNT12                                      
+SNT13                                      |SNT13                                      
+SNT14                                      |SNT14                                      
+LP                                         |LP                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes CHAOTIC_RNG_ANALOG and CHAOTIC_RNG_ANALOG are equivalent.
+
+Final result: Circuits match uniquely.
+.

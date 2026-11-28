@@ -1,0 +1,40 @@
+Fix SIGSEGV at elaboration when SystemC-AMS 2.3.4 is built against SystemC 3.0.x
+
+NOT_VALID_SCA_TIME() lazily initialises a file-scope sentinel by writing through
+a const_cast:
+
+    static const sca_core::sca_time not_valid_sca_time;
+    ...
+    (*const_cast<sca_core::sca_time*>(&not_valid_sca_time)) =
+            sc_core::SC_ZERO_TIME - sc_core::sc_get_time_resolution();
+
+In SystemC 2.3.x sc_time had a non-trivial default constructor, so the object
+was dynamically initialised and lived in .bss, where that write was (just)
+legal in practice.  SystemC 3.0 declares
+
+    constexpr sc_time() = default;                 (sysc/kernel/sc_time.h:120)
+
+so the object is now constant-initialised and the compiler places it in
+read-only .rodata.  The const_cast write then faults, and because
+NOT_VALID_SCA_TIME() is called from the sca_tdf port constructor, every AMS
+model segfaults during elaboration before printing anything.
+
+Dropping the top-level const on the sentinel restores .bss placement.  The
+object is private to this translation unit and is only ever read through the
+accessor, which returns a const reference, so const-correctness of the public
+interface is unchanged.
+
+--- a/src/scams/impl/core/sca_simcontext.cpp
++++ b/src/scams/impl/core/sca_simcontext.cpp
+@@ -74,7 +74,10 @@
+ namespace sca_implementation
+ {
+ 
+-static const sca_core::sca_time not_valid_sca_time;
++// NOTE: deliberately not 'const'.  SystemC 3.0's sc_time has a constexpr
++// default constructor, so a const object here would be constant-initialised
++// into .rodata and the const_cast write below would fault.
++static sca_core::sca_time not_valid_sca_time;
+ 
+ const sca_core::sca_time& NOT_VALID_SCA_TIME()
+ {

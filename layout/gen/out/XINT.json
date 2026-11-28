@@ -1,0 +1,20 @@
+{
+ "target": "XINT",
+ "bbox_um": [
+  74.0,
+  82.8
+ ],
+ "area_um2": 6127,
+ "devices": 23,
+ "prims": 19,
+ "dummies": 0,
+ "nets_routed": 23,
+ "failed": [],
+ "blocks": {
+  "XINT": [
+   40.7,
+   49.5
+  ]
+ },
+ "seconds": 0.3
+}

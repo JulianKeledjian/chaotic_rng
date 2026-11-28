@@ -1,0 +1,102 @@
+{
+  "scope": "GF180MCU-D typical, 3.3 V, 25 C; deterministic transient characterization (no device noise, no mismatch)",
+  "sources": {
+    "return_map": "/home/julian/Documents/OpenRoadUbuntu/work/chaotic_rng/results/calibration/run_pf20svm9/calibration.json",
+    "dac": "/home/julian/Documents/OpenRoadUbuntu/work/chaotic_rng/results/calibration/run_fchzooz0/calibration.json",
+    "comparator": "/home/julian/Documents/OpenRoadUbuntu/work/chaotic_rng/results/calibration/run_fchzooz0/calibration.json",
+    "referral": "/home/julian/Documents/OpenRoadUbuntu/work/chaotic_rng/results/calibration/run_fchzooz0/calibration.json",
+    "memory": "/home/julian/Documents/OpenRoadUbuntu/work/chaotic_rng/results/calibration/run_fchzooz0/calibration.json"
+  },
+  "netlist_sha256": "2d60c28710bebdf6b3d3f4f283c3f221a26ed1ceba70098a49038293585f6c9a",
+  "dac": {
+    "amps_per_code": 1.2923829134772805e-07,
+    "code_volts": 0.0017059898518450728,
+    "single_M_pair_amps_per_volt": 7.575560382610333e-05
+  },
+  "comparator": {
+    "offset_codes": -0.536788338131472,
+    "epsilon_codes_per_volt": 0.0022299190109519966,
+    "threshold_span_codes": 0.001258850097656367,
+    "raw_memory_span_codes": 0.0
+  },
+  "map": {
+    "1": {
+      "offset": 0.08155178229772686,
+      "slope": 0.5875783700442436,
+      "curvature": 0.3010079723468965,
+      "share": 0.9115584658250246,
+      "rms_residual_V": 9.323180270146276e-05,
+      "coarse_consistent": true,
+      "effective_slope_at_zero": [
+        -0.447170503374524,
+        0.6240535717244748
+      ],
+      "preset_V": 0.09976109999999999
+    },
+    "2": {
+      "offset": 0.0702979655224962,
+      "slope": 1.0123871111415157,
+      "curvature": 0.6220127352540574,
+      "share": 0.9115584658250246,
+      "rms_residual_V": 0.00019703182505236138,
+      "coarse_consistent": true,
+      "effective_slope_at_zero": [
+        -0.8344085076782134,
+        1.0112915760281642
+      ],
+      "preset_V": 0.09976109999999999
+    },
+    "3": {
+      "offset": 0.0570416623218446,
+      "slope": 1.31333979862152,
+      "curvature": 0.8894269568700152,
+      "share": 0.9115584658250246,
+      "rms_residual_V": 0.00027684643052484627,
+      "coarse_consistent": true,
+      "effective_slope_at_zero": [
+        -1.1087444777634043,
+        1.2856275461133548
+      ],
+      "preset_V": 0.09976109999999999
+    },
+    "4": {
+      "offset": 0.04847348756094529,
+      "slope": 1.6229604949219059,
+      "curvature": 1.1788279092255325,
+      "share": 0.9115584658250246,
+      "rms_residual_V": 0.00036738948426444265,
+      "coarse_consistent": true,
+      "effective_slope_at_zero": [
+        -1.3909818446706599,
+        1.5678649130206108
+      ],
+      "preset_V": 0.09976109999999999
+    },
+    "5": {
+      "offset": 0.040024743359737575,
+      "slope": 1.835161939276586,
+      "curvature": 1.4396702163917765,
+      "share": 0.9115584658250246,
+      "rms_residual_V": 0.0004599154058108303,
+      "coarse_consistent": true,
+      "effective_slope_at_zero": [
+        -1.5844158677324665,
+        1.7612989360824174
+      ],
+      "preset_V": 0.09976109999999999
+    },
+    "6": {
+      "offset": 0.03338856299752116,
+      "slope": 2.0384711020553423,
+      "curvature": 1.621262078840735,
+      "share": 0.9115584658250246,
+      "rms_residual_V": 0.0005034963929605853,
+      "coarse_consistent": true,
+      "effective_slope_at_zero": [
+        -1.7697440562432398,
+        1.9466271245931908
+      ],
+      "preset_V": 0.09976109999999999
+    }
+  }
+}

@@ -1,0 +1,4 @@
+scenario: noise_off
+noise: off
+samples: 4096
+training: 2048

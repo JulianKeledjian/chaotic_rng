@@ -1,0 +1,7 @@
+Yosys 0.64 (git sha1 8449dd470, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3) [the-openroad-project/yosys]
+exec cp -p /work/chaotic_rng/pnr/chaotic_rng_macro_netlist.v /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/1_2_yosys.v
+exec cp -p /work/chaotic_rng/pnr/constraint.sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/1_synth.sdc
+Elapsed time: 0:00.04[h:]min:sec. CPU time: user 0.03 sys 0.01 (98%). Peak memory: 22380KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+1_2_yosys                 .v              0             21 f0b833a278604ab0f6a0
+1_2_yosys                 .sdc                             e34691d39ce449e7390f

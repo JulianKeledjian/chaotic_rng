@@ -1,0 +1,29 @@
+{
+  "process": "gf180mcuD",
+  "mos_corner": "typical",
+  "resistor_corner": "res_typical",
+  "capacitor_corner": "mimcap_typical",
+  "temperature_C": 25,
+  "parameters": {
+    "VDD_NOM": "3.3",
+    "LMIN": "0.28u",
+    "C_LATCH": "60f",
+    "R_BIAS": "30k",
+    "R_TRIM": "80k",
+    "C_ACC": "2p"
+  },
+  "reference_ladder_outer_ratio": 32,
+  "reference_decoupling_F": 1e-10,
+  "dac_switch_width_m": 5e-7,
+  "buffer_input_stage_scale": 2,
+  "external_biases_V": {
+    "BN": 0.902788,
+    "BP": 2.16521,
+    "BT": 0.45,
+    "BSCN": 0.548832,
+    "BSCP": 2.54767,
+    "VRP": 1.7,
+    "VCM": 1.65,
+    "VRN": 1.6
+  }
+}

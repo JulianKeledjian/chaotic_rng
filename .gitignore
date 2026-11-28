@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+/build/
+/logs/
+/results/
+/generated_trim_sweep/
+/netlists/**/tb_*.csv
+/netlists/**/*.log
+/model/.deps/
+/model/build/
+/model/build-deps/

@@ -1,0 +1,28 @@
+matching_groups:
+  - name: strongarm_regeneration
+    devices: [MPP, MPN, MNP, MNN]
+    requirements: [symmetry, equal_orientation, matched_routing]
+  - name: input_pair_A
+    devices: [MAP, MAN]
+    requirements: [common_centroid, dummies, equal_gate_route]
+  - name: input_pair_B
+    devices: [MBP, MBN]
+    requirements: [common_centroid, dummies, equal_gate_route]
+  - name: pair_A_vs_B
+    devices: [MAP, MAN, MBP, MBN]
+    requirements: [same_fingers, same_environment, gate_swap_only]
+  - name: storage_capacitors
+    devices: [CH0P, CH0N, CH1P, CH1N]
+    requirements: [matched_geometry, shielding, symmetric_switch_routes]
+  - name: binary_dac_units
+    devices: [X0, X1, X2, X3, X4, X5, X6, X7, X8, XFIX]
+    requirements: [unit_array, common_centroid, edge_dummies]
+  - name: sc_lanes
+    devices: [XSC0, XSC1, XSC2, XSC3]
+    requirements: [identical_unit_cells, symmetric_A_routes]
+  - name: sc_accumulator
+    devices: [CAP, CAN]
+    requirements: [matched_geometry, common_centroid, shielded_A_nodes]
+  - name: held_gm
+    devices: [MPL, MPN, MNL, MNN]
+    requirements: [symmetry, matched_resistors, equal_LP_LN_routes]

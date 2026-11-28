@@ -1,0 +1,23 @@
+block,pin,class,notes
+strongarm_ap,H_P,analog_input,buffered held positive state
+strongarm_ap,H_N,analog_input,buffered held negative state
+strongarm_ap,D_P,analog_bidirectional,pair current node and integration output
+strongarm_ap,D_N,analog_bidirectional,pair current node and integration output
+strongarm_ap,LP,analog_dynamic,latch sensing and trim injection
+strongarm_ap,LN,analog_dynamic,latch sensing and trim injection
+strongarm_ap,LATCH_P,digital_output,level-restored dynamic decision rail
+strongarm_ap,LATCH_N,digital_output,level-restored complementary rail
+storage_banks,HS_P,analog_output,selected source-bank positive node
+storage_banks,HS_N,analog_output,selected source-bank negative node
+storage_banks,W_P,analog_input,destination write positive bus
+storage_banks,W_N,analog_input,destination write negative bus
+integration_cmfb,D_P,analog_input,pair-current positive node
+integration_cmfb,D_N,analog_input,pair-current negative node
+integration_cmfb,W_P,analog_output,destination positive write bus
+integration_cmfb,W_N,analog_output,destination negative write bus
+binary_trim_dac,LP,analog_output,differential sink-current output
+binary_trim_dac,LN,analog_output,differential sink-current output
+sc_slow_trim,A_P,analog_state,stochastic accumulator positive node
+sc_slow_trim,A_N,analog_state,stochastic accumulator negative node
+sc_slow_trim,LP,analog_output,held slow correction positive port
+sc_slow_trim,LN,analog_output,held slow correction negative port

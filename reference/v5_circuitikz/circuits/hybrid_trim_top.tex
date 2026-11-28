@@ -1,0 +1,76 @@
+% Compact top-level view. Full transistor expansion appears on sheet 03.
+\ttl{0}{18.0}{Fast / baseline binary trim}
+% Representative weighted slices 1, 16, 256.
+\foreach \xx/\kk/\ww in {1.2/0/1,5.2/4/16,9.2/8/256}{
+  \node[nmos,scale=.72] (F\kk P) at (\xx,14.7) {};
+  \node[nmos,scale=.72] (F\kk N) at (\xx+1.25,14.7) {};
+  \draw (F\kk P.D) -- ++(0,.55) node[ocirc] {} node[above,font=\scriptsize] {LP};
+  \draw (F\kk N.D) -- ++(0,.55) node[ocirc] {} node[above,font=\scriptsize] {LN};
+  \draw (F\kk P.G) -- ++(-.3,0) node[left,font=\scriptsize] {$s_{P\kk}$};
+  \draw (F\kk N.G) -- ++(.3,0) node[right,font=\scriptsize] {$s_{N\kk}$};
+  \draw (F\kk P.S) -- (\xx,12.9) -- (\xx+1.25,12.9) -- (F\kk N.S);
+  \node[nmos,scale=.78] (FI\kk) at (\xx+.625,11.25) {};
+  \draw (FI\kk.D) -- (\xx+.625,12.9);
+  \draw (FI\kk.S) -- ++(0,-.55) node[ground] {};
+  \draw (FI\kk.G) -- ++(-.45,0) node[left,font=\scriptsize\ttfamily] {B\_T};
+  \node[font=\scriptsize] at (\xx+.625,9.7) {$\ww I_u$};
+}
+\node[align=center,font=\scriptsize,text width=12cm] at (6.0,8.2) {Nine weighted slices plus fixed balance branch are retained for the binary baseline and the fast correction. Full expansion is on sheet 03.};
+
+\ttl{13.0}{18.0}{Four-lane SC slow MAC current bridge}
+% Representative complementary source/sink bridge.
+\node[pmos] (TPES) at (18.0,15.1) {$P_E$};
+\draw (TPES.S) -- ++(0,1.0) node[vdd] {VDD};
+\draw (TPES.G) -- ++(-.8,0) node[left,font=\scriptsize] {$\overline{E_A}$};
+\node[pmos] (TPS) at (18.0,12.8) {$P_S$};
+\draw (TPES.D) -- (TPS.S);\draw (TPS.G) -- ++(-.8,0) node[left,font=\scriptsize\ttfamily] {B\_SCP};
+\node[pmos,xscale=-1,scale=.85] (TPP) at (15.8,10.2) {};
+\node[pmos,scale=.85] (TPN) at (20.2,10.2) {};
+\draw (TPP.S) -- (15.8,11.5) -- (18.0,11.5) -- (TPS.D);
+\draw (TPN.S) -- (20.2,11.5) -- (18.0,11.5);
+\draw (TPP.G) -- ++(-.55,0) node[left,font=\scriptsize] {$\bar z_j$};
+\draw (TPN.G) -- ++(.55,0) node[right,font=\scriptsize] {$z_j$};
+\draw (TPP.D) -- (15.8,8.2) node[ocirc] {} node[left,font=\scriptsize] {$A+$};
+\draw (TPN.D) -- (20.2,8.2) node[ocirc] {} node[right,font=\scriptsize] {$A-$};
+\node[nmos,scale=.85] (TNP) at (15.8,5.5) {};
+\node[nmos,xscale=-1,scale=.85] (TNN) at (20.2,5.5) {};
+\draw (TNP.D) -- (15.8,7.3) node[ocirc] {} node[left,font=\scriptsize] {$A+$};
+\draw (TNN.D) -- (20.2,7.3) node[ocirc] {} node[right,font=\scriptsize] {$A-$};
+\draw (TNP.G) -- ++(-.55,0) node[left,font=\scriptsize] {$\bar z_j$};
+\draw (TNN.G) -- ++(.55,0) node[right,font=\scriptsize] {$z_j$};
+\draw (TNP.S) -- (15.8,3.9) -- (18.0,3.9) -- (TNN.S);
+\node[nmos] (TNS) at (18.0,2.4) {$N_S$};
+\draw (TNS.D) -- (18.0,3.9);\draw (TNS.G) -- ++(-.8,0) node[left,font=\scriptsize\ttfamily] {B\_SCN};
+\draw (TNS.S) -- ++(0,-.7) node[ground] {};
+\node[font=\large\bfseries] at (23.1,8.6) {$\times4$};
+\node[align=center,font=\scriptsize,text width=10cm] at (18.0,.45) {Each deterministic bipolar product steers matched source/sink current. The four lane currents sum directly on $A\pm$.};
+
+\ttl{25.0}{18.0}{Accumulate, hold and apply}
+\coordinate (TAP) at (28.0,10.7);\coordinate (TAN) at (32.0,10.7);
+\draw (TAP) node[circ] {} to[C,l_=$C_A$] (28.0,5.8) -- (30.0,5.8) node[ocirc] {} node[right,font=\scriptsize\ttfamily] {VCM};
+\draw (TAN) node[circ] {} to[C,l=$C_A$] (32.0,5.8) -- (30.0,5.8);
+\fill (30.0,5.8) circle(1.1pt);
+\tgv{TRP}{28.0}{14.1}{R_A}\tgv{TRN}{32.0}{14.1}{R_A}
+\draw (TRPB) -- (TAP);\draw (TRNB) -- (TAN);
+\draw (TRPT) -- (28,16.0) -- (30,16.0) node[ocirc] {} node[above,font=\scriptsize\ttfamily] {VCM};
+\draw (TRNT) -- (32,16.0) -- (30,16.0);
+% Compact held Gm cell.
+\node[pmos,scale=.8] (THPL) at (35.0,13.0) {};
+\node[pmos,xscale=-1,scale=.8] (THPN) at (38.0,13.0) {};
+\draw (THPL.S) -- (35,15.0) -- (36.5,15.0) node[vdd] {VDD};
+\draw (THPN.S) -- (38,15.0) -- (36.5,15.0);
+\draw (THPL.G) -- (33.7,13.0) node[left,font=\scriptsize] {$A-$};
+\draw (THPN.G) -- (39.3,13.0) node[right,font=\scriptsize] {$A+$};
+\node[nmos,scale=.8] (THNL) at (35.0,8.4) {};
+\node[nmos,xscale=-1,scale=.8] (THNN) at (38.0,8.4) {};
+\draw (THPL.D) -- (35,10.6) -- (THNL.D);
+\draw (THPN.D) -- (38,10.6) -- (THNN.D);
+\draw (35,10.6) -- (33.5,10.6) node[ocirc] {} node[left,font=\scriptsize\bfseries] {LP};
+\draw (38,10.6) -- (39.5,10.6) node[ocirc] {} node[right,font=\scriptsize\bfseries] {LN};
+\draw (THNL.G) -- (33.7,8.4) node[left,font=\scriptsize] {$A-$};
+\draw (THNN.G) -- (39.3,8.4) node[right,font=\scriptsize] {$A+$};
+\draw (THNL.S) -- (35,6.4) -- (36.5,6.4) -- (THNN.S);
+\node[nmos,scale=.8] (THI) at (36.5,4.6) {};
+\draw (THI.D) -- (36.5,6.4);\draw (THI.G) -- ++(-.65,0) node[left,font=\scriptsize] {$E_H/B_{SCN}$};
+\draw (THI.S) -- ++(0,-.6) node[ground] {};
+\node[align=center,font=\scriptsize,text width=14cm] at (32.3,1.8) {Reset to VCM, integrate for the programmed SC window, isolate, then enable the held differential transconductor only during entropy sensing. Fast and slow currents sum at LP/LN.};

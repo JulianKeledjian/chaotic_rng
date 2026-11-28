@@ -1,0 +1,13 @@
+* Aggregate include for V4.
+.include ../common/design_params.inc
+.include ../common/generic_cmos_models.spice
+.include ../common/primitives.spice
+.include ../common/unity_buffer.spice
+.include ../common/reference_buffer.spice
+.include ../common/bias_refs.spice
+.include ../common/strongarm_ap.spice
+.include ../common/storage_banks.spice
+.include ../common/integration_cmfb.spice
+.include ../common/binary_trim_dac.spice
+.include v4_core_external_bias.spice
+.include v4_top.spice

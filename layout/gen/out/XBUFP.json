@@ -1,0 +1,20 @@
+{
+ "target": "XBUFP",
+ "bbox_um": [
+  27.25,
+  39.5
+ ],
+ "area_um2": 1076,
+ "devices": 9,
+ "prims": 6,
+ "dummies": 0,
+ "nets_routed": 9,
+ "failed": [],
+ "blocks": {
+  "XBUFP": [
+   20.4,
+   32.7
+  ]
+ },
+ "seconds": 0.0
+}

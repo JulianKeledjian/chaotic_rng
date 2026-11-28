@@ -1,0 +1,155 @@
+Netgen 1.5.323 compiled on Sat Oct 24 09:01:36 UTC 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file ext_devices.spice for ext_devices.spice CHAOTIC_RNG_ANALOG
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit ppolyf_u_1k
+Creating placeholder cell definition.
+Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
+Creating placeholder cell definition.
+Reading netlist file ref_devices.spice for ref_devices.spice CHAOTIC_RNG_ANALOG
+Call to undefined subcircuit ppolyf_u_1k
+Creating placeholder cell definition.
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
+Creating placeholder cell definition.
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+
+Reading setup file /opt/pdk/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+Model ppolyf_u_1k pin 1 == 2
+No property par1 found for device ppolyf_u_1k
+No property pm found for device ppolyf_u_1k
+No property par found for device ppolyf_u_1k
+No property r found for device ppolyf_u_1k
+Model ppolyf_u_1k pin 1 == 2
+No property par1 found for device ppolyf_u_1k
+No property pm found for device ppolyf_u_1k
+No property par found for device ppolyf_u_1k
+No property r found for device ppolyf_u_1k
+Model nfet_03v3 pin 1 == 3
+No property par1 found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model nfet_03v3 pin 1 == 3
+No property par1 found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property as found for device nfet_03v3
+No property ad found for device nfet_03v3
+No property ps found for device nfet_03v3
+No property pd found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par1 found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par1 found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property as found for device pfet_03v3
+No property ad found for device pfet_03v3
+No property ps found for device pfet_03v3
+No property pd found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+No property par1 found for device diode_nd2ps_03v3
+No property par1 found for device diode_nd2ps_03v3
+No property par1 found for device cap_mim_2f0_m4m5_noshield
+No property par1 found for device cap_mim_2f0_m4m5_noshield
+Comparison output logged to file netgen_lvs.out
+Logging to file "netgen_lvs.out" enabled
+Circuit nfet_03v3 contains no devices.
+Circuit pfet_03v3 contains no devices.
+Circuit ppolyf_u_1k contains no devices.
+Circuit cap_mim_2f0_m4m5_noshield contains no devices.
+
+Contents of circuit 1:  Circuit: 'CHAOTIC_RNG_ANALOG'
+Circuit CHAOTIC_RNG_ANALOG contains 3369 device instances.
+  Class: diode_nd2ps_03v3      instances:   9
+  Class: cap_mim_2f0_m4m5_noshield instances:  22
+  Class: nfet_03v3             instances: 3201
+  Class: ppolyf_u_1k           instances:  29
+  Class: pfet_03v3             instances: 108
+Circuit contains 193 nets.
+Contents of circuit 2:  Circuit: 'CHAOTIC_RNG_ANALOG'
+Circuit CHAOTIC_RNG_ANALOG contains 3276 device instances.
+  Class: diode_nd2ps_03v3      instances:   9
+  Class: cap_mim_2f0_m4m5_noshield instances:  22
+  Class: nfet_03v3             instances: 3155
+  Class: ppolyf_u_1k           instances:  29
+  Class: pfet_03v3             instances:  61
+Circuit contains 193 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'CHAOTIC_RNG_ANALOG'
+Circuit CHAOTIC_RNG_ANALOG contains 280 device instances.
+  Class: diode_nd2ps_03v3      instances:   9
+  Class: cap_mim_2f0_m4m5_noshield instances:  22
+  Class: nfet_03v3             instances: 168
+  Class: ppolyf_u_1k           instances:  20
+  Class: pfet_03v3             instances:  61
+Circuit contains 184 nets.
+Contents of circuit 2:  Circuit: 'CHAOTIC_RNG_ANALOG'
+Circuit CHAOTIC_RNG_ANALOG contains 280 device instances.
+  Class: diode_nd2ps_03v3      instances:   9
+  Class: cap_mim_2f0_m4m5_noshield instances:  22
+  Class: nfet_03v3             instances: 168
+  Class: ppolyf_u_1k           instances:  20
+  Class: pfet_03v3             instances:  61
+Circuit contains 184 nets.
+
+Circuit 1 contains 280 devices, Circuit 2 contains 280 devices.
+Circuit 1 contains 184 nets,    Circuit 2 contains 184 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "netgen_lvs.out" disabled
+LVS Done.

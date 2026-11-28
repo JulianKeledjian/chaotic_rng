@@ -1,0 +1,44 @@
+\begin{scope}[shift={(0,0)},scale=.94,transform shape]
+
+\ttl{0}{17.2}{vRP to VRP: unity-feedback buffer}
+\node[pmos,scale=.85] (RPPL) at (3,13.8) {$P_{RPL}$};\node[nmos,scale=.85] (RPNL) at (3,9.3) {$N_{RPL}$};\draw (RPPL.S) -- ++(0,.8) node[vdd] {VDD};\draw (RPPL.D) -- (RPNL.D);\draw (RPNL.S) -- (3,7.3);
+\node[pmos,scale=.85] (RPPR) at (8,13.8) {$P_{RPR}$};\node[nmos,scale=.85] (RPNR) at (8,9.3) {$N_{RPR}$};\draw (RPPR.S) -- ++(0,.8) node[vdd] {VDD};\draw (RPPR.D) -- (RPNR.D);\draw (RPNR.S) -- (8,7.3);
+\draw (3,7.3) -- (8,7.3);\node[nmos,scale=.85] (RPT) at (5.5,5.5) {$N_{RPT}$};\draw (5.5,7.3) -- (RPT.D);\draw (RPT.S) -- ++(0,-.8) node[ground] {};\draw (RPT.G) -- ++(-.8,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\draw (RPPL.G) -- (1,13.8) -- (1,11.6) -- (3,11.6) node[circ] {};\draw (3,11.6) -- (6.2,11.6) -- (6.2,13.8) -- (RPPR.G);
+\draw (RPNL.G) -- ++(-1,0) node[left,font=\ttfamily] {VRP};\draw (RPNR.G) -- ++(-1,0) node[left,font=\ttfamily] {vRP};
+\node[pmos,scale=.85] (RPPO) at (13,12.7) {$P_{RPO}$};\node[nmos,scale=.85] (RPNO) at (13,7.2) {$N_{RPO}$};\draw (RPPO.S) -- ++(0,1) node[vdd] {VDD};\draw (RPNO.S) -- ++(0,-1) node[ground] {};\draw (RPPO.D) -- (RPNO.D);
+\draw (8,11.3) -- (10,11.3) |- (RPPO.G);\fill (8,11.3) circle(1.4pt);\draw (RPNO.G) -- ++(-1.1,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\draw (13,9.7) -- (15.2,9.7) node[ocirc] {} node[right,font=\ttfamily] {VRP};\fill (13,9.7) circle(1.4pt);
+\draw (10,11.3) -- (10,3) to[R,l=$R_{Z,RP}$] (11.9,3) to[C,l=$C_{C,RP}$] (14.5,3) -- (14.5,9.7);\fill (14.5,9.7) circle(1.4pt);
+
+\end{scope}
+
+\begin{scope}[shift={(18.5,0)},scale=.94,transform shape]
+
+\ttl{0}{17.2}{vCM to VCM: unity-feedback buffer}
+\node[pmos,scale=.85] (RCPL) at (3,13.8) {$P_{RCL}$};\node[nmos,scale=.85] (RCNL) at (3,9.3) {$N_{RCL}$};\draw (RCPL.S) -- ++(0,.8) node[vdd] {VDD};\draw (RCPL.D) -- (RCNL.D);\draw (RCNL.S) -- (3,7.3);
+\node[pmos,scale=.85] (RCPR) at (8,13.8) {$P_{RCR}$};\node[nmos,scale=.85] (RCNR) at (8,9.3) {$N_{RCR}$};\draw (RCPR.S) -- ++(0,.8) node[vdd] {VDD};\draw (RCPR.D) -- (RCNR.D);\draw (RCNR.S) -- (8,7.3);
+\draw (3,7.3) -- (8,7.3);\node[nmos,scale=.85] (RCT) at (5.5,5.5) {$N_{RCT}$};\draw (5.5,7.3) -- (RCT.D);\draw (RCT.S) -- ++(0,-.8) node[ground] {};\draw (RCT.G) -- ++(-.8,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\draw (RCPL.G) -- (1,13.8) -- (1,11.6) -- (3,11.6) node[circ] {};\draw (3,11.6) -- (6.2,11.6) -- (6.2,13.8) -- (RCPR.G);
+\draw (RCNL.G) -- ++(-1,0) node[left,font=\ttfamily] {VCM};\draw (RCNR.G) -- ++(-1,0) node[left,font=\ttfamily] {vCM};
+\node[pmos,scale=.85] (RCPO) at (13,12.7) {$P_{RCO}$};\node[nmos,scale=.85] (RCNO) at (13,7.2) {$N_{RCO}$};\draw (RCPO.S) -- ++(0,1) node[vdd] {VDD};\draw (RCNO.S) -- ++(0,-1) node[ground] {};\draw (RCPO.D) -- (RCNO.D);
+\draw (8,11.3) -- (10,11.3) |- (RCPO.G);\fill (8,11.3) circle(1.4pt);\draw (RCNO.G) -- ++(-1.1,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\draw (13,9.7) -- (15.2,9.7) node[ocirc] {} node[right,font=\ttfamily] {VCM};\fill (13,9.7) circle(1.4pt);
+\draw (10,11.3) -- (10,3) to[R,l=$R_{Z,RC}$] (11.9,3) to[C,l=$C_{C,RC}$] (14.5,3) -- (14.5,9.7);\fill (14.5,9.7) circle(1.4pt);
+
+\end{scope}
+
+\begin{scope}[shift={(37,0)},scale=.94,transform shape]
+
+\ttl{0}{17.2}{vRN to VRN: unity-feedback buffer}
+\node[pmos,scale=.85] (RNPL) at (3,13.8) {$P_{RNL}$};\node[nmos,scale=.85] (RNNL) at (3,9.3) {$N_{RNL}$};\draw (RNPL.S) -- ++(0,.8) node[vdd] {VDD};\draw (RNPL.D) -- (RNNL.D);\draw (RNNL.S) -- (3,7.3);
+\node[pmos,scale=.85] (RNPR) at (8,13.8) {$P_{RNR}$};\node[nmos,scale=.85] (RNNR) at (8,9.3) {$N_{RNR}$};\draw (RNPR.S) -- ++(0,.8) node[vdd] {VDD};\draw (RNPR.D) -- (RNNR.D);\draw (RNNR.S) -- (8,7.3);
+\draw (3,7.3) -- (8,7.3);\node[nmos,scale=.85] (RNT) at (5.5,5.5) {$N_{RNT}$};\draw (5.5,7.3) -- (RNT.D);\draw (RNT.S) -- ++(0,-.8) node[ground] {};\draw (RNT.G) -- ++(-.8,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\draw (RNPL.G) -- (1,13.8) -- (1,11.6) -- (3,11.6) node[circ] {};\draw (3,11.6) -- (6.2,11.6) -- (6.2,13.8) -- (RNPR.G);
+\draw (RNNL.G) -- ++(-1,0) node[left,font=\ttfamily] {VRN};\draw (RNNR.G) -- ++(-1,0) node[left,font=\ttfamily] {vRN};
+\node[pmos,scale=.85] (RNPO) at (13,12.7) {$P_{RNO}$};\node[nmos,scale=.85] (RNNO) at (13,7.2) {$N_{RNO}$};\draw (RNPO.S) -- ++(0,1) node[vdd] {VDD};\draw (RNNO.S) -- ++(0,-1) node[ground] {};\draw (RNPO.D) -- (RNNO.D);
+\draw (8,11.3) -- (10,11.3) |- (RNPO.G);\fill (8,11.3) circle(1.4pt);\draw (RNNO.G) -- ++(-1.1,0) node[left,font=\scriptsize\ttfamily] {B\_N};
+\draw (13,9.7) -- (15.2,9.7) node[ocirc] {} node[right,font=\ttfamily] {VRN};\fill (13,9.7) circle(1.4pt);
+\draw (10,11.3) -- (10,3) to[R,l=$R_{Z,RN}$] (11.9,3) to[C,l=$C_{C,RN}$] (14.5,3) -- (14.5,9.7);\fill (14.5,9.7) circle(1.4pt);
+
+\end{scope}

@@ -1,0 +1,11 @@
+{
+  "CHAOTIC_RNG_ANALOG": {
+    "mos_instances": 229,
+    "parallel_mos_units": 3216,
+    "minimum_width_m": 5e-07,
+    "maximum_width_m": 1.2e-05,
+    "minimum_length_m": 2.8e-07,
+    "maximum_length_m": 5.6e-07,
+    "note": "Electrical dimensions checked; placement/routing DRC and matching remain."
+  }
+}

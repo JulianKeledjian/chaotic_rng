@@ -1,0 +1,47 @@
+* INV — Static CMOS inverter (unit sizing)
+* Extracted verbatim from ../chaotic_rng_analog.spice by scripts/split_analog_netlist.py.
+* Use with ../gf180_models.inc. Do not edit; regenerate from the library.
+* GF180MCU-D analogue circuit; use with gf180_models.inc.
+* 3.3 V MOS, 1 kohm/square poly resistors, M4/M5 2 fF/um2 MIM.
+* Digital correction architecture: one V4 physical core, no analogue SC path.
+* Junction geometry is a pre-layout estimate, not extracted parasitics.
+
+.param VDD_NOM=3.3
+.param LMIN=0.28u
+.param WN_UNIT=1u
+.param WP_UNIT=2u
+.param W_REGEN_N=2.5u
+.param W_REGEN_P=5u
+.param W_INPUT=4u
+.param W_SWITCH=2u
+.param W_TAIL=2u
+.param R_DEG=2k
+.param C_STATE=200f
+.param C_LATCH=60f
+.param C_COMP=100f
+.param R_ZERO=5k
+.param C_CM=200f
+.param R_CM_DEG=2k
+.param C_ACC=2p
+.param R_HOLD_DEG=2k
+.param R_BIAS=30k
+.param R_TRIM=320k
+.param R_SC=1.8Meg
+.param R_REF=10k
+
+.subckt GF180_PMOS D G S B params: W=1u L=.28u MULT=1
+XM D G S B pfet_03v3 w={W} l={L} nf=1 m={MULT}
++ ad={W*.18u} as={W*.18u} pd={2*(W+.18u)} ps={2*(W+.18u)}
++ nrd={.18u/W} nrs={.18u/W} sa=0 sb=0 sd=0
+.ends GF180_PMOS
+
+.subckt GF180_NMOS D G S B params: W=1u L=.28u MULT=1
+XM D G S B nfet_03v3 w={W} l={L} nf=1 m={MULT}
++ ad={W*.18u} as={W*.18u} pd={2*(W+.18u)} ps={2*(W+.18u)}
++ nrd={.18u/W} nrs={.18u/W} sa=0 sb=0 sd=0
+.ends GF180_NMOS
+
+.subckt INV IN OUT VDD VSS params: WN={WN_UNIT} WP={WP_UNIT} L={LMIN}
+XMP0 OUT IN VDD VDD GF180_PMOS W={WP} L={L} MULT={1}
+XMN0 OUT IN VSS VSS GF180_NMOS W={WN} L={L} MULT={1}
+.ends INV

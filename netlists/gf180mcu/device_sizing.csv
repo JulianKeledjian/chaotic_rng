@@ -1,0 +1,116 @@
+block,element,model,width_m_or_expression,length_m_or_expression,units_or_segments,target_value,unit,rationale
+INV,MP0,GF180_PMOS,WP,{L},1,,,Parallel complete units; four explicit body terminals
+INV,MN0,GF180_NMOS,WN,{L},1,,,Parallel complete units; four explicit body terminals
+TG,MN0,GF180_NMOS,WN,{L},1,,,Parallel complete units; four explicit body terminals
+TG,MP0,GF180_PMOS,WP,{L},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,MPL,GF180_PMOS,2*(WLOAD),{2*LMIN},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,MPR,GF180_PMOS,2*(WLOAD),{2*LMIN},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,MNL,GF180_NMOS,2*(WDIFF),{2*LMIN},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,MNR,GF180_NMOS,2*(WDIFF),{2*LMIN},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,MTAIL,GF180_NMOS,WTAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,MOP,GF180_PMOS,WOUTP,{LMIN},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,MON,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+UNITY_BUFFER,RZ,ppolyf_u_1k,1e-06,4.681177000000001e-06,1,5000.0,ohm,Series segments; substrate tied to VSS
+UNITY_BUFFER,CC,cap_mim_2f0_m4m5_noshield,6.853359153430142e-06,6.853359153430142e-06,1,1e-13,F,Parallel MIM tiles; minimum plate enforced
+BIAS_REFS_V4,RBN,ppolyf_u_1k,1e-06,2.8941177e-05,1,30000.0,ohm,Series segments; substrate tied to VSS
+BIAS_REFS_V4,MBN,GF180_NMOS,4*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+BIAS_REFS_V4,CBN,cap_mim_2f0_m4m5_noshield,2.2178573835951877e-05,2.2178573835951877e-05,1,1e-12,F,Parallel MIM tiles; minimum plate enforced
+BIAS_REFS_V4,MBP_P,GF180_PMOS,4*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+BIAS_REFS_V4,MBP_N,GF180_NMOS,4*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+BIAS_REFS_V4,CBP,cap_mim_2f0_m4m5_noshield,2.2178573835951877e-05,2.2178573835951877e-05,1,1e-12,F,Parallel MIM tiles; minimum plate enforced
+BIAS_REFS_V4,RBT,ppolyf_u_1k,1e-06,7.746117700000001e-05,1,80000.0,ohm,Series segments; substrate tied to VSS
+BIAS_REFS_V4,MBT,GF180_NMOS,WN_UNIT,{LMIN},1024,,,Parallel complete units; four explicit body terminals
+BIAS_REFS_V4,CBT,cap_mim_2f0_m4m5_noshield,2.2178573835951877e-05,2.2178573835951877e-05,1,1e-12,F,Parallel MIM tiles; minimum plate enforced
+BIAS_REFS_V4,RRP,ppolyf_u_1k,1e-06,7.746117700000001e-05,4,320000.0,ohm,Series segments; substrate tied to VSS
+BIAS_REFS_V4,RRC1,ppolyf_u_1k,1e-06,9.533177000000001e-06,1,10000.0,ohm,Series segments; substrate tied to VSS
+BIAS_REFS_V4,RRC2,ppolyf_u_1k,1e-06,9.533177000000001e-06,1,10000.0,ohm,Series segments; substrate tied to VSS
+BIAS_REFS_V4,RRN,ppolyf_u_1k,1e-06,7.746117700000001e-05,4,320000.0,ohm,Series segments; substrate tied to VSS
+BIAS_REFS_V4,DEC_VRP,cap_mim_2f0_m4m5_noshield,6.735009775198519e-05,6.735009775198519e-05,11,1e-10,F,Reference switching-charge reservoir
+BIAS_REFS_V4,DEC_VCM,cap_mim_2f0_m4m5_noshield,6.735009775198519e-05,6.735009775198519e-05,11,1e-10,F,Reference switching-charge reservoir
+BIAS_REFS_V4,DEC_VRN,cap_mim_2f0_m4m5_noshield,6.735009775198519e-05,6.735009775198519e-05,11,1e-10,F,Reference switching-charge reservoir
+BIAS_REFS_V5,RSC,ppolyf_u_1k,1e-06,9.686917700000001e-05,18,1800000.0,ohm,Series segments; substrate tied to VSS
+BIAS_REFS_V5,MSCN,GF180_NMOS,8*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+BIAS_REFS_V5,CSCN,cap_mim_2f0_m4m5_noshield,2.2178573835951877e-05,2.2178573835951877e-05,1,1e-12,F,Parallel MIM tiles; minimum plate enforced
+BIAS_REFS_V5,MSCP_P,GF180_PMOS,8*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+BIAS_REFS_V5,MSCP_N,GF180_NMOS,8*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+BIAS_REFS_V5,CSCP,cap_mim_2f0_m4m5_noshield,2.2178573835951877e-05,2.2178573835951877e-05,1,1e-12,F,Parallel MIM tiles; minimum plate enforced
+STRONGARM_AP,MPP,GF180_PMOS,W_REGEN_P,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MPN,GF180_PMOS,W_REGEN_P,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MNP,GF180_NMOS,W_REGEN_N,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MNN,GF180_NMOS,W_REGEN_N,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MPR0,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MPR1,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MPR2,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MPR3,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,CLP,cap_mim_2f0_m4m5_noshield,5.256693267561493e-06,5.256693267561493e-06,1,6.000000000000001e-14,F,Parallel MIM tiles; minimum plate enforced
+STRONGARM_AP,CLN,cap_mim_2f0_m4m5_noshield,5.256693267561493e-06,5.256693267561493e-06,1,6.000000000000001e-14,F,Parallel MIM tiles; minimum plate enforced
+STRONGARM_AP,MAP,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,RAM,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+STRONGARM_AP,MAN,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,RAN,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+STRONGARM_AP,MBP,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,RBP,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+STRONGARM_AP,MBN,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,RBN,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+STRONGARM_AP,MSAL,GF180_NMOS,2*W_SWITCH,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MIAL,GF180_NMOS,1.00*W_TAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MSAM,GF180_NMOS,2*W_SWITCH,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MIAM,GF180_NMOS,3.25*W_TAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MSAH,GF180_NMOS,2*W_SWITCH,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MIAH,GF180_NMOS,5.50*W_TAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MSBL,GF180_NMOS,2*W_SWITCH,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MIBL,GF180_NMOS,1.00*W_TAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MSBM,GF180_NMOS,2*W_SWITCH,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MIBM,GF180_NMOS,3.25*W_TAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MSBH,GF180_NMOS,2*W_SWITCH,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_AP,MIBH,GF180_NMOS,5.50*W_TAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STORAGE_BANKS,CH0P,cap_mim_2f0_m4m5_noshield,9.788457020302804e-06,9.788457020302804e-06,1,2e-13,F,Parallel MIM tiles; minimum plate enforced
+STORAGE_BANKS,CH0N,cap_mim_2f0_m4m5_noshield,9.788457020302804e-06,9.788457020302804e-06,1,2e-13,F,Parallel MIM tiles; minimum plate enforced
+STORAGE_BANKS,CH1P,cap_mim_2f0_m4m5_noshield,9.788457020302804e-06,9.788457020302804e-06,1,2e-13,F,Parallel MIM tiles; minimum plate enforced
+STORAGE_BANKS,CH1N,cap_mim_2f0_m4m5_noshield,9.788457020302804e-06,9.788457020302804e-06,1,2e-13,F,Parallel MIM tiles; minimum plate enforced
+INTEGRATION_CMFB,MPCSP,GF180_PMOS,6*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MCSEP,GF180_PMOS,3*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MPCSN,GF180_PMOS,6*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MCSEN,GF180_PMOS,3*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MS1,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,RS1,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+INTEGRATION_CMFB,MS2,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,RS2,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+INTEGRATION_CMFB,MR1,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,RR1,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+INTEGRATION_CMFB,MR2,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,RR2,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+INTEGRATION_CMFB,MCML,GF180_PMOS,4*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MCMR,GF180_PMOS,4*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,CPCM,cap_mim_2f0_m4m5_noshield,9.788457020302804e-06,9.788457020302804e-06,1,2e-13,F,Parallel MIM tiles; minimum plate enforced
+INTEGRATION_CMFB,MEN,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MTL,GF180_NMOS,4*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+DAC_SLICE,MSP,GF180_NMOS,5e-07,{LMIN},MULT,,,Parallel complete units; four explicit body terminals
+DAC_SLICE,MSN,GF180_NMOS,5e-07,{LMIN},MULT,,,Parallel complete units; four explicit body terminals
+DAC_SLICE,MSD,GF180_NMOS,5e-07,{LMIN},MULT,,,Parallel complete units; four explicit body terminals
+DAC_SLICE,MI,GF180_NMOS,WN_UNIT,{LMIN},MULT,,,Parallel complete units; four explicit body terminals
+DAC_FIXED_PLUS,MSP,GF180_NMOS,5e-07,{LMIN},1,,,Parallel complete units; four explicit body terminals
+DAC_FIXED_PLUS,MSD,GF180_NMOS,5e-07,{LMIN},1,,,Parallel complete units; four explicit body terminals
+DAC_FIXED_PLUS,MI,GF180_NMOS,WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+SC_LANE,MPE,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+SC_LANE,MPS,GF180_PMOS,WP_UNIT,{LMIN},MULT,,,Parallel complete units; four explicit body terminals
+SC_LANE,MPP,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+SC_LANE,MPN,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+SC_LANE,MNP,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+SC_LANE,MNN,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+SC_LANE,MNS,GF180_NMOS,WN_UNIT,{LMIN},MULT,,,Parallel complete units; four explicit body terminals
+SC_LANE,MNE,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,MPEH,GF180_PMOS,3*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,MPSH,GF180_PMOS,4*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,MPL,GF180_PMOS,4*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,RPL,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+HELD_GM,MPN,GF180_PMOS,4*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,RPN,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+HELD_GM,MNL,GF180_NMOS,4*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,RNL,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+HELD_GM,MNN,GF180_NMOS,4*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,RNN,ppolyf_u_1k,1e-06,1.769977e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
+HELD_GM,MNSH,GF180_NMOS,4*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+HELD_GM,MNEH,GF180_NMOS,3*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+SC_SLOW_TRIM,CAP,cap_mim_2f0_m4m5_noshield,3.146353840306751e-05,3.146353840306751e-05,1,2e-12,F,Parallel MIM tiles; minimum plate enforced
+SC_SLOW_TRIM,CAN,cap_mim_2f0_m4m5_noshield,3.146353840306751e-05,3.146353840306751e-05,1,2e-12,F,Parallel MIM tiles; minimum plate enforced

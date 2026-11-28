@@ -1,0 +1,64 @@
+* GF180 all-code DAC sweep; ideal sources model only external control/clamps.
+.include gf180_models.inc
+.include chaotic_rng_analog.spice
+VDD VDD 0 {VDD_NOM}
+XBIAS VDD 0 BN BP BT VRP VCM VRN BIAS_REFS_V4
+VLP VCM LP 0
+VLN VCM LN 0
+VCODE CODE 0 0
+VENABLE ENABLE 0 0
+BET ET 0 V={VDD_NOM*v(ENABLE)}
+BETB ETB 0 V={VDD_NOM*(1-v(ENABLE))}
+BSP0 SP0 0 V={v(ET)*(1-(floor((v(CODE)+256)/1)-2*floor((v(CODE)+256)/2)))}
+BSN0 SN0 0 V={v(ET)*(floor((v(CODE)+256)/1)-2*floor((v(CODE)+256)/2))}
+BSP1 SP1 0 V={v(ET)*(1-(floor((v(CODE)+256)/2)-2*floor((v(CODE)+256)/4)))}
+BSN1 SN1 0 V={v(ET)*(floor((v(CODE)+256)/2)-2*floor((v(CODE)+256)/4))}
+BSP2 SP2 0 V={v(ET)*(1-(floor((v(CODE)+256)/4)-2*floor((v(CODE)+256)/8)))}
+BSN2 SN2 0 V={v(ET)*(floor((v(CODE)+256)/4)-2*floor((v(CODE)+256)/8))}
+BSP3 SP3 0 V={v(ET)*(1-(floor((v(CODE)+256)/8)-2*floor((v(CODE)+256)/16)))}
+BSN3 SN3 0 V={v(ET)*(floor((v(CODE)+256)/8)-2*floor((v(CODE)+256)/16))}
+BSP4 SP4 0 V={v(ET)*(1-(floor((v(CODE)+256)/16)-2*floor((v(CODE)+256)/32)))}
+BSN4 SN4 0 V={v(ET)*(floor((v(CODE)+256)/16)-2*floor((v(CODE)+256)/32))}
+BSPT0 SPT0 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 0 ? 1 : 0))}
+BSNT0 SNT0 0 V={v(ET)*(floor((v(CODE)+256)/32) > 0 ? 1 : 0)}
+BSPT1 SPT1 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 1 ? 1 : 0))}
+BSNT1 SNT1 0 V={v(ET)*(floor((v(CODE)+256)/32) > 1 ? 1 : 0)}
+BSPT2 SPT2 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 2 ? 1 : 0))}
+BSNT2 SNT2 0 V={v(ET)*(floor((v(CODE)+256)/32) > 2 ? 1 : 0)}
+BSPT3 SPT3 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 3 ? 1 : 0))}
+BSNT3 SNT3 0 V={v(ET)*(floor((v(CODE)+256)/32) > 3 ? 1 : 0)}
+BSPT4 SPT4 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 4 ? 1 : 0))}
+BSNT4 SNT4 0 V={v(ET)*(floor((v(CODE)+256)/32) > 4 ? 1 : 0)}
+BSPT5 SPT5 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 5 ? 1 : 0))}
+BSNT5 SNT5 0 V={v(ET)*(floor((v(CODE)+256)/32) > 5 ? 1 : 0)}
+BSPT6 SPT6 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 6 ? 1 : 0))}
+BSNT6 SNT6 0 V={v(ET)*(floor((v(CODE)+256)/32) > 6 ? 1 : 0)}
+BSPT7 SPT7 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 7 ? 1 : 0))}
+BSNT7 SNT7 0 V={v(ET)*(floor((v(CODE)+256)/32) > 7 ? 1 : 0)}
+BSPT8 SPT8 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 8 ? 1 : 0))}
+BSNT8 SNT8 0 V={v(ET)*(floor((v(CODE)+256)/32) > 8 ? 1 : 0)}
+BSPT9 SPT9 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 9 ? 1 : 0))}
+BSNT9 SNT9 0 V={v(ET)*(floor((v(CODE)+256)/32) > 9 ? 1 : 0)}
+BSPT10 SPT10 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 10 ? 1 : 0))}
+BSNT10 SNT10 0 V={v(ET)*(floor((v(CODE)+256)/32) > 10 ? 1 : 0)}
+BSPT11 SPT11 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 11 ? 1 : 0))}
+BSNT11 SNT11 0 V={v(ET)*(floor((v(CODE)+256)/32) > 11 ? 1 : 0)}
+BSPT12 SPT12 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 12 ? 1 : 0))}
+BSNT12 SNT12 0 V={v(ET)*(floor((v(CODE)+256)/32) > 12 ? 1 : 0)}
+BSPT13 SPT13 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 13 ? 1 : 0))}
+BSNT13 SNT13 0 V={v(ET)*(floor((v(CODE)+256)/32) > 13 ? 1 : 0)}
+BSPT14 SPT14 0 V={v(ET)*(1-(floor((v(CODE)+256)/32) > 14 ? 1 : 0))}
+BSNT14 SNT14 0 V={v(ET)*(floor((v(CODE)+256)/32) > 14 ? 1 : 0)}
+XDAC LP LN VCM SP0 SP1 SP2 SP3 SP4 SPT0 SPT1 SPT2 SPT3 SPT4 SPT5 SPT6 SPT7 SPT8 SPT9 SPT10 SPT11 SPT12 SPT13 SPT14
++ SN0 SN1 SN2 SN3 SN4 SNT0 SNT1 SNT2 SNT3 SNT4 SNT5 SNT6 SNT7 SNT8 SNT9 SNT10 SNT11 SNT12 SNT13 SNT14 ET ETB BT VDD 0 SEGMENTED_TRIM_DAC
+.options reltol=1e-7 abstol=1e-16 vntol=1e-8
+.dc VCODE -200 200 1 VENABLE 0 1 1
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata tb_dac_sweep.csv v(CODE) v(ENABLE) i(VLP) i(VLN)
+quit
+.endc
+.end

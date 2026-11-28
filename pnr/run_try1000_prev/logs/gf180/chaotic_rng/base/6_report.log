@@ -1,0 +1,79 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
+read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
+read_liberty -corner tc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib.gz
+read_liberty -corner tc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_tc.lib
+read_liberty -corner bc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_3v60.lib.gz
+read_liberty -corner bc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_bc.lib
+read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_1_fill.odb
+read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_1_fill.sdc
+source /opt/orfs/flow/platforms/gf180/setRC.tcl
+write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_final.odb
+Deleted 0 routing obstructions
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /opt/orfs/flow/platforms/gf180/openROAD/rcx/gf180mcu_1p5m_1tm_9k_sp_smim_OPTB_wst.rules ...
+[INFO RCX-0436] RC segment generation chaotic_rng_macro (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 88518 rc segments
+[INFO RCX-0439] Coupling Cap extraction chaotic_rng_macro ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 46% of 166720 wires extracted
+[INFO RCX-0442] 100% of 166720 wires extracted
+[INFO RCX-0045] Extract 15501 nets, 104017 rsegs, 104017 caps, 220945 ccs
+[INFO RCX-0443] 15499 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : wc
+Total power      : 1.99e-02 W
+Supply voltage   : 3.00e+00 V
+Worstcase voltage: 3.00e+00 V
+Average voltage  : 3.00e+00 V
+Average IR drop  : 1.25e-05 V
+Worstcase IR drop: 9.00e-05 V
+Percentage drop  : 0.00 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : wc
+Total power      : 1.99e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 7.85e-05 V
+Average voltage  : 1.25e-05 V
+Average IR drop  : 1.25e-05 V
+Worstcase IR drop: 7.85e-05 V
+Percentage drop  : 0.00 %
+######################################
+Cell type report:                       Count       Area
+  Macro                                     1  109091.64
+  Endcap cell                             380    2145.02
+  Fill cell                             15050  176072.60
+  Tap cell                               4067   22957.40
+  Antenna cell                              3      16.93
+  Tie cell                                  3      33.87
+  Clock buffer                            108   17256.15
+  Timing Repair Buffer                   2209  133925.70
+  Inverter                                840    9500.20
+  Clock inverter                           50    2342.59
+  Sequential cell                        2039  186125.99
+  Multi-Input combinational cell        10311  257696.41
+  Total                                 35061  917164.52
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 741092 um^2 81% utilization.
+[WARNING GUI-0076] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-designer'
+amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
+If they do, bad things may happen!
+[WARNING GUI-0066] Heat map "IR Drop" has not been populated with data.
+[WARNING GUI-0066] Heat map "Routing Congestion" has not been populated with data.
+Elapsed time: 0:41.54[h:]min:sec. CPU time: user 48.42 sys 3.55 (125%). Peak memory: 763084KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+6_report                                 41            745                  N/A

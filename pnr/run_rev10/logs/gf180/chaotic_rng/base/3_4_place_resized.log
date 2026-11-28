@@ -1,0 +1,48 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
+read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
+read_liberty -corner tc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib.gz
+read_liberty -corner tc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_tc.lib
+read_liberty -corner bc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_3v60.lib.gz
+read_liberty -corner bc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_bc.lib
+read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_3_place_gp.odb
+read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_floorplan.sdc
+source /opt/orfs/flow/platforms/gf180/setRC.tcl
+estimate_parasitics -placement
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     12478
+     1000 |     +0.0% |       0 |       0 |             0 |     11478
+     2000 |     +0.0% |       0 |       0 |             0 |     10478
+     3000 |     +0.0% |       0 |       0 |             0 |      9478
+     4000 |     +0.0% |       0 |       0 |             0 |      8478
+     5000 |     +0.0% |       0 |       0 |             0 |      7478
+     6000 |     +0.0% |       0 |       0 |             0 |      6478
+     7000 |     +0.0% |       0 |       0 |             0 |      5478
+     8000 |     +0.0% |       0 |       0 |             0 |      4478
+     9000 |     +0.0% |       0 |       0 |             0 |      3478
+    10000 |     +0.0% |       0 |       0 |             0 |      2478
+    11000 |     +0.0% |       0 |       0 |             0 |      1478
+    12000 |     +0.0% |       0 |       0 |             0 |       478
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+Took 7 seconds: repair_design -verbose
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 554500 um^2 66% utilization.
+Instance count before 16514, after 16514
+Pin count before 45706, after 45706
+write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_4_place_resized.odb
+Elapsed time: 0:27.77[h:]min:sec. CPU time: user 30.56 sys 2.51 (119%). Peak memory: 312144KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+3_4_place_resized         .odb           27            304 05a50770ccd14b48a00d

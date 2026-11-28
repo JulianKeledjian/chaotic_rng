@@ -1,0 +1,14 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 21/11/2026 17:44
+
+.SUBCKT PCELL_PROBE
+D$1 \$I2 \$I1 sc_diode A=0.36P P=2.72U
+D$2 \$I2 \$I1 sc_diode A=0.36P P=2.72U
+D$3 \$I2 \$I1 sc_diode A=0.36P P=2.72U
+D$4 \$I2 \$I1 sc_diode A=0.36P P=2.72U
+D$5 \$I2 \$I1 sc_diode A=0.36P P=2.72U
+R$6 \$I4 \$I5 SUB 500 ppolyf_u_1k L=1U W=2U
+M$7 \$I7 \$I9 \$I6 SUB nfet_03v3 L=0.28U W=4U AS=1.76P AD=1.04P PS=8.88U
++ PD=4.52U
+M$8 \$I8 \$I10 \$I7 SUB nfet_03v3 L=0.28U W=4U AS=1.04P AD=1.76P PS=4.52U
++ PD=8.88U
+.ENDS PCELL_PROBE

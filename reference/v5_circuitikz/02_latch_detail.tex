@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=594mm,paperheight=420mm,margin=12mm,headheight=16pt,headsep=5mm,footskip=7mm]{geometry}
+\input{common.tex}
+\fancyfoot[R]{\small SHEET 02 / 04}
+\begin{document}
+{\fontsize{26}{30}\selectfont\bfseries 02 / StrongARM latch with the anti-parallel input stage}\par
+{\large One contiguous transistor schematic: regenerative core, reset, both input pairs, all tail branches, sensing nodes and output buffers. The stochastic extension does not add a second latch.}\vspace{6mm}
+\begin{center}
+\begin{circuitikz}[line width=.6pt]
+\path[use as bounding box] (0,0) rectangle (56,34);
+\begin{scope}[shift={(3,1)},scale=0.9,transform shape]
+\input{circuits/latch.tex}
+\end{scope}
+\draw[black!30] (40,0.3)--(40,33.2);
+\node[anchor=north west,align=left,text width=14.7cm,font=\normalsize,inner sep=0pt] at (41.2,32.6) {\textbf{Same physical circuit as sheet 01}\\[2mm]
+The two cross-coupled PMOS/NMOS branches share one regenerative decision. Both input pairs inject current into D+ and D-.\\[2mm]
+\textbf{Normal pair A}\\
+$M_{A+}$ gate = H+; $M_{A-}$ gate = H-.\\[2mm]
+\textbf{Opposing pair B}\\
+$M_{B+}$ gate = H-; $M_{B-}$ gate = H+.\\[2mm]
+$i_\Delta\simeq(g_A-g_B)(H_+-H_-)$.\\
+``Negative $g_m$'' refers to pair B's transfer polarity at the shared drain nodes.};
+\node[anchor=north west,align=left,text width=14.7cm,font=\normalsize,inner sep=0pt] at (41.2,22) {\textbf{Mode settings}\\[2mm]
+Coarse comparison: A=H, B=L.\\
+Entropy acquisition: A=M, B=M.\\
+Fold, $Q=1$: A=H, B=L.\\
+Fold, $Q=0$: A=L, B=H.\\[2mm]
+L/M/H are selectable bias branches, not additional latches. Both pairs may conduct; only one branch per tail bank is selected.\\[2mm]
+$R_D$ provides source degeneration. Transconductance targets must be set by device sizing and characterization.};
+\node[anchor=north west,align=left,text width=14.7cm,font=\normalsize,inner sep=0pt] at (41.2,12.5) {\textbf{Ports and reset}\\[2mm]
+H$\pm$: state-buffer outputs.\\
+D$\pm$: selectable integration outputs.\\
+LP/LN: sensing nodes receiving the sum of binary-fast and held-SC correction currents.\\
+B\_N: tail-current bias, sheet 04.\\
+$PC=1$: all four PMOS reset devices on.\\
+$\Phi_L=1$: input-current paths connected to the sensing nodes.\\[2mm]
+The inverted OP and ON outputs drive the named RTL input ports. Inactive sensing routes isolate the precharged regenerator during integration.\\[2mm]
+Crossing wires without dots are separate nets. The breaks in the cross-coupling show non-junction crossings.};
+\end{circuitikz}
+\end{center}
+\end{document}

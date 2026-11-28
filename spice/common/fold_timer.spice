@@ -1,0 +1,67 @@
+* Fold one-shot (docs/AUDIT_2026-11.md §10). Used only by the digital-system
+* macro (scripts/build_digital_system.py inserts it between the PHI_U/ACT_U
+* controls and INTEGRATION_CMFB); V4/V5 libraries are unchanged.
+*
+* TMR_PG (revision 10): comparator power gate, see below.
+* TMR_EN low:  PHI_UG/ACT_UG follow PHI_U/ACT_U (clock-counted fold, UPDATE x
+*              clock period), through one NAND2 + INV.
+* TMR_EN high: the fold ends when RAMP crosses the first inverter threshold.
+*   RAMP charges from VDD through R_TMR (poly) while ACT_U is high, holds
+*   after ACT_U falls and is reset while PHI_U is low. The stop therefore
+*   holds through U_RELEASE: PHI_U cannot reconnect the discharged pair drains
+*   to the written bank.
+*   t = R_TMR C_RAMP ln(VDD / (VDD - VCM)) + comparator delay, VCM = VDD/2
+*   from the reference ladder (ratiometric). A diff-pair comparator (BN
+*   tail) replaces an inverter threshold, whose NMOS/PMOS skew moved the
+*   pulse +/-12 % at fs/sf;
+*   C_RAMP = C_TMR0 + (TMR_T0 + 2 TMR_T1 + 4 TMR_T2) * C_TMR1, so the pulse
+*   is linear in the 3-bit trim (code 4 nominal: 0.6x .. 1.3x of nominal).
+*   Tracking: the fold gain ~ gm t / C_STATE with poly-degenerated pairs and a
+*   poly-defined tail reference; C_RAMP/C_STATE (MIM) and, to first order,
+*   R_TMR against R_DEG/R_BIAS cancel. MOS corners enter only through the
+*   comparator delay and offset. (A BP-mirrored current ramp was tried first: it
+*   shortens the pulse at ff, where the measured fold slope is already lowest,
+*   and widened the slope spread; results/fold_timer/README.md.)
+.param W_TMR={2*WP_UNIT}
+.param R_TMR=40k
+.param C_TMR0=360f
+.param C_TMR1=60f
+.subckt NAND2 A B Y VDD VSS
+MPA Y A VDD VDD PCH W={WP_UNIT} L={LMIN}
+MPB Y B VDD VDD PCH W={WP_UNIT} L={LMIN}
+MNA Y A NM VSS NCH W={2*WN_UNIT} L={LMIN}
+MNB NM B VSS VSS NCH W={2*WN_UNIT} L={LMIN}
+.ends NAND2
+.subckt FOLD_TIMER PHI_U PHI_U_B ACT_U ACT_U_B TMR_EN TMR_T0 TMR_T1 TMR_T2 TMR_PG
++ PHI_UG PHI_UG_B ACT_UG ACT_UG_B VCM BN VDD VSS
+* RC ramp, switched by ACT_U; reset while PHI_U is low
+MSW NS ACT_U_B VDD VDD PCH W={W_TMR} L={LMIN}
+RTMR NS RAMP {R_TMR}
+MRST RAMP PHI_U_B VSS VSS NCH W={2*WN_UNIT} L={LMIN}
+* ramp capacitor with binary trim (switched bottom plates)
+CT RAMP VSS {C_TMR0}
+CT0 RAMP NT0 {C_TMR1}
+MT0 NT0 TMR_T0 VSS VSS NCH W={2*WN_UNIT} L={LMIN}
+CT1 RAMP NT1 {2*C_TMR1}
+MT1 NT1 TMR_T1 VSS VSS NCH W={4*WN_UNIT} L={LMIN}
+CT2 RAMP NT2 {4*C_TMR1}
+MT2 NT2 TMR_T2 VSS VSS NCH W={8*WN_UNIT} L={LMIN}
+* threshold: RAMP against VCM (EXP rises when RAMP > VCM)
+MPD NM NM VDD VDD PCH W={2*WP_UNIT} L={2*LMIN}
+MPO OC NM VDD VDD PCH W={2*WP_UNIT} L={2*LMIN}
+MNR NM VCM CT VSS NCH W={4*WN_UNIT} L={2*LMIN}
+MNP OC RAMP CT VSS NCH W={4*WN_UNIT} L={2*LMIN}
+MTL CT BN NTL VSS NCH W={2*WN_UNIT} L={LMIN}
+* revision 10 power gate: TMR_PG high biases the comparator only while PHI_U is
+* high (U_ROUTE..UPDATE, >= 2 clocks before the ramp starts); TMR_PG low keeps
+* it always on (revision 9). Off, OC is pulled high, so EXP = 0 and STOP_B = 1.
+XNG PHI_U_B TMR_PG TEN VDD VSS NAND2
+MTE NTL TEN VSS VSS NCH W={4*WN_UNIT} L={LMIN}
+XI1 OC EXP VDD VSS INV
+* gating
+XNS TMR_EN EXP STOP_B VDD VSS NAND2
+XNP PHI_U STOP_B PHI_UG_B VDD VSS NAND2
+XIP PHI_UG_B PHI_UG VDD VSS INV
+XNA ACT_U STOP_B ACT_UG_B VDD VSS NAND2
+XIA ACT_UG_B ACT_UG VDD VSS INV
+.ends FOLD_TIMER

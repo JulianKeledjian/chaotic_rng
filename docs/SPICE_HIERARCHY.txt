@@ -1,0 +1,23 @@
+Parsed 20 subcircuits and 85 X-instances.
+BIAS_REFS_V4                   8 pins  spice/common/bias_refs.spice
+BIAS_REFS_V5                  10 pins  spice/common/bias_refs.spice
+BINARY_TRIM_DAC               26 pins  spice/common/binary_trim_dac.spice
+DAC_FIXED_PLUS                 7 pins  spice/common/binary_trim_dac.spice
+DAC_SLICE                      9 pins  spice/common/binary_trim_dac.spice
+HELD_GM                       10 pins  spice/v5/sc_slow_trim.spice
+INTEGRATION_CMFB              14 pins  spice/common/integration_cmfb.spice
+INV                            4 pins  spice/common/primitives.spice
+OUTBUF                         4 pins  spice/common/primitives.spice
+REFERENCE_BUFFER               5 pins  spice/common/reference_buffer.spice
+SC_LANE                       10 pins  spice/v5/sc_slow_trim.spice
+SC_SLOW_TRIM                  23 pins  spice/v5/sc_slow_trim.spice
+SINGLE_LATCH_DFE_V4           70 pins  spice/v4/v4_top.spice
+SINGLE_LATCH_DFE_V4_CORE      70 pins  spice/v4/v4_core_external_bias.spice
+SINGLE_LATCH_DFE_V5           88 pins  spice/v5/v5_top.spice
+SINGLE_LATCH_DFE_V5_CORE      88 pins  spice/v5/v5_core_external_bias.spice
+STORAGE_BANKS                 24 pins  spice/common/storage_banks.spice
+STRONGARM_AP                  20 pins  spice/common/strongarm_ap.spice
+TG                             6 pins  spice/common/primitives.spice
+UNITY_BUFFER                   5 pins  spice/common/unity_buffer.spice
+
+Structural SPICE hierarchy check passed.

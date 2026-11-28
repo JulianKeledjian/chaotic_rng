@@ -1,0 +1,5 @@
+* Generic models only. They are NOT a substitute for a foundry PDK.
+.model NCH NMOS (LEVEL=1 VTO=0.45 KP=250u GAMMA=0.45 PHI=0.70 LAMBDA=0.04
++ CGSO=0.25n CGDO=0.25n CJ=0.5m CJSW=0.2n)
+.model PCH PMOS (LEVEL=1 VTO=-0.45 KP=100u GAMMA=0.45 PHI=0.70 LAMBDA=0.05
++ CGSO=0.25n CGDO=0.25n CJ=0.5m CJSW=0.2n)

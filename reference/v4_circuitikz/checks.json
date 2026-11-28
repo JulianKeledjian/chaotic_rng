@@ -1,0 +1,100 @@
+{
+  "revision": "S4 layout-only",
+  "sheets": {
+    "01_complete_analog": {
+      "pages": 1,
+      "width_mm": 1189.0,
+      "height_mm": 841.0,
+      "words_outside_page": 0
+    },
+    "02_latch_detail": {
+      "pages": 1,
+      "width_mm": 594.0,
+      "height_mm": 420.0,
+      "words_outside_page": 0
+    },
+    "03_bias_references": {
+      "pages": 1,
+      "width_mm": 594.0,
+      "height_mm": 420.0,
+      "words_outside_page": 0
+    }
+  },
+  "component_symbols": {
+    "banks": {
+      "direct_MOS_symbols": 0,
+      "transmission_gates": 12,
+      "MOS_symbols_including_TGs": 24,
+      "capacitor_symbols": 4,
+      "resistor_symbols": 0
+    },
+    "bias_generators": {
+      "direct_MOS_symbols": 4,
+      "transmission_gates": 0,
+      "MOS_symbols_including_TGs": 4,
+      "capacitor_symbols": 3,
+      "resistor_symbols": 6
+    },
+    "reference_buffers": {
+      "direct_MOS_symbols": 21,
+      "transmission_gates": 0,
+      "MOS_symbols_including_TGs": 21,
+      "capacitor_symbols": 3,
+      "resistor_symbols": 3
+    },
+    "trim_dac": {
+      "direct_MOS_symbols": 39,
+      "transmission_gates": 0,
+      "MOS_symbols_including_TGs": 39,
+      "capacitor_symbols": 0,
+      "resistor_symbols": 0
+    },
+    "state_buffers": {
+      "direct_MOS_symbols": 14,
+      "transmission_gates": 0,
+      "MOS_symbols_including_TGs": 14,
+      "capacitor_symbols": 2,
+      "resistor_symbols": 2
+    },
+    "latch": {
+      "direct_MOS_symbols": 28,
+      "transmission_gates": 2,
+      "MOS_symbols_including_TGs": 32,
+      "capacitor_symbols": 2,
+      "resistor_symbols": 4
+    },
+    "integration_cmfb": {
+      "direct_MOS_symbols": 12,
+      "transmission_gates": 3,
+      "MOS_symbols_including_TGs": 18,
+      "capacitor_symbols": 1,
+      "resistor_symbols": 4
+    }
+  },
+  "main_sheet_MOS_symbols_before_multiplicity": 127,
+  "bias_sheet_MOS_symbols_before_multiplicity": 25,
+  "latch_detail_is_duplicate_view_not_second_latch": true,
+  "RTL_unchanged_from_S3_SHA256": {
+    "single_latch_dfe_top_s3.sv": "e5df08e6ca21098c1e8bdd0c7602091a6b86d4dccffe0d8eb76d1dd4f7ccfa9c",
+    "switch_decode_s3.sv": "5f5295435301ab07e0c73b345a35458814df9f505d27e78a204b514091b2ea79",
+    "dfe_trim.sv": "3ae72d09d17100be5b774d71ba721e8469ec82661d9ceb18314a4ac0b2425456",
+    "files.f": "9454f4597a0e2dc4afd024c808b5ab5356dcf313ca6f620a9684c48caf78c749",
+    "raw_health.sv": "395e9670307b908470eb1135b1a94c61f4ec2b421f4ce97f68fd7013eceaed6e",
+    "calibration_manager.sv": "6bd316de9a509d419d39c008b0383b56bb27eaba938de9918c6ef4d932483cb6"
+  },
+  "validation": [
+    "pdflatex compilation",
+    "three single-page PDFs",
+    "vector output",
+    "MuPDF visual review of all pages",
+    "Poppler visual review of latch",
+    "component symbol inventory",
+    "RTL byte-identity check"
+  ],
+  "not_performed": [
+    "SPICE",
+    "new entropy simulation",
+    "PDK validation",
+    "RTL synthesis"
+  ]
+}

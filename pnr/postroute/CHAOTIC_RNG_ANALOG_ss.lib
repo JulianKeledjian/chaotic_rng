@@ -1,0 +1,112 @@
+library (chaotic_rng_analog_ss) {
+  delay_model : table_lookup ;
+  time_unit : "1ns" ;
+  voltage_unit : "1V" ;
+  current_unit : "1mA" ;
+  capacitive_load_unit (1, pf) ;
+  pulling_resistance_unit : "1kohm" ;
+  nom_process : 1.0 ;
+  nom_temperature : 25.0 ;
+  nom_voltage : 3.3 ;
+  cell (CHAOTIC_RNG_ANALOG) {
+    area : 109091.6 ;
+    dont_touch : true ;
+    dont_use : true ;
+    interface_timing : false ;
+    pin (ACT_U) { direction : input ; capacitance : 0.010 ; }
+    pin (ACT_U_B) { direction : input ; capacitance : 0.010 ; }
+    pin (B0N) { direction : inout ; capacitance : 0.050 ; }
+    pin (B0P) { direction : inout ; capacitance : 0.050 ; }
+    pin (B1N) { direction : inout ; capacitance : 0.050 ; }
+    pin (B1P) { direction : inout ; capacitance : 0.050 ; }
+    pin (BN) { direction : inout ; capacitance : 0.050 ; }
+    pin (BP) { direction : inout ; capacitance : 0.050 ; }
+    pin (BT) { direction : inout ; capacitance : 0.050 ; }
+    pin (B_CM) { direction : inout ; capacitance : 0.050 ; }
+    pin (D_N) { direction : inout ; capacitance : 0.050 ; }
+    pin (D_P) { direction : inout ; capacitance : 0.050 ; }
+    pin (ET) { direction : input ; capacitance : 0.010 ; }
+    pin (ET_B) { direction : input ; capacitance : 0.010 ; }
+    pin (E_AH) { direction : input ; capacitance : 0.010 ; }
+    pin (E_AL) { direction : input ; capacitance : 0.010 ; }
+    pin (E_AM) { direction : input ; capacitance : 0.010 ; }
+    pin (E_BH) { direction : input ; capacitance : 0.010 ; }
+    pin (E_BL) { direction : input ; capacitance : 0.010 ; }
+    pin (E_BM) { direction : input ; capacitance : 0.010 ; }
+    pin (H0) { direction : input ; capacitance : 0.010 ; }
+    pin (H0B) { direction : input ; capacitance : 0.010 ; }
+    pin (H1) { direction : input ; capacitance : 0.010 ; }
+    pin (H1B) { direction : input ; capacitance : 0.010 ; }
+    pin (HS_N) { direction : inout ; capacitance : 0.050 ; }
+    pin (HS_P) { direction : inout ; capacitance : 0.050 ; }
+    pin (H_N) { direction : inout ; capacitance : 0.050 ; }
+    pin (H_P) { direction : inout ; capacitance : 0.050 ; }
+    pin (LATCH_N) { direction : output ; }
+    pin (LATCH_P) { direction : output ; }
+    pin (LN) { direction : inout ; capacitance : 0.050 ; }
+    pin (LP) { direction : inout ; capacitance : 0.050 ; }
+    pin (P0) { direction : input ; capacitance : 0.010 ; }
+    pin (P0B) { direction : input ; capacitance : 0.010 ; }
+    pin (P1) { direction : input ; capacitance : 0.010 ; }
+    pin (P1B) { direction : input ; capacitance : 0.010 ; }
+    pin (PC_B) { direction : input ; capacitance : 0.010 ; }
+    pin (PHI_L) { direction : input ; capacitance : 0.010 ; }
+    pin (PHI_L_B) { direction : input ; capacitance : 0.010 ; }
+    pin (PHI_U) { direction : input ; capacitance : 0.010 ; }
+    pin (PHI_U_B) { direction : input ; capacitance : 0.010 ; }
+    pin (SN0) { direction : input ; capacitance : 0.010 ; }
+    pin (SN1) { direction : input ; capacitance : 0.010 ; }
+    pin (SN2) { direction : input ; capacitance : 0.010 ; }
+    pin (SN3) { direction : input ; capacitance : 0.010 ; }
+    pin (SN4) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT0) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT1) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT10) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT11) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT12) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT13) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT14) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT2) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT3) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT4) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT5) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT6) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT7) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT8) { direction : input ; capacitance : 0.010 ; }
+    pin (SNT9) { direction : input ; capacitance : 0.010 ; }
+    pin (SP0) { direction : input ; capacitance : 0.010 ; }
+    pin (SP1) { direction : input ; capacitance : 0.010 ; }
+    pin (SP2) { direction : input ; capacitance : 0.010 ; }
+    pin (SP3) { direction : input ; capacitance : 0.010 ; }
+    pin (SP4) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT0) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT1) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT10) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT11) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT12) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT13) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT14) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT2) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT3) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT4) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT5) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT6) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT7) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT8) { direction : input ; capacitance : 0.010 ; }
+    pin (SPT9) { direction : input ; capacitance : 0.010 ; }
+    pin (TMR_EN) { direction : input ; capacitance : 0.010 ; }
+    pin (TMR_PG) { direction : input ; capacitance : 0.010 ; }
+    pin (TMR_T0) { direction : input ; capacitance : 0.010 ; }
+    pin (TMR_T1) { direction : input ; capacitance : 0.010 ; }
+    pin (TMR_T2) { direction : input ; capacitance : 0.010 ; }
+    pin (VCM) { direction : inout ; capacitance : 0.050 ; }
+    pin (VRN) { direction : inout ; capacitance : 0.050 ; }
+    pin (VRP) { direction : inout ; capacitance : 0.050 ; }
+    pin (W0) { direction : input ; capacitance : 0.010 ; }
+    pin (W0B) { direction : input ; capacitance : 0.010 ; }
+    pin (W1) { direction : input ; capacitance : 0.010 ; }
+    pin (W1B) { direction : input ; capacitance : 0.010 ; }
+    pin (W_N) { direction : inout ; capacitance : 0.050 ; }
+    pin (W_P) { direction : inout ; capacitance : 0.050 ; }
+  }
+}

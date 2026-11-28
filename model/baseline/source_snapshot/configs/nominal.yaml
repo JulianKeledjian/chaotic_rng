@@ -1,0 +1,10 @@
+# All analogue values are uncalibrated assumptions, in SI units.
+scenario: nominal
+samples: 4096
+training: 2048
+noise: iid
+sigma: 0.003
+stream: 128
+selector: independent
+sng: threshold
+tier: 1

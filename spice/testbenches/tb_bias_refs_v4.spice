@@ -1,0 +1,20 @@
+* Bias/reference convergence smoke test.
+.title tb_bias_refs_v4
+.include spice/common/design_params.inc
+.include spice/common/generic_cmos_models.spice
+.include spice/common/primitives.spice
+.include spice/common/unity_buffer.spice
+.include spice/common/reference_buffer.spice
+.include spice/common/bias_refs.spice
+VDD VDD 0 {VDD_NOM}
+XBIAS VDD 0 BN BP BT VRP VCM VRN BIAS_REFS_V4
+.tran 1n 20u uic
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata results/tb_bias_refs_v4.csv v(BN) v(BP) v(BT) v(VRP) v(VCM) v(VRN)
+quit
+.endc
+.end

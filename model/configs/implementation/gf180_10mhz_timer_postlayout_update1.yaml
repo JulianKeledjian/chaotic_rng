@@ -1,0 +1,31 @@
+# Implementation twin: GF180 CHAOTIC_RNG_ANALOG POST-LAYOUT calibration (layout/pex extraction,
+# devices + C, no wire R; scripts/fit_calibration.py --fit-window 0.08 on results/calibration/run_vdztmmgz;
+# typical, 3.3 V, 25 C; clock 100 ns). The map fit is symmetric: the +/-8 mV fold-direction term is not modelled.
+calibration: GF180 post-layout typical update_cycles 1 clock 100 ns
+scenario: nominal
+samples: 8192
+training: 4096
+noise: iid
+sigma: 0.003
+mode: 2
+adapt_fast: true
+adapt_slow: true
+production: true
+fast_step: 11
+slow_step: 11
+train_samples: 4096
+window_log2: 8
+update_cycles: 1
+code_volts: 0.000675972
+comparator_offset_codes: -4.90546
+epsilon_codes_per_volt: 3.36674
+map_offset: 0.0470949
+map_slope: 1.77965
+map_curvature: 0.707306
+map_share: 0.941207
+preset_v: 0.0999595
+eval_cycles: 8
+settle_cycles: 2
+preset_cycles: 4
+fold_timer: true
+timer_trim: 4

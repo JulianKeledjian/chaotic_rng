@@ -1,0 +1,20 @@
+{
+ "target": "XTMR",
+ "bbox_um": [
+  90.0,
+  71.5
+ ],
+ "area_um2": 6435,
+ "devices": 38,
+ "prims": 27,
+ "dummies": 0,
+ "nets_routed": 33,
+ "failed": [],
+ "blocks": {
+  "XTMR": [
+   57.0,
+   55.1
+  ]
+ },
+ "seconds": 0.3
+}

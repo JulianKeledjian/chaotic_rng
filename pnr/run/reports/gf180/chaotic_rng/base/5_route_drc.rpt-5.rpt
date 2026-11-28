@@ -1,0 +1,6 @@
+violation type: Short
+	srcs: net:VDD net:net470
+	bbox = (226.1000, 528.7500) - (226.3800, 529.6500) on Layer Metal2
+violation type: Metal Spacing
+	srcs: net:VSS net:net313
+	bbox = (940.5200, 40.7400) - (940.6600, 40.7700) on Layer Metal2

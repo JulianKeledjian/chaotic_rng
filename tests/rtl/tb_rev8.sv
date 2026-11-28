@@ -1,0 +1,265 @@
+// Revision-8 features of chaotic_rng_digital_top, driven over SPI against
+// behavioural latch models (docs/AUDIT_2026-11.md). Reset-default behaviour is
+// covered by tb_digital_top / tb_gate_equivalence; this bench exercises:
+// output select, no-map baseline, first-fold tail code, CALC_CYCLES, slow-path
+// overlap (bit-identical, quiet apertures), health arming and cutoffs, noise-
+// alive monitor, coarse run monitor with auto re-INIT, precharge interlock,
+// hold on saturation and the frame-fault clear.
+`timescale 1ns/1ps
+module tb_rev8;
+    reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
+    always #1 clk=~clk;
+    wire miso,oe,raw,monitor,valid,coarse_bit,cf,hf,cfgfault;
+    wire [71:0] gates;
+    wire [4:0] phase;
+    wire [1:0] mode;
+    wire signed [9:0] trim;
+    wire [15:0] samples;
+    chaotic_rng_digital_top dut(.clk(clk),.rst_n(rst_n),.spi_sclk_i(sclk),
+        .spi_cs_n_i(cs),.spi_mosi_i(mosi),.spi_miso_o(miso),.spi_miso_oe_o(oe),
+        .latch_p_i(lp),.latch_n_i(ln),.analog_ctrl_o(gates),.raw_bit_o(raw),
+        .raw_monitor_valid_o(monitor),.raw_valid_o(valid),.coarse_bit_o(coarse_bit),
+        .control_fault_o(cf),.health_fault_o(hf),.config_fault_o(cfgfault),.phase_o(phase),
+        .mode_o(mode),.trim_code_o(trim),.sample_count_o(samples));
+    localparam [4:0] P_INIT=1,P_C_ROUTE=3,P_C_EVAL=4,P_C_CAPTURE=5,P_C_RELEASE=6,P_CALC_WAIT=8,
+        P_E_EVAL=11,P_E_CAPTURE=12,P_E_RELEASE=13,P_U_ROUTE=15,P_UPDATE=17,P_HALT=20;
+    // Latch models. 0 random, 1 rails stuck complementary, 2 noiseless comparator
+    // (decides by the DAC sign), 3 random and blind to the DAC, 4 noisy comparator
+    // (uniform noise -31..32 codes), 5 random with a constant coarse decision,
+    // 6 constant entropy decision 1, 7 alternating entropy decisions (rev 10).
+    integer model=0;
+    reg [15:0] source=16'h1234;
+    reg alternate=0;
+    integer noise_value;
+    always @(negedge clk) begin
+        noise_value=$signed({1'b0,source[5:0]})-31;
+        if (model==1) begin lp=1; ln=0; end
+        else if (phase==P_C_EVAL || phase==P_C_CAPTURE) begin lp=(model==5) ? 1'b1 : source[7]; ln=~lp; end
+        else if (phase==P_E_EVAL || phase==P_E_CAPTURE) begin
+            case (model)
+                2: lp=(trim<0) ? 1'b1 : (trim>0) ? 1'b0 : source[0];
+                4: lp=(noise_value-trim)>0;
+                6: lp=1'b1;
+                7: lp=alternate;
+                default: lp=source[0];
+            endcase
+            ln=~lp;
+        end else begin lp=0; ln=0; end
+        if (phase==P_E_RELEASE) source={source[14:0],source[15]^source[13]^source[12]^source[10]};
+        if (phase==P_E_RELEASE) alternate=~alternate;
+    end
+    // SPI
+    task automatic transaction(input bit write,input [6:0] addr,input [23:0] data,output [31:0] reply);
+        reg [63:0] frame;
+        begin
+            frame={write,addr,data,32'b0}; reply=0;
+            @(negedge clk); cs=0; #12;
+            for (integer k=63;k>=0;k=k-1) begin
+                mosi=frame[k]; #8; sclk=1;
+                if (k<32) reply={reply[30:0],miso};
+                #8; sclk=0;
+            end
+            #12; cs=1; #12;
+        end
+    endtask
+    reg [31:0] reply;
+    task automatic wr(input [6:0] addr,input [23:0] data); begin transaction(1,addr,data,reply); end endtask
+    task automatic rd(input [6:0] addr,output [23:0] data);
+        begin transaction(0,addr,0,reply); data=reply[23:0]; end
+    endtask
+    task automatic apply;
+        reg [7:0] generation;
+        integer timeout;
+        begin
+            generation=dut.generation;
+            wr(7'h02,1); timeout=0;
+            while (dut.generation==generation && timeout<200000) begin @(negedge clk); timeout=timeout+1; end
+            if (dut.generation==generation) $fatal(1,"commit timed out");
+            repeat(4) @(negedge clk);
+        end
+    endtask
+    integer captures=0;
+    always @(posedge clk) if (monitor) captures=captures+1;
+    task automatic wait_captures(input integer n);
+        integer target,timeout;
+        begin
+            target=captures+n; timeout=0;
+            while (captures<target && !cf && timeout<400000) begin @(negedge clk); timeout=timeout+1; end
+            if (captures<target) $fatal(1,"capture timeout (phase %0d, cf %0d)",phase,cf);
+        end
+    endtask
+    // Per-acquisition observation.
+    reg c_bit=0,e_bit=0,check_select=0;
+    integer select=0,select_checked=0;
+    integer acq_period=0,last_monitor_time=0,period_seen=0;
+    integer quiet_lfsr_changes=0;
+    reg [63:0] last_seeds=0;
+    reg [4:0] last_phase=0;
+    reg check_nomap=0,check_firstfold=0,saw_first=0;
+    integer nomap_bad=0,first_fold_seen=0,first_fold_bad=0,inits=0,probe_acqs=0,entropy_acqs=0;
+    integer trims[0:255];
+    integer trim_count=0;
+    reg record_trims=0;
+    always @(posedge clk) begin
+        #0.1;
+        if (phase==P_C_CAPTURE) c_bit=lp;
+        if (phase==P_E_CAPTURE) e_bit=lp;
+        if (monitor && check_select) begin
+            if (coarse_bit!==c_bit) $fatal(1,"coarse_bit_o %0d != coarse decision %0d",coarse_bit,c_bit);
+            if (raw!==((select==1) ? c_bit : (select==2) ? (e_bit^c_bit) : e_bit))
+                $fatal(1,"output select %0d: raw %0d coarse %0d entropy %0d",select,raw,c_bit,e_bit);
+            select_checked=select_checked+1;
+        end
+        if (monitor) begin
+            acq_period=$rtoi($realtime)-last_monitor_time; last_monitor_time=$rtoi($realtime); period_seen=period_seen+1;
+        end
+        if (phase!=last_phase && phase==P_INIT) inits=inits+1;
+        if (phase!=last_phase && phase==P_E_EVAL) begin
+            entropy_acqs=entropy_acqs+1;
+            if (record_trims && trim_count<256) begin trims[trim_count]=trim; trim_count=trim_count+1; end
+        end
+        if (check_nomap && ((phase>=P_C_ROUTE && phase<=P_C_RELEASE) || (phase>=P_U_ROUTE && phase<=P_UPDATE) ||
+                            gates[23] || (monitor && coarse_bit))) nomap_bad=nomap_bad+1;
+        if (check_firstfold && gates[23]) begin
+            if (dut.sequencer.first_fold) begin
+                if (gates[5:3]!==3'b010 || gates[8:6]!==3'b010) first_fold_bad=first_fold_bad+1;
+                first_fold_seen=first_fold_seen+1;
+            end else if (!((gates[5:3]==3'b100 && gates[8:6]==3'b001) || (gates[5:3]==3'b001 && gates[8:6]==3'b100)))
+                first_fold_bad=first_fold_bad+1;
+        end
+        if ((phase==P_C_EVAL || phase==P_C_CAPTURE || phase==P_UPDATE) && last_phase==phase && dut.seeds!==last_seeds)
+            quiet_lfsr_changes=quiet_lfsr_changes+1;
+        last_seeds=dut.seeds; last_phase=phase;
+    end
+    task automatic base_timing;
+        begin
+            wr('h19,12); wr('h1a,8); wr('h1b,1); wr('h1c,8); wr('h13,5); wr('h14,0);
+            wr('h11,1); wr('h12,1);
+            for (integer k=0;k<8;k=k+1) wr(7'h20+k,0);
+        end
+    endtask
+    integer period_a,period_b,period_c,captures_before,probes_seen;
+    reg [23:0] word;
+    initial begin
+        repeat(5) @(negedge clk); rst_n=1;
+        repeat(10) @(negedge clk);
+        rd(0,word); if (word!==24'h43520b) $fatal(1,"ID %h",word);
+        // ---- Revision 9: word 25 drives TMR_EN / TMR_T0..2 (gates 67..70) as static levels.
+        apply();   // the active copy is loaded by the first commit
+        if (gates[71:67]!==5'b01001) $fatal(1,"fold one-shot reset gates %b",gates[71:67]);
+        wr('h29,24'h16); apply();   // rev 10: power gate on, trim 3, one-shot off
+        if (gates[71:67]!==5'b10110) $fatal(1,"fold one-shot gates after commit %b",gates[71:67]);
+        wr('h29,24'h9); apply();
+        base_timing();
+        // ---- Output select 0/1/2 (mode 1).
+        for (integer s=0;s<3;s=s+1) begin
+            select=s; wr('h10,24'h27|(s<<10)); apply(); check_select=1;
+            wait_captures(40); check_select=0;
+        end
+        wr('h10,24'h27|(3<<10)); wr('h02,1);
+        if (!cfgfault) $fatal(1,"output select 3 accepted");
+        // ---- No-map baseline (mode 2).
+        wr('h10,24'h47|(1<<12)); apply(); check_nomap=1;
+        captures_before=valid; wait_captures(80); check_nomap=0;
+        if (nomap_bad) $fatal(1,"no-map visited coarse/fold phases or drove q (%0d)",nomap_bad);
+        // ---- First fold: balanced (M/M) on the first UPDATE after INIT only.
+        wr('h1d,24'h4a14a1); wr('h10,24'h27); apply(); check_firstfold=1;
+        wait_captures(20); check_firstfold=0;
+        if (first_fold_bad || first_fold_seen==0) $fatal(1,"first-fold tail code (%0d bad, %0d seen)",first_fold_bad,first_fold_seen);
+        wr('h1d,24'h8614a1);
+        // ---- CALC_CYCLES: one analogue timeline for modes 1..3.
+        wr('h1e,40);
+        wr('h10,24'h27); apply(); wait_captures(10); period_a=acq_period;
+        wr('h10,24'h47); apply(); wait_captures(70); period_b=acq_period;
+        wr('h10,24'h67); apply(); wait_captures(70); period_c=acq_period;
+        if (period_a!=period_b || period_b!=period_c) $fatal(1,"CALC_CYCLES periods %0d %0d %0d",period_a,period_b,period_c);
+        wr('h1e,0);
+        wr('h10,24'h27); apply(); wait_captures(10); period_b=acq_period;
+        if (period_b>=period_a) $fatal(1,"CALC_CYCLES did not lengthen mode 1");
+        // ---- Slow-path overlap: identical arithmetic, shorter CALC, quiet apertures.
+        for (integer g=0;g<3;g=g+1) begin
+            wr('h24,2048); wr('h25,-768 & 'hffff); wr('h26,512); wr('h27,-256 & 'hffff);
+            wr('h20,256); wr('h21,-128 & 'hffff);
+            wr('h10,24'h7f|(g<<7)); apply(); source=16'h4321; trim_count=0; record_trims=1;
+            wait_captures(70); record_trims=0; period_a=acq_period;
+            period_b=trim_count;
+            for (integer k=0;k<64;k=k+1) trims[128+k]=trims[k];
+            wr('h10,24'h7f|(g<<7)|(1<<13)); apply(); source=16'h4321; trim_count=0; record_trims=1;
+            quiet_lfsr_changes=0; wait_captures(70); record_trims=0; period_c=acq_period;
+            for (integer k=0;k<64;k=k+1)
+                if (trims[k]!==trims[128+k]) $fatal(1,"overlap changed trim %0d (gen %0d): %0d vs %0d",k,g,trims[k],trims[128+k]);
+            if (quiet_lfsr_changes) $fatal(1,"overlap engine ran in a quiet aperture (%0d)",quiet_lfsr_changes);
+            // 2 ns clock: A = PRESET 8 + SETTLE 8 + 7 = 23 engine steps hidden before CALC_START;
+            // revision 11: the code is ready 4 non-quiet clocks after the engine's last step.
+            if (period_c+2*(23-4)+2!=period_a) $fatal(1,"overlap period gen %0d: %0d vs %0d ns",g,period_c,period_a);
+        end
+        for (integer k=0;k<8;k=k+1) wr(7'h20+k,0);
+        // ---- Health: training bits excluded with CONTROL 14; programmable RCT.
+        wr('h14,100); model=6;
+        wr('h10,24'h2f); apply(); wait_captures(80);
+        if (!hf) $fatal(1,"constant training stream did not trip RCT 64");
+        wr('h10,24'h2f|(1<<14)); apply(); wait_captures(99); model=0; wait_captures(60);
+        if (hf) $fatal(1,"health counted training bits despite CONTROL 14");
+        wr('h14,0); wr('h1f,8|(768<<7)); model=6; wr('h10,24'h27); apply();
+        wait(hf); if (samples>12) $fatal(1,"RCT cutoff 8 tripped late (%0d)",samples);
+        wr('h1f,24'h018040); model=0;
+        // ---- Rev 10 adjacent-agreement test: an alternating stream passes RCT
+        // (runs of 1) and APT (512 ones per window); only this test sees it.
+        model=7; wr('h2a,24'h280); wr('h10,24'h27); apply(); wait_captures(1100);
+        if (hf) $fatal(1,"alternating stream tripped health with the agreement test off");
+        wr('h2a,24'h680); apply(); wait_captures(1100); rd('h05,word);
+        if (!hf || !word[23]) $fatal(1,"agreement test missed an alternating stream (hf %0d, monitor %h)",hf,word);
+        wr('h2a,24'h280); model=0;
+        // ---- Noise-alive monitor: every 4th acquisition, +/-18 codes.
+        // (a) noiseless comparator: diff = all pairs > hi.
+        model=2; wr('h28,2|(18<<4)|(4<<10)|(4<<14)|(15<<18)); wr('h10,24'h27|(1<<18)); apply();
+        wait_captures(110); rd('h05,word);
+        if (!word[21] || valid) $fatal(1,"noiseless comparator not flagged (monitor %h)",word);
+        if ($signed(word[11:0])!=16) $fatal(1,"noiseless difference %0d",$signed(word[11:0]));
+        // (b) comparator blind to the DAC: diff ~ 0 < lo.
+        model=3; wr('h28,2|(18<<4)|(6<<10)|(4<<14)|(15<<18)); apply();
+        wait_captures(420); rd('h05,word);
+        if (!word[21]) $fatal(1,"DAC-blind comparator not flagged (difference %0d)",$signed(word[11:0]));
+        // (c) noisy comparator passes; probes are not output and do not count as samples.
+        model=4; apply(); captures_before=captures; entropy_acqs=0;
+        wait_captures(400); rd('h05,word);
+        if (word[21]) $fatal(1,"noisy comparator flagged (difference %0d)",$signed(word[11:0]));
+        if ($signed(word[11:0])<20 || $signed(word[11:0])>55) $fatal(1,"noisy difference %0d",$signed(word[11:0]));
+        probes_seen=entropy_acqs-(captures-captures_before);
+        if (probes_seen<90 || samples!=captures-captures_before) $fatal(1,"probe accounting: %0d probes, %0d samples",probes_seen,samples);
+        if (!valid && !hf) begin wait(valid); end
+        model=0;
+        // ---- Coarse run monitor with auto re-INIT; the chaos fault gates a q output only.
+        model=5; inits=0; wr('h1e,4<<16); wr('h10,24'h27|(1<<17)); apply();
+        wait_captures(30); rd('h05,word);
+        if (word[19:12]<5 || !word[20] || inits<5) $fatal(1,"escapes %0d, chaos %0d, re-INITs %0d",word[19:12],word[20],inits);
+        wait(valid);   // raw output still valid
+        wr('h10,24'h27|(1<<17)|(1<<10)); apply(); wait_captures(10);
+        repeat(200) @(negedge clk); if (valid) $fatal(1,"chaos fault did not gate the coarse output");
+        wr('h1e,0); model=0;
+        // ---- Hold on saturation: overflowing code clamps to +200 instead of halting.
+        // First acquisition: all-ones history, fast sum 300 codes -> held at +200.
+        wr('h20,25600); wr('h21,25600); wr('h22,25600); wr('h10,24'h27|(1<<16)); apply();
+        wait(phase==P_E_EVAL); if (trim!=200) $fatal(1,"held code %0d",trim);
+        wait_captures(5); rd('h01,word);
+        if (cf || !word[4]) $fatal(1,"hold on saturation (cf %0d, status %h)",cf,word);
+        for (integer k=0;k<8;k=k+1) wr(7'h20+k,0);
+        // ---- Precharge interlock: stuck rails halt before the first capture.
+        model=1; wr('h10,24'h27); apply();
+        wait(cf); repeat(3) @(negedge clk); rd('h05,word);
+        if (phase!=P_HALT || !word[22] || samples!=0) $fatal(1,"interlock: phase %0d monitor %h samples %0d",phase,word,samples);
+        wr('h10,24'h27|(1<<15)); apply(); wait_captures(10);   // interlock disabled: stale rails are captured
+        model=0;
+        // ---- A malformed frame is cleared by the next applied COMMIT.
+        @(negedge clk); cs=0; #12;
+        for (integer n=0;n<40;n=n+1) begin mosi=0;#8;sclk=1;#8;sclk=0;end
+        #12; cs=1; #12; repeat(4) @(negedge clk);
+        if (!cfgfault) $fatal(1,"truncated frame not flagged");
+        wr('h10,24'h27); apply();
+        if (cfgfault) $fatal(1,"frame fault not cleared by COMMIT");
+        $display("PASS rev8: fold one-shot and power-gate controls, agreement test, output select (%0d checked), no-map, first fold, CALC_CYCLES, overlap x3, health arming/cutoff, noise monitor x3, escapes, hold, interlock, frame clear",
+                 select_checked);
+        $finish;
+    end
+    initial begin #40000000; $fatal(1,"rev8 watchdog"); end
+endmodule

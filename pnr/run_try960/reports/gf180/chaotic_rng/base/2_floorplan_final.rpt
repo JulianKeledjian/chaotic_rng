@@ -1,0 +1,318 @@
+
+==========================================================================
+floorplan final report_tns
+--------------------------------------------------------------------------
+tns max -221106.70
+
+==========================================================================
+floorplan final report_wns
+--------------------------------------------------------------------------
+wns max -84.26
+
+==========================================================================
+floorplan final report_worst_slack
+--------------------------------------------------------------------------
+worst slack max -84.26
+
+==========================================================================
+floorplan final report_clock_min_period
+--------------------------------------------------------------------------
+clk period_min = 134.26 fmax = 7.45
+
+==========================================================================
+floorplan final report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: _1_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._22189_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+Corner: bc
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ _1_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+  2038   16.69   40.09   23.74   23.74 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+                                         digital.correction.rst_n (net)
+                 40.09    0.00   23.74 ^ digital._22189_/RN (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                 23.74   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          1.00    1.00   clock uncertainty
+                          0.00    1.00   clock reconvergence pessimism
+                                  1.00 ^ digital._22189_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                          6.26    7.26   library removal time
+                                  7.26   data required time
+-----------------------------------------------------------------------------
+                                  7.26   data required time
+                                -23.74   data arrival time
+-----------------------------------------------------------------------------
+                                 16.48   slack (MET)
+
+
+Startpoint: _0_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+Corner: bc
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ _0_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+     1    0.00    0.08    0.48    0.48 v _0_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                         rst_sync[0] (net)
+                  0.08    0.00    0.48 v _1_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+                                  0.48   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          1.00    1.00   clock uncertainty
+                          0.00    1.00   clock reconvergence pessimism
+                                  1.00 ^ _1_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+                          0.02    1.02   library hold time
+                                  1.02   data required time
+-----------------------------------------------------------------------------
+                                  1.02   data required time
+                                 -0.48   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.54   slack (VIOLATED)
+
+
+
+==========================================================================
+floorplan final report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: _1_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._22189_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+Corner: wc
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ _1_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+  2038   16.98  121.47   70.70   70.70 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+                                         digital.correction.rst_n (net)
+                121.47    0.00   70.70 ^ digital._22189_/RN (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                 70.70   data arrival time
+
+                  0.00   50.00   50.00   clock clk (rise edge)
+                          0.00   50.00   clock network delay (ideal)
+                         -1.00   49.00   clock uncertainty
+                          0.00   49.00   clock reconvergence pessimism
+                                 49.00 ^ digital._22189_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                        -62.56  -13.56   library recovery time
+                                -13.56   data required time
+-----------------------------------------------------------------------------
+                                -13.56   data required time
+                                -70.70   data arrival time
+-----------------------------------------------------------------------------
+                                -84.26   slack (VIOLATED)
+
+
+Startpoint: digital._24155_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._23927_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: wc
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ digital._24155_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+    14    0.09    1.37    2.47    2.47 v digital._24155_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                         digital.phase_o[4] (net)
+                  1.37    0.00    2.47 v digital._16246_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+     7    0.04    4.32    2.84    5.32 ^ digital._16246_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+                                         digital._06521_ (net)
+                  4.32    0.00    5.32 ^ digital._16257_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.02    1.08    0.58    5.90 v digital._16257_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._06522_ (net)
+                  1.08    0.00    5.90 v digital._16268_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+     3    0.02    0.45    1.18    7.08 v digital._16268_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+                                         digital._06523_ (net)
+                  0.45    0.00    7.08 v digital._16290_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+   421    3.46  195.91  112.70  119.78 ^ digital._16290_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                         digital._01872_ (net)
+                195.91    0.00  119.78 ^ digital._16302_/A3 (gf180mcu_fd_sc_mcu9t5v0__and3_1)
+     4    0.03    3.66   -5.87  113.91 ^ digital._16302_/Z (gf180mcu_fd_sc_mcu9t5v0__and3_1)
+                                         digital._06525_ (net)
+                  3.66    0.00  113.91 ^ digital._16324_/A3 (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+     2    0.02    1.12    0.71  114.62 v digital._16324_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+                                         digital._06527_ (net)
+                  1.12    0.00  114.62 v digital._16335_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.01    1.03    0.91  115.52 ^ digital._16335_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._06528_ (net)
+                  1.03    0.00  115.52 ^ digital._16346_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.02    0.62    0.50  116.02 v digital._16346_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._06529_ (net)
+                  0.62    0.00  116.02 v digital._16357_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     2    0.01    0.51    0.48  116.51 ^ digital._16357_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                         digital._06530_ (net)
+                  0.51    0.00  116.51 ^ digital._16368_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     1    0.01    0.54    0.36  116.87 v digital._16368_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._06531_ (net)
+                  0.54    0.00  116.87 v digital._16379_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     1    0.00    0.62    0.58  117.45 ^ digital._16379_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+                                         digital._01860_ (net)
+                  0.62    0.00  117.45 ^ digital._23927_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                117.45   data arrival time
+
+                  0.00   50.00   50.00   clock clk (rise edge)
+                          0.00   50.00   clock network delay (ideal)
+                         -1.00   49.00   clock uncertainty
+                          0.00   49.00   clock reconvergence pessimism
+                                 49.00 ^ digital._23927_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                         -0.91   48.09   library setup time
+                                 48.09   data required time
+-----------------------------------------------------------------------------
+                                 48.09   data required time
+                               -117.45   data arrival time
+-----------------------------------------------------------------------------
+                                -69.36   slack (VIOLATED)
+
+
+
+==========================================================================
+floorplan final report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: _1_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._22189_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+Corner: wc
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ _1_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+  2038   16.98  121.47   70.70   70.70 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+                                         digital.correction.rst_n (net)
+                121.47    0.00   70.70 ^ digital._22189_/RN (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                 70.70   data arrival time
+
+                  0.00   50.00   50.00   clock clk (rise edge)
+                          0.00   50.00   clock network delay (ideal)
+                         -1.00   49.00   clock uncertainty
+                          0.00   49.00   clock reconvergence pessimism
+                                 49.00 ^ digital._22189_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                        -62.56  -13.56   library recovery time
+                                -13.56   data required time
+-----------------------------------------------------------------------------
+                                -13.56   data required time
+                                -70.70   data arrival time
+-----------------------------------------------------------------------------
+                                -84.26   slack (VIOLATED)
+
+
+Startpoint: digital._24155_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._23927_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: wc
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ digital._24155_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+    14    0.09    1.37    2.47    2.47 v digital._24155_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                         digital.phase_o[4] (net)
+                  1.37    0.00    2.47 v digital._16246_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+     7    0.04    4.32    2.84    5.32 ^ digital._16246_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+                                         digital._06521_ (net)
+                  4.32    0.00    5.32 ^ digital._16257_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.02    1.08    0.58    5.90 v digital._16257_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._06522_ (net)
+                  1.08    0.00    5.90 v digital._16268_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+     3    0.02    0.45    1.18    7.08 v digital._16268_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+                                         digital._06523_ (net)
+                  0.45    0.00    7.08 v digital._16290_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+   421    3.46  195.91  112.70  119.78 ^ digital._16290_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                         digital._01872_ (net)
+                195.91    0.00  119.78 ^ digital._16302_/A3 (gf180mcu_fd_sc_mcu9t5v0__and3_1)
+     4    0.03    3.66   -5.87  113.91 ^ digital._16302_/Z (gf180mcu_fd_sc_mcu9t5v0__and3_1)
+                                         digital._06525_ (net)
+                  3.66    0.00  113.91 ^ digital._16324_/A3 (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+     2    0.02    1.12    0.71  114.62 v digital._16324_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+                                         digital._06527_ (net)
+                  1.12    0.00  114.62 v digital._16335_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.01    1.03    0.91  115.52 ^ digital._16335_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._06528_ (net)
+                  1.03    0.00  115.52 ^ digital._16346_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.02    0.62    0.50  116.02 v digital._16346_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._06529_ (net)
+                  0.62    0.00  116.02 v digital._16357_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     2    0.01    0.51    0.48  116.51 ^ digital._16357_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                         digital._06530_ (net)
+                  0.51    0.00  116.51 ^ digital._16368_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     1    0.01    0.54    0.36  116.87 v digital._16368_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._06531_ (net)
+                  0.54    0.00  116.87 v digital._16379_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     1    0.00    0.62    0.58  117.45 ^ digital._16379_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+                                         digital._01860_ (net)
+                  0.62    0.00  117.45 ^ digital._23927_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                117.45   data arrival time
+
+                  0.00   50.00   50.00   clock clk (rise edge)
+                          0.00   50.00   clock network delay (ideal)
+                         -1.00   49.00   clock uncertainty
+                          0.00   49.00   clock reconvergence pessimism
+                                 49.00 ^ digital._23927_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                         -0.91   48.09   library setup time
+                                 48.09   data required time
+-----------------------------------------------------------------------------
+                                 48.09   data required time
+                               -117.45   data arrival time
+-----------------------------------------------------------------------------
+                                -69.36   slack (VIOLATED)
+
+
+
+==========================================================================
+floorplan final report_power
+--------------------------------------------------------------------------
+Corner: wc
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.08e-02   1.58e-04   1.55e-06   1.09e-02  99.6%
+Combinational          1.58e-05   1.84e-05   4.93e-06   3.91e-05   0.4%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.08e-02   1.77e-04   6.48e-06   1.10e-02 100.0%
+                          98.3%       1.6%       0.1%
+Corner: tc
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.26e-02   1.87e-04   4.08e-07   1.28e-02  99.7%
+Combinational          2.10e-05   2.19e-05   5.87e-07   4.36e-05   0.3%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.26e-02   2.09e-04   9.94e-07   1.28e-02 100.0%
+                          98.4%       1.6%       0.0%
+Corner: bc
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.49e-02   2.24e-04   4.76e-07   1.51e-02  99.6%
+Combinational          2.99e-05   2.61e-05   6.99e-07   5.67e-05   0.4%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.49e-02   2.50e-04   1.17e-06   1.52e-02 100.0%
+                          98.3%       1.6%       0.0%

@@ -1,0 +1,39 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\renewcommand{\familydefault}{\sfdefault}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,pdfauthor={OpenAI},pdftitle={Single-latch DFE: consolidated transistor schematics, S4}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small RANDOM NOISE GENERATOR IC / SINGLE-LATCH DFE}
+\fancyhead[R]{\small S4 / CONSOLIDATED SCHEMATIC VIEWS}
+\fancyfoot[L]{\small Unsized CMOS topology. No new device-level validation. NMOS bodies: VSS; PMOS wells: VDD. Dots are junctions; crossing wires without dots are not connected.}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\ctikzset{tripoles/mos style/arrows,tripoles/pmos style/emptycircle,transistors/scale=1.05,bipoles/length=1.0cm}
+\tikzset{every node/.style={font=\small},note/.style={font=\small,align=left},dblock/.style={font=\large,draw,rounded corners=1mm,align=left,fill=black!3,inner sep=5mm},>=Latex}
+\newcommand{\ttl}[3]{\node[anchor=west,font=\large\bfseries] at (#1,#2) {#3};}
+\newcommand{\tgn}[4]{%
+\begin{scope}[shift={(#2,#3)}]
+\node[nmos,rotate=90,scale=.95] (#1n) at (0,-.43) {};
+\node[pmos,rotate=-90,scale=.95] (#1p) at (0,.43) {};
+\coordinate (#1L) at (-1.05,0);\coordinate (#1R) at (1.05,0);
+\draw (#1L) -- (-.8,0) |- (#1n.D);\draw (-.8,0) |- (#1p.D);
+\draw (#1R) -- (.8,0) |- (#1n.S);\draw (.8,0) |- (#1p.S);
+\fill (-.8,0) circle(1.1pt);\fill (.8,0) circle(1.1pt);
+\draw (#1n.G) -- ++(0,-.22) node[below,font=\scriptsize] {$#4$};
+\draw (#1p.G) -- ++(0,.22) node[above,font=\scriptsize] {$\overline{#4}$};
+\node[font=\scriptsize,fill=white,inner sep=1pt] at (0,0) {#1};
+\end{scope}}
+\newcommand{\tgv}[4]{%
+\begin{scope}[shift={(#2,#3)}]
+\node[nmos,xscale=-1,scale=.95] (#1n) at (.43,0) {};
+\node[pmos,scale=.95] (#1p) at (-.43,0) {};
+\coordinate (#1B) at (0,-1.1);\coordinate (#1T) at (0,1.1);
+\draw (#1B) -- (0,-.8) -| (#1n.S);\draw (0,-.8) -| (#1p.D);
+\draw (#1T) -- (0,.8) -| (#1n.D);\draw (0,.8) -| (#1p.S);
+\fill (0,-.8) circle(1.1pt);\fill (0,.8) circle(1.1pt);
+\draw (#1n.G) -- ++(.22,0) node[right,font=\scriptsize] {$#4$};
+\draw (#1p.G) -- ++(-.22,0) node[left,font=\scriptsize] {$\overline{#4}$};
+\node[font=\scriptsize,fill=white,inner sep=.7pt] at (0,0) {#1};
+\end{scope}}
+\newcommand{\panel}[4]{\node[anchor=west,font=\fontsize{19}{22}\selectfont\bfseries] at (#1,#2) {#3};\draw[black!35] (#1,#2-.65)--++(#4,0);}

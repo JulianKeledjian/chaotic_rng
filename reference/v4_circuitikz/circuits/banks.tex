@@ -1,0 +1,33 @@
+
+\ttl{0}{19.9}{Bank 0, positive node}
+\tgn{PR0p}{3}{16.3}{P_0}
+\draw (PR0pL) -- (0.1,16.3) node[ocirc] {} node[above,font=\ttfamily] {VRP};\draw (PR0pR) -- (7,16.3) node[circ] {} node[above,font=\ttfamily] {B0+};
+\draw (7,16.3) -- (7,14.0) to[C,l=$C_{0+}$] (7,11.6) node[ground] {};
+\tgn{HR0p}{12}{16.3}{H_0}
+\draw (7,16.3) -- (HR0pL);\draw (HR0pR) -- (16,16.3) node[ocirc] {} node[right,font=\ttfamily] {HS+};
+\tgn{WR0p}{12}{12.0}{W_0}
+\draw (7,16.3) -- (9,16.3) -- (9,12.0) -- (WR0pL);\draw (WR0pR) -- (16,12.0) node[ocirc] {} node[right,font=\ttfamily] {W+};\fill (9,16.3) circle(1.4pt);
+\ttl{19}{19.9}{Bank 0, negative node}
+\tgn{PR0n}{22}{16.3}{P_0}
+\draw (PR0nL) -- (19.1,16.3) node[ocirc] {} node[above,font=\ttfamily] {VRN};\draw (PR0nR) -- (26,16.3) node[circ] {} node[above,font=\ttfamily] {B0-};
+\draw (26,16.3) -- (26,14.0) to[C,l=$C_{0-}$] (26,11.6) node[ground] {};
+\tgn{HR0n}{31}{16.3}{H_0}
+\draw (26,16.3) -- (HR0nL);\draw (HR0nR) -- (35,16.3) node[ocirc] {} node[right,font=\ttfamily] {HS-};
+\tgn{WR0n}{31}{12.0}{W_0}
+\draw (26,16.3) -- (28,16.3) -- (28,12.0) -- (WR0nL);\draw (WR0nR) -- (35,12.0) node[ocirc] {} node[right,font=\ttfamily] {W-};\fill (28,16.3) circle(1.4pt);
+\ttl{0}{9.4}{Bank 1, positive node}
+\tgn{PR1p}{3}{5.8}{P_1}
+\draw (PR1pL) -- (0.1,5.8) node[ocirc] {} node[above,font=\ttfamily] {VRP};\draw (PR1pR) -- (7,5.8) node[circ] {} node[above,font=\ttfamily] {B1+};
+\draw (7,5.8) -- (7,3.5) to[C,l=$C_{1+}$] (7,1.1) node[ground] {};
+\tgn{HR1p}{12}{5.8}{H_1}
+\draw (7,5.8) -- (HR1pL);\draw (HR1pR) -- (16,5.8) node[ocirc] {} node[right,font=\ttfamily] {HS+};
+\tgn{WR1p}{12}{1.5}{W_1}
+\draw (7,5.8) -- (9,5.8) -- (9,1.5) -- (WR1pL);\draw (WR1pR) -- (16,1.5) node[ocirc] {} node[right,font=\ttfamily] {W+};\fill (9,5.8) circle(1.4pt);
+\ttl{19}{9.4}{Bank 1, negative node}
+\tgn{PR1n}{22}{5.8}{P_1}
+\draw (PR1nL) -- (19.1,5.8) node[ocirc] {} node[above,font=\ttfamily] {VRN};\draw (PR1nR) -- (26,5.8) node[circ] {} node[above,font=\ttfamily] {B1-};
+\draw (26,5.8) -- (26,3.5) to[C,l=$C_{1-}$] (26,1.1) node[ground] {};
+\tgn{HR1n}{31}{5.8}{H_1}
+\draw (26,5.8) -- (HR1nL);\draw (HR1nR) -- (35,5.8) node[ocirc] {} node[right,font=\ttfamily] {HS-};
+\tgn{WR1n}{31}{1.5}{W_1}
+\draw (26,5.8) -- (28,5.8) -- (28,1.5) -- (WR1nL);\draw (WR1nR) -- (35,1.5) node[ocirc] {} node[right,font=\ttfamily] {W-};\fill (28,5.8) circle(1.4pt);

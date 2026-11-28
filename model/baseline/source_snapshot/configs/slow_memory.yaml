@@ -1,0 +1,9 @@
+scenario: slow_memory
+samples: 4096
+training: 2048
+noise: iid
+sigma: 0.003
+theta1: 0.0004
+theta2: -0.0002
+beta: [0.006, -0.005, 0.004, -0.003]
+stream: 128

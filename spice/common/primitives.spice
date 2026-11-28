@@ -1,0 +1,15 @@
+* Fundamental reusable devices.
+.subckt INV IN OUT VDD VSS params: WN={WN_UNIT} WP={WP_UNIT} L={LMIN}
+MP0 OUT IN VDD VDD PCH W={WP} L={L}
+MN0 OUT IN VSS VSS NCH W={WN} L={L}
+.ends INV
+
+.subckt TG A B EN ENB VDD VSS params: WN={W_SWITCH} WP={2*W_SWITCH} L={LMIN}
+MN0 A EN B VSS NCH W={WN} L={L}
+MP0 A ENB B VDD PCH W={WP} L={L}
+.ends TG
+
+* Static level-restoring output buffer used after a dynamic latch node.
+.subckt OUTBUF IN OUT VDD VSS
+X0 IN OUT VDD VSS INV WN={WN_UNIT} WP={WP_UNIT}
+.ends OUTBUF

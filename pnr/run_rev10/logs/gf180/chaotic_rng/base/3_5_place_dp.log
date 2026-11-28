@@ -1,0 +1,106 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
+read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
+read_liberty -corner tc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib.gz
+read_liberty -corner tc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_tc.lib
+read_liberty -corner bc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_3v60.lib.gz
+read_liberty -corner bc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_bc.lib
+read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_4_place_resized.odb
+read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_floorplan.sdc
+source /opt/orfs/flow/platforms/gf180/setRC.tcl
+detailed_placement
+[INFO DPL-0006] Core area: 843457.31 um^2, Instances area: 445408.59 um^2, Utilization: 52.8%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                   12459
+Diamond Move Success:          12459 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement      60496.0 u
+average displacement        3.7 u
+max displacement          247.6 u
+original HPWL          676158.1 u
+legalized HPWL         731876.9 u
+delta HPWL                    8 %
+
+improve_placement -max_displacement "5 1"
+Detailed placement improvement.
+[INFO DPL-0401] Setting random seed to 1.
+[INFO DPL-0402] Setting maximum displacement 5 1 to 50400 10080 units.
+[INFO DPL-0320] Collected 4133 fixed cells.
+[INFO DPL-0318] Collected 12459 single height cells.
+[INFO DPL-0321] Collected 0 wide cells.
+[INFO DPL-0322] Image (40320, 40320) - (1879360, 1874880)
+[INFO DPL-0310] Assigned 12459 cells into segments.  Movement in X-direction is 0.000000, movement in Y-direction is 0.000000.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+[INFO DPL-0303] Running algorithm for independent set matching.
+[INFO DPL-0300] Set matching objective is wirelength.
+[INFO DPL-0301] Pass   1 of matching; objective is 1.445368e+09.
+[INFO DPL-0302] End of matching; objective is 1.444094e+09, improvement is 0.09 percent.
+[INFO DPL-0303] Running algorithm for global swaps.
+[INFO DPL-0306] Pass   1 of global swaps; hpwl is 1.428401e+09.
+[INFO DPL-0306] Pass   2 of global swaps; hpwl is 1.424840e+09.
+[INFO DPL-0307] End of global swaps; objective is 1.424840e+09, improvement is 1.33 percent.
+[INFO DPL-0303] Running algorithm for vertical swaps.
+[INFO DPL-0308] Pass   1 of vertical swaps; hpwl is 1.421387e+09.
+[INFO DPL-0309] End of vertical swaps; objective is 1.421387e+09, improvement is 0.24 percent.
+[INFO DPL-0303] Running algorithm for reordering.
+[INFO DPL-0304] Pass   1 of reordering; objective is 1.419707e+09.
+[INFO DPL-0305] End of reordering; objective is 1.419707e+09, improvement is 0.12 percent.
+[INFO DPL-0303] Running algorithm for random improvement.
+[INFO DPL-0324] Random improver is using random generator.
+[INFO DPL-0325] Random improver is using hpwl objective.
+[INFO DPL-0326] Random improver cost string is (a).
+[INFO DPL-0332] End of pass, Generator random called 249180 times.
+[INFO DPL-0335] Generator random, Cumulative attempts 249180, swaps 36933, moves 52770 since last reset.
+[INFO DPL-0333] End of pass, Objective hpwl, Initial cost 1.404425e+09, Scratch cost 1.391418e+09, Incremental cost 1.391418e+09, Mismatch? N
+[INFO DPL-0338] End of pass, Total cost is 1.391418e+09.
+[INFO DPL-0327] Pass   1 of random improver; improvement in cost is 0.93 percent.
+[INFO DPL-0328] End of random improver; improvement is 0.926165 percent.
+[INFO DPL-0380] Cell flipping.
+[INFO DPL-0382] Changed 0 cell orientations for row compatibility.
+[INFO DPL-0383] Performed 3702 cell flips.
+[INFO DPL-0384] End of flipping; objective is 1.388512e+09, improvement is 1.30 percent.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+Detailed Improvement Results
+------------------------------------------
+Original HPWL           731876.9 u (  401439.3,   330437.6)
+Final HPWL              703505.0 u (  385014.3,   318490.6)
+Delta HPWL                  -3.9 % (      -4.1,       -3.6)
+
+optimize_mirroring
+[INFO DPL-0020] Mirrored 873 instances
+[INFO DPL-0021] HPWL before          703505.0 u
+[INFO DPL-0022] HPWL after           702955.7 u
+[INFO DPL-0023] HPWL delta               -0.1 %
+[INFO FLW-0012] Placement violations .
+estimate_parasitics -placement
+Report metrics stage 3, detailed place...
+
+==========================================================================
+detailed place report_design_area
+--------------------------------------------------------------------------
+Design area 554500 um^2 66% utilization.
+write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_5_place_dp.odb
+Elapsed time: 0:26.31[h:]min:sec. CPU time: user 29.45 sys 2.66 (122%). Peak memory: 430340KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+3_5_place_dp              .odb           26            420 7f5a3afd11c8e64ef076

@@ -1,0 +1,51 @@
+* Verify that H/L and L/H pair settings produce an absolute-value-like update current.
+.title tb_fold_symmetry
+.include spice/common/design_params.inc
+.include spice/common/generic_cmos_models.spice
+.include spice/common/primitives.spice
+.include spice/common/strongarm_ap.spice
+.include spice/common/integration_cmfb.spice
+VDD VDD 0 {VDD_NOM}
+VBN BN 0 0.65
+VBP BP 0 1.15
+VVCM VCM 0 0.90
+VPCB PCB 0 0
+VPHIL PHIL 0 0
+VPHILB PHILB 0 {VDD_NOM}
+* Preset destination capacitors, then integrate for 2 ns.
+VPRE PRE 0 PULSE({VDD_NOM} 0 0.8n 20p 20p 10n 20n)
+VPREB PREB 0 PULSE(0 {VDD_NOM} 0.8n 20p 20p 10n 20n)
+VUP UP 0 PULSE(0 {VDD_NOM} 1n 20p 20p 2n 10n)
+VUPB UPB 0 PULSE({VDD_NOM} 0 1n 20p 20p 2n 10n)
+* Positive state.
+VHP1 HP1 0 0.95
+VHN1 HN1 0 0.85
+XPREP1 VRP WPP PRE PREB VDD 0 TG
+XPREN1 VRN WPN PRE PREB VDD 0 TG
+VVRP VRP 0 0.95
+VVRN VRN 0 0.85
+CWP1 WPP 0 {C_STATE}
+CWN1 WPN 0 {C_STATE}
+XLP HP1 HN1 DPP DPN LPP LPN QPP QPN PCB PHIL PHILB
++ 0 0 UP UP 0 0 BN VDD 0 STRONGARM_AP
+XIP DPP DPN WPP WPN UP UPB UP UPB BN BP VCM BCMP VDD 0 INTEGRATION_CMFB
+* Negative state, pair A low and pair B high.
+VHP2 HP2 0 0.85
+VHN2 HN2 0 0.95
+XPREP2 VRP WNP PRE PREB VDD 0 TG
+XPREN2 VRN WNN PRE PREB VDD 0 TG
+CWP2 WNP 0 {C_STATE}
+CWN2 WNN 0 {C_STATE}
+XLN HP2 HN2 DNP DNN LNP LNN QNP QNN PCB PHIL PHILB
++ UP 0 0 0 0 UP BN VDD 0 STRONGARM_AP
+XIN DNP DNN WNP WNN UP UPB UP UPB BN BP VCM BCMN VDD 0 INTEGRATION_CMFB
+.tran 2p 4n uic
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata results/tb_fold_symmetry.csv v(WPP) v(WPN) v(WNP) v(WNN) v(WPP,WPN) v(WNP,WNN)
+quit
+.endc
+.end

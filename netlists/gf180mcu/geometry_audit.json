@@ -1,0 +1,38 @@
+{
+  "SINGLE_LATCH_DFE_V4": {
+    "mos_instances": 152,
+    "parallel_mos_units": 3183,
+    "minimum_width_m": 5e-07,
+    "maximum_width_m": 1.2e-05,
+    "minimum_length_m": 2.8e-07,
+    "maximum_length_m": 5.6e-07,
+    "note": "Electrical dimensions checked; placement/routing DRC and matching remain."
+  },
+  "SINGLE_LATCH_DFE_V4_CORE": {
+    "mos_instances": 127,
+    "parallel_mos_units": 2135,
+    "minimum_width_m": 5e-07,
+    "maximum_width_m": 1.2e-05,
+    "minimum_length_m": 2.8e-07,
+    "maximum_length_m": 5.6e-07,
+    "note": "Electrical dimensions checked; placement/routing DRC and matching remain."
+  },
+  "SINGLE_LATCH_DFE_V5": {
+    "mos_instances": 199,
+    "parallel_mos_units": 3230,
+    "minimum_width_m": 5e-07,
+    "maximum_width_m": 1.6e-05,
+    "minimum_length_m": 2.8e-07,
+    "maximum_length_m": 5.6e-07,
+    "note": "Electrical dimensions checked; placement/routing DRC and matching remain."
+  },
+  "SINGLE_LATCH_DFE_V5_CORE": {
+    "mos_instances": 171,
+    "parallel_mos_units": 2179,
+    "minimum_width_m": 5e-07,
+    "maximum_width_m": 1.2e-05,
+    "minimum_length_m": 2.8e-07,
+    "maximum_length_m": 5.6e-07,
+    "note": "Electrical dimensions checked; placement/routing DRC and matching remain."
+  }
+}

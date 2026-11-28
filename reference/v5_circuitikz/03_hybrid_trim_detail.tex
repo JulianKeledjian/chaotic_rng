@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=841mm,paperheight=594mm,margin=12mm,headheight=16pt,headsep=5mm,footskip=7mm]{geometry}
+\input{common.tex}
+\fancyfoot[R]{\small SHEET 03 / 04}
+\begin{document}
+{\fontsize{26}{30}\selectfont\bfseries 03 / Hybrid trim subsystem: binary fast path and stochastic slow path}\par
+{\large The binary path remains the reference implementation. The added SC path integrates deterministic stochastic products, holds the result, and applies a constant differential correction during the StrongARM decision aperture.}\vspace{5mm}
+\begin{center}
+\begin{circuitikz}[line width=.6pt]
+\path[use as bounding box] (0,0) rectangle (80,51.5);
+\panel{0}{50.5}{A / Existing binary current DAC - retained for the baseline and fast terms}{37.5}
+\begin{scope}[shift={(0,29.0)},scale=1.0,transform shape]
+\input{circuits/trim_dac.tex}
+\end{scope}
+\node[anchor=north west,align=left,text width=36cm,font=\normalsize,inner sep=0pt] at (0,28.0) {Nine weighted sink-current slices and the balancing branch are unchanged. In hybrid mode this path applies $u_{\rm fast}$; in the fully binary A2 reference it applies $u_{\rm fast}+u_{\rm slow}$. LP/LN are the same trim ports on the single latch.};
+
+\panel{40}{50.5}{B / Digital stochastic arithmetic - synthesised block}{39.5}
+\node[dblock,anchor=north west,text width=36cm] (SCD) at (41,48.6) {
+{\Large\bfseries SC coefficient and product engine}\\[2mm]
+\textbf{Inputs:} block history, rolling sums, coefficients $v_j$, LFSR seed/polynomial/phase, stream length, mode and calibration controls.\\[1mm]
+\textbf{Internal:} MUX-chain or threshold SNG, bipolar coefficient stream, history replay or encoded-average stream, XNOR products, valid/tag pipeline, deterministic phase tracking.\\[1mm]
+\textbf{Analogue ports:} $z_{3:0}$, $\overline z_{3:0}$, $E_A$, $R_A$, $E_H$.\\[1mm]
+\textbf{Observability:} stream phase, product counts, correlation diagnostics, accumulator window and fault status.};
+\node[anchor=north west,align=left,text width=38cm,font=\normalsize,inner sep=0pt] at (41,36.0) {The LFSR is an arithmetic sequence generator, not an entropy source. Its state and phase are known side information. A digital-popcount mode can bypass the analogue SC accumulator and return the slow result through the binary DAC without changing sheets 01/02.};
+\draw[->,line width=1.1pt] (SCD.south) -- ++(0,-2.0) node[below,align=center] {$z_j,\bar z_j$ and\\accumulate/hold timing};
+
+\draw[black!35] (0,26.8)--(79.5,26.8);
+\begin{scope}[shift={(0,0)},scale=1.0,transform shape]
+\input{circuits/sc_slow_trim.tex}
+\end{scope}
+
+\node[draw,rounded corners=1mm,anchor=north west,align=left,font=\normalsize,text width=10.5cm,inner sep=3mm] at (66.0,12.2) {
+\textbf{Total correction at the latch}\\[1mm]
+$I_{LP}-I_{LN}=I_{\rm fast,diff}+I_{\rm slow,diff}$.\\[1mm]
+The slow correction is frozen for the entire comparator aperture. $E_A$ and $E_H$ must never overlap.\\[1mm]
+Binary-only: $E_H=0$.\\
+Hybrid SC: fast DAC plus held SC path.\\
+Full SC experiment: binary fast DAC may be disabled and the same accumulator time-multiplexed.};
+\end{circuitikz}
+\end{center}
+\end{document}

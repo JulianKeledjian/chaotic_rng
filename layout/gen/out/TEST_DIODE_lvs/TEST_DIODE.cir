@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 22/11/2026 09:36
+
+.SUBCKT TEST_DIODE
+M$1 VSS G A VSS nfet_03v3 L=0.28U W=0.5U AS=0.22P AD=0.22P PS=1.88U PD=1.88U
+D$2 VSS G diode_nd2ps_03v3 A=4P P=8U
+.ENDS TEST_DIODE

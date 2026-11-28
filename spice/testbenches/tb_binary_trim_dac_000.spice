@@ -1,0 +1,44 @@
+* Auto-generated binary trim-DAC deck for code 0.
+.title trim_code_0
+.include spice/common/design_params.inc
+.include spice/common/generic_cmos_models.spice
+.include spice/common/binary_trim_dac.spice
+VDD VDD 0 {VDD_NOM}
+VBT BT 0 0.55
+VVCM VCM 0 0.90
+VLPC LPCL 0 0.90
+VLNC LNCL 0 0.90
+VSLP LPCL LP 0
+VSLN LNCL LN 0
+VSP0 SP0 0 {VDD_NOM}
+VSN0 SN0 0 0
+VSP1 SP1 0 {VDD_NOM}
+VSN1 SN1 0 0
+VSP2 SP2 0 {VDD_NOM}
+VSN2 SN2 0 0
+VSP3 SP3 0 {VDD_NOM}
+VSN3 SN3 0 0
+VSP4 SP4 0 {VDD_NOM}
+VSN4 SN4 0 0
+VSP5 SP5 0 {VDD_NOM}
+VSN5 SN5 0 0
+VSP6 SP6 0 {VDD_NOM}
+VSN6 SN6 0 0
+VSP7 SP7 0 {VDD_NOM}
+VSN7 SN7 0 0
+VSP8 SP8 0 0
+VSN8 SN8 0 {VDD_NOM}
+VET ET 0 {VDD_NOM}
+VETB ETB 0 0
+XDAC LP LN VCM SP0 SP1 SP2 SP3 SP4 SP5 SP6 SP7 SP8
++ SN0 SN1 SN2 SN3 SN4 SN5 SN6 SN7 SN8 ET ETB BT VDD 0 BINARY_TRIM_DAC
+.op
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata results/trim_code_+000.csv i(VSLP) i(VSLN)
+quit
+.endc
+.end

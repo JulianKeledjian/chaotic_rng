@@ -1,0 +1,7 @@
+build [371.06, 294.0] nets 193 failed []
+DRC 0 {}
+Congratulations! Netlists match.
+ANTENNA 0
+Congratulations! Netlists match.
+{"size_um": [371.06, 294.0], "signal_pins": 80, "inputs": 72, "outputs": 2, "power_shapes": {"VDD": 12, "VSS": 12}}
+DRC delivered GDS 0

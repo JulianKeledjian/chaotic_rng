@@ -1,0 +1,48 @@
+* StrongARM + anti-parallel pair smoke test.
+.title tb_strongarm_ap
+.include spice/common/design_params.inc
+.include spice/common/generic_cmos_models.spice
+.include spice/common/primitives.spice
+.include spice/common/strongarm_ap.spice
+VDD VDD 0 {VDD_NOM}
+VBN BN 0 0.65
+* Arm the route during precharge; enable tails only after reset is released.
+* Capture at 4 ns, disable tails, then precharge before isolating the route.
+VPCB PCB 0 PULSE(0 {VDD_NOM} 1n 20p 20p 4n 8n)
+VPHI PHI 0 PULSE(0 {VDD_NOM} 0.8n 20p 20p 4.4n 8n)
+VPHIB PHIB 0 PULSE({VDD_NOM} 0 0.8n 20p 20p 4.4n 8n)
+* Positive input: normal pair high, opposing pair low.
+VHP1 HP1 0 0.905
+VHN1 HN1 0 0.895
+VEAH1 EAH1 0 PULSE(0 {VDD_NOM} 1.1n 20p 20p 3.7n 8n)
+VEBL1 EBL1 0 PULSE(0 {VDD_NOM} 1.1n 20p 20p 3.7n 8n)
+V0A1 EAL1 0 0
+V0A2 EAM1 0 0
+V0B1 EBM1 0 0
+V0B2 EBH1 0 0
+XPOS HP1 HN1 DP1 DN1 LP1 LN1 QP1 QN1 PCB PHI PHIB
++ EAL1 EAM1 EAH1 EBL1 EBM1 EBH1 BN VDD 0 STRONGARM_AP
+* Negative input with pair strengths swapped for the physical fold mode.
+VHP2 HP2 0 0.895
+VHN2 HN2 0 0.905
+VEAL2 EAL2 0 PULSE(0 {VDD_NOM} 1.1n 20p 20p 3.7n 8n)
+VEBH2 EBH2 0 PULSE(0 {VDD_NOM} 1.1n 20p 20p 3.7n 8n)
+V0A3 EAM2 0 0
+V0A4 EAH2 0 0
+V0B3 EBL2 0 0
+V0B4 EBM2 0 0
+XNEG HP2 HN2 DP2 DN2 LP2 LN2 QP2 QN2 PCB PHI PHIB
++ EAL2 EAM2 EAH2 EBL2 EBM2 EBH2 BN VDD 0 STRONGARM_AP
+* Negative input without swapping strengths must reverse the coarse decision.
+XCOARSE HP2 HN2 DP3 DN3 LP3 LN3 QP3 QN3 PCB PHI PHIB
++ EAL1 EAM1 EAH1 EBL1 EBM1 EBH1 BN VDD 0 STRONGARM_AP
+.tran 2p 6n uic
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=15
+run
+wrdata results/tb_strongarm_ap.csv v(QP1) v(QN1) v(QP2) v(QN2) v(LP1) v(LN1) v(LP2) v(LN2) v(QP3) v(QN3) v(PCB) v(PHI) v(EAH1)
+quit
+.endc
+.end

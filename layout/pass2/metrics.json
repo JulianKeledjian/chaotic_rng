@@ -1,0 +1,227 @@
+{
+ "pass_": 2,
+ "settings": {
+  "dac_assign": "centroid",
+  "floorplan": "optimised",
+  "spacing": 2.0,
+  "effort": 2.0,
+  "decap_array": true,
+  "decap_gap": 2.0
+ },
+ "blocks": {
+  "STRONGARM_AP": {
+   "devices": 38,
+   "skipped": [],
+   "crossings": [
+    176,
+    13
+   ],
+   "flight_um": [
+    984,
+    590
+   ],
+   "w": 65.69,
+   "h": 43.6,
+   "seconds": 10.8
+  },
+  "STORAGE_BANKS": {
+   "devices": 28,
+   "skipped": [],
+   "crossings": [
+    136,
+    27
+   ],
+   "flight_um": [
+    630,
+    496
+   ],
+   "w": 38.59,
+   "h": 65.94,
+   "seconds": 9.0
+  },
+  "INTEGRATION_CMFB": {
+   "devices": 23,
+   "skipped": [],
+   "crossings": [
+    81,
+    7
+   ],
+   "flight_um": [
+    660,
+    355
+   ],
+   "w": 20.55,
+   "h": 63.23,
+   "seconds": 3.9
+  },
+  "UNITY_BUFFER": {
+   "devices": 9,
+   "skipped": [],
+   "crossings": [
+    9,
+    0
+   ],
+   "flight_um": [
+    120,
+    108
+   ],
+   "w": 8.05,
+   "h": 52.49,
+   "seconds": 0.6
+  },
+  "BIAS_REFS_V4_core": {
+   "devices": 48,
+   "skipped": [],
+   "crossings": [
+    99,
+    7
+   ],
+   "flight_um": [
+    2077,
+    1356
+   ],
+   "w": 222.87,
+   "h": 106.99,
+   "seconds": 16.5
+  },
+  "DECAP_ARRAY": {
+   "segments": 33,
+   "w": 421.3,
+   "h": 421.3
+  },
+  "XMBT_ARRAY": {
+   "units": 1024,
+   "cells": 128,
+   "w": 140.44,
+   "h": 18.68
+  },
+  "DAC_UNIT": {
+   "devices": 4,
+   "skipped": [],
+   "crossings": [
+    0,
+    0
+   ],
+   "flight_um": [
+    11,
+    10
+   ],
+   "w": 6.48,
+   "h": 4.42,
+   "seconds": 0.2
+  },
+  "DAC_FIXED": {
+   "devices": 3,
+   "skipped": [],
+   "crossings": [
+    0,
+    0
+   ],
+   "flight_um": [
+    7,
+    6
+   ],
+   "w": 2.24,
+   "h": 7.38,
+   "seconds": 0.1
+  },
+  "BINARY_TRIM_DAC": {
+   "grid": [
+    32,
+    16
+   ],
+   "unit_cell": [
+    7.48,
+    8.38
+   ],
+   "w": 238.36,
+   "h": 130.12,
+   "bits": {
+    "0": {
+     "units": 1,
+     "centroid_offset_pitch": 0.707,
+     "rms_radius_pitch": 0.71
+    },
+    "1": {
+     "units": 2,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 9.3
+    },
+    "2": {
+     "units": 4,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 10.22
+    },
+    "3": {
+     "units": 8,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 10.27
+    },
+    "4": {
+     "units": 16,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 10.31
+    },
+    "5": {
+     "units": 32,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 10.39
+    },
+    "6": {
+     "units": 64,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 10.37
+    },
+    "7": {
+     "units": 128,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 10.38
+    },
+    "8": {
+     "units": 256,
+     "centroid_offset_pitch": 0.0,
+     "rms_radius_pitch": 10.32
+    }
+   }
+  }
+ },
+ "top": {
+  "w": 654.2,
+  "h": 595.1,
+  "area_um2": 389297,
+  "block_area_um2": 332932,
+  "hpwl_weighted_um": 5617.8,
+  "placement": {
+   "XBIAS": [
+    0.0,
+    0.0
+   ],
+   "XDAC": [
+    0.0,
+    465.0
+   ],
+   "XLATCH": [
+    253.4,
+    465.0
+   ],
+   "XINT": [
+    334.1,
+    465.0
+   ],
+   "XBUFN": [
+    369.6,
+    465.0
+   ],
+   "XBANK": [
+    392.7,
+    465.0
+   ],
+   "XBUFP": [
+    446.2,
+    465.0
+   ]
+  },
+  "units_placed": 3259,
+  "units_netlist": 3259
+ }
+}
