@@ -34,6 +34,10 @@ same netlist and corner.
 - post_layout (typical, ss, ff): the reset words at 20 MHz move x_next by at most 0.38 mV and the effective slope by at most 0.010 against 10 MHz; coarse-decision errors unchanged.
 - The post-layout fit rms (about 8 mV) is the fold-direction asymmetry that the symmetric fit does not
   model (`results/post_layout/README.md`); it is the same at both clocks.
+- Time-step note: these maps used the characterization default 0.5 ns maximum step, which quantises
+  the one-shot's end of fold. The typical schematic irregularity (fit rms 0.59 mV, 2.19 mV shift) is that
+  artefact: with a 0.1 ns step the 10 and 20 MHz typical schematic maps agree within 0.03 mV (effective
+  slope 1.6024 / 1.6016; `results/calibration/latest_fine_{10,20}mhz.json`, `results/slope_control`).
 - RTL-SPICE replay at 50 ns, schematic netlist (`results/digital_system/latest_rev11_20mhz.json`): analogue_fixture/typical pass, rtl_mode1_three_iterations/typical pass, rtl_mode2_three_iterations/typical pass, rtl_mode3_three_iterations/typical pass, rtl_mode2_selftimed_three_iterations/typical pass, analogue_fixture/ss pass, rtl_mode1_three_iterations/ss pass, rtl_mode2_three_iterations/ss pass, rtl_mode3_three_iterations/ss pass, rtl_mode2_selftimed_three_iterations/ss pass, analogue_fixture/ff pass, rtl_mode1_three_iterations/ff pass, rtl_mode2_three_iterations/ff pass, rtl_mode3_three_iterations/ff pass, rtl_mode2_selftimed_three_iterations/ff pass.
 - RTL-SPICE replay at 50 ns, post-layout netlist (`results/digital_system/latest_postlayout_rev11_20mhz.json`): analogue_fixture/typical FAIL, rtl_mode1_three_iterations/typical pass, rtl_mode2_three_iterations/typical pass, rtl_mode3_three_iterations/typical pass, rtl_mode2_selftimed_three_iterations/typical pass.
   - analogue_fixture/typical: held_source_differential_error 3.89 mV (limit 1 mV). At 10 MHz the post-layout fixture gave the same 3.89 mV (bank coupling, docs/AUDIT_2026-11.md §15); the closed-loop modes pass.

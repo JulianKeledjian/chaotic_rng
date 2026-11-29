@@ -207,8 +207,8 @@ initializes to Boolean one (bipolar +1), the behavioural model's convention
 the first two accepted samples in modes 0/1 and first 62 in modes 2/3.
 
 Coefficients use signed 16-bit Q8 DAC-code units: one code is 256 integer
-units. Fast coefficients are bounded by +/-25,600; slow coefficients by
-+/-16,384 (64 codes). All eight coefficients are independently loadable and
+units. The constant w0 is bounded by +/-32,512 (127 codes; revision 8), w1..w3
+by +/-25,600 and the slow coefficients by +/-16,384 (64 codes). All eight coefficients are independently loadable and
 readable. Fast products are sign selections. Mode 2 uses one shared multiplier
 over four clocks; each block product is normalized by its power-of-two length
 with an arithmetic shift. The final sum rounds to nearest, ties away from zero.
@@ -260,6 +260,10 @@ shadow bank before committing if they must be retained.
 
 ## Configuration and SPI
 
+The integrator-facing reference (register map, bit fields, SPI timing, COMMIT,
+outputs, faults, example sequences) is [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md).
+This section summarises it.
+
 SPI mode 0, MSB first, exactly 64 clocks under one active-low CS assertion:
 
 ```text
@@ -289,7 +293,7 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 | `02` | R | Bit 0 pending, bit 1 configuration rejection, bits 9:2 generation |
 | `03` | R | Accepted sample count, saturating at 65,535 |
 | `04` | R | Signed, sign-extended actual DAC code |
-| `05` | R | Monitors: bits 11:0 last noise-monitor difference (signed), 19:12 escape count, 20 chaos (coarse run) fault, 21 noise-alive fault, 22 precharge-interlock halt |
+| `05` | R | Monitors: bits 11:0 last noise-monitor difference (signed), 19:12 escape count, 20 chaos (coarse run) fault, 21 noise-alive fault, 22 precharge-interlock halt, 23 adjacent-agreement fault (revision 10) |
 | `10..2F` | R/W | Shadow words 0..31; words 27..31 reserved, writes rejected |
 | `30..4F` | R | Active configuration words 0..31 |
 | `50..57` | R | Live fast then slow coefficients, signed low 16 bits |
@@ -305,7 +309,7 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 | 5..8 | Four LFSR seeds | `1ACE`, `BEEF`, `5317`, `CAFE` / 1..65,535 |
 | 9 | Evaluate clocks | 8 / 8..65,535 (rev 7: 256 at the 2 ns fixture clock) |
 | 10 | Settle clocks | 2 / 1..65,535 (rev 7: 64) |
-| 11 | Integration update clocks | 1 / 1..65,535 (rev 7: 3). With the 3.333 pF banks at 10 MHz, UPDATE = 2 has no attractor |
+| 11 | Integration update clocks | 1 / 1..65,535 (rev 7: 3). With the fold one-shot enabled (word 25, reset) the fold lasts the one-shot pulse and UPDATE is only its window; disabled, the fold lasts UPDATE clocks |
 | 12 | Preset clocks | 4 / 1..65,535 (rev 7: 100) |
 | 13 | Tail codes {ta,tb} (each {H,M,L}): 5:0 coarse, 11:6 entropy, 17:12 fold for q=1 (q=0 mirrored), 23:18 first fold after INIT | `0x4A14A1` (AH/BL, AM/BM, AH/BL, balanced M/M first fold) / no code all-off. Revision-7 codes: `0x8614A1` |
 | 14 | 15:0 CALC_CYCLES (minimum CALC_WAIT clocks, 0 off); 22:16 coarse run limit (0 off, 2..127) | 0 |
@@ -395,7 +399,7 @@ driver implementing `exchange(bytes)->bytes`:
 ```python
 from rng_spi import RNG
 rng = RNG(exchange)
-assert rng.read(0) == 0x435206
+assert rng.read(0) == 0x43520B
 rng.coefficient(0, 20 * 256)
 rng.coefficient(4, 4 * 256)
 rng.stage(0, 0x63)  # run + feedback + stochastic mode, production disabled
@@ -423,8 +427,9 @@ raw, with a separate validity flag.
 The electrical replay uses a **2 ns fixture clock**, 512 ns comparison windows,
 128 ns settling, 200 ns preset and a 6 ns (UPDATE = 3 clocks) physical integration pulse. These are
 simulation settings, **not a timing-closed 500 MHz digital implementation**.
-Increasing the clock period also increases the physical fold duration; it
-requires requalifying the return map or redesigning its pulse generation.
+Since revision 9 the fold one-shot sets the physical fold duration, so the
+clock period no longer does; the timing words still count clocks
+(`results/rev11_20mhz` qualifies the reset words at 10 and 20 MHz).
 Changing timing registers enforces structural bounds only, not analogue
 settling or stability guarantees.
 

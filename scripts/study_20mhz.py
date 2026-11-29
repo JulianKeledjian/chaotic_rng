@@ -45,6 +45,9 @@ def run_map(case, corner, netlist, jobs):
             "--updates", str(c["update"]), "--only", "return_map", "--tag", "_rev11_20mhz",
             "--timer", "9", "--tails", sft.tails(0o41), "--corner", corner]
     env = {k: v for k, v in os.environ.items() if k not in ("RNG_ANALOG_NETLIST", "RNG_DECK_EXTRA")}
+    # 0.1 ns maximum step: 0.5 ns quantises the one-shot's end of fold (see characterize_gf180.py).
+    # maps.json of 2026-11-29 was made at 0.5 ns; see the note in the report.
+    env.setdefault("RNG_TRAN_MAXSTEP", ".1n")
     if netlist:
         env["RNG_ANALOG_NETLIST"] = str(netlist)
     p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, env=env)
@@ -84,7 +87,11 @@ def report(R):
                  f"{shift:.2f} mV and the effective slope by at most {dslope:.3f} against 10 MHz; coarse-decision "
                  f"errors {'unchanged' if same_q else 'changed'}.")
     L += ["- The post-layout fit rms (about 8 mV) is the fold-direction asymmetry that the symmetric fit does not",
-          "  model (`results/post_layout/README.md`); it is the same at both clocks."]
+          "  model (`results/post_layout/README.md`); it is the same at both clocks.",
+          "- Time-step note: these maps used the characterization default 0.5 ns maximum step, which quantises",
+          "  the one-shot's end of fold. The typical schematic irregularity (fit rms 0.59 mV, 2.19 mV shift) is that",
+          "  artefact: with a 0.1 ns step the 10 and 20 MHz typical schematic maps agree within 0.03 mV (effective",
+          "  slope 1.6024 / 1.6016; `results/calibration/latest_fine_{10,20}mhz.json`, `results/slope_control`)."]
     for tag, what in (("_rev11_20mhz", "schematic"), ("_postlayout_rev11_20mhz", "post-layout")):
         f = ROOT / f"results/digital_system/latest{tag}.json"
         if f.exists():

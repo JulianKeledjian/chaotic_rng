@@ -27,6 +27,7 @@ aggregation (pads, ESD, fill, top-level power) is done by the integrator.
 | `chaotic_rng_macro.cdl` | LVS netlist: standard cells (well pins tied to VDD/VSS, fillers included), analogue macro transistor netlist, top level |
 | `chaotic_rng_macro.sdc` | Constraints used for sign-off |
 | `chaotic_rng_macro_pins.csv` | Every boundary pin shape: side, position along the side, layer, rectangle |
+| `PROGRAMMING_GUIDE.md` | Register and interfacing guide: pins and output timing, SPI protocol, register map, configuration words, COMMIT, faults, example sequences |
 | `signoff/` | KLayout DRC, antenna and LVS reports, the final timing report |
 
 ## Pins
@@ -124,9 +125,9 @@ Two 3.3 V domains; their metal is not connected inside the macro.
   bits are `write, address[6:0], data[23:0]`. The last 24 MISO bits are the
   register snapshot. SCLK, CS and MOSI are oversampled by `clk`, so each SCLK
   half-period and the CS setup/hold must last at least four `clk` periods
-  (SCLK ≤ 2.5 MHz at 20 MHz). The register map is in
-  `docs/DIGITAL_SYSTEM.md` ("Configuration and SPI"). `scripts/rng_spi.py`
-  provides host helpers.
+  (SCLK ≤ 2.5 MHz at 20 MHz). Every register, configuration bit, the SPI
+  timing, COMMIT and example sequences are in `PROGRAMMING_GUIDE.md` (in this
+  folder). `scripts/rng_spi.py` provides host helpers.
 - **Calibration:** a COMMIT (write 1 to address `0x02`) applies the staged
   configuration at an iteration boundary and retrains the correction. The
   host triggers calibration with a COMMIT or a reset.
@@ -193,6 +194,9 @@ same netlist and corner (trim 4).
 | ss | post_layout | 1.648 / 1.646 | 1 | 0.1 mV |
 | ff | schematic | 1.466 / 1.464 | 0 | 0.4 mV |
 | ff | post_layout | 1.429 / 1.439 | 2 | 0.4 mV |
+
+The typical schematic row carries a simulator time-step artefact (0.5 ns maximum step); with a
+0.1 ns step the 10 and 20 MHz maps agree within 0.03 mV (effective slope 1.602 at both).
 
 ### Not covered here
 

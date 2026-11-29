@@ -1,4 +1,4 @@
-# First-silicon bring-up: chaotic_rng_macro (revision 10)
+# First-silicon bring-up: chaotic_rng_macro (revision 11)
 
 This is the plan for the first measurements on silicon. Host code:
 

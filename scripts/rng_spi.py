@@ -51,12 +51,14 @@ class RNG:
         self.stage(16+index,q8 & 65535)
 
     def monitor(self) -> dict:
-        """Register 0x05: noise-alive and chaos monitors, precharge interlock."""
+        """Register 0x05: noise-alive and chaos monitors, precharge interlock,
+        adjacent-agreement fault (bit 23, revision 10)."""
         value=self.read(5)
         difference=value & 0xfff
         return dict(noise_difference=difference-4096 if difference & 0x800 else difference,
                     escapes=(value>>12)&255, chaos_fault=bool(value>>20&1),
-                    noise_fault=bool(value>>21&1), interlock_fault=bool(value>>22&1))
+                    noise_fault=bool(value>>21&1), interlock_fault=bool(value>>22&1),
+                    agree_fault=bool(value>>23&1))
 
     def commit(self, timeout: float = 1.0):
         before=self.read(2)

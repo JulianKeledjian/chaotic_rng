@@ -122,7 +122,12 @@ def deck(rows, start, stop, ic, inject=None, measures=(), probes=(), override=No
     lines.append("IINJ LP LN PWL(" + " ".join(f"{t:.3f}n {a:.6e}" for t, a in pwl) + ")")
     if ic:
         lines.append(".ic " + " ".join(f"v({k})={v:.6f}" for k, v in ic.items()))
-    lines += [f".tran .5n {end:.3f}n 0 .5n", ".control", "set num_threads=1", "run"]
+    # RNG_TRAN_MAXSTEP: maximum transient step (default 0.5n). With the fold one-shot, 0.5 ns
+    # quantises the end of the ~20 ns fold: about +/-0.04 in effective slope and 0.3-1 mV steps
+    # in return maps at a 50 ns clock. 0.1n agrees with 0.05n within 0.004
+    # (results/slope_control/timestep_check.json); it is about 4x slower.
+    maxstep = os.environ.get("RNG_TRAN_MAXSTEP", ".5n")
+    lines += [f".tran .5n {end:.3f}n 0 {maxstep}", ".control", "set num_threads=1", "run"]
     for name, expr, t in measures:
         expr = re.sub(r"v\((\w+),(\w+)\)", r"(v(\1)-v(\2))", expr)
         lines.append(f"let m_{name} = {expr}")

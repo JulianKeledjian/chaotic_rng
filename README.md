@@ -49,7 +49,9 @@ GF180MCU-D (1000 × 1000 µm, 20 MHz). It contains:
   VDDA/VSSA on the left.
 
 It is KLayout DRC-, antenna- and LVS-clean, verified after routing and after
-analogue extraction (docs/AUDIT_2026-11.md §14–15; bring-up: docs/BRINGUP.md). The
+analogue extraction (docs/AUDIT_2026-11.md §14–15; bring-up: docs/BRINGUP.md;
+registers and interfacing: docs/PROGRAMMING_GUIDE.md; proposed μ-control and bias changes:
+docs/PROPOSAL_MU_CONTROL.md). The
 flow lives in `layout/gen` (analogue macro) and `pnr/` (place-and-route,
 sign-off, packaging).
 The new macro excludes the V5 analogue slow path: 224 MOS instances (196 before
