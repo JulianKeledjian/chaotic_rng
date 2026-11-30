@@ -38,6 +38,8 @@ def replay_deck(rows, manifest):
         points.append((stop,previous*3.3))
         lines.append(f"V{pin} {pin} 0 PWL("+" ".join(f"{t:.3f}n {v:g}" for t,v in points)+")")
     lines.append("XDUT "+" ".join("0" if pin=="VSS" else pin for pin in pins)+" "+TOP)
+    if "VREF_EXT" in pins:   # revision 12: external reference input (unused at reset, REF_SEL = 0)
+        lines.append("VREFX VREF_EXT 0 1.2")
     outputs=[pin for pin in pins if pin not in ("VSS","VDD")]
     lines += [f".tran .5n {stop:.3f}n 0 .5n", ".control", "set wr_singlescale",
               "set wr_vecnames", "set numdgt=15", "run",

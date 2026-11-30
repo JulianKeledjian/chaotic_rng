@@ -1,4 +1,4 @@
-# First-silicon bring-up: chaotic_rng_macro (revision 11)
+# First-silicon bring-up: chaotic_rng_macro (revision 12)
 
 This is the plan for the first measurements on silicon. Host code:
 
@@ -41,7 +41,7 @@ The register map is in `docs/DIGITAL_SYSTEM.md`. Pins and supplies are in
 ```python
 from bringup import Bringup
 b = Bringup(exchange)        # exchange(frame: bytes) -> 8 bytes
-b.identify()                 # ID 0x43520B, stopped
+b.identify()                 # ID 0x43520C, stopped
 b.register_test()            # shadow write/read patterns, restored, no frame fault
 ```
 
@@ -81,6 +81,23 @@ with the supply. Loading, from `scripts/study_pad_loading.py`:
 - **Calibration and probing:** calibrate (COMMIT) with the pins loaded as
   they will be in use, and do not hang a scope probe directly on them while
   capturing entropy data.
+
+### 3.1 Revision 12: bias reference and VBG
+
+Everything above is at reset (resistor-started bias, as revision 11). Then,
+stopped, set word 27 BIAS_SEL = 1 (`mu_control(bias="reference")`, `0x000810`),
+COMMIT, wait 20 µs and measure again (schematic, `results/mu_control`):
+- `VBG` 1.213 V at tt/25 °C (1.209–1.214 V over −40..125 °C, 1.207–1.222 V
+  over the corners). Use ≥ 1 GΩ: its source impedance is about 140 kΩ, and it
+  sets the bias.
+- `BN` stays at about 0.903 V at tt and no longer moves with the supply:
+  sweep VDDA 3.0 → 3.6 V and compare with reset, where BN's current rises
+  about 23 %.
+- `REF_SEL = 1` (`0x001810`) with 1.20 V on `VREF_EXT`: the bias currents
+  scale with `VREF_EXT` (0.6–1.6 V simulated), so a sweep of `VREF_EXT` is a
+  direct check of the V/R converter.
+
+If the bandgap is wrong, return to BIAS_SEL = 0: that is revision 11.
 
 ## 4. First runs: bypass, then the recommended configuration
 

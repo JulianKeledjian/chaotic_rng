@@ -3,7 +3,7 @@ module tb_digital_top;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
     always #1 clk=~clk;
     wire miso,oe,raw,monitor,valid,cf,hf,cfgfault;
-    wire [71:0] gates;
+    wire [90:0] gates;
     wire [4:0] phase;
     wire [1:0] mode;
     wire signed [9:0] trim;
@@ -65,7 +65,7 @@ module tb_digital_top;
         else begin lp=0;ln=0;end
         if (monitor) source_state={source_state[14:0],source_state[15]^source_state[13]^source_state[12]^source_state[10]};
     end
-    reg [71:0] previous_gates=0;
+    reg [90:0] previous_gates=0;
     reg signed [9:0] previous_trim=0;
     // Independent model of the segmented DAC coding: {SN4..SN0, SNT14..SNT0}.
     function automatic [19:0] dac_sn(input signed [9:0] code);
@@ -130,7 +130,7 @@ module tb_digital_top;
         repeat(10) @(negedge clk);
         if (phase!=0 || gates[65] || gates[1] || gates[21]) $fatal(1,"reset is not stopped");
         transaction(0,0,0,reply);
-        if (reply!=32'h0043520b) $fatal(1,"SPI ID got %h",reply);
+        if (reply!=32'h0043520c) $fatal(1,"SPI ID got %h",reply);
         wr('h19,12); wr('h1a,8); wr('h1b,1); wr('h1c,8);
         wr('h14,4); wr('h20,768); wr('h10,'h2f); apply();
         wait_samples(10);

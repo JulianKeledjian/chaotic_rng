@@ -1,5 +1,7 @@
 # Parasitic extraction of CHAOTIC_RNG_ANALOG (Magic, GF180MCU-D): devices plus
-# node-to-substrate and coupling capacitance; no wire resistance.
+# node-to-substrate and coupling capacitance; no wire resistance. (Lumped node
+# resistance is off: unused, and Magic segfaulted computing it on the revision-12
+# VSS net.)
 crashbackups stop
 drc off
 gds read /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG.gds
@@ -12,7 +14,7 @@ extract path /work/chaotic_rng/layout/pex/ext
 extract style ngspice()
 extract do capacitance
 extract do coupling
-extract do resistance
+extract no resistance
 extract all
 ext2spice format ngspice
 ext2spice cthresh 0

@@ -1,5 +1,8 @@
 `timescale 1ns/1ps
 // Revision 11 pipelining vs the frozen revision-10 RTL (tests/rtl/ref_rev10).
+// Revision 12: word 27 is left at reset (never written), so revision 12 must match on
+// gates 0..71 and every other output; gates 72..90 must hold the revision-11 levels
+// (fine trim 0 before the first commit, 16 after; no steering; resistor bias).
 // Both digital tops get the same SPI traffic and each gets a deterministic
 // latch model (decisions and resolve times depend only on the evaluation
 // count and the DAC code). Random valid configurations, mid-run commits,
@@ -51,7 +54,8 @@ module tb_pipeline_equiv;
     wire lp_a,ln_a,lp_b,ln_b;
     wire miso_a,oe_a,raw_a,mon_a,valid_a,q_a,cf_a,hf_a,cfg_a;
     wire miso_b,oe_b,raw_b,mon_b,valid_b,q_b,cf_b,hf_b,cfg_b;
-    wire [71:0] gates_a,gates_b;
+    wire [90:0] gates_a;
+    wire [71:0] gates_b;
     wire [4:0] phase_a,phase_b;
     wire [1:0] mode_a,mode_b;
     wire signed [9:0] trim_a,trim_b;
@@ -90,7 +94,8 @@ module tb_pipeline_equiv;
     task automatic rd(input [6:0] addr); transaction(0,addr,0); endtask
 
     // ---- Every output and the correction state, both designs.
-    wire [255:0] obs_a={miso_a,oe_a,raw_a,mon_a,valid_a,q_a,cf_a,hf_a,cfg_a,gates_a,phase_a,mode_a,trim_a,samples_a};
+    wire [255:0] obs_a={miso_a,oe_a,raw_a,mon_a,valid_a,q_a,cf_a,hf_a,cfg_a,gates_a[71:0],phase_a,mode_a,trim_a,samples_a};
+    wire rev12_static=(gates_a[90:77]==={4'b1010,10'b0}) && (gates_a[76:72]===5'd0 || gates_a[76:72]===5'd16);
     wire [255:0] obs_b={miso_b,oe_b,raw_b,mon_b,valid_b,q_b,cf_b,hf_b,cfg_b,gates_b,phase_b,mode_b,trim_b,samples_b};
     wire [511:0] state_a={a.busy,a.pending,a.arithmetic_fault,a.saturation,a.eligible,a.trained,a.coarse,
         a.probe_valid,a.probe_sign,a.probe_bit,a.generation,a.weights,a.seeds,a.correction.history,a.status,a.monitor};
@@ -114,7 +119,7 @@ module tb_pipeline_equiv;
         #0.1;
         cycles=cycles+1;
         if (rst_n && lockstep) begin
-            if (obs_a!==obs_b || state_a!==state_b) begin
+            if (obs_a!==obs_b || state_a!==state_b || !rev12_static) begin
                 mismatches=mismatches+1;
                 $display("MISMATCH t=%0t phase %0d/%0d trim %0d/%0d pending %b/%b busy %b/%b fault %b/%b seeds %h/%h",
                     $time,phase_a,phase_b,trim_a,trim_b,a.pending,b.pending,a.busy,b.busy,

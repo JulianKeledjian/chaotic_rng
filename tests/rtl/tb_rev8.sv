@@ -4,13 +4,14 @@
 // output select, no-map baseline, first-fold tail code, CALC_CYCLES, slow-path
 // overlap (bit-identical, quiet apertures), health arming and cutoffs, noise-
 // alive monitor, coarse run monitor with auto re-INIT, precharge interlock,
-// hold on saturation and the frame-fault clear.
+// hold on saturation and the frame-fault clear; revision 12: word 27 (fine trim,
+// fold-current steering mirrored by q and gated to UPDATE, bias/reference select).
 `timescale 1ns/1ps
 module tb_rev8;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
     always #1 clk=~clk;
     wire miso,oe,raw,monitor,valid,coarse_bit,cf,hf,cfgfault;
-    wire [71:0] gates;
+    wire [90:0] gates;
     wire [4:0] phase;
     wire [1:0] mode;
     wire signed [9:0] trim;
@@ -96,6 +97,9 @@ module tb_rev8;
     reg [63:0] last_seeds=0;
     reg [4:0] last_phase=0;
     reg check_nomap=0,check_firstfold=0,saw_first=0;
+    reg check_steer=0;
+    reg [4:0] steer_code=0;
+    integer steer_bad=0,steered_q0=0,steered_q1=0,steer_first=0;
     integer nomap_bad=0,first_fold_seen=0,first_fold_bad=0,inits=0,probe_acqs=0,entropy_acqs=0;
     integer trims[0:255];
     integer trim_count=0;
@@ -127,6 +131,18 @@ module tb_rev8;
             end else if (!((gates[5:3]==3'b100 && gates[8:6]==3'b001) || (gates[5:3]==3'b001 && gates[8:6]==3'b100)))
                 first_fold_bad=first_fold_bad+1;
         end
+        // revision 12: steering only during UPDATE outside the first fold, mirrored by q; bias static
+        if (check_steer) begin
+            if (gates[23] && !dut.sequencer.first_fold) begin
+                if (gates[81:77]!==~(steer_code^{5{dut.sequencer.coarse_o}}) ||
+                    gates[86:82]!==(steer_code^{5{dut.sequencer.coarse_o}})) steer_bad=steer_bad+1;
+                if (dut.sequencer.coarse_o) steered_q1=steered_q1+1; else steered_q0=steered_q0+1;
+            end else begin
+                if (gates[86:77]!==0) steer_bad=steer_bad+1;
+                if (gates[23]) steer_first=steer_first+1;
+            end
+            if (gates[76:72]!==5'd3 || gates[90:87]!==4'b0101) steer_bad=steer_bad+1;
+        end
         if ((phase==P_C_EVAL || phase==P_C_CAPTURE || phase==P_UPDATE) && last_phase==phase && dut.seeds!==last_seeds)
             quiet_lfsr_changes=quiet_lfsr_changes+1;
         last_seeds=dut.seeds; last_phase=phase;
@@ -143,14 +159,27 @@ module tb_rev8;
     initial begin
         repeat(5) @(negedge clk); rst_n=1;
         repeat(10) @(negedge clk);
-        rd(0,word); if (word!==24'h43520b) $fatal(1,"ID %h",word);
+        rd(0,word); if (word!==24'h43520c) $fatal(1,"ID %h",word);
         // ---- Revision 9: word 25 drives TMR_EN / TMR_T0..2 (gates 67..70) as static levels.
         apply();   // the active copy is loaded by the first commit
         if (gates[71:67]!==5'b01001) $fatal(1,"fold one-shot reset gates %b",gates[71:67]);
+        // ---- Revision 12: word 27 reset = fine trim 16, no steering, resistor bias, bandgap select.
+        if (gates[90:72]!=={4'b1010,10'b0,5'd16}) $fatal(1,"word 27 reset gates %b",gates[90:72]);
+        rd('h2b,word); if (word!==24'h10) $fatal(1,"word 27 reset %h",word);
         wr('h29,24'h16); apply();   // rev 10: power gate on, trim 3, one-shot off
         if (gates[71:67]!==5'b10110) $fatal(1,"fold one-shot gates after commit %b",gates[71:67]);
         wr('h29,24'h9); apply();
         base_timing();
+        // ---- Revision 12: word 27 = {REF_SEL, BIAS_SEL, steering enable, code 22, fine 3}.
+        steer_code=5'd22; wr('h2b,{11'b0,1'b1,1'b1,1'b1,5'd22,5'd3}); wr('h10,24'h27); apply();
+        check_steer=1; wait_captures(60); check_steer=0;
+        if (steer_bad!=0 || steered_q0<5 || steered_q1<5 || steer_first<1)
+            $fatal(1,"steering: %0d bad, %0d/%0d steered folds q=0/1, %0d first folds",steer_bad,steered_q0,steered_q1,steer_first);
+        wr('h10,24'h26); apply();
+        wr('h2b,24'h2010); wr('h02,1);
+        if (!cfgfault) $fatal(1,"word 27 bit 13 accepted");
+        wr('h2b,24'h10); apply();
+        if (gates[90:72]!=={4'b1010,10'b0,5'd16}) $fatal(1,"word 27 restore %b",gates[90:72]);
         // ---- Output select 0/1/2 (mode 1).
         for (integer s=0;s<3;s=s+1) begin
             select=s; wr('h10,24'h27|(s<<10)); apply(); check_select=1;
@@ -257,8 +286,8 @@ module tb_rev8;
         if (!cfgfault) $fatal(1,"truncated frame not flagged");
         wr('h10,24'h27); apply();
         if (cfgfault) $fatal(1,"frame fault not cleared by COMMIT");
-        $display("PASS rev8: fold one-shot and power-gate controls, agreement test, output select (%0d checked), no-map, first fold, CALC_CYCLES, overlap x3, health arming/cutoff, noise monitor x3, escapes, hold, interlock, frame clear",
-                 select_checked);
+        $display("PASS rev8: word 27 mu control (steering %0d/%0d folds), fold one-shot and power-gate controls, agreement test, output select (%0d checked), no-map, first fold, CALC_CYCLES, overlap x3, health arming/cutoff, noise monitor x3, escapes, hold, interlock, frame clear",
+                 steered_q0,steered_q1,select_checked);
         $finish;
     end
     initial begin #40000000; $fatal(1,"rev8 watchdog"); end

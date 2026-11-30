@@ -473,4 +473,4 @@ Components of this program may be licensed under more restrictive licenses which
 [WARNING ODB-0286] Terminal W_P of CDL master CHAOTIC_RNG_ANALOG not found in LEF.
 [WARNING ODB-0286] Terminal W_N of CDL master CHAOTIC_RNG_ANALOG not found in LEF.
 [WARNING ODB-0286] Terminal B_CM of CDL master CHAOTIC_RNG_ANALOG not found in LEF.
-cdl_wells: tied 62474 well pins, flattened 3 antenna cell(s)
+cdl_wells: tied 58480 well pins, flattened 2 antenna cell(s)

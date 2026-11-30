@@ -10,14 +10,18 @@ Call to undefined subcircuit ppolyf_u_1k
 Creating placeholder cell definition.
 Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
 Creating placeholder cell definition.
+Call to undefined subcircuit pnp_10p00x10p00
+Creating placeholder cell definition.
 Reading netlist file ref_devices.spice for ref_devices.spice CHAOTIC_RNG_ANALOG
-Call to undefined subcircuit ppolyf_u_1k
+Call to undefined subcircuit pfet_03v3
 Creating placeholder cell definition.
 Call to undefined subcircuit nfet_03v3
 Creating placeholder cell definition.
-Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
+Call to undefined subcircuit pnp_10p00x10p00
 Creating placeholder cell definition.
-Call to undefined subcircuit pfet_03v3
+Call to undefined subcircuit ppolyf_u_1k
+Creating placeholder cell definition.
+Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
 Creating placeholder cell definition.
 
 Reading setup file /opt/pdk/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
@@ -98,6 +102,8 @@ No property $X found for device pfet_03v3
 No property $Y found for device pfet_03v3
 No property par1 found for device diode_nd2ps_03v3
 No property par1 found for device diode_nd2ps_03v3
+No property par1 found for device pnp_10p00x10p00
+No property par1 found for device pnp_10p00x10p00
 No property par1 found for device cap_mim_2f0_m4m5_noshield
 No property par1 found for device cap_mim_2f0_m4m5_noshield
 Comparison output logged to file netgen_lvs.out
@@ -106,46 +112,51 @@ Circuit nfet_03v3 contains no devices.
 Circuit pfet_03v3 contains no devices.
 Circuit ppolyf_u_1k contains no devices.
 Circuit cap_mim_2f0_m4m5_noshield contains no devices.
+Circuit pnp_10p00x10p00 contains no devices.
 
 Contents of circuit 1:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 3369 device instances.
-  Class: diode_nd2ps_03v3      instances:   9
-  Class: cap_mim_2f0_m4m5_noshield instances:  22
-  Class: nfet_03v3             instances: 3201
-  Class: ppolyf_u_1k           instances:  29
-  Class: pfet_03v3             instances: 108
-Circuit contains 193 nets.
+Circuit CHAOTIC_RNG_ANALOG contains 3619 device instances.
+  Class: diode_nd2ps_03v3      instances:  17
+  Class: pnp_10p00x10p00       instances:  10
+  Class: cap_mim_2f0_m4m5_noshield instances:  24
+  Class: nfet_03v3             instances: 3336
+  Class: ppolyf_u_1k           instances:  53
+  Class: pfet_03v3             instances: 179
+Circuit contains 264 nets.
 Contents of circuit 2:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 3276 device instances.
-  Class: diode_nd2ps_03v3      instances:   9
-  Class: cap_mim_2f0_m4m5_noshield instances:  22
-  Class: nfet_03v3             instances: 3155
-  Class: ppolyf_u_1k           instances:  29
-  Class: pfet_03v3             instances:  61
-Circuit contains 193 nets.
+Circuit CHAOTIC_RNG_ANALOG contains 3479 device instances.
+  Class: diode_nd2ps_03v3      instances:  17
+  Class: pnp_10p00x10p00       instances:  10
+  Class: cap_mim_2f0_m4m5_noshield instances:  24
+  Class: nfet_03v3             instances: 3274
+  Class: ppolyf_u_1k           instances:  53
+  Class: pfet_03v3             instances: 101
+Circuit contains 264 nets.
 
 Circuit was modified by parallel/series device merging.
 New circuit summary:
 
 Contents of circuit 1:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 280 device instances.
-  Class: diode_nd2ps_03v3      instances:   9
-  Class: cap_mim_2f0_m4m5_noshield instances:  22
-  Class: nfet_03v3             instances: 168
-  Class: ppolyf_u_1k           instances:  20
-  Class: pfet_03v3             instances:  61
-Circuit contains 184 nets.
+Circuit CHAOTIC_RNG_ANALOG contains 379 device instances.
+  Class: diode_nd2ps_03v3      instances:  17
+  Class: pnp_10p00x10p00       instances:   3
+  Class: cap_mim_2f0_m4m5_noshield instances:  24
+  Class: nfet_03v3             instances: 209
+  Class: ppolyf_u_1k           instances:  33
+  Class: pfet_03v3             instances:  93
+Circuit contains 244 nets.
 Contents of circuit 2:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 280 device instances.
-  Class: diode_nd2ps_03v3      instances:   9
-  Class: cap_mim_2f0_m4m5_noshield instances:  22
-  Class: nfet_03v3             instances: 168
-  Class: ppolyf_u_1k           instances:  20
-  Class: pfet_03v3             instances:  61
-Circuit contains 184 nets.
+Circuit CHAOTIC_RNG_ANALOG contains 379 device instances.
+  Class: diode_nd2ps_03v3      instances:  17
+  Class: pnp_10p00x10p00       instances:   3
+  Class: cap_mim_2f0_m4m5_noshield instances:  24
+  Class: nfet_03v3             instances: 209
+  Class: ppolyf_u_1k           instances:  33
+  Class: pfet_03v3             instances:  93
+Circuit contains 244 nets.
 
-Circuit 1 contains 280 devices, Circuit 2 contains 280 devices.
-Circuit 1 contains 184 nets,    Circuit 2 contains 184 nets.
+Circuit 1 contains 379 devices, Circuit 2 contains 379 devices.
+Circuit 1 contains 244 nets,    Circuit 2 contains 244 nets.
 
 
 Final result: 

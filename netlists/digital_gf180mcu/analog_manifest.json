@@ -4,7 +4,7 @@
   "library": "chaotic_rng_analog.spice",
   "technology": "gf180mcu",
   "nominal_supply_V": 3.3,
-  "sha256": "53c79ca7fb096ed3fb04e516515ef17ef3ed6dcd47f35157ff1d0e06737924ec",
+  "sha256": "aafbfc601d9454907a54e213421412434216671e3dbda1f1b370838e2966ee48",
   "pdk_path": "/home/julian/.ciel/ciel/gf180mcu/versions/40cee970d8a9b7eaea35a34fe7d6068f05721f0a/gf180mcuD",
   "profile": {
     "process": "gf180mcuD",
@@ -95,7 +95,15 @@
     },
     {
       "path": "spice/common/fold_timer.spice",
-      "sha256": "e342ed5ec17e046b1493fcd6b6138d8da7a65619e3ecd52c962fceef68ae0e4b"
+      "sha256": "9a0392d71497783b6db0fcaac0888581e412f7845c97bcf6dfc5d62c2d3ef666"
+    },
+    {
+      "path": "spice/common/bias_refs_v12.spice",
+      "sha256": "a72d4ea4cc9a9d01ff8ef61d7fa4b5f65333e960480ea944374a6eda2f84cb3f"
+    },
+    {
+      "path": "spice/common/strongarm_fs.spice",
+      "sha256": "16b458b664f9b3fdbb3f3c943a124e4f386675d327a4e56dfbdaf1fed5010132"
     }
   ],
   "profile_sha256": "05712ee70caa245094d3cfb3a55aace44227f8b9e469c0c2b7145815dcd93dfd",
@@ -185,6 +193,25 @@
       "TMR_T1",
       "TMR_T2",
       "TMR_PG",
+      "TMR_F0",
+      "TMR_F1",
+      "TMR_F2",
+      "TMR_F3",
+      "TMR_F4",
+      "STR_A0",
+      "STR_A1",
+      "STR_A2",
+      "STR_A3",
+      "STR_A4",
+      "STR_B0",
+      "STR_B1",
+      "STR_B2",
+      "STR_B3",
+      "STR_B4",
+      "BIAS_SEL",
+      "BIAS_SEL_B",
+      "REF_SEL",
+      "REF_SEL_B",
       "B0P",
       "B0N",
       "B1P",
@@ -206,6 +233,8 @@
       "VRP",
       "VCM",
       "VRN",
+      "VREF_EXT",
+      "VBG",
       "VDD",
       "VSS"
     ]
@@ -284,7 +313,26 @@
     "68": "TMR_T0",
     "69": "TMR_T1",
     "70": "TMR_T2",
-    "71": "TMR_PG"
+    "71": "TMR_PG",
+    "72": "TMR_F0",
+    "73": "TMR_F1",
+    "74": "TMR_F2",
+    "75": "TMR_F3",
+    "76": "TMR_F4",
+    "77": "STR_A0",
+    "78": "STR_A1",
+    "79": "STR_A2",
+    "80": "STR_A3",
+    "81": "STR_A4",
+    "82": "STR_B0",
+    "83": "STR_B1",
+    "84": "STR_B2",
+    "85": "STR_B3",
+    "86": "STR_B4",
+    "87": "BIAS_SEL",
+    "88": "BIAS_SEL_B",
+    "89": "REF_SEL",
+    "90": "REF_SEL_B"
   },
   "digital_inputs": {
     "latch_p_i": "LATCH_P",

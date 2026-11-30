@@ -4,11 +4,12 @@
 module chaotic_rng_system (
     input wire clk, rst_n, spi_sclk_i, spi_cs_n_i, spi_mosi_i,
     inout wire VDD, VSS,
+    inout wire VREF_EXT,   // revision 12: external reference (analogue pad)
     output wire spi_miso_o, spi_miso_oe_o,
     output wire raw_bit_o, raw_monitor_valid_o, raw_valid_o, coarse_bit_o,
     output wire control_fault_o, health_fault_o, config_fault_o
 );
-    wire [71:0] analog_ctrl;
+    wire [90:0] analog_ctrl;
     wire LATCH_P, LATCH_N;
     chaotic_rng_digital_top digital (
         .clk(clk), .rst_n(rst_n), .spi_sclk_i(spi_sclk_i), .spi_cs_n_i(spi_cs_n_i),
@@ -93,6 +94,25 @@ module chaotic_rng_system (
         .TMR_T1(analog_ctrl[69]),
         .TMR_T2(analog_ctrl[70]),
         .TMR_PG(analog_ctrl[71]),
+        .TMR_F0(analog_ctrl[72]),
+        .TMR_F1(analog_ctrl[73]),
+        .TMR_F2(analog_ctrl[74]),
+        .TMR_F3(analog_ctrl[75]),
+        .TMR_F4(analog_ctrl[76]),
+        .STR_A0(analog_ctrl[77]),
+        .STR_A1(analog_ctrl[78]),
+        .STR_A2(analog_ctrl[79]),
+        .STR_A3(analog_ctrl[80]),
+        .STR_A4(analog_ctrl[81]),
+        .STR_B0(analog_ctrl[82]),
+        .STR_B1(analog_ctrl[83]),
+        .STR_B2(analog_ctrl[84]),
+        .STR_B3(analog_ctrl[85]),
+        .STR_B4(analog_ctrl[86]),
+        .BIAS_SEL(analog_ctrl[87]),
+        .BIAS_SEL_B(analog_ctrl[88]),
+        .REF_SEL(analog_ctrl[89]),
+        .REF_SEL_B(analog_ctrl[90]),
         .B0P(),
         .B0N(),
         .B1P(),
@@ -114,6 +134,8 @@ module chaotic_rng_system (
         .VRP(),
         .VCM(),
         .VRN(),
+        .VREF_EXT(VREF_EXT),
+        .VBG(),
         .VDD(VDD),
         .VSS(VSS));
 endmodule
@@ -192,6 +214,25 @@ endmodule
     input wire TMR_T1,
     input wire TMR_T2,
     input wire TMR_PG,
+    input wire TMR_F0,
+    input wire TMR_F1,
+    input wire TMR_F2,
+    input wire TMR_F3,
+    input wire TMR_F4,
+    input wire STR_A0,
+    input wire STR_A1,
+    input wire STR_A2,
+    input wire STR_A3,
+    input wire STR_A4,
+    input wire STR_B0,
+    input wire STR_B1,
+    input wire STR_B2,
+    input wire STR_B3,
+    input wire STR_B4,
+    input wire BIAS_SEL,
+    input wire BIAS_SEL_B,
+    input wire REF_SEL,
+    input wire REF_SEL_B,
     output wire B0P,
     output wire B0N,
     output wire B1P,
@@ -213,6 +254,8 @@ endmodule
     output wire VRP,
     output wire VCM,
     output wire VRN,
+    inout wire VREF_EXT,
+    output wire VBG,
     inout wire VDD,
     inout wire VSS);
 endmodule

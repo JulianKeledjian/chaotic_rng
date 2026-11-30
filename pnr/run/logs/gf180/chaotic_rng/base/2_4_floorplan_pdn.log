@@ -16,9 +16,9 @@ source /opt/orfs/flow/platforms/gf180/setRC.tcl
 source /work/chaotic_rng/pnr/analog_supply.tcl
 analog supply: VDDA -> 2 Metal5 straps to the left cell edge
 analog supply: VSSA -> 2 Metal5 straps to the left cell edge
-analog supply: removed 1 digital Metal5 stub(s), 4 Via4 stack(s) and 1 pin shape(s) beside the analogue straps
-Design area 578237 um^2 63% utilization.
+analog supply: removed 0 digital Metal5 stub(s), 0 Via4 stack(s) and 0 pin shape(s) beside the analogue straps
+Design area 616612 um^2 67% utilization.
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_4_floorplan_pdn.odb
-Elapsed time: 0:03.42[h:]min:sec. CPU time: user 3.25 sys 0.10 (97%). Peak memory: 220188KB.
+Elapsed time: 0:02.98[h:]min:sec. CPU time: user 2.83 sys 0.14 (99%). Peak memory: 219356KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-2_4_floorplan_pdn         .odb            3            215 4a795e362d068631ee9f
+2_4_floorplan_pdn         .odb            2            214 cfb6e16f057a26162e57

@@ -5,7 +5,7 @@
 // each stored at its defined field width only (word_mask). A write that sets
 // any undefined bit is remembered per word ("wide") and makes COMMIT reject,
 // exactly as the full-width compare did. Readback returns the stored fields.
-// Words 27..31 are reserved: writes are rejected.
+// Words 27..31 are reserved: writes are rejected (revision 12: 28..31).
 // Revision 9: word 25 = fold one-shot {[3:1] trim, [0] enable} (FOLD_TIMER,
 // docs/AUDIT_2026-11.md §10); reset: enabled, trim 4 (nominal).
 // Revision 10: word 25 bit 4 = comparator power gate (reset 0); word 26 =
@@ -13,6 +13,11 @@
 // reset 0x280 (640, disabled).
 // Revision 11 (ID 0x43520B): pipelined correction and sequencer for a 20 MHz
 // clock; registers, reset values and results unchanged (digital_correction.sv).
+// Revision 12 (ID 0x43520C): word 27 = mu control (docs/AUDIT_2026-11.md §19):
+// [4:0] fine fold-time trim (reset 16 = revision 11), [9:5] fold-current steering
+// code, [10] steering enable, [11] bias select (0 = resistor start, as revision 11;
+// 1 = bandgap / external reference current), [12] reference select (0 = bandgap,
+// 1 = VREF_EXT pin). Reset 0x000010 reproduces revision 11. Words 28..31 reserved.
 `default_nettype none
 module rng_config (
     input wire clk, rst_n, write_i,
@@ -28,7 +33,7 @@ module rng_config (
     output logic pending_o, reload_o, config_fault_o,
     output logic [7:0] generation_o
 );
-    localparam integer WORDS=32, USED=27;
+    localparam integer WORDS=32, USED=28;
     // Bits stored per word. Everything else must be written as zero.
     function automatic [23:0] word_mask(input integer i);
         case (i)
@@ -41,6 +46,7 @@ module rng_config (
             24:           word_mask=24'h3fffff; // noise-alive monitor
             25:           word_mask=24'h00001f; // fold one-shot power gate, trim, enable
             26:           word_mask=24'h0007ff; // agreement test enable, max agreements
+            27:           word_mask=24'h001fff; // rev 12: ref/bias select, steering, fine trim
             4,5,6,7,8,9,10,11,12,16,17,18,19,20,21,22,23:
                           word_mask=24'h00ffff;
             default:      word_mask=24'h000000; // reserved
@@ -90,7 +96,7 @@ module rng_config (
         else if (address_i>=7'h58 && address_i<=7'h5b)
             readback_o={8'b0,seeds_i[(address_i-7'h58)*16 +: 16]};
         else case (address_i)
-            7'h00: readback_o=24'h43520b;
+            7'h00: readback_o=24'h43520c;
             7'h01: readback_o=status_i;
             7'h02: readback_o={14'b0,generation_o,config_fault_o,pending_o};
             7'h03: readback_o=samples_i;
@@ -125,6 +131,7 @@ module rng_config (
             shadow[24]<=24'h3d1898;  // monitor: every 2^8, delta 9, 2^6 pairs, band 4..15/16
             shadow[25]<=24'h000009;  // fold one-shot on, trim 4, comparator always biased
             shadow[26]<=24'h000280;  // agreement test off, max 640 of 1024
+            shadow[27]<=24'h000010;  // rev 12: fine trim 16, no steering, resistor bias (= rev 11)
         end else begin
             reload_o<=0;
             if (pending_o && safe_i) begin

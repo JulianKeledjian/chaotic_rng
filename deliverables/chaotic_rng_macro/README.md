@@ -1,7 +1,7 @@
 # chaotic_rng_macro: hard macro handoff
 
-Chaotic tent-map true random number generator, revision 11 (SPI device ID
-`0x43520B`): the analogue core (`CHAOTIC_RNG_ANALOG`) and its digital
+Chaotic tent-map true random number generator, revision 12 (SPI device ID
+`0x43520C`): the analogue core (`CHAOTIC_RNG_ANALOG`) and its digital
 correction, sequencing, health-test and SPI logic, placed and routed as one
 hard macro. All signal I/O and both supply rings reach the cell edge; chip
 aggregation (pads, ESD, fill, top-level power) is done by the integrator.
@@ -11,8 +11,8 @@ aggregation (pads, ESD, fill, top-level power) is done by the integrator.
 | Process | GF180MCU-D, 5 metal (5LM_1TM_9K), Metal5 top |
 | Standard cells | `gf180mcu_fd_sc_mcu9t5v0` (9-track), 3.3 V |
 | Size | 1000.000 µm × 1000.000 µm |
-| Analogue macro | `CHAOTIC_RNG_ANALOG`, 371.06 µm × 294.00 µm, at (20.16, 20.44), orientation FN; p+ substrate guard ring tied to VSSA |
-| Standard-cell instances | 19616 (with taps and end caps, without fillers), 619,582 µm², utilisation 76% |
+| Analogue macro | `CHAOTIC_RNG_ANALOG`, 442.00 µm × 314.00 µm, at (20.16, 20.68), orientation FN; p+ substrate guard ring tied to VSSA |
+| Standard-cell instances | 19671 (with taps and end caps, without fillers), 628,904 µm², utilisation 81% |
 | Clock | `clk`, 20 MHz (50 ns period) at ss/125 °C/3.0 V; the reset timing words are qualified at 10 and 20 MHz |
 
 ## Files
@@ -40,30 +40,30 @@ cell (the x coordinate on the bottom and top sides, y on the left and right).
 | Pin | Direction | Side | Position (µm) | Layer | Purpose |
 |---|---|---|---|---|---|
 | `clk` | INPUT | right | 30.800 | Metal3 | system clock, 20 MHz (50 ns) signed off |
-| `spi_miso_o` | OUTPUT | right | 334.320 | Metal3 | SPI data out |
+| `spi_miso_o` | OUTPUT | right | 351.120 | Metal3 | SPI data out |
+| `spi_miso_oe_o` | OUTPUT | right | 372.400 | Metal3 | SPI data-out enable (for a tristate pad) |
+| `spi_cs_n_i` | INPUT | right | 373.520 | Metal3 | SPI chip select, active low; one 64-clock frame per assertion |
+| `spi_sclk_i` | INPUT | right | 381.360 | Metal3 | SPI clock, mode 0; oversampled, half-period >= 4 clk periods (<= clk/8) |
+| `coarse_bit_o` | OUTPUT | right | 431.760 | Metal3 | coarse comparison q of the same acquisition |
 | `control_fault_o` | OUTPUT | right | 449.680 | Metal3 | sequencer halted: unresolved latch, precharge interlock, arithmetic fault or saturation |
-| `raw_monitor_valid_o` | OUTPUT | right | 504.560 | Metal3 | one-clk strobe: every acquisition (raw_bit_o, coarse_bit_o) |
-| `raw_valid_o` | OUTPUT | right | 506.800 | Metal3 | one-clk strobe: raw_bit_o is an eligible output bit (all faults clear, running) |
-| `config_fault_o` | OUTPUT | right | 509.040 | Metal3 | configuration rejected or malformed SPI frame |
-| `health_fault_o` | OUTPUT | right | 515.760 | Metal3 | repetition, proportion or adjacent-agreement test alarm |
-| `coarse_bit_o` | OUTPUT | right | 522.480 | Metal3 | coarse comparison q of the same acquisition |
-| `raw_bit_o` | OUTPUT | right | 675.920 | Metal3 | generated bit (source chosen by CONTROL bits 11:10) |
-| `spi_cs_n_i` | INPUT | right | 843.920 | Metal3 | SPI chip select, active low; one 64-clock frame per assertion |
-| `spi_sclk_i` | INPUT | right | 845.040 | Metal3 | SPI clock, mode 0; oversampled, half-period >= 4 clk periods (<= clk/8) |
-| `spi_miso_oe_o` | OUTPUT | right | 846.160 | Metal3 | SPI data-out enable (for a tristate pad) |
-| `spi_mosi_i` | INPUT | right | 905.520 | Metal3 | SPI data in, MSB first |
+| `raw_valid_o` | OUTPUT | right | 511.280 | Metal3 | one-clk strobe: raw_bit_o is an eligible output bit (all faults clear, running) |
+| `config_fault_o` | OUTPUT | right | 514.640 | Metal3 | configuration rejected or malformed SPI frame |
+| `raw_monitor_valid_o` | OUTPUT | right | 519.120 | Metal3 | one-clk strobe: every acquisition (raw_bit_o, coarse_bit_o) |
+| `health_fault_o` | OUTPUT | right | 521.360 | Metal3 | repetition, proportion or adjacent-agreement test alarm |
+| `raw_bit_o` | OUTPUT | right | 526.960 | Metal3 | generated bit (source chosen by CONTROL bits 11:10) |
+| `spi_mosi_i` | INPUT | right | 927.920 | Metal3 | SPI data in, MSB first |
 | `rst_n` | INPUT | right | 966.000 | Metal3 | active-low reset; asynchronous assert, release synchronised (2 flops) |
 
 ### Analogue observation (bottom side)
 
 | Pin | Direction | Side | Position (µm) | Layer | Purpose |
 |---|---|---|---|---|---|
-| `VRN` | INOUT | bottom | 127.120 | Metal4 | analogue observation: negative reference, buffer output |
-| `VRP` | INOUT | bottom | 162.960 | Metal4 | analogue observation: positive reference, buffer output |
-| `BN` | INOUT | bottom | 211.120 | Metal4 | analogue observation: NMOS bias (diode-connected) |
-| `BP` | INOUT | bottom | 217.840 | Metal4 | analogue observation: PMOS bias (diode-connected) |
-| `BT` | INOUT | bottom | 264.880 | Metal4 | analogue observation: trim-DAC current-source bias (diode-connected) |
-| `VCM` | INOUT | bottom | 379.120 | Metal4 | analogue observation: common-mode reference, buffer output |
+| `VRN` | INOUT | bottom | 197.680 | Metal4 | analogue observation: negative reference, buffer output |
+| `VRP` | INOUT | bottom | 233.520 | Metal4 | analogue observation: positive reference, buffer output |
+| `BN` | INOUT | bottom | 264.880 | Metal4 | analogue observation: NMOS bias (diode-connected) |
+| `BP` | INOUT | bottom | 288.400 | Metal4 | analogue observation: PMOS bias (diode-connected) |
+| `BT` | INOUT | bottom | 315.280 | Metal4 | analogue observation: trim-DAC current-source bias (diode-connected) |
+| `VCM` | INOUT | bottom | 459.760 | Metal4 | analogue observation: common-mode reference, buffer output |
 
 These are internal analogue nodes brought out for observation only. VRP,
 VCM and VRN are reference-buffer outputs, each decoupled with about 1 pF. BN,
@@ -97,10 +97,10 @@ Two 3.3 V domains; their metal is not connected inside the macro.
 |---|---|---|---|---|---|
 | `VDD` | INOUT | left | 8.660 | Metal5 | digital 3.3 V supply (core ring) |
 | `VSS` | INOUT | left | 15.660 | Metal5 | digital ground (core ring) |
-| `VDDA` | INOUT | left | 111.440 | Metal5 | analogue 3.3 V supply (analogue macro ring) |
-| `VSSA` | INOUT | left | 119.440 | Metal5 | analogue ground (analogue macro ring) |
-| `VDDA` | INOUT | left | 216.240 | Metal5 | analogue 3.3 V supply (analogue macro ring) |
-| `VSSA` | INOUT | left | 224.240 | Metal5 | analogue ground (analogue macro ring) |
+| `VDDA` | INOUT | left | 117.280 | Metal5 | analogue 3.3 V supply (analogue macro ring) |
+| `VSSA` | INOUT | left | 125.280 | Metal5 | analogue ground (analogue macro ring) |
+| `VDDA` | INOUT | left | 230.080 | Metal5 | analogue 3.3 V supply (analogue macro ring) |
+| `VSSA` | INOUT | left | 238.080 | Metal5 | analogue ground (analogue macro ring) |
 | `VSS` | INOUT | left | 982.260 | Metal5 | digital ground (core ring) |
 | `VDD` | INOUT | left | 989.260 | Metal5 | digital 3.3 V supply (core ring) |
 | `VDD` | INOUT | bottom | 8.660 | Metal4 | digital 3.3 V supply (core ring) |
@@ -148,6 +148,7 @@ COMMIT. Reset values are in brackets.
 | 24 | Noise-alive monitor (probe period, delta, pairs, limits) [`0x3D1898`] | `noise_monitor()` |
 | 25 | Fold one-shot: enable, 3-bit trim, comparator power gate (revision 10) [enabled, trim 4, gate off] | `fold_timer()` |
 | 26 | Adjacent-agreement health test (revision 10): enable, limit [off, 640 of 1024] | `agreement_test()` |
+| 27 | Tent-map slope (mu) control (revision 12): fine fold trim, fold-current steering, bias select (resistor / reference), reference select (bandgap / VREF_EXT) [fine 16, off, resistor, bandgap = revision 11] | `mu_control()` |
 
 ## Sign-off
 
@@ -157,46 +158,25 @@ COMMIT. Reset values are in brackets.
 | KLayout antenna | 0 (clean) |
 | KLayout LVS (hierarchical, against `chaotic_rng_macro.cdl`) | match |
 | Detailed-route DRC (OpenROAD) | 0 |
-| Setup, worst slack at ss/125 °C/3.0 V, 50 ns clock (ORFS) | +3.44 ns (fmax 21.48 MHz) |
-| Hold, worst slack (ORFS, repaired at all three corners) | +0.13 ns |
+| Setup, worst slack at ss/125 °C/3.0 V, 50 ns clock (ORFS) | +5.03 ns (fmax 22.24 MHz) |
+| Hold, worst slack (ORFS, repaired at all three corners) | +0.09 ns |
 
 ### Post-route verification (`scripts/validate_post_route.py`)
 
 | Check | Result |
 |---|---|
-| Routed netlist vs RTL, zero delay, all outputs and 72 controls | pass: 86597 cycles, 942 captures, clock 2.0 ns |
-| STA ss_125C_3v00, wst RC | setup +3.44 ns, hold +2.79 ns, 0 violations; controls arrive within 1.31 ns |
-| STA tt_025C_3v30, typ RC | setup +26.92 ns, hold +0.91 ns, 0 violations; controls arrive within 0.62 ns |
-| STA ff_n40C_3v60, bst RC | setup +32.71 ns, hold +0.07 ns, 0 violations; controls arrive within 0.34 ns |
-| Delay-annotated simulation, ss SDF, 20 MHz | pass: 86597 cycles, 942 captures, clock 50.0 ns (clk-to-Q 1.77 ns) |
-| Delay-annotated simulation, ff SDF, 20 MHz | pass: 86597 cycles, 942 captures, clock 50.0 ns (clk-to-Q 0.51 ns) |
+| Routed netlist vs RTL, zero delay, all outputs and 91 controls | pass: 87126 cycles, 947 captures, clock 2.0 ns |
+| STA ss_125C_3v00, wst RC | setup +5.03 ns, hold +2.66 ns, 0 violations; controls arrive within 2.64 ns |
+| STA tt_025C_3v30, typ RC | setup +27.58 ns, hold +0.87 ns, 0 violations; controls arrive within 1.28 ns |
+| STA ff_n40C_3v60, bst RC | setup +33.33 ns, hold +0.08 ns, 0 violations; controls arrive within 0.72 ns |
+| Delay-annotated simulation, ss SDF, 20 MHz | pass: 87126 cycles, 947 captures, clock 50.0 ns (clk-to-Q 1.82 ns) |
+| Delay-annotated simulation, ff SDF, 20 MHz | pass: 87126 cycles, 947 captures, clock 50.0 ns (clk-to-Q 0.52 ns) |
 
-### Analogue post-layout (`scripts/study_post_layout.py`)
+### Revision 12 mu control (`scripts/study_mu_control.py`)
 
-Return map of the extracted analogue macro against the schematic (10 MHz reset timing, trim 4).
-
-| Corner | Effective slope schematic / post-layout | Coarse-decision errors | Max x_next shift |
-|---|---|---|---|
-| typical | 1.588 / 1.616 | 1 | 15.7 mV |
-| ss | 1.642 / 1.648 | 1 | 13.9 mV |
-| ff | 1.466 / 1.429 | 2 | 12.4 mV |
-
-### Analogue at 20 MHz (`scripts/study_20mhz.py`)
-
-Return map with the reset timing words at a 50 ns clock (every analogue window halved) against 10 MHz,
-same netlist and corner (trim 4).
-
-| Corner | Netlist | Effective slope 10 / 20 MHz | Coarse-decision errors at 20 MHz | Max x_next shift |
-|---|---|---|---|---|
-| typical | schematic | 1.588 / 1.625 | 0 | 2.2 mV |
-| typical | post_layout | 1.616 / 1.613 | 1 | 0.1 mV |
-| ss | schematic | 1.642 / 1.631 | 0 | 0.3 mV |
-| ss | post_layout | 1.648 / 1.646 | 1 | 0.1 mV |
-| ff | schematic | 1.466 / 1.464 | 0 | 0.4 mV |
-| ff | post_layout | 1.429 / 1.439 | 2 | 0.4 mV |
-
-The typical schematic row carries a simulator time-step artefact (0.5 ns maximum step); with a
-0.1 ns step the 10 and 20 MHz maps agree within 0.03 mV (effective slope 1.602 at both).
+Calibration, bias block (legacy / bandgap / external reference, start-up at every corner), fold
+one-shot fine trim, and return maps against the coarse, fine and steering codes, in both bias
+modes, schematic and post-layout: `signoff/mu_control.md`.
 
 ### Not covered here
 
@@ -206,8 +186,9 @@ The typical schematic row carries a simulator time-step artefact (0.5 ns maximum
   re-verify matching with fill present.
 - **Chip-level decoupling, pads, ESD and seal ring** are chip assembly.
 - **Post-layout limits.** The analogue extraction is C-only (no wire
-  resistance), and closed-loop post-layout checks cover the return map at
-  three corners; see `results/post_layout/README.md` in the source tree.
+  resistance); post-layout return maps and the closed-loop RTL-SPICE replay
+  cover three corners (`signoff/mu_control.md`; revision-11 evidence remains
+  in `results/post_layout` and `results/rev11_20mhz` in the source tree).
 
 ## Reproducing
 
@@ -221,6 +202,7 @@ bash work/chaotic_rng/pnr/prepare_netlist.sh            # verified gate netlist 
 bash work/chaotic_rng/pnr/signoff.sh                    # CDL, LVS, DRC, antenna, abstract
 cd work/chaotic_rng
 python3 scripts/validate_post_route.py --stage          # routed netlist vs RTL, 3-corner STA, SDF simulation
-python3 scripts/study_post_layout.py                    # analogue return maps, schematic vs extracted
+python3 scripts/validate_digital_system.py --corners typical ff ss --clock-ns 50 --analog-netlist layout/pex/chaotic_rng_analog_pex.spice   # closed-loop replay, post-layout
+python3 scripts/study_mu_control.py --stage all         # revision 12 mu control (bias, pulse, maps, post-layout)
 python3 pnr/package.py                                  # this directory
 ```

@@ -12,11 +12,11 @@ read_liberty -corner bc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_bc.lib
 read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_2_floorplan_macro.odb
 read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_1_floorplan.sdc
 source /opt/orfs/flow/platforms/gf180/setRC.tcl
-[INFO ODB-0303] The initial 190 rows (325660 sites) were cut with 1 shapes for a total of 190 rows (286307 sites).
+[INFO ODB-0303] The initial 190 rows (325660 sites) were cut with 1 shapes for a total of 190 rows (275701 sites).
 [INFO TAP-0004] Inserted 380 endcaps.
-[INFO TAP-0005] Inserted 4067 tapcells.
-Design area 578237 um^2 63% utilization.
+[INFO TAP-0005] Inserted 3933 tapcells.
+Design area 616612 um^2 67% utilization.
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_3_floorplan_tapcell.odb
-Elapsed time: 0:03.06[h:]min:sec. CPU time: user 2.92 sys 0.10 (98%). Peak memory: 205380KB.
+Elapsed time: 0:02.78[h:]min:sec. CPU time: user 2.59 sys 0.14 (98%). Peak memory: 203500KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-2_3_floorplan_tapcell     .odb            3            200 090ca8c6932b67c92878
+2_3_floorplan_tapcell     .odb            2            198 e231b8f23ceac8eb8823

@@ -1,4 +1,42 @@
-# Digital correction system — revision 11
+# Digital correction system — revision 12
+
+## Revision 12: tent-map slope (mu) control, word 27
+
+Revision 12 (ID `0x43520C`) adds configuration word 27 and 19 analogue controls
+(bus bits 72..90; the bus is now 91 bits). Word 27 reset `0x000010` reproduces
+revision 11: with word 27 left at reset, gates 0..71 and every other output match
+revision 10/11 on every clock (`tests/rtl/tb_pipeline_equiv.sv`, 30 random
+configurations, 0.94 M clocks), and gates 72..90 hold the revision-11 levels.
+The analogue side is in `docs/AUDIT_2026-11.md` §19 and `results/mu_control`.
+
+| Word 27 bits | Field | Controls | Reset |
+|---|---|---|---|
+| 4:0 | Fine fold-time trim F: R_TMR sections, about 0.105 ns (0.53 %) per code, higher = longer fold = larger mu | 72..76 TMR_F0..4 (static) | 16 (= revision 11) |
+| 9:5 | Fold-current steering code S | 77..81 STR_A0..4, 82..86 STR_B0..4 | 0 |
+| 10 | Steering enable | — | 0 (off) |
+| 11 | BIAS_SEL: 0 = resistor-started BN/BT (revision 11), 1 = supply-independent reference current | 87 BIAS_SEL, 88 BIAS_SEL_B (static) | 0 |
+| 12 | REF_SEL: 0 = on-chip bandgap, 1 = the VREF_EXT pin (with BIAS_SEL = 1) | 89 REF_SEL, 90 REF_SEL_B (static) | 0 |
+
+Steering: during UPDATE, with bit 10 set and outside the first fold after INIT,
+group i (2^i unit sinks of about 0.68 uA) goes to pair A's tail when S bit i equals q,
+else to pair B's (`STR_Ai = steer & (S[i] == q)`, `STR_Bi = steer & (S[i] != q)`);
+outside that window all ten are low. With the reset fold code (A gets the H leg for
+q = 1) code 31 puts all 31 units on the pair with the larger fold tail and 0 on
+the other: S moves the fold drive by 2S − 31 units at constant total current. The
+first fold is not steered (its balanced code places the map at its peak).
+
+Change BIAS_SEL or REF_SEL only while stopped, then wait at least 20 us before
+setting run: the bias currents settle in 1–8 us after a change (start-up checked
+at every corner).
+
+Timing (no functional change): the routed revision-12 macro first failed setup
+at ss by 3.6 ns on the phase-duration comparison (`ticks` → incrementer →
+compare → `expired_next`), the only violating endpoint. The comparison now
+reads `(ticks == 16'hffff) || (d == 1) || (ticks >= d - 2)`, which equals
+`ticks_inc >= d - 1` for every 16-bit d, with `d - 2` and `d == 1` registered a
+clock early from `duration_of(next_phase)`. The registers are stale only in the
+clock after a COMMIT, where `reload_i` forces a phase change and the direct path.
+The equivalence bench proves it cycle for cycle against revision 10.
 
 ## Revision 11: pipelined for a 20 MHz clock
 
@@ -150,7 +188,7 @@ rail from the INIT preset because the integrator's output conductance
 - Analogue implementation: `CHAOTIC_RNG_ANALOG`, in
   `netlists/digital_gf180mcu/chaotic_rng_analog.spice`.
 - Pin binding: `netlists/digital_gf180mcu/analog_pins.csv` and
-  `analog_manifest.json`. The 72-bit registered control bus maps explicitly
+  `analog_manifest.json`. The 91-bit registered control bus (72 before revision 12) maps explicitly
   onto the transistor gate terminals. Both members of complementary pairs
   are driven. `LATCH_P/N` feed the digital capture synchronizers.
 
@@ -287,14 +325,14 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 
 | Address | Access | Meaning |
 |---|---|---|
-| `00` | R | Device/revision ID `0x43520B` (revision 11; revision 10 read `0x43520A`) |
+| `00` | R | Device/revision ID `0x43520C` (revision 12; revision 11 read `0x43520B`, revision 10 `0x43520A`) |
 | `01` | R | Status: bit 0 run, 1 controller fault, 2 health fault, 3 configuration/frame fault, 4 saturation, 5 arithmetic busy, 6 commit pending, 8:7 mode, 16:9 generation |
 | `02` | W | Write exactly `1` to request COMMIT |
 | `02` | R | Bit 0 pending, bit 1 configuration rejection, bits 9:2 generation |
 | `03` | R | Accepted sample count, saturating at 65,535 |
 | `04` | R | Signed, sign-extended actual DAC code |
 | `05` | R | Monitors: bits 11:0 last noise-monitor difference (signed), 19:12 escape count, 20 chaos (coarse run) fault, 21 noise-alive fault, 22 precharge-interlock halt, 23 adjacent-agreement fault (revision 10) |
-| `10..2F` | R/W | Shadow words 0..31; words 27..31 reserved, writes rejected |
+| `10..2F` | R/W | Shadow words 0..31; words 28..31 reserved, writes rejected (27..31 before revision 12) |
 | `30..4F` | R | Active configuration words 0..31 |
 | `50..57` | R | Live fast then slow coefficients, signed low 16 bits |
 | `58..5B` | R | Live four LFSR states, low 16 bits |
@@ -320,6 +358,7 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 | 24 | Noise-alive monitor: 3:0 period log2 p (2..15), 9:4 delta codes (1..63), 13:10 pairs log2 q (1..10), 17:14 lo, 21:18 hi (sixteenths, lo <= hi) | `0x3D1898`: every 256th, delta 9, 64 pairs, 4..15/16 |
 | 25 | Fold one-shot (FOLD_TIMER): 0 enable (TMR_EN; 0 = the fold lasts UPDATE clocks), 3:1 ramp trim (TMR_T0..2; about 12.8 + 1.75 x trim ns at typical), 4 comparator power gate (TMR_PG, revision 10). Static levels on controls 67..71 | `0x000009`: enabled, trim 4 (about 19.8 ns), always biased |
 | 26 | Revision 10 adjacent-agreement test: 9:0 maximum agreements per 1024 bits (513..1023; minimum = 1024 − maximum), 10 enable | `0x000280`: off, 640 |
+| 27 | Revision 12 mu control: 4:0 fine fold trim (TMR_F0..4), 9:5 steering code, 10 steering enable, 11 BIAS_SEL, 12 REF_SEL (controls 72..90; see the revision-12 section) | `0x000010`: fine 16, no steering, resistor bias, bandgap (= revision 11) |
 
 CONTROL: bit 0 run, bit 1 feedback enable, bit 2 production enable,
 bit 3 fast adaptation enable, bit 4 slow adaptation enable, bits 6:5 mode,
@@ -410,7 +449,7 @@ rng.commit()
 
 The sequencer performs preset, coarse comparison/capture, digital calculation,
 entropy comparison/capture, physical fold/update, isolation and bank commit.
-All 72 transistor controls are registered together (67..71: the static fold one-shot enable, trim and power gate). DAC coding: with
+All 91 transistor controls are registered together (67..71: the static fold one-shot enable, trim and power gate; 72..76 and 87..90: the static revision-12 fine trim and bias/reference selects; 77..86: the steering switches, active only during UPDATE). DAC coding: with
 `offset = 256 + trim`, SN0..SN4 = `offset[4:0]` and SP0..SP4 their complement;
 SNTj = `offset[8:5] > j` and SPTj its complement (j = 0..14); all DAC switches
 are off and ET_B is high outside the entropy aperture. The DAC code remains

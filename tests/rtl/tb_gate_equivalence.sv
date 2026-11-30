@@ -3,7 +3,7 @@
 module tb_gate_equivalence;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
     always #1 clk=~clk;
-    wire [71:0] gates[0:1];
+    wire [90:0] gates[0:1];
     wire [4:0] phase[0:1];
     wire [1:0] mode[0:1];
     wire signed [9:0] trim[0:1];
@@ -82,6 +82,7 @@ module tb_gate_equivalence;
             if (mode_captures[m]<70) $fatal(1,"mode %0d insufficient gate coverage: %0d",m,mode_captures[m]);
         // Revision-8 options (docs/AUDIT_2026-11.md), each for >= 70 captures.
         wr('h1d,24'h4a14a1);             // balanced first fold
+        wr('h2b,24'h1ec3);               // rev 12 word 27: steering 22, fine 3, reference bias, VREF_EXT
         wr('h1e,24'h40028);              // CALC_CYCLES 40, coarse run limit 4
         wr('h1f,24'h01a010);             // RCT 16, APT max 832
         wr('h28,24'h3d1922);             // probes every 4th, delta 18, 2^6 pairs

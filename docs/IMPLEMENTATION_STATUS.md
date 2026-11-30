@@ -1,4 +1,34 @@
-# Implementation status — 2026-11-29
+# Implementation status — 2026-11-30
+
+## Update 2026-11-30: revision 12, μ control (word 27)
+
+See [AUDIT_2026-11.md](AUDIT_2026-11.md) §19, [results/mu_control](../results/mu_control/README.md)
+and [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md) §5.4–5.5. Revision 11 is kept on branch
+`rev11-20mhz` (tag `rev11-20mhz-gds`).
+- **Analogue (P1–P3):**
+  - bandgap or `VREF_EXT` reference → V/R converter → supply-independent BN/BT, behind
+    the revision-11 resistor start (the reset);
+  - 5-bit fine trim of the fold one-shot (shunted R_TMR sections), with a bottom-plate
+    reset for the trim capacitors;
+  - 5-bit fold-current steering between the latch's input pairs.
+- **RTL (ID `0x43520C`):** word 27, controls 72..90 (91-bit bus); reset `0x000010`
+  is revision 11 (equivalence bench: every output and gates 0..71 match each clock).
+- **Verified:**
+  - RTL suite and lint; model ctest 11/11; Python tests;
+  - mapped GF180 equivalence with word 27 programmed;
+  - SPICE: calibration, bias block (legacy = revision 11, bandgap, external reference,
+    53/53 start-ups), fine-trim linearity, return maps against every control, in both
+    bias modes, schematic and post-layout.
+- **Analogue macro:** 442 × 314 µm (was 371 × 294), DRC 0, antenna 0, LVS match (flat
+  and with 101 pins); PEX netgen-matched (10 PNPs, 3,515 MOS fingers, 4.5 pF).
+- **μ range** (typical, schematic): fine trim 1.51–1.69 (+0.006/code), coarse 1.20–1.87,
+  steering 1.07–1.64 (peak within ±0.6 mV), together 0.75–1.99. μ supply sensitivity
+  −19.6 %/V (resistor bias, = revision 11) → −2.1 %/V (bandgap). Post-layout μ within
+  −1.6 … +1.2 % of the schematic; coarse decision errs at x = −4 mV (ff: −10 mV).
+- **Hard macro:** 1000 × 1000 µm, 20 MHz. A timing-only sequencer change (phase-duration
+  compare without the incrementer, proven cycle-exact over 720 lockstep configurations)
+  closes setup: +5.03 / +27.6 / +33.3 ns, hold +2.66 / +0.87 / +0.08 ns at ss / tt / ff.
+  DRC 0, antenna 0, LVS match; post-route zero-delay and SDF (ss, ff) equivalence pass.
 
 ## Update 2026-11-29: revision 11, pipelined for 20 MHz
 

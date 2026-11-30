@@ -12,18 +12,18 @@ wns max 0.00
 ==========================================================================
 global place report_worst_slack
 --------------------------------------------------------------------------
-worst slack max 8.13
+worst slack max 6.91
 
 ==========================================================================
 global place report_clock_min_period
 --------------------------------------------------------------------------
-clk period_min = 41.87 fmax = 23.88
+clk period_min = 43.09 fmax = 23.21
 
 ==========================================================================
 global place report_checks -path_delay min
 --------------------------------------------------------------------------
 Startpoint: _1_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: digital._22736_ (removal check against rising-edge clock clk)
+Endpoint: digital._22809_ (removal check against rising-edge clock clk)
 Path Group: asynchronous
 Path Type: min
 Corner: bc
@@ -33,27 +33,27 @@ Fanout     Cap    Slew   Delay    Time   Description
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
                   0.00    0.00    0.00 ^ _1_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
-    66    0.82    1.97    1.80    1.80 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+    38    0.62    1.48    1.52    1.52 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
                                          digital.correction.rst_n (net)
-                  1.97    0.01    1.82 ^ digital._22736_/RN (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                                  1.82   data arrival time
+                  1.48    0.01    1.53 ^ digital._22809_/RN (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                  1.53   data arrival time
 
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
                           1.00    1.00   clock uncertainty
                           0.00    1.00   clock reconvergence pessimism
-                                  1.00 ^ digital._22736_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                          0.63    1.63   library removal time
-                                  1.63   data required time
+                                  1.00 ^ digital._22809_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                          0.55    1.55   library removal time
+                                  1.55   data required time
 -----------------------------------------------------------------------------
-                                  1.63   data required time
-                                 -1.82   data arrival time
+                                  1.55   data required time
+                                 -1.53   data arrival time
 -----------------------------------------------------------------------------
-                                  0.19   slack (MET)
+                                 -0.02   slack (VIOLATED)
 
 
-Startpoint: digital._23552_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: digital._23553_ (rising edge-triggered flip-flop clocked by clk)
+Startpoint: digital._23846_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._23847_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
 Corner: bc
@@ -62,24 +62,24 @@ Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
-                  0.00    0.00    0.00 ^ digital._23552_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-     1    0.00    0.09    0.49    0.49 v digital._23552_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                  0.00    0.00    0.00 ^ digital._23846_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+     1    0.01    0.09    0.49    0.49 v digital._23846_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
                                          digital.sequencer.p_sync[0] (net)
-                  0.09    0.00    0.49 v digital._23553_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+                  0.09    0.00    0.49 v digital._23847_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
                                   0.49   data arrival time
 
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
                           1.00    1.00   clock uncertainty
                           0.00    1.00   clock reconvergence pessimism
-                                  1.00 ^ digital._23553_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+                                  1.00 ^ digital._23847_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
                           0.02    1.02   library hold time
                                   1.02   data required time
 -----------------------------------------------------------------------------
                                   1.02   data required time
                                  -0.49   data arrival time
 -----------------------------------------------------------------------------
-                                 -0.54   slack (VIOLATED)
+                                 -0.53   slack (VIOLATED)
 
 
 
@@ -87,7 +87,7 @@ Fanout     Cap    Slew   Delay    Time   Description
 global place report_checks -path_delay max
 --------------------------------------------------------------------------
 Startpoint: _1_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: digital._23362_ (recovery check against rising-edge clock clk)
+Endpoint: digital._22664_ (recovery check against rising-edge clock clk)
 Path Group: asynchronous
 Path Type: max
 Corner: wc
@@ -97,36 +97,33 @@ Fanout     Cap    Slew   Delay    Time   Description
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
                   0.00    0.00    0.00 ^ _1_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
-    66    0.84    5.91    5.78    5.78 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+    38    0.63    4.47    4.94    4.94 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
                                          digital.correction.rst_n (net)
-                  5.91    0.02    5.80 ^ place473/I (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-   484    5.17    7.30    4.74   10.53 ^ place473/Z (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-                                         net472 (net)
-                  7.30    0.09   10.62 ^ place472/I (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-   439    4.65    6.56    4.30   14.92 ^ place472/Z (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-                                         net471 (net)
-                  6.57    0.08   15.00 ^ place471/I (gf180mcu_fd_sc_mcu9t5v0__buf_12)
-   299    3.12    7.32    4.76   19.76 ^ place471/Z (gf180mcu_fd_sc_mcu9t5v0__buf_12)
-                                         net470 (net)
-                  7.32    0.05   19.82 ^ digital._23362_/RN (gf180mcu_fd_sc_mcu9t5v0__dffrnq_2)
-                                 19.82   data arrival time
+                  4.47    0.01    4.95 ^ place493/I (gf180mcu_fd_sc_mcu9t5v0__buf_20)
+   483    5.15    7.27    4.74    9.69 ^ place493/Z (gf180mcu_fd_sc_mcu9t5v0__buf_20)
+                                         net492 (net)
+                  7.28    0.09    9.78 ^ place491/I (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+   100    1.06    7.42    4.81   14.59 ^ place491/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+                                         net490 (net)
+                  7.42    0.02   14.61 ^ digital._22664_/SETN (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+                                 14.61   data arrival time
 
                   0.00   50.00   50.00   clock clk (rise edge)
                           0.00   50.00   clock network delay (ideal)
                          -1.00   49.00   clock uncertainty
                           0.00   49.00   clock reconvergence pessimism
-                                 49.00 ^ digital._23362_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_2)
-                         -2.96   46.04   library recovery time
-                                 46.04   data required time
+                                 49.00 ^ digital._22664_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+                         -2.60   46.40   library recovery time
+                                 46.40   data required time
 -----------------------------------------------------------------------------
-                                 46.04   data required time
-                                -19.82   data arrival time
+                                 46.40   data required time
+                                -14.61   data arrival time
 -----------------------------------------------------------------------------
-                                 26.23   slack (MET)
+                                 31.80   slack (MET)
 
 
-Startpoint: digital._22872_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: digital._22989_ (rising edge-triggered flip-flop clocked by clk)
+Startpoint: digital._21951_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._23776_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
 Corner: wc
@@ -135,99 +132,96 @@ Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
-                  0.00    0.00    0.00 ^ digital._22872_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-    13    0.10    2.92    3.29    3.29 ^ digital._22872_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                                         digital.correction.lane[1] (net)
-                  2.92    0.00    3.29 ^ digital._14167_/A1 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-    24    0.19    5.43    4.02    7.31 ^ digital._14167_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-                                         digital._08696_ (net)
-                  5.43    0.00    7.32 ^ digital._14188_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
-     1    0.01    1.27    0.41    7.73 v digital._14188_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
-                                         digital._08715_ (net)
-                  1.27    0.00    7.73 v digital._14189_/A3 (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
-    18    0.16    5.83    3.93   11.66 ^ digital._14189_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
-                                         digital._08716_ (net)
-                  5.83    0.00   11.67 ^ digital._14487_/A1 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
-     1    0.01    1.16    0.47   12.13 v digital._14487_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
-                                         digital._08984_ (net)
-                  1.16    0.00   12.13 v digital._14508_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-     3    0.02    0.99    2.86   15.00 v digital._14508_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-                                         digital._09003_ (net)
-                  0.99    0.00   15.00 v digital._14522_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
-     2    0.02    0.82    3.12   18.12 v digital._14522_/Z (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
-                                         digital._09016_ (net)
-                  0.82    0.00   18.12 v digital._14525_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-     2    0.02    0.84    1.45   19.57 v digital._14525_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-                                         digital._09018_ (net)
-                  0.84    0.00   19.57 v digital._14526_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     2    0.02    2.12    1.24   20.81 ^ digital._14526_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09019_ (net)
-                  2.12    0.00   20.81 ^ digital._14536_/A1 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-     2    0.02    1.64    1.67   22.48 ^ digital._14536_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-                                         digital._09028_ (net)
-                  1.64    0.00   22.48 ^ digital._14537_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     2    0.02    0.89    0.62   23.10 v digital._14537_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09029_ (net)
-                  0.89    0.00   23.10 v digital._14538_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-     2    0.02    1.46    1.18   24.28 ^ digital._14538_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-                                         digital._09030_ (net)
-                  1.46    0.00   24.28 ^ digital._14539_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     2    0.02    0.83    0.62   24.90 v digital._14539_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09031_ (net)
-                  0.83    0.00   24.90 v digital._14540_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-     3    0.02    1.51    1.17   26.07 ^ digital._14540_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-                                         digital._09032_ (net)
-                  1.51    0.00   26.07 ^ digital._14543_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
-     2    0.02    0.81    0.60   26.67 v digital._14543_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
-                                         digital._09035_ (net)
-                  0.81    0.00   26.67 v digital._14545_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-     3    0.03    3.03    2.17   28.85 ^ digital._14545_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-                                         digital._09037_ (net)
-                  3.03    0.00   28.85 ^ digital._14548_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai211_1)
-     2    0.01    1.19    0.94   29.79 v digital._14548_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai211_1)
-                                         digital._09039_ (net)
-                  1.19    0.00   29.79 v digital._14549_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-     2    0.01    0.33    1.11   30.90 v digital._14549_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-                                         digital._09040_ (net)
-                  0.33    0.00   30.90 v digital._14551_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
-     3    0.02    1.50    0.98   31.88 ^ digital._14551_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
-                                         digital._09042_ (net)
-                  1.50    0.00   31.88 ^ digital._14552_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-     2    0.01    0.70    0.60   32.48 v digital._14552_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-                                         digital._09043_ (net)
-                  0.70    0.00   32.48 v digital._14553_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-     2    0.02    0.42    1.03   33.51 v digital._14553_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-                                         digital._09044_ (net)
-                  0.42    0.00   33.51 v digital._14555_/A1 (gf180mcu_fd_sc_mcu9t5v0__or2_1)
-     2    0.01    0.46    1.13   34.64 v digital._14555_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
-                                         digital._09046_ (net)
-                  0.46    0.00   34.64 v digital._14556_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     3    0.02    1.74    1.19   35.82 ^ digital._14556_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09047_ (net)
-                  1.74    0.00   35.82 ^ digital._14560_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-     1    0.01    0.77    0.63   36.46 v digital._14560_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-                                         digital._09049_ (net)
-                  0.77    0.00   36.46 v digital._14567_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-     1    0.01    0.64    2.49   38.95 v digital._14567_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-                                         digital._09056_ (net)
-                  0.64    0.00   38.95 v digital._14568_/I1 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
-     1    0.00    0.38    1.26   40.21 v digital._14568_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
-                                         digital._01704_ (net)
-                  0.38    0.00   40.21 v digital._22989_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                                 40.21   data arrival time
+                  0.00    0.00    0.00 ^ digital._21951_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+    24    0.19    5.42    4.76    4.76 ^ digital._21951_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                         digital.cfg[49] (net)
+                  5.42    0.00    4.76 ^ digital._13643_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+    14    0.13    3.75    3.40    8.16 v digital._13643_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                         digital._05344_ (net)
+                  3.75    0.00    8.16 v digital._16401_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     1    0.01    1.00    1.30    9.46 ^ digital._16401_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._09930_ (net)
+                  1.00    0.00    9.46 ^ digital._16439_/A1 (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
+     2    0.02    1.55    3.04   12.50 ^ digital._16439_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
+                                         digital._09965_ (net)
+                  1.55    0.00   12.50 ^ digital._16449_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     2    0.02    1.47    1.31   13.81 ^ digital._16449_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+                                         digital._09974_ (net)
+                  1.47    0.00   13.82 ^ digital._16473_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     3    0.02    1.66    1.35   15.16 ^ digital._16473_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+                                         digital._09996_ (net)
+                  1.66    0.00   15.16 ^ digital._16504_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+     3    0.02    1.72    3.03   18.19 ^ digital._16504_/Z (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+                                         digital._10023_ (net)
+                  1.72    0.00   18.19 ^ digital._16517_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+     2    0.02    1.58    2.97   21.16 ^ digital._16517_/Z (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+                                         digital._10035_ (net)
+                  1.58    0.00   21.16 ^ digital._16519_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+     2    0.02    1.64    1.50   22.66 ^ digital._16519_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+                                         digital._10037_ (net)
+                  1.64    0.00   22.66 ^ digital._16528_/A1 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     2    0.02    0.94    0.73   23.40 v digital._16528_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                         digital._10045_ (net)
+                  0.94    0.00   23.40 v digital._16530_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.02    1.23    1.00   24.40 ^ digital._16530_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10047_ (net)
+                  1.23    0.00   24.40 ^ digital._16533_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+     2    0.02    0.87    0.78   25.18 v digital._16533_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+                                         digital._10049_ (net)
+                  0.87    0.00   25.18 v digital._16534_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.01    1.10    0.94   26.11 ^ digital._16534_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10050_ (net)
+                  1.10    0.00   26.11 ^ digital._16537_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+     2    0.02    0.81    0.73   26.85 v digital._16537_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+                                         digital._10053_ (net)
+                  0.81    0.00   26.85 v digital._16538_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     5    0.04    2.39    1.66   28.51 ^ digital._16538_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10054_ (net)
+                  2.39    0.00   28.51 ^ digital._16539_/B2 (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+     3    0.02    1.48    1.02   29.53 v digital._16539_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+                                         digital._10055_ (net)
+                  1.48    0.00   29.53 v digital._16546_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     2    0.02    3.08    2.19   31.72 ^ digital._16546_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+                                         digital._10061_ (net)
+                  3.08    0.00   31.72 ^ digital._16547_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.03    1.06    0.76   32.48 v digital._16547_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._10062_ (net)
+                  1.06    0.00   32.48 v digital._16551_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+     2    0.02    2.13    1.59   34.07 ^ digital._16551_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+                                         digital._10066_ (net)
+                  2.13    0.00   34.07 ^ digital._17147_/A1 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.02    0.93    0.73   34.80 v digital._17147_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._10588_ (net)
+                  0.93    0.00   34.80 v digital._17149_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.02    1.42    1.13   35.94 ^ digital._17149_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10590_ (net)
+                  1.42    0.00   35.94 ^ digital._17151_/A1 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.02    0.86    0.71   36.64 v digital._17151_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._10592_ (net)
+                  0.86    0.00   36.64 v digital._17155_/A1 (gf180mcu_fd_sc_mcu9t5v0__or3_1)
+     3    0.02    0.77    1.87   38.51 v digital._17155_/Z (gf180mcu_fd_sc_mcu9t5v0__or3_1)
+                                         digital._10595_ (net)
+                  0.77    0.00   38.51 v digital._17157_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     4    0.03    2.14    1.48   39.99 ^ digital._17157_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10597_ (net)
+                  2.14    0.00   39.99 ^ digital._11671_/A1 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+     1    0.00    0.80    1.16   41.15 ^ digital._11671_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+                                         digital._10879_[13] (net)
+                  0.80    0.00   41.15 ^ digital._23776_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                 41.15   data arrival time
 
                   0.00   50.00   50.00   clock clk (rise edge)
                           0.00   50.00   clock network delay (ideal)
                          -1.00   49.00   clock uncertainty
                           0.00   49.00   clock reconvergence pessimism
-                                 49.00 ^ digital._22989_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                         -0.66   48.34   library setup time
-                                 48.34   data required time
+                                 49.00 ^ digital._23776_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                         -0.94   48.06   library setup time
+                                 48.06   data required time
 -----------------------------------------------------------------------------
-                                 48.34   data required time
-                                -40.21   data arrival time
+                                 48.06   data required time
+                                -41.15   data arrival time
 -----------------------------------------------------------------------------
-                                  8.13   slack (MET)
+                                  6.91   slack (MET)
 
 
 
@@ -235,7 +229,7 @@ Fanout     Cap    Slew   Delay    Time   Description
 global place report_checks -unconstrained
 --------------------------------------------------------------------------
 Startpoint: _1_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: digital._23362_ (recovery check against rising-edge clock clk)
+Endpoint: digital._22664_ (recovery check against rising-edge clock clk)
 Path Group: asynchronous
 Path Type: max
 Corner: wc
@@ -245,36 +239,33 @@ Fanout     Cap    Slew   Delay    Time   Description
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
                   0.00    0.00    0.00 ^ _1_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
-    66    0.84    5.91    5.78    5.78 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
+    38    0.63    4.47    4.94    4.94 ^ _1_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_4)
                                          digital.correction.rst_n (net)
-                  5.91    0.02    5.80 ^ place473/I (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-   484    5.17    7.30    4.74   10.53 ^ place473/Z (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-                                         net472 (net)
-                  7.30    0.09   10.62 ^ place472/I (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-   439    4.65    6.56    4.30   14.92 ^ place472/Z (gf180mcu_fd_sc_mcu9t5v0__buf_20)
-                                         net471 (net)
-                  6.57    0.08   15.00 ^ place471/I (gf180mcu_fd_sc_mcu9t5v0__buf_12)
-   299    3.12    7.32    4.76   19.76 ^ place471/Z (gf180mcu_fd_sc_mcu9t5v0__buf_12)
-                                         net470 (net)
-                  7.32    0.05   19.82 ^ digital._23362_/RN (gf180mcu_fd_sc_mcu9t5v0__dffrnq_2)
-                                 19.82   data arrival time
+                  4.47    0.01    4.95 ^ place493/I (gf180mcu_fd_sc_mcu9t5v0__buf_20)
+   483    5.15    7.27    4.74    9.69 ^ place493/Z (gf180mcu_fd_sc_mcu9t5v0__buf_20)
+                                         net492 (net)
+                  7.28    0.09    9.78 ^ place491/I (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+   100    1.06    7.42    4.81   14.59 ^ place491/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+                                         net490 (net)
+                  7.42    0.02   14.61 ^ digital._22664_/SETN (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+                                 14.61   data arrival time
 
                   0.00   50.00   50.00   clock clk (rise edge)
                           0.00   50.00   clock network delay (ideal)
                          -1.00   49.00   clock uncertainty
                           0.00   49.00   clock reconvergence pessimism
-                                 49.00 ^ digital._23362_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_2)
-                         -2.96   46.04   library recovery time
-                                 46.04   data required time
+                                 49.00 ^ digital._22664_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffsnq_1)
+                         -2.60   46.40   library recovery time
+                                 46.40   data required time
 -----------------------------------------------------------------------------
-                                 46.04   data required time
-                                -19.82   data arrival time
+                                 46.40   data required time
+                                -14.61   data arrival time
 -----------------------------------------------------------------------------
-                                 26.23   slack (MET)
+                                 31.80   slack (MET)
 
 
-Startpoint: digital._22872_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: digital._22989_ (rising edge-triggered flip-flop clocked by clk)
+Startpoint: digital._21951_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: digital._23776_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
 Corner: wc
@@ -283,99 +274,96 @@ Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                   0.00    0.00    0.00   clock clk (rise edge)
                           0.00    0.00   clock network delay (ideal)
-                  0.00    0.00    0.00 ^ digital._22872_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-    13    0.10    2.92    3.29    3.29 ^ digital._22872_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                                         digital.correction.lane[1] (net)
-                  2.92    0.00    3.29 ^ digital._14167_/A1 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-    24    0.19    5.43    4.02    7.31 ^ digital._14167_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-                                         digital._08696_ (net)
-                  5.43    0.00    7.32 ^ digital._14188_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
-     1    0.01    1.27    0.41    7.73 v digital._14188_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
-                                         digital._08715_ (net)
-                  1.27    0.00    7.73 v digital._14189_/A3 (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
-    18    0.16    5.83    3.93   11.66 ^ digital._14189_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
-                                         digital._08716_ (net)
-                  5.83    0.00   11.67 ^ digital._14487_/A1 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
-     1    0.01    1.16    0.47   12.13 v digital._14487_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
-                                         digital._08984_ (net)
-                  1.16    0.00   12.13 v digital._14508_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-     3    0.02    0.99    2.86   15.00 v digital._14508_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-                                         digital._09003_ (net)
-                  0.99    0.00   15.00 v digital._14522_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
-     2    0.02    0.82    3.12   18.12 v digital._14522_/Z (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
-                                         digital._09016_ (net)
-                  0.82    0.00   18.12 v digital._14525_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-     2    0.02    0.84    1.45   19.57 v digital._14525_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-                                         digital._09018_ (net)
-                  0.84    0.00   19.57 v digital._14526_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     2    0.02    2.12    1.24   20.81 ^ digital._14526_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09019_ (net)
-                  2.12    0.00   20.81 ^ digital._14536_/A1 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-     2    0.02    1.64    1.67   22.48 ^ digital._14536_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
-                                         digital._09028_ (net)
-                  1.64    0.00   22.48 ^ digital._14537_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     2    0.02    0.89    0.62   23.10 v digital._14537_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09029_ (net)
-                  0.89    0.00   23.10 v digital._14538_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-     2    0.02    1.46    1.18   24.28 ^ digital._14538_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-                                         digital._09030_ (net)
-                  1.46    0.00   24.28 ^ digital._14539_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     2    0.02    0.83    0.62   24.90 v digital._14539_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09031_ (net)
-                  0.83    0.00   24.90 v digital._14540_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-     3    0.02    1.51    1.17   26.07 ^ digital._14540_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-                                         digital._09032_ (net)
-                  1.51    0.00   26.07 ^ digital._14543_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
-     2    0.02    0.81    0.60   26.67 v digital._14543_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
-                                         digital._09035_ (net)
-                  0.81    0.00   26.67 v digital._14545_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-     3    0.03    3.03    2.17   28.85 ^ digital._14545_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-                                         digital._09037_ (net)
-                  3.03    0.00   28.85 ^ digital._14548_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai211_1)
-     2    0.01    1.19    0.94   29.79 v digital._14548_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai211_1)
-                                         digital._09039_ (net)
-                  1.19    0.00   29.79 v digital._14549_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-     2    0.01    0.33    1.11   30.90 v digital._14549_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-                                         digital._09040_ (net)
-                  0.33    0.00   30.90 v digital._14551_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
-     3    0.02    1.50    0.98   31.88 ^ digital._14551_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
-                                         digital._09042_ (net)
-                  1.50    0.00   31.88 ^ digital._14552_/A2 (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-     2    0.01    0.70    0.60   32.48 v digital._14552_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
-                                         digital._09043_ (net)
-                  0.70    0.00   32.48 v digital._14553_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-     2    0.02    0.42    1.03   33.51 v digital._14553_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
-                                         digital._09044_ (net)
-                  0.42    0.00   33.51 v digital._14555_/A1 (gf180mcu_fd_sc_mcu9t5v0__or2_1)
-     2    0.01    0.46    1.13   34.64 v digital._14555_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
-                                         digital._09046_ (net)
-                  0.46    0.00   34.64 v digital._14556_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-     3    0.02    1.74    1.19   35.82 ^ digital._14556_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
-                                         digital._09047_ (net)
-                  1.74    0.00   35.82 ^ digital._14560_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-     1    0.01    0.77    0.63   36.46 v digital._14560_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
-                                         digital._09049_ (net)
-                  0.77    0.00   36.46 v digital._14567_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-     1    0.01    0.64    2.49   38.95 v digital._14567_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
-                                         digital._09056_ (net)
-                  0.64    0.00   38.95 v digital._14568_/I1 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
-     1    0.00    0.38    1.26   40.21 v digital._14568_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
-                                         digital._01704_ (net)
-                  0.38    0.00   40.21 v digital._22989_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                                 40.21   data arrival time
+                  0.00    0.00    0.00 ^ digital._21951_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+    24    0.19    5.42    4.76    4.76 ^ digital._21951_/Q (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                         digital.cfg[49] (net)
+                  5.42    0.00    4.76 ^ digital._13643_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+    14    0.13    3.75    3.40    8.16 v digital._13643_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                         digital._05344_ (net)
+                  3.75    0.00    8.16 v digital._16401_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     1    0.01    1.00    1.30    9.46 ^ digital._16401_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._09930_ (net)
+                  1.00    0.00    9.46 ^ digital._16439_/A1 (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
+     2    0.02    1.55    3.04   12.50 ^ digital._16439_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
+                                         digital._09965_ (net)
+                  1.55    0.00   12.50 ^ digital._16449_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     2    0.02    1.47    1.31   13.81 ^ digital._16449_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+                                         digital._09974_ (net)
+                  1.47    0.00   13.82 ^ digital._16473_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     3    0.02    1.66    1.35   15.16 ^ digital._16473_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+                                         digital._09996_ (net)
+                  1.66    0.00   15.16 ^ digital._16504_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+     3    0.02    1.72    3.03   18.19 ^ digital._16504_/Z (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+                                         digital._10023_ (net)
+                  1.72    0.00   18.19 ^ digital._16517_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+     2    0.02    1.58    2.97   21.16 ^ digital._16517_/Z (gf180mcu_fd_sc_mcu9t5v0__xor3_1)
+                                         digital._10035_ (net)
+                  1.58    0.00   21.16 ^ digital._16519_/A2 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+     2    0.02    1.64    1.50   22.66 ^ digital._16519_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+                                         digital._10037_ (net)
+                  1.64    0.00   22.66 ^ digital._16528_/A1 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     2    0.02    0.94    0.73   23.40 v digital._16528_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                         digital._10045_ (net)
+                  0.94    0.00   23.40 v digital._16530_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.02    1.23    1.00   24.40 ^ digital._16530_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10047_ (net)
+                  1.23    0.00   24.40 ^ digital._16533_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+     2    0.02    0.87    0.78   25.18 v digital._16533_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+                                         digital._10049_ (net)
+                  0.87    0.00   25.18 v digital._16534_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.01    1.10    0.94   26.11 ^ digital._16534_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10050_ (net)
+                  1.10    0.00   26.11 ^ digital._16537_/A3 (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+     2    0.02    0.81    0.73   26.85 v digital._16537_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+                                         digital._10053_ (net)
+                  0.81    0.00   26.85 v digital._16538_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     5    0.04    2.39    1.66   28.51 ^ digital._16538_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10054_ (net)
+                  2.39    0.00   28.51 ^ digital._16539_/B2 (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+     3    0.02    1.48    1.02   29.53 v digital._16539_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+                                         digital._10055_ (net)
+                  1.48    0.00   29.53 v digital._16546_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     2    0.02    3.08    2.19   31.72 ^ digital._16546_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+                                         digital._10061_ (net)
+                  3.08    0.00   31.72 ^ digital._16547_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.03    1.06    0.76   32.48 v digital._16547_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._10062_ (net)
+                  1.06    0.00   32.48 v digital._16551_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+     2    0.02    2.13    1.59   34.07 ^ digital._16551_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor3_1)
+                                         digital._10066_ (net)
+                  2.13    0.00   34.07 ^ digital._17147_/A1 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.02    0.93    0.73   34.80 v digital._17147_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._10588_ (net)
+                  0.93    0.00   34.80 v digital._17149_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.02    1.42    1.13   35.94 ^ digital._17149_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10590_ (net)
+                  1.42    0.00   35.94 ^ digital._17151_/A1 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.02    0.86    0.71   36.64 v digital._17151_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                         digital._10592_ (net)
+                  0.86    0.00   36.64 v digital._17155_/A1 (gf180mcu_fd_sc_mcu9t5v0__or3_1)
+     3    0.02    0.77    1.87   38.51 v digital._17155_/Z (gf180mcu_fd_sc_mcu9t5v0__or3_1)
+                                         digital._10595_ (net)
+                  0.77    0.00   38.51 v digital._17157_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     4    0.03    2.14    1.48   39.99 ^ digital._17157_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                         digital._10597_ (net)
+                  2.14    0.00   39.99 ^ digital._11671_/A1 (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+     1    0.00    0.80    1.16   41.15 ^ digital._11671_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+                                         digital._10879_[13] (net)
+                  0.80    0.00   41.15 ^ digital._23776_/D (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                                 41.15   data arrival time
 
                   0.00   50.00   50.00   clock clk (rise edge)
                           0.00   50.00   clock network delay (ideal)
                          -1.00   49.00   clock uncertainty
                           0.00   49.00   clock reconvergence pessimism
-                                 49.00 ^ digital._22989_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
-                         -0.66   48.34   library setup time
-                                 48.34   data required time
+                                 49.00 ^ digital._23776_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffrnq_1)
+                         -0.94   48.06   library setup time
+                                 48.06   data required time
 -----------------------------------------------------------------------------
-                                 48.34   data required time
-                                -40.21   data arrival time
+                                 48.06   data required time
+                                -41.15   data arrival time
 -----------------------------------------------------------------------------
-                                  8.13   slack (MET)
+                                  6.91   slack (MET)
 
 
 
@@ -386,35 +374,35 @@ Corner: wc
 Group                  Internal  Switching    Leakage      Total
                           Power      Power      Power      Power (Watts)
 ----------------------------------------------------------------
-Sequential             1.03e-02   2.07e-05   1.49e-06   1.03e-02  97.6%
-Combinational          3.10e-05   2.14e-04   4.94e-06   2.50e-04   2.4%
-Clock                  0.00e+00   0.00e+00   1.61e-06   1.61e-06   0.0%
+Sequential             1.06e-02   1.56e-05   1.54e-06   1.06e-02  97.6%
+Combinational          3.36e-05   2.21e-04   5.00e-06   2.60e-04   2.4%
+Clock                  0.00e+00   0.00e+00   1.56e-06   1.56e-06   0.0%
 Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
 Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
 ----------------------------------------------------------------
-Total                  1.03e-02   2.35e-04   8.04e-06   1.06e-02 100.0%
-                          97.7%       2.2%       0.1%
+Total                  1.06e-02   2.37e-04   8.11e-06   1.09e-02 100.0%
+                          97.8%       2.2%       0.1%
 Corner: tc
 Group                  Internal  Switching    Leakage      Total
                           Power      Power      Power      Power (Watts)
 ----------------------------------------------------------------
-Sequential             1.20e-02   2.48e-05   3.93e-07   1.20e-02  97.6%
-Combinational          4.03e-05   2.55e-04   5.98e-07   2.96e-04   2.4%
-Clock                  0.00e+00   0.00e+00   9.69e-08   9.69e-08   0.0%
+Sequential             1.24e-02   1.86e-05   4.07e-07   1.24e-02  97.6%
+Combinational          4.33e-05   2.63e-04   6.05e-07   3.07e-04   2.4%
+Clock                  0.00e+00   0.00e+00   9.40e-08   9.40e-08   0.0%
 Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
 Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
 ----------------------------------------------------------------
-Total                  1.20e-02   2.80e-04   1.09e-06   1.23e-02 100.0%
-                          97.7%       2.3%       0.0%
+Total                  1.24e-02   2.82e-04   1.11e-06   1.27e-02 100.0%
+                          97.8%       2.2%       0.0%
 Corner: bc
 Group                  Internal  Switching    Leakage      Total
                           Power      Power      Power      Power (Watts)
 ----------------------------------------------------------------
-Sequential             1.41e-02   2.95e-05   4.59e-07   1.41e-02  97.5%
-Combinational          5.57e-05   3.05e-04   7.13e-07   3.61e-04   2.5%
-Clock                  0.00e+00   0.00e+00   1.15e-07   1.15e-07   0.0%
+Sequential             1.45e-02   2.21e-05   4.74e-07   1.45e-02  97.5%
+Combinational          5.90e-05   3.14e-04   7.21e-07   3.74e-04   2.5%
+Clock                  0.00e+00   0.00e+00   1.12e-07   1.12e-07   0.0%
 Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
 Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
 ----------------------------------------------------------------
-Total                  1.41e-02   3.34e-04   1.29e-06   1.45e-02 100.0%
+Total                  1.46e-02   3.36e-04   1.31e-06   1.49e-02 100.0%
                           97.7%       2.3%       0.0%

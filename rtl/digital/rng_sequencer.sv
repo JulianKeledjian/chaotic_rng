@@ -38,13 +38,27 @@
 // (ticks >= duration-1), the CALC_CYCLES comparison and the coarse-run trip
 // compare are registered one clock ahead, from the next phase and tick count,
 // so the next-state and gate logic starts from flip-flops.
+// Revision 12 (word 27, docs/AUDIT_2026-11.md §19): gates 72..76 = TMR_F0..4 (fine
+//   fold-time trim, static); 77..81 / 82..86 = STR_A0..4 / STR_B0..4 (fold-current
+//   steering): during UPDATE with steering enabled, except the first fold after INIT,
+//   group i goes to pair A when code bit i equals q, else to pair B, so code 31 puts
+//   all 31 units on the pair that has the fold's larger tail for q in the reset fold code
+//   (A for q = 1), code 0 all on the other; both off otherwise. 87..90 = BIAS_SEL,
+//   BIAS_SEL_B, REF_SEL, REF_SEL_B (static). Word 27 = 0x000010 is revision 11.
+//   Timing only: the phase-duration comparison no longer passes through the tick
+//   incrementer. With d = duration (16-bit wrap as before), ticks_inc >= d-1 equals
+//   (ticks == 16'hffff) || (d == 1) || (ticks >= d-2); d-2 and (d == 1) for the
+//   current phase are registered a clock early from duration_of(next_phase). They are
+//   stale only in the clock after a COMMIT (config changes with reload_i, which forces
+//   a phase change and so the direct duration_of(next_phase) path). The routed
+//   revision-12 macro failed setup at ss by 3.6 ns on this path.
 `default_nettype none
 module rng_sequencer (
     input wire clk, rst_n, reload_i, commit_pending_i,
     input wire [767:0] config_i,
     input wire latch_p_i, latch_n_i, correction_pending_i, correction_fault_i,
     input wire signed [9:0] trim_i,
-    output logic [71:0] gates_o,
+    output logic [90:0] gates_o,
     output wire safe_o, start_o, capture_o,
     output wire raw_o, quiet_o,
     output logic coarse_o, bank_o,
@@ -78,14 +92,20 @@ module rng_sequencer (
     wire timer_en=config_i[25*24];                // word 25: fold one-shot
     wire [2:0] timer_trim=config_i[25*24+1 +: 3];
     wire timer_pg=config_i[25*24+4];              // rev 10: comparator bias only while PHI_U
+    wire [4:0] fold_fine=config_i[27*24 +: 5];    // word 27 (rev 12): mu control
+    wire [4:0] steer_code=config_i[27*24+5 +: 5];
+    wire steer_en=config_i[27*24+10];
+    wire bias_sel=config_i[27*24+11];
+    wire ref_sel=config_i[27*24+12];
     logic [15:0] ticks, duration;
     logic [4:0] next_phase;
     logic next_bank;
-    logic [71:0] next_gates;
+    logic [90:0] next_gates;
     logic [14:0] segments;
     logic read_en, preset0, preset1, route_l,route_u,act_u,trim_en,eval_en;
     logic [2:0] ta,tb;
     logic [5:0] fold;
+    logic steer;
     logic signed [10:0] offset_code;
     logic first_fold, reinit, coarse_seen;
     logic [6:0] coarse_run;
@@ -93,6 +113,8 @@ module rng_sequencer (
     // calc_done = CALC_CYCLES met, run_trip = coarse_run+1 reaches the limit.
     logic expired, calc_done, run_trip, expired_next, calc_done_next, phase_change;
     logic [15:0] ticks_inc;
+    logic [15:0] dur_m2;          // revision 12: duration-2 of the current phase (registered)
+    logic dur_one;                // revision 12: duration == 1 for the current phase (registered)
     wire [7:0] coarse_run_next=(coarse_seen && p_sync[1]==coarse_o) ? {1'b0,coarse_run}+8'd1 : 8'd1;
     wire one_trip=(coarse_limit!=0) && coarse_limit<=7'd1;   // a fresh run of 1 trips
     wire coarse_trip=(coarse_seen && p_sync[1]==coarse_o) ? run_trip : one_trip;
@@ -155,7 +177,7 @@ module rng_sequencer (
             expired_next=(duration_of(next_phase)==16'd1);
             calc_done_next=(calc_cycles<=16'd1);
         end else begin
-            expired_next=(ticks_inc>=duration-1'b1);
+            expired_next=(ticks==16'hffff) || dur_one || (ticks>=dur_m2);   // = ticks_inc>=duration-1
             calc_done_next=(calc_cycles==0 || ticks_inc>=calc_cycles-1'b1);
         end
         // All outputs derived from the next state and captured together.
@@ -198,15 +220,23 @@ module rng_sequencer (
         next_gates[65]=trim_en; next_gates[66]=!trim_en;      // ET, ET_B
         next_gates[67]=timer_en; next_gates[70:68]=timer_trim; // TMR_EN, TMR_T0..2 (static)
         next_gates[71]=timer_pg;                              // TMR_PG (static)
+        // revision 12: fine trim, fold-current steering (UPDATE only), bias/reference select
+        steer=act_u && steer_en && !first_fold;
+        next_gates[76:72]=fold_fine;                          // TMR_F0..4 (static)
+        next_gates[81:77]={5{steer}} & ~(steer_code ^ {5{coarse_o}});   // STR_A0..4
+        next_gates[86:82]={5{steer}} & (steer_code ^ {5{coarse_o}});    // STR_B0..4
+        next_gates[87]=bias_sel; next_gates[88]=!bias_sel;   // BIAS_SEL, BIAS_SEL_B (static)
+        next_gates[89]=ref_sel; next_gates[90]=!ref_sel;     // REF_SEL, REF_SEL_B (static)
     end
     // All inactive true controls low; complement controls high.
-    localparam [71:0] SAFE_GATES=(72'd1<<2)|(72'd1<<10)|(72'd1<<12)|
-        (72'd1<<14)|(72'd1<<16)|(72'd1<<18)|(72'd1<<20)|
-        (72'd1<<22)|(72'd1<<24)|(72'd1<<66);
+    localparam [90:0] SAFE_GATES=(91'd1<<2)|(91'd1<<10)|(91'd1<<12)|
+        (91'd1<<14)|(91'd1<<16)|(91'd1<<18)|(91'd1<<20)|
+        (91'd1<<22)|(91'd1<<24)|(91'd1<<66)|(91'd1<<88)|(91'd1<<90);
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             phase_o<=IDLE; bank_o<=0; coarse_o<=0; ticks<=0;
             expired<=1; calc_done<=1; run_trip<=0;
+            dur_m2<=16'hffff; dur_one<=1;   // IDLE: duration 1
             p_sync<=0; n_sync<=0; p_prev<=0; n_prev<=0; gates_o<=SAFE_GATES;
             first_fold<=0; reinit<=0; coarse_seen<=0; coarse_run<=0;
             escapes_o<=0; chaos_fault_o<=0; interlock_fault_o<=0;
@@ -215,6 +245,7 @@ module rng_sequencer (
             p_prev<=p_sync[1]; n_prev<=n_sync[1];
             phase_o<=next_phase; bank_o<=next_bank; gates_o<=next_gates;
             expired<=expired_next; calc_done<=calc_done_next;
+            dur_m2<=duration_of(next_phase)-16'd2; dur_one<=(duration_of(next_phase)==16'd1);
             // coarse_run changes only at C_CAPTURE and INIT, far from the next use.
             run_trip<=(coarse_limit!=0) && ({1'b0,coarse_run}+8'd1>={1'b0,coarse_limit});
             if (next_phase!=phase_o || reload_i) ticks<=0;

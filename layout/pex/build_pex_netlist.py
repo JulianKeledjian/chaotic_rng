@@ -35,7 +35,7 @@ def logical(text):
 
 def main():
     raw = logical((PEX / "CHAOTIC_RNG_ANALOG_pex_raw.spice").read_text())
-    body, ports, stats = [], None, dict(mos=0, res=0, mim=0, diode=0, cap=0, cap_fF=0.0)
+    body, ports, stats = [], None, dict(mos=0, res=0, mim=0, pnp=0, diode=0, cap=0, cap_fF=0.0)
     for line in raw:
         f = line.split()
         if not f or f[0].startswith("*") or f[0].lower() in (".end",):
@@ -64,9 +64,17 @@ def main():
             stats["res"] += 1
         elif "cap_mim" in line:
             stats["mim"] += 1
+        elif "pnp_10p00x00p42" in line or "pnp_10p00x10p00" in line:
+            # revision 12 bandgap PNPs: Magic names every vertical PNP pnp_10p00x00p42; all of
+            # this macro's are 10 x 10 um (KLayout LVS checks the emitter area)
+            line = line.replace("pnp_10p00x00p42", "pnp_10p00x10p00")
+            stats["pnp"] += 1
         body.append(line)
     if ports is None:
         raise SystemExit("no .subckt in the extraction")
+    want_pnp = sum(1 for l in SCHEMATIC.read_text().splitlines() if l.split()[-1:] == ["pnp_10p00x10p00"])
+    if stats["pnp"] != want_pnp:
+        raise SystemExit(f"extracted {stats['pnp']} PNPs, schematic has {want_pnp}")
     want = json.loads(MANIFEST.read_text())["entry_points"]["CHAOTIC_RNG_ANALOG"]
     if sorted(want) != sorted(ports):
         raise SystemExit(f"port mismatch: missing {sorted(set(want) - set(ports))} extra {sorted(set(ports) - set(want))}")

@@ -8,14 +8,14 @@ module chaotic_rng_macro (
     output wire spi_miso_o, spi_miso_oe_o,
     output wire raw_bit_o, raw_valid_o, raw_monitor_valid_o, coarse_bit_o,
     output wire control_fault_o, health_fault_o, config_fault_o,
-    inout  wire VRP, VCM, VRN, BN, BP, BT
+    inout  wire VRP, VCM, VRN, BN, BP, BT, VREF_EXT, VBG
 );
     // Reset synchroniser (audit B4): asynchronous assert, synchronous release.
     reg [1:0] rst_sync;
     always @(posedge clk or negedge rst_n)
         if (!rst_n) rst_sync <= 2'b00;
         else rst_sync <= {rst_sync[0], 1'b1};
-    wire [71:0] ctrl;
+    wire [90:0] ctrl;
     wire latch_p, latch_n;
     chaotic_rng_digital_top digital (
         .clk(clk), .rst_n(rst_sync[1]),
@@ -101,11 +101,32 @@ module chaotic_rng_macro (
         .TMR_T1(ctrl[69]),
         .TMR_T2(ctrl[70]),
         .TMR_PG(ctrl[71]),
+        .TMR_F0(ctrl[72]),
+        .TMR_F1(ctrl[73]),
+        .TMR_F2(ctrl[74]),
+        .TMR_F3(ctrl[75]),
+        .TMR_F4(ctrl[76]),
+        .STR_A0(ctrl[77]),
+        .STR_A1(ctrl[78]),
+        .STR_A2(ctrl[79]),
+        .STR_A3(ctrl[80]),
+        .STR_A4(ctrl[81]),
+        .STR_B0(ctrl[82]),
+        .STR_B1(ctrl[83]),
+        .STR_B2(ctrl[84]),
+        .STR_B3(ctrl[85]),
+        .STR_B4(ctrl[86]),
+        .BIAS_SEL(ctrl[87]),
+        .BIAS_SEL_B(ctrl[88]),
+        .REF_SEL(ctrl[89]),
+        .REF_SEL_B(ctrl[90]),
         .BN(BN),
         .BP(BP),
         .BT(BT),
         .VRP(VRP),
         .VCM(VCM),
-        .VRN(VRN));
+        .VRN(VRN),
+        .VREF_EXT(VREF_EXT),
+        .VBG(VBG));
 endmodule
 `default_nettype wire

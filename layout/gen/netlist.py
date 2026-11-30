@@ -2,8 +2,8 @@
 
 Runs in plain Python (host or KLayout). Each flat device is a dict:
   name   hierarchical instance path, e.g. "XBIAS/XBRP/XBUF/XMPL"
-  kind   "nmos" | "pmos" | "res" | "mim"
-  nets   terminal -> flat net name   (MOS: d g s b; res: a b sub; mim: top bot)
+  kind   "nmos" | "pmos" | "res" | "mim" | "pnp"
+  nets   terminal -> flat net name   (MOS: d g s b; res: a b sub; mim: top bot; pnp: c b e)
   w, l   metres (MOS: per-device W; res: r_width/r_length; mim: c_width/c_length)
   m      multiplicity (MOS MULT)
   block  top-level instance it belongs to ("XBIAS", "XDAC", ...)
@@ -104,6 +104,9 @@ def flatten(path: Path, top: str = "CHAOTIC_RNG_ANALOG"):
                 a, b, sub_ = (net(x) for x in args[:3])
                 devices.append(dict(name=path_, kind="res", nets=dict(a=a, b=b, sub=sub_),
                                     w=_number(kv["r_width"], scope), l=_number(kv["r_length"], scope), m=1))
+            elif model == "pnp_10p00x10p00":
+                c, b, e = (net(x) for x in args[:3])
+                devices.append(dict(name=path_, kind="pnp", nets=dict(c=c, b=b, e=e), w=10e-6, l=10e-6, m=1))
             elif model == "cap_mim_2f0_m4m5_noshield":
                 top_, bot = (net(x) for x in args[:2])
                 devices.append(dict(name=path_, kind="mim", nets=dict(top=top_, bot=bot),

@@ -11,7 +11,9 @@
 //                                    calibrated GF180 abstraction (fold map,
 //                                    comparator offset/epsilon, DAC code volts)
 // Revision 9: word 25 (fold one-shot) is analogue-only and selects the
-// calibration profile; the digital blocks are unchanged.
+// calibration profile; the digital blocks are unchanged. Revision 12: word 27
+// (mu control) likewise; steering is refused unless the first fold is balanced
+// (the first fold is never steered, so its map would differ from the profile's).
 // Revision 8: supports the w0 bound, hold on saturation, background
 // adaptation, programmable/armed health, CALC_CYCLES and the balanced first
 // fold. rng_impl_sc rejects the other revision-8 options (unsupported()).
@@ -241,6 +243,7 @@ inline std::string unsupported(const DigitalConfig &d) {
   if (d.coarse_limit || d.auto_reinit()) return "coarse_run_limit/auto_reinit";
   if (d.tail(0) != 0x21 || d.tail(1) != 0x12 || d.tail(2) != 0x21 || (d.tail(3) != 0x21 && d.tail(3) != 0x12))
     return "tail codes";
+  if (d.steer_enable() && d.tail(3) != 0x12) return "steering with an unbalanced first fold";
   return "";
 }
 

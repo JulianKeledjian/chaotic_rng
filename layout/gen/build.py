@@ -30,7 +30,7 @@ MANIFEST = "/work/chaotic_rng/netlists/digital_gf180mcu/analog_manifest.json"
 # and LVS but not routed to the edge. Routing them to pads added 10-90 um
 # stubs beside control lines (PEX: up to 3.9 fF into a 0.6 pF bank, a
 # 26 fF LP/LN imbalance) for pins the hard macro leaves open.
-OBSERVE = ("VRP", "VCM", "VRN", "BN", "BP", "BT")
+OBSERVE = ("VRP", "VCM", "VRN", "BN", "BP", "BT", "VREF_EXT", "VBG")   # revision 12: + VREF_EXT, VBG
 OUT = "/work/chaotic_rng/layout/gen/out"
 TOP = "CHAOTIC_RNG_ANALOG"
 target = globals().get("target", "TOP")
@@ -120,6 +120,8 @@ def plan(bl):
     pos["XTMR"] = (x + max(size("XINT")[0], size("XBANK")[0]) + gap, 0.0)
     pos["XDAC"] = (0.0, 0.0)
     pos["XBIAS"] = (0.0, -size("XBIAS")[1] - gap)
+    # revision 12: the bandgap / V/R column of XBIAS, right of the timer, from the bias row up
+    pos["XBIAS_BG"] = (pos["XTMR"][0] + size("XTMR")[0] + gap, pos["XBIAS"][1])
     return pos
 
 
@@ -129,9 +131,11 @@ def main():
     devs = {d["name"]: d for d in devlist}
     ly = pya.Layout(); ly.dbu = 0.001; ly.technology_name = "gf180mcu"
     B = prim.Builder(ly)
-    names = list(blocks.RECIPES) if target == "TOP" else [target]
+    # a block's extra columns (recipes named <block>_<part>, e.g. XBIAS_BG) come with it
+    names = list(blocks.RECIPES) if target == "TOP" else [target] + [r for r in blocks.RECIPES
+                                                                    if r.startswith(target + "_")]
     bl, C = build_blocks(B, devs, names)
-    mine = [d for d in devlist if d["block"] in names]
+    mine = [d for d in devlist if d["block"] in names]   # XBIAS_BG devices belong to block XBIAS
     used = set(C.used)
     missing = [d["name"] for d in mine if d["name"] not in used]
     dup = sorted({u for u in C.used if C.used.count(u) > 1})
@@ -143,7 +147,13 @@ def main():
     placed = []   # (Prim, DTrans)
     owner = []    # block name of each placed primitive
     wells = []
-    pos = plan(bl) if target == "TOP" else {names[0]: (0.0, 0.0)}
+    if target == "TOP":
+        pos = plan(bl)
+    else:                                   # block-level: the block, its extra columns to the right
+        pos, x = {}, 0.0
+        for n in names:
+            pos[n] = (x, 0.0)
+            x += bl[n].bbox().width() + 10.0
     for n, blk in bl.items():
         bb = blk.bbox()
         ox = math.ceil((pos[n][0] - bb.left) / PITCH - 1e-9)
@@ -217,8 +227,12 @@ def main():
     controls = set(json.load(open(MANIFEST))["control_bus"].values())
     aggressor = (controls | {"LATCH_P", "LATCH_N", "PHI_UG", "PHI_UG_B", "ACT_UG", "ACT_UG_B", "XTMR/STOP_B"}) & all_names
     sensitive = ({"B0P", "B0N", "B1P", "B1N", "HS_P", "HS_N", "W_P", "W_N", "D_P", "D_N", "H_P", "H_N",
-                  "LP", "LN", "B_CM", "VCM", "VRP", "VRN", "BN", "BP", "BT", "XTMR/RAMP"} |
-                 {n for n in all_names if n.startswith("XLATCH/")}) & all_names
+                  "LP", "LN", "B_CM", "VCM", "VRP", "VRN", "BN", "BP", "BT", "XTMR/RAMP", "VBG", "VREF_EXT"} |
+                 {n for n in all_names if n.startswith("XLATCH/")} |
+                 # revision 12: the bandgap and V/R nodes (the fine-trim nodes of the ramp path
+                 # are not listed: like the rest of R_TMR they are low impedance next to RAMP)
+                 {f"XBIAS/{x}" for x in ("VA", "VB", "VC", "VD", "PG", "OBG", "NBS", "VSEL", "X", "OVR",
+                                         "XA1/NL", "XA1/NT", "XA2/NL", "XA2/NT")}) & all_names
     R.set_classes(sensitive, aggressor)
     # Keep-out: switching lines without a terminal in the latch's input,
     # regeneration, precharge and transmission-gate rows may not route over
@@ -339,6 +353,9 @@ def main():
         elif d["kind"] == "res":
             n_ = d["nets"]
             lines.append(f"R{nm} {n_['a']} {n_['b']} {n_['sub']} ppolyf_u_1k l={d['l'] * 1e6:.4f}u w={d['w'] * 1e6:.4f}u")
+        elif d["kind"] == "pnp":
+            n_ = d["nets"]
+            lines.append(f"Q{nm} {n_['c']} {n_['b']} {n_['e']} pnp_10p00x10p00 m=1")
         else:
             n_ = d["nets"]
             lines.append(f"C{nm} {n_['top']} {n_['bot']} cap_mim_2f0fF w={d['w'] * 1e6:.4f}u l={d['l'] * 1e6:.4f}u")

@@ -1,11 +1,12 @@
 // Gate-timeline generator for open-loop GF180 characterization decks.
 // The RTL top is configured through SPI exactly as in operation; the analogue
 // decisions it sees are supplied from a file, one {coarse,raw} pair per
-// iteration. Every clock records the registered 72-bit gate bus.
+// iteration. Every clock records the registered 91-bit gate bus (revision 12).
 //
 // Plusargs: +decisions=FILE +trace=FILE +mode=N +iterations=K
 //           +w0..+w7=<signed Q8> +update=N +eval=N +settle=N +preset=N
 //           +train=N +adapt=<CONTROL bits 3/4> +fast_step=N +slow_step=N
+//           +timer=<word 25 hex> +tails=<word 13 hex> +mu=<word 27 hex> (revision 12)
 `timescale 1ns/1ps
 module tb_timeline;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
@@ -16,7 +17,7 @@ module tb_timeline;
         if (!$value$plusargs("half=%f",half)) half=1.0;
         forever #(half) clk=~clk;
     end
-    wire [71:0] gates;
+    wire [90:0] gates;
     wire [4:0] phase;
     wire [1:0] mode;
     wire signed [9:0] trim;
@@ -102,6 +103,7 @@ module tb_timeline;
         end
         if ($value$plusargs("timer=%h",value)) write_reg('h29,value[23:0]);   // word 25
         if ($value$plusargs("tails=%h",value)) write_reg('h1d,value[23:0]);
+        if ($value$plusargs("mu=%h",value)) write_reg('h2b,value[23:0]);     // word 27 (rev 12)
         write_reg('h10,24'd3|adapt|(selected_mode<<5));
         write_reg('h02,1);
     end

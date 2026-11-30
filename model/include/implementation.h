@@ -14,7 +14,7 @@
 
 namespace rng::impl {
 
-// The configuration words of rng_config.sv (revision 10: 0..26 used, 27..31
+// The configuration words of rng_config.sv (revision 12: 0..27 used, 28..31
 // reserved). Defaults equal the rng_config.sv reset bank (10 MHz clock,
 // revision 9: 0.6 pF banks, fold one-shot on); revision-7 timing is set
 // explicitly where needed.
@@ -39,6 +39,9 @@ struct DigitalConfig {
   uint32_t timer = 0x9;        // word 25 (rev 9): fold one-shot {[4] comparator power gate (rev 10),
                                // [3:1] trim, [0] enable}; analogue only (selects the profile)
   uint32_t agree = 0x280;      // word 26 (rev 10): adjacent-agreement test {[10] enable, [9:0] max}
+  uint32_t mu = 0x10;          // word 27 (rev 12): mu control {[12] REF_SEL, [11] BIAS_SEL, [10] steering
+                               // enable, [9:5] steering code, [4:0] fine fold trim}; analogue only (selects
+                               // the profile, as word 25); reset = revision 11
   std::array<int32_t, 8> weights{}; // signed Q8 DAC codes
   // CONTROL bits 8:7, mode-3 coefficient-stream generator:
   //   1 unbuffered MUX chain c[i+1] = lfsr[i] ? code[i] : c[i];
@@ -68,6 +71,11 @@ struct DigitalConfig {
   int timer_trim() const { return int((timer >> 1) & 7); }
   bool timer_power_gate() const { return timer & 0x10; }
   bool agree_enable() const { return agree & 0x400; }
+  int fold_fine() const { return int(mu & 31); }
+  int steer_code() const { return int((mu >> 5) & 31); }
+  bool steer_enable() const { return mu & 0x400; }
+  bool bias_select() const { return mu & 0x800; }
+  bool ref_select() const { return mu & 0x1000; }
   int agree_max() const { return int(agree & 0x3ff); }
   int tail(int k) const { return int((tails >> (6 * k)) & 63); } // 0 coarse, 1 entropy, 2 fold, 3 first fold
   static constexpr int BOUND[8] = {32512, 25600, 25600, 25600, 16384, 16384, 16384, 16384};

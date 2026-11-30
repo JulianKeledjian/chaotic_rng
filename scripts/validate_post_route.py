@@ -5,11 +5,11 @@ Inputs: pnr/postroute/6_final.{v,odb,sdc} (copy them from the ORFS results with
 --stage). Outputs in results/post_route/, summary in summary.json.
 
 1. Zero-delay equivalence: RTL wrapper vs routed netlist (GF180 functional
-   models), every output port and the 72 analogue controls, full option set
+   models), every output port and the 91 analogue controls, full option set
    (tests/rtl/tb_post_route.sv).
 2. Parasitics per corner (OpenRCX: wst rules for ss, typ for tt, bst for ff),
    then multi-corner STA (ss/125 C/3.0 V, tt/25 C/3.3 V, ff/-40 C/3.6 V):
-   setup and hold, clock skew, arrival spread of the 72 controls at the
+   setup and hold, clock skew, arrival spread of the 91 controls at the
    analogue macro. SDF per corner.
 3. Delay-annotated simulation at 20 MHz (50 ns) with the ss and ff SDF, full
    option set. Icarus needs a simulation copy of the PDK cell models:
@@ -261,7 +261,7 @@ def sta():
         for m in re.finditer(r"^analog/(\S+) \(CHAOTIC_RNG_ANALOG\)\s+\S+\s+([-\d.]+)",
                              (OUT / f"ctrl_{c}.rpt").read_text(), re.M):
             arr.setdefault(m[1], []).append(float(m[2]))
-        if len(arr) != 72 or any(len(v) != 2 for v in arr.values()):
+        if len(arr) != len(json.loads(MANIFEST.read_text())["control_bus"]) or any(len(v) != 2 for v in arr.values()):
             raise RuntimeError(f"control arrivals incomplete at {c}: {len(arr)}")
         lo, hi = [min(v) for v in arr.values()], [max(v) for v in arr.values()]
         res[c]["controls"] = dict(count=len(arr), earliest_ns=min(lo), latest_ns=max(hi),

@@ -217,6 +217,38 @@ class Builder:
             self.bar(cell, shapes, n_, [xc], rows[n_])
         return Prim(cell, shapes, "diode", dict(net=net, area=w * l, perim=2 * (w + l)))
 
+    # --------------------------------------------------------------- PNP
+    def pnp(self, c, b, e, stem="PNP"):
+        """Vertical PNP pnp_10p00x10p00 (PDK PCell pnp_bjt; revision-12 bandgap).
+
+        Metal1 of the PCell: collector (p+ substrate tap) ring 0.32..13.28 um and
+        base (n+ in n-well) ring 1.06..12.54 um, both 0.42 um wide, and the 10 x 10 um
+        emitter plate 1.8..11.8 um. The rings enclose the emitter, so each terminal
+        leaves through a Via1 on its own Metal1 (bottom side of a ring, two in the
+        emitter) and a Metal2 stub down to its bar row below the cell: collector
+        nearest, then base, then emitter, at x = 2.4 / 4.8 / 7.2 um (grid lines)."""
+        cell = self.new_cell(stem)
+        pc = self.pcell("pnp_bjt", {"Type": "pnp_10p00x10p00"})
+        cell.insert(pya.DCellInstArray(pc.cell_index(), pya.DTrans()))
+        m1 = self.shapes_of(pc, "M1")
+        coll = max(m1, key=lambda q: q.width())
+        assert abs(coll.left - 0.32) < 1e-3 and abs(coll.right - 13.28) < 1e-3, coll
+        shapes = []
+        bottom = pc.dbbox().bottom
+        order = list(dict.fromkeys((c, b, e)))          # C and B are often one net (VSS)
+        rows = dict(zip(order, self.rows_below(bottom - 0.6, len(order))))
+        xs = {}
+        for net, x, ys in ((c, 2.4, [0.53]), (b, 4.8, [1.27]), (e, 7.2, [2.4, 3.2])):
+            for y in ys:
+                self.add(cell, "M1", cbox(x, y, M1_VIA))   # Via1 enclosure (inside the 0.42 um ring)
+                self.add(cell, "V1", cbox(x, y, CUT))
+                self.add(cell, "M2", cbox(x, y, PAD), shapes, net)
+            self.add(cell, "M2", box(x - PAD / 2, rows[net], x + PAD / 2, max(ys)), shapes, net)
+            xs.setdefault(net, []).append(x)
+        for net, x in xs.items():
+            self.bar(cell, shapes, net, x, rows[net])
+        return Prim(cell, shapes, "pnp", dict(c=c, b=b, e=e))
+
     # --------------------------------------------------------------- MIM
     def mim(self, side, top_net, bot_net, stem="MIM"):
         """cap_mim MIM-B (FuseTop top plate, Metal4 bottom plate, Metal5 above).

@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from build_digital_system import build, TOP
 from gf180_port import audit_dimensions
-from rng_spi import frame, RNG, tails, noise_monitor, TAIL_AM_BM, DEFAULT_TAILS
+from rng_spi import frame, RNG, tails, noise_monitor, mu_control, TAIL_AM_BM, DEFAULT_TAILS, RESET_MU
 
 
 class DigitalExportTests(unittest.TestCase):
@@ -20,9 +20,17 @@ class DigitalExportTests(unittest.TestCase):
             for removed in ("SC_SLOW_TRIM","SC_LANE","HELD_GM","BIAS_REFS_V5","V5_CORE"):
                 self.assertNotIn(removed,text)
             self.assertEqual(list(manifest["entry_points"]),[TOP])
-            self.assertEqual(len(manifest["entry_points"][TOP]),97)
+            self.assertEqual(len(manifest["entry_points"][TOP]),118)   # rev 12: +19 controls, VREF_EXT, VBG
             gates=manifest["control_bus"]
-            self.assertEqual(len(gates),72)
+            self.assertEqual(len(gates),91)
+            # revision 12 controls follow the revision-11 ones (0..71 unchanged)
+            self.assertEqual([gates[str(i)] for i in range(67,91)],
+                             ["TMR_EN","TMR_T0","TMR_T1","TMR_T2","TMR_PG"]+[f"TMR_F{k}" for k in range(5)]+
+                             [f"STR_A{k}" for k in range(5)]+[f"STR_B{k}" for k in range(5)]+
+                             ["BIAS_SEL","BIAS_SEL_B","REF_SEL","REF_SEL_B"])
+            for cell in ("BIAS_REFS_V12","STRONGARM_FS","pnp_10p00x10p00"):
+                self.assertIn(cell,text)
+            self.assertNotIn("BIAS_REFS_V4",text)
             self.assertEqual([gates[str(i)] for i in (0,1,21,23,65,66)],
                              ["PC_B","PHI_L","PHI_U","ACT_U","ET","ET_B"])
             # Segmented trim DAC: 5 binary bits, top 4 bits as 15 thermometer segments.
@@ -33,8 +41,8 @@ class DigitalExportTests(unittest.TestCase):
             self.assertIn("XINT D_P D_N W_P W_N PHI_UG PHI_UG_B ACT_UG ACT_UG_B",text)  # fold one-shot gates the integration
             self.assertNotIn("BINARY_TRIM_DAC",text)
             audit=audit_dimensions(text,(TOP,))[TOP]
-            self.assertEqual(audit["mos_instances"],229)  # +28 FOLD_TIMER, +5 power gate (rev 10)
-            self.assertEqual(audit["parallel_mos_units"],3216)
+            self.assertEqual(audit["mos_instances"],302)  # rev 12: +35 bias, +23 fold timer, +15 steering
+            self.assertEqual(audit["parallel_mos_units"],3375)
             wrapper=(out/"chaotic_rng_system.v").read_text()
             for i,pin in gates.items():
                 self.assertIn(f".{pin}(analog_ctrl[{i}])",wrapper)
@@ -60,7 +68,10 @@ class SPIHostTests(unittest.TestCase):
         with self.assertRaises(ValueError):driver.coefficient(0,32513)
         with self.assertRaises(ValueError):driver.coefficient(1,25601)
         driver.stage(13,tails(first_fold=TAIL_AM_BM))   # revision-8 words are stageable
-        with self.assertRaises(ValueError):driver.stage(27,0)
+        driver.stage(27,mu_control(fine=3,steer=22,bias="reference",reference="external"))  # rev 12
+        self.assertEqual(transfers[-1],frame(0x2b,0x1ec3,True))
+        self.assertEqual(mu_control(),RESET_MU)
+        with self.assertRaises(ValueError):driver.stage(28,0)
         self.assertEqual(tails(),DEFAULT_TAILS)
         self.assertEqual(tails(first_fold=TAIL_AM_BM),0x4a14a1)
         self.assertEqual(noise_monitor(),0x3d1898)

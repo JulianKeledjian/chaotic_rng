@@ -8,7 +8,7 @@ accessed merely by importing this module.
 from __future__ import annotations
 import time
 
-WORDS_USED = 27                       # configuration words 0..26 (27..31 reserved)
+WORDS_USED = 28                       # configuration words 0..27 (28..31 reserved; revision 12)
 BOUNDS = (32512, 25600, 25600, 25600, 16384, 16384, 16384, 16384)  # Q8 coefficient bounds
 # Tail-enable codes (word 13): {ta, tb}, each 3 bits {H, M, L}.
 TAIL_AH_BL, TAIL_AM_BM = 0o41, 0o22
@@ -16,6 +16,7 @@ DEFAULT_TAILS = 0x8614a1              # revision-7 hardwired codes
 RESET_TAILS = 0x4a14a1                # reset: balanced first fold (10 MHz macro)
 RESET_TIMER = 0x9                     # word 25 reset: fold one-shot on, trim 4, power gate off
 RESET_AGREEMENT = 0x280               # word 26 reset: agreement test off, max 640 of 1024
+RESET_MU = 0x10                       # word 27 reset (rev 12): fine trim 16, no steering, resistor bias
 
 
 def frame(address: int, data: int = 0, write: bool = False) -> bytes:
@@ -106,6 +107,25 @@ def agreement_test(enable: bool = True, max_agreements: int = 640) -> int:
     if not 513<=max_agreements<=1023:
         raise ValueError("max agreements must be 513..1023")
     return (int(bool(enable))<<10)|max_agreements
+
+
+def mu_control(fine: int = 16, steer: int | None = None, bias: str = "resistor",
+               reference: str = "bandgap") -> int:
+    """Word 27 (revision 12): tent-map slope (mu) control, docs/PROGRAMMING_GUIDE.md.
+    fine       0..31, fold one-shot fine trim: about 0.105 ns (0.53 % of the pulse) per code,
+               16 = revision 11; higher = longer fold = larger mu. Use with the 3-bit trim
+               of word 25 (about 1.75 ns per code) as the coarse range.
+    steer      None = off (revision 11), else 0..31: fold-current steering, peak-neutral;
+               16 adds one unit to the pair with the larger fold tail, 15 one to the other.
+    bias       "resistor" (revision 11) or "reference": supply-independent bias currents.
+    reference  "bandgap" (on-chip) or "external" (the VREF_EXT pin); used with bias="reference".
+    Change bias/reference only while stopped (run = 0), and wait 20 us before running."""
+    if not 0<=fine<=31 or (steer is not None and not 0<=steer<=31):
+        raise ValueError("fine trim and steering code are 5-bit")
+    if bias not in ("resistor","reference") or reference not in ("bandgap","external"):
+        raise ValueError("bias: resistor | reference; reference: bandgap | external")
+    return (fine|((steer or 0)<<5)|(int(steer is not None)<<10)|(int(bias=="reference")<<11)|
+            (int(reference=="external")<<12))
 
 
 def noise_monitor(period_log2: int = 8, delta: int = 9, pairs_log2: int = 6,

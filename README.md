@@ -40,6 +40,13 @@ Revision 11 (ID `0x43520B`) pipelines the correction and sequencer for a
 10, so the twin and SystemC models still apply. The one exception is the
 slow-path overlap option, whose late finish moves by up to 4 clocks
 (docs/DIGITAL_SYSTEM.md, docs/AUDIT_2026-11.md §16).
+Revision 12 (ID `0x43520C`, 91-bit bus) adds control of the tent-map slope μ
+(word 27; docs/AUDIT_2026-11.md §19, results/mu_control): an on-chip bandgap
+or an external reference (`VREF_EXT` pin) can replace the resistor-started
+bias, so μ no longer follows the supply; a 5-bit fine trim of the fold
+one-shot; and fold-current steering that changes μ with the map's peak nearly
+fixed. Word 27 resets to revision 11 exactly. Revision 11 is kept on branch
+`rev11-20mhz`.
 
 **Hard macro for chip integration:** `deliverables/chaotic_rng_macro/` holds
 the analogue macro and the digital system, placed and routed together on
@@ -51,7 +58,7 @@ GF180MCU-D (1000 × 1000 µm, 20 MHz). It contains:
 It is KLayout DRC-, antenna- and LVS-clean, verified after routing and after
 analogue extraction (docs/AUDIT_2026-11.md §14–15; bring-up: docs/BRINGUP.md;
 registers and interfacing: docs/PROGRAMMING_GUIDE.md; proposed μ-control and bias changes:
-docs/PROPOSAL_MU_CONTROL.md). The
+docs/PROPOSAL_MU_CONTROL.md, implemented in revision 12). The
 flow lives in `layout/gen` (analogue macro) and `pnr/` (place-and-route,
 sign-off, packaging).
 The new macro excludes the V5 analogue slow path: 224 MOS instances (196 before

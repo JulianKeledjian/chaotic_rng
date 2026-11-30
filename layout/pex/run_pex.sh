@@ -28,7 +28,9 @@ for l in logical(open(f"{P}/CHAOTIC_RNG_ANALOG_pex_raw.spice").read()):
     if f[0].lower() == ".subckt": out.append(".subckt CHAOTIC_RNG_ANALOG " + " ".join(f[2:])); continue
     if f[0].lower().startswith(".ends"): out.append(".ends"); continue
     if f[0][0] in "XD" and not ("cap_mim" in l and f[1] == f[2] == "VSS"):
-        out.append(re.sub(r"\bVSUBS\b", "VSS", l))
+        # revision 12: Magic names every vertical PNP pnp_10p00x00p42 (no emitter-size
+        # distinction); all of this macro's are pnp_10p00x10p00 (KLayout LVS checks the size)
+        out.append(re.sub(r"\bVSUBS\b", "VSS", l).replace("pnp_10p00x00p42", "pnp_10p00x10p00"))
 open(f"{P}/ext_devices.spice", "w").write("\n".join(out) + "\n")
 out = []
 for l in logical(open("work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG.spice").read()):
@@ -43,6 +45,8 @@ for l in logical(open("work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG.spice").
         out.append(f"X{f[0]} {f[1]} {f[2]} {f[3]} ppolyf_u_1k r_width={p['w']} r_length={p['l']}")
     elif f[0][0] == "C" and f[1] != f[2]:
         out.append(f"X{f[0]} {f[1]} {f[2]} cap_mim_2f0_m4m5_noshield c_width={p['w']} c_length={p['l']}")
+    elif f[0][0] == "Q":
+        out.append(f"X{f[0]} {f[1]} {f[2]} {f[3]} pnp_10p00x10p00")
     elif f[0][0] == "D":
         out.append(f"{f[0]} {f[1]} {f[2]} {f[3]} pj={p.get('PJ')} area={p.get('AREA')}")
 open(f"{P}/ref_devices.spice", "w").write("\n".join(out) + "\n")

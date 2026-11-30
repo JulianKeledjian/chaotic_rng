@@ -1,6 +1,6 @@
 # chaotic_rng_macro: register and interfacing guide
 
-Revision 11 (SPI device ID `0x43520B`). This guide is for whoever connects the
+Revision 12 (SPI device ID `0x43520C`). This guide is for whoever connects the
 hard macro to a chip and drives it from a host. It covers the pins and their
 timing, the SPI protocol, every register and configuration bit, the COMMIT
 procedure, the outputs and faults, and example sequences.
@@ -19,7 +19,7 @@ RTL in `rtl/digital/`. The examples of sections 3 and 8 were simulated at
 
 1. Power VDD/VDDA (3.3 V) and start `clk`, up to 20 MHz.
 2. Hold `rst_n` low, then release it. Wait at least 4 `clk` periods.
-3. Read register `0x00`: it returns `0x43520B`.
+3. Read register `0x00`: it returns `0x43520C`.
 4. Write the configuration words you need into the shadow bank (`0x10 + word`).
 5. Write `1` to register `0x02` (COMMIT).
 6. Wait until register `0x03` (accepted samples) reaches TRAIN_SAMPLES (word 4).
@@ -36,7 +36,7 @@ With the host helpers (`scripts/rng_spi.py`, `scripts/bringup.py`), where
 ```python
 from bringup import Bringup
 b = Bringup(exchange)
-b.identify()                 # ID 0x43520B, stopped
+b.identify()                 # ID 0x43520C, stopped
 b.run_profile("recommended") # stage the recommended words, COMMIT, verify
 b.wait_trained()             # sample count reaches TRAIN_SAMPLES, no faults
 ```
@@ -85,11 +85,23 @@ following edge with about 27 ns of setup margin. The sign-off SDC
 (`chaotic_rng_macro.sdc`) declares a 10 ns output delay and treats the SPI
 inputs and `rst_n` as asynchronous (false paths).
 
-### 2.2 Analogue observation pins (bottom edge)
+### 2.2 Analogue pins (bottom edge)
 
 `VRP`, `VCM` and `VRN` are reference-buffer outputs. `BN`, `BP` and `BT` are
 diode-connected bias nodes. They are for observation only: measure them
 through a high-impedance buffer, or leave them open. Never drive or load them.
+
+Revision 12 adds two:
+- **`VBG`** (output, observation only): the on-chip bandgap, about 1.21 V while
+  word 27 BIAS_SEL = 1 (meaningless otherwise). Its source impedance is about
+  140 kΩ and it feeds the bias reference when REF_SEL = 0, so a load moves the
+  bias: observe it at ≥ 1 GΩ (a 10 MΩ meter reads about 1.4 % low and shifts the
+  bias by as much), or leave it open.
+- **`VREF_EXT`** (input): an external reference voltage, used only with
+  BIAS_SEL = 1 and REF_SEL = 1. The bias currents scale with it
+  (I_REF = VREF_EXT / R_VR; 1.2 V gives the revision-11 currents, 0.6–1.6 V was
+  simulated). High impedance (a MOS gate behind a transmission gate). Leave it
+  open, or tie it to a quiet reference, when REF_SEL = 0.
 
 ### 2.3 Supplies
 
@@ -174,15 +186,15 @@ margin. A register access at the maximum SCLK takes about 520 T (26 µs at
 
 | Address | Access | Register |
 |---|---|---|
-| `0x00` | R | ID: `0x43520B` |
+| `0x00` | R | ID: `0x43520C` |
 | `0x01` | R | STATUS |
 | `0x02` | R/W | COMMIT: write `1` to apply the shadow bank; read for commit status |
 | `0x03` | R | Accepted sample count |
 | `0x04` | R | Current DAC trim code |
 | `0x05` | R | MONITOR |
-| `0x10`–`0x2A` | R/W | Shadow configuration words 0–26 (address = `0x10 + word`) |
-| `0x2B`–`0x2F` | — | Reserved: writes rejected, reads 0 |
-| `0x30`–`0x4A` | R | Active configuration words 0–26 (address = `0x30 + word`) |
+| `0x10`–`0x2B` | R/W | Shadow configuration words 0–27 (address = `0x10 + word`) |
+| `0x2C`–`0x2F` | — | Reserved: writes rejected, reads 0 |
+| `0x30`–`0x4B` | R | Active configuration words 0–27 (address = `0x30 + word`) |
 | `0x50`–`0x57` | R | Live coefficients w0–w7 |
 | `0x58`–`0x5B` | R | Live stochastic LFSR states 0–3 |
 | others | — | Read 0; writes rejected |
@@ -191,9 +203,11 @@ All registers are 24 bits wide. Unused bits read 0.
 
 ### 4.1 `0x00` ID
 
-`0x43520B`: `0x4352` ("CR") followed by the revision. Earlier revisions read
-`0x435206` to `0x43520A`. Revision 11 has the same register map as revision
-10. Only the clock rate and the timing of the slow-path overlap option
+`0x43520C`: `0x4352` ("CR") followed by the revision. Earlier revisions read
+`0x435206` to `0x43520B`. Revision 12 adds configuration word 27 (μ control,
+section 5.4) and the `VBG`/`VREF_EXT` pins; with word 27 at its reset value it
+behaves exactly as revision 11. Revision 11 has the same register map as
+revision 10; only the clock rate and the timing of the slow-path overlap option
 (CONTROL bit 13) differ.
 
 ### 4.2 `0x01` STATUS
@@ -288,6 +302,7 @@ active bank is all zero (stopped, bypass).
 | 24 | `0x28` | Noise-alive monitor | 21:0 | `0x3D1898` | see below |
 | 25 | `0x29` | Fold one-shot | 4:0 | `0x000009` | any |
 | 26 | `0x2A` | Adjacent-agreement test | 10:0 | `0x000280` | max 513–1023 |
+| 27 | `0x2B` | μ control (revision 12) | 12:0 | `0x000010` | any |
 
 ### 5.2 Word 0: CONTROL
 
@@ -427,6 +442,52 @@ COMMIT.
   (reset 640).
 - It counts b[n] = b[n−1] per window, and alarms outside [1024 − max, max].
   640 corresponds to a lag-1 correlation of about ±0.25.
+
+**Word 27: μ control (revision 12).** Reset `0x000010` is exactly revision 11.
+
+| Bits | Field | Meaning | Reset |
+|---|---|---|---|
+| 4:0 | Fine fold trim F | Fine trim of the fold one-shot (a tapped R_TMR): about 0.105 ns (0.53 % of the pulse) per code, monotonic. Higher = longer fold = larger μ (about +0.006 per code at typical: 1.51 … 1.69 over 0–31) | 16 |
+| 9:5 | Steering code S | Fold-current steering: during each fold except the first after INIT, S moves fold current between the two input pairs at constant total. μ about 1.07 … 1.64 over 0–31 (about +0.018 per code) with the peak within about ±0.6 mV; enabling it at S = 31 gives about the unsteered μ (1.60), lower codes lower μ. Active only with bit 10 | 0 |
+| 10 | Steering enable | 0 = no steering (revision 11) | 0 |
+| 11 | BIAS_SEL | 0 = BN/BT started by resistors from VDD (revision 11; μ moves about −19 %/V with supply). 1 = BN/BT copied from a supply-independent reference current | 0 |
+| 12 | REF_SEL | Reference for BIAS_SEL = 1: 0 = on-chip bandgap, 1 = the `VREF_EXT` pin | 0 |
+
+- **Coarse and fine together.** The coarse trim (word 25 bits 3:1) moves the
+  pulse about 1.75 ns per code; the fine trim spans about 3.2 ns (codes 0–31),
+  more than one coarse step, so every pulse between the coarse codes can be set
+  to about 0.1 ns.
+- **Steering** changes μ in coarser steps than the fine trim (and mostly
+  downwards) but leaves the map's peak (the fold offset) nearly unchanged, so μ
+  and the peak can be set independently. The first fold after INIT is never
+  steered. Coarse, fine and steering together reach μ about 0.75–1.99 at typical.
+- **Bias select.** Change BIAS_SEL or REF_SEL only while stopped (CONTROL bit 0
+  = 0, committed), then wait at least 20 µs before committing run = 1: the bias
+  settles in 1–8 µs and the start-up was checked at every corner. In reference
+  mode, μ no longer follows the supply (below 1 %/V); the bandgap draws about
+  40 µA more.
+- With REF_SEL = 1, `VREF_EXT` sets the bias currents in proportion
+  (1.2 V gives the revision-11 values).
+
+Values per code: `results/mu_control/README.md`. Section 5.5 gives a tuning
+procedure.
+
+### 5.5 Setting the map slope μ
+
+μ (the effective slope of the tent map) is about 1.60 at reset (typical,
+3.3 V, 25 °C) and varies from die to die with process (about 1.42–1.76 over
+the corners at reset). The tent map is chaotic for 1 < μ ≤ 2; above 2 the state
+escapes. To recentre it on a die:
+1. Optionally select the reference bias first (word 27 bit 11, stopped, wait
+   20 µs), so that μ no longer depends on the supply.
+2. Measure μ, for example from the coarse-bit run-length statistics or with the
+   bring-up observation pins (`docs/BRINGUP.md`).
+3. Use the coarse trim (word 25) to get within one coarse step, then the fine
+   trim (word 27 bits 4:0) to finish. Steering (bits 10, 9:5) is the
+   alternative when the peak must stay where it is.
+4. Commit with run = 0, then run = 1. A μ change does not need retraining,
+   but the learned coefficients were adapted to the previous map: keep
+   training enabled (word 4) after a large change.
 
 ## 6. Applying a configuration: COMMIT
 
@@ -576,9 +637,9 @@ The register writes are given as `W addr data` and reads as `R addr`.
 
 ```text
 rst_n low, then high; wait >= 4 clk
-R 0x00          -> 0x43520B
+R 0x00          -> 0x43520C
 R 0x01          -> run 0, no faults (generation 0, mode field 0)
-R 0x10..0x2A    -> reset shadow values (section 5.1); 0x30..0x4A read 0
+R 0x10..0x2B    -> reset shadow values (section 5.1); 0x30..0x4B read 0
 ```
 
 ### 8.2 Start with the recommended configuration
@@ -629,7 +690,22 @@ W 0x02 0x000001   COMMIT the unchanged shadow bank: clears all faults and restar
 If `0x02` bit 1 is set after the COMMIT, the shadow bank itself is invalid.
 Check it against section 5.3.
 
-### 8.6 Noise-monitor sweep and capture assessment
+### 8.6 Reference bias and a finer fold (revision 12)
+
+```text
+W 0x10 <CONTROL with bit 0 clear>
+W 0x2B 0x000810   word 27: BIAS_SEL = 1 (bandgap), fine trim 16, no steering
+W 0x02 0x000001   COMMIT while stopped
+                  wait >= 20 us (bias settles)
+W 0x2B 0x000813   fine trim 19 (pulse about 0.3 ns longer)
+W 0x10 <CONTROL with bit 0 set>
+W 0x02 0x000001   COMMIT: run
+```
+
+With `scripts/rng_spi.py`: `mu_control(fine=19, bias="reference")` returns
+`0x000813`; `mu_control(fine=16, steer=20)` enables steering with code 20.
+
+### 8.7 Noise-monitor sweep and capture assessment
 
 `Bringup.noise_sweep()` estimates comparator noise from the probe results
 (`docs/BRINGUP.md` §5). `scripts/assess_capture.py` evaluates a captured bit
@@ -639,7 +715,7 @@ file.
 
 | File | Contents |
 |---|---|
-| `scripts/rng_spi.py` | `frame()`, `RNG(exchange)` with `read`, `write`, `stage` (refuses while a COMMIT is pending), `coefficient` (bound-checked), `commit` (polls; raises on rejection or timeout) and `monitor` (decodes `0x05`), plus encoders `tails()`, `noise_monitor()`, `fold_timer()` and `agreement_test()` |
+| `scripts/rng_spi.py` | `frame()`, `RNG(exchange)` with `read`, `write`, `stage` (refuses while a COMMIT is pending), `coefficient` (bound-checked), `commit` (polls; raises on rejection or timeout) and `monitor` (decodes `0x05`), plus encoders `tails()`, `noise_monitor()`, `fold_timer()`, `agreement_test()` and `mu_control()` (word 27, revision 12) |
 | `scripts/bringup.py` | `control()` CONTROL encoder; `RESET_WORDS`; profiles `bypass`, `recommended`, `mode1` and `mode3`; class `Bringup` with `identify`, `register_test`, `configure`, `run_profile`, `wait_trained` and `noise_sweep` |
 | `scripts/assess_capture.py` | Statistics of a captured raw-bit file |
 

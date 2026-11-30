@@ -55,6 +55,8 @@ PURPOSE = {
     "BN": "analogue observation: NMOS bias (diode-connected)",
     "BP": "analogue observation: PMOS bias (diode-connected)",
     "BT": "analogue observation: trim-DAC current-source bias (diode-connected)",
+    "VBG": "analogue observation (revision 12): bandgap, about 1.21 V with word 27 BIAS_SEL = 1; ~140 kOhm source, observe at >= 1 GOhm",
+    "VREF_EXT": "analogue input (revision 12): external reference for the bias currents (word 27 BIAS_SEL = REF_SEL = 1); high impedance, open when unused",
     "VDD": "digital 3.3 V supply (core ring)",
     "VSS": "digital ground (core ring)",
     "VDDA": "analogue 3.3 V supply (analogue macro ring)",
@@ -122,7 +124,7 @@ def verification_section():
         L += ["### Post-route verification (`scripts/validate_post_route.py`)", "",
               "| Check | Result |", "|---|---|"]
         if "zero_delay" in d:
-            L.append(f"| Routed netlist vs RTL, zero delay, all outputs and 72 controls | "
+            L.append(f"| Routed netlist vs RTL, zero delay, all outputs and 91 controls | "
                      f"{'pass' if d['zero_delay']['passed'] else 'FAIL'}: {d['zero_delay']['result'].replace('PASS post-route: ', '')} |")
         for c, r in d.get("sta", {}).items():
             L.append(f"| STA {r['corner']}, {r['rc']} RC | setup {r['setup_ws_ns']:+.2f} ns, hold {r['hold_ws_ns']:+.2f} ns, "
@@ -134,7 +136,9 @@ def verification_section():
                          f"{r['result'].replace('PASS post-route: ', '')} (clk-to-Q {r.get('probe_clk_to_q_ns', 0):.2f} ns) |")
         L.append("")
     pl = ROOT / "results/post_layout/maps.json"
-    if pl.exists():
+    # revision 12: results/post_layout and results/rev11_20mhz are revision-11 evidence; the
+    # revision-12 post-layout comparison is in results/mu_control (below)
+    if False and pl.exists():
         d = json.loads(pl.read_text())
         L += ["### Analogue post-layout (`scripts/study_post_layout.py`)", "",
               "Return map of the extracted analogue macro against the schematic (10 MHz reset timing, trim 4).", "",
@@ -143,8 +147,14 @@ def verification_section():
             s_, p_ = m["schematic"]["fit"], m["post_layout"]["fit"]
             L.append(f"| {c} | {s_['effective_slope']:.3f} / {p_['effective_slope']:.3f} | {p_['coarse_errors']} | {m['max_shift_mV']:.1f} mV |")
         L.append("")
+    mu = ROOT / "results/mu_control/README.md"
+    if mu.exists():
+        L += ["### Revision 12 mu control (`scripts/study_mu_control.py`)", "",
+              "Calibration, bias block (legacy / bandgap / external reference, start-up at every corner), fold",
+              "one-shot fine trim, and return maps against the coarse, fine and steering codes, in both bias",
+              "modes, schematic and post-layout: `signoff/mu_control.md`.", ""]
     tw = ROOT / "results/rev11_20mhz/maps.json"
-    if tw.exists():
+    if False and tw.exists():
         d = json.loads(tw.read_text())
         L += ["### Analogue at 20 MHz (`scripts/study_20mhz.py`)", "",
               "Return map with the reset timing words at a 50 ns clock (every analogue window halved) against 10 MHz,",
@@ -183,8 +193,7 @@ def main():
         if (REPORTS / f).exists():
             shutil.copy2(REPORTS / f, OUT / "signoff" / f)
     for src, dst in ((ROOT / "results/post_route/summary.json", "post_route_summary.json"),
-                     (ROOT / "results/post_layout/README.md", "post_layout_analogue.md"),
-                     (ROOT / "results/rev11_20mhz/README.md", "analogue_20mhz.md"),
+                     (ROOT / "results/mu_control/README.md", "mu_control.md"),
                      (ROOT / "results/post_route/TIMING.md", "TIMING.md")):
         if src.exists():
             shutil.copy2(src, OUT / "signoff" / dst)
@@ -252,8 +261,8 @@ def main():
     verification = verification_section()
     readme = f"""# chaotic_rng_macro: hard macro handoff
 
-Chaotic tent-map true random number generator, revision 11 (SPI device ID
-`0x43520B`): the analogue core (`CHAOTIC_RNG_ANALOG`) and its digital
+Chaotic tent-map true random number generator, revision 12 (SPI device ID
+`0x43520C`): the analogue core (`CHAOTIC_RNG_ANALOG`) and its digital
 correction, sequencing, health-test and SPI logic, placed and routed as one
 hard macro. All signal I/O and both supply rings reach the cell edge; chip
 aggregation (pads, ESD, fill, top-level power) is done by the integrator.
@@ -357,6 +366,7 @@ COMMIT. Reset values are in brackets.
 | 24 | Noise-alive monitor (probe period, delta, pairs, limits) [`0x3D1898`] | `noise_monitor()` |
 | 25 | Fold one-shot: enable, 3-bit trim, comparator power gate (revision 10) [enabled, trim 4, gate off] | `fold_timer()` |
 | 26 | Adjacent-agreement health test (revision 10): enable, limit [off, 640 of 1024] | `agreement_test()` |
+| 27 | Tent-map slope (mu) control (revision 12): fine fold trim, fold-current steering, bias select (resistor / reference), reference select (bandgap / VREF_EXT) [fine 16, off, resistor, bandgap = revision 11] | `mu_control()` |
 
 ## Sign-off
 
@@ -378,8 +388,9 @@ COMMIT. Reset values are in brackets.
   re-verify matching with fill present.
 - **Chip-level decoupling, pads, ESD and seal ring** are chip assembly.
 - **Post-layout limits.** The analogue extraction is C-only (no wire
-  resistance), and closed-loop post-layout checks cover the return map at
-  three corners; see `results/post_layout/README.md` in the source tree.
+  resistance); post-layout return maps and the closed-loop RTL-SPICE replay
+  cover three corners (`signoff/mu_control.md`; revision-11 evidence remains
+  in `results/post_layout` and `results/rev11_20mhz` in the source tree).
 
 ## Reproducing
 
@@ -393,7 +404,8 @@ bash work/chaotic_rng/pnr/prepare_netlist.sh            # verified gate netlist 
 bash work/chaotic_rng/pnr/signoff.sh                    # CDL, LVS, DRC, antenna, abstract
 cd work/chaotic_rng
 python3 scripts/validate_post_route.py --stage          # routed netlist vs RTL, 3-corner STA, SDF simulation
-python3 scripts/study_post_layout.py                    # analogue return maps, schematic vs extracted
+python3 scripts/validate_digital_system.py --corners typical ff ss --clock-ns 50 --analog-netlist layout/pex/chaotic_rng_analog_pex.spice   # closed-loop replay, post-layout
+python3 scripts/study_mu_control.py --stage all         # revision 12 mu control (bias, pulse, maps, post-layout)
 python3 pnr/package.py                                  # this directory
 ```
 """

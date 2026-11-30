@@ -8,8 +8,9 @@ Ports:
   spi_sclk_i, spi_cs_n_i, spi_mosi_i, spi_miso_o, spi_miso_oe_o
   raw_bit_o, raw_valid_o, raw_monitor_valid_o, coarse_bit_o
   control_fault_o, health_fault_o, config_fault_o
-  VRP, VCM, VRN, BN, BP, BT          analogue observation (reference-buffer outputs
-                                     and bias nodes; high impedance, buffer off-macro)
+  VRP, VCM, VRN, BN, BP, BT, VBG     analogue observation (reference-buffer outputs, bias nodes,
+                                     revision-12 bandgap; high impedance, buffer off-macro)
+  VREF_EXT                           revision 12: external reference input (REF_SEL = 1)
 The analogue macro's internal nodes (banks, latch and integrator nodes) have no
 pins: they stay inside it.
 Supplies are not netlist ports. VDD/VSS (digital) and VDDA/VSSA (the analogue
@@ -25,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "netlists/digital_gf180mcu/analog_manifest.json"
 OUT = ROOT / "rtl/system/chaotic_rng_macro.v"
-OBSERVE = ("VRP", "VCM", "VRN", "BN", "BP", "BT")
+OBSERVE = ("VRP", "VCM", "VRN", "BN", "BP", "BT", "VREF_EXT", "VBG")
 
 
 def generate() -> str:

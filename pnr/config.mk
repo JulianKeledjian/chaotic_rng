@@ -15,7 +15,7 @@ export VERILOG_FILES   = $(DESIGN_DIR)/rtl/system/chaotic_rng_macro.v \
                          $(DESIGN_DIR)/rtl/digital/noise_monitor.sv \
                          $(DESIGN_DIR)/rtl/digital/chaotic_rng_digital_top.sv
 export SDC_FILE        = $(DESIGN_DIR)/pnr/constraint.sdc
-# Synthesis is skipped: the verified revision-11 mapped netlist (scripts/synth_digital.py --gf180,
+# Synthesis is skipped: the verified revision-12 mapped netlist (scripts/synth_digital.py --gf180,
 # equivalent to the RTL by scripts/validate_mapped_digital.py) plus the wrapper, cleaned by
 # pnr/prepare_netlist.sh. ORFS's own synthesis gave 563-700k um2 against 412k um2.
 export SYNTH_NETLIST_FILES = $(DESIGN_DIR)/pnr/chaotic_rng_macro_netlist.v
@@ -38,7 +38,12 @@ export HOLD_SLACK_MARGIN = 0.1
 # delay cell on a flop output shared by a hold path and the ~99 ns critical
 # path, chosen on placement parasitics; after routing, setup failed (-1.83 ns).
 # Clock: 50 ns (20 MHz, constraint.sdc) since revision 11.
-export SETUP_SLACK_MARGIN = 3.0
+# Revision 12: with 3 ns, hold repair put a 4.7 ns delay cell on sequencer ticks[3]
+# (its own hold at ff), and routing then took the tick-compare path
+# (ticks -> incrementer -> compare -> expired_next) to -4.6 ns at ss. 10 ns alone
+# still gave -3.6 ns. The fix is in the RTL: the comparison no longer goes through
+# the incrementer (rng_sequencer.sv, revision 12 note), giving +5.0 ns. 10 ns is kept.
+export SETUP_SLACK_MARGIN = 10.0
 export WC_LIB_FILES    = $(PLATFORM_DIR)/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz \
                          $(DESIGN_DIR)/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
 export WC_VOLTAGE      = 3.0

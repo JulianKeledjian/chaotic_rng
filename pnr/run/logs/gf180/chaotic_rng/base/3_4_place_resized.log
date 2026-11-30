@@ -17,32 +17,33 @@ Perform buffer insertion and gate resizing...
 repair_design -verbose
 Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
 ---------------------------------------------------------------------
-        0 |     +0.0% |       0 |       0 |             0 |     13063
-     1000 |     +0.0% |       0 |       0 |             0 |     12063
-     2000 |     +0.0% |       0 |       0 |             0 |     11063
-     3000 |     +0.0% |       0 |       0 |             0 |     10063
-     4000 |     +0.0% |       0 |       0 |             0 |      9063
-     5000 |     +0.0% |       0 |       0 |             0 |      8063
-     6000 |     +0.0% |       0 |       0 |             0 |      7063
-     7000 |     +0.0% |       0 |       0 |             0 |      6063
-     8000 |     +0.0% |       0 |       0 |             0 |      5063
-     9000 |     +0.0% |       0 |       0 |             0 |      4063
-    10000 |     +0.0% |       0 |       0 |             0 |      3063
-    11000 |     +0.0% |       0 |       0 |             0 |      2063
-    12000 |     +0.0% |       0 |       0 |             0 |      1063
-    13000 |     +0.0% |       0 |       0 |             0 |        63
+        0 |     +0.0% |       0 |       0 |             0 |     13269
+     1000 |     +0.0% |       0 |       0 |             0 |     12269
+     2000 |     +0.0% |       0 |       0 |             0 |     11269
+     3000 |     +0.0% |       0 |       0 |             0 |     10269
+     4000 |     +0.0% |       0 |       0 |             0 |      9269
+     5000 |     +0.0% |       0 |       0 |             0 |      8269
+     6000 |     +0.0% |       0 |       0 |             0 |      7269
+     7000 |     +0.0% |       0 |       0 |             0 |      6269
+     8000 |     +0.0% |       0 |       0 |             0 |      5269
+     9000 |     +0.0% |       0 |       0 |             0 |      4269
+    10000 |     +0.0% |       0 |       0 |             0 |      3269
+    11000 |     +0.0% |       0 |       0 |             0 |      2269
+    12000 |     +0.0% |       0 |       0 |             0 |      1269
+    13000 |     +0.0% |       0 |       0 |             0 |       269
     final |     +0.0% |       0 |       0 |             0 |         0
 ---------------------------------------------------------------------
+Took 6 seconds: repair_design -verbose
 Floating nets: 
 Report metrics stage 3, resizer...
 
 ==========================================================================
 resizer report_design_area
 --------------------------------------------------------------------------
-Design area 587356 um^2 64% utilization.
-Instance count before 17492, after 17492
-Pin count before 48586, after 48586
+Design area 626507 um^2 68% utilization.
+Instance count before 17560, after 17560
+Pin count before 49423, after 49423
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_4_place_resized.odb
-Elapsed time: 0:14.19[h:]min:sec. CPU time: user 18.98 sys 2.04 (148%). Peak memory: 317588KB.
+Elapsed time: 0:23.49[h:]min:sec. CPU time: user 26.86 sys 2.62 (125%). Peak memory: 321496KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-3_4_place_resized         .odb           14            310 c916122e8e0e70af786f
+3_4_place_resized         .odb           23            313 1c527b33a60e2dbb5b2e

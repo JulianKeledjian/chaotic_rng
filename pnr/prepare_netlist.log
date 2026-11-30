@@ -41,7 +41,7 @@ Removed 0 unused modules.
 Cleaned up 0 empty switches.
 
 6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 1 switch rules as full_case in process $proc$rtl/system/chaotic_rng_macro.v:15$3272 in module chaotic_rng_macro.
+Marked 1 switch rules as full_case in process $proc$rtl/system/chaotic_rng_macro.v:15$3152 in module chaotic_rng_macro.
 Removed a total of 0 dead cases.
 
 6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
@@ -51,25 +51,25 @@ Promoted 0 assignments to connections.
 6.4. Executing PROC_INIT pass (extract init attributes).
 
 6.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
+Found async reset \rst_n in `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3152'.
 
 6.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 
 6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
+Creating decoders for process `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3152'.
      1/1: $0\rst_sync[1:0]
 
 6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 
 6.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\chaotic_rng_macro.\rst_sync' using process `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
-  created $adff cell `$procdff$3278' with positive edge clock and positive level reset.
+Creating register for signal `\chaotic_rng_macro.\rst_sync' using process `\chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3152'.
+  created $adff cell `$procdff$3158' with positive edge clock and positive level reset.
 
 6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3272'.
+Removing empty process `chaotic_rng_macro.$proc$rtl/system/chaotic_rng_macro.v:15$3152'.
 Cleaned up 0 empty switches.
 
 6.12. Executing OPT_EXPR pass (perform const folding).
@@ -80,11 +80,11 @@ Optimizing module chaotic_rng_digital_top.
 7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \chaotic_rng_macro..
 Finding unused cells or wires in module \chaotic_rng_digital_top..
-Removed 12 unused cells and 3282 unused wires.
-<suppressed ~14 debug messages>
+Removed 11 unused cells and 3161 unused wires.
+<suppressed ~13 debug messages>
 
 8. Executing SIMPLEMAP pass (map simple cells to gate primitives).
-Mapping chaotic_rng_macro.$procdff$3278 ($adff).
+Mapping chaotic_rng_macro.$procdff$3158 ($adff).
 
 9. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
   cell gf180mcu_fd_sc_mcu9t5v0__dffnq_1 (noninv, pins=3, area=84.67) is a direct match for cell type $_DFF_N_.
@@ -154,8 +154,8 @@ Deleting now unused module chaotic_rng_digital_top.
 
 15. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \chaotic_rng_macro..
-Removed 1 unused cells and 5272 unused wires.
-<suppressed ~5272 debug messages>
+Removed 1 unused cells and 5329 unused wires.
+<suppressed ~5329 debug messages>
 
 16. Executing INSBUF pass (insert buffer cells for connected wires).
 
@@ -173,59 +173,58 @@ Found and reported 0 problems.
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-    12870        - wires
-    12870        - wire bits
-    12870        - public wires
-    12870        - public wire bits
-       20        - ports
-       20        - port bits
-    12858 4.44E+05 cells
+    13075        - wires
+    13075        - wire bits
+    13075        - public wires
+    13075        - public wire bits
+       22        - ports
+       22        - port bits
+    13061 4.53E+05 cells
         1        -   CHAOTIC_RNG_ANALOG
-      275  6209.28   gf180mcu_fd_sc_mcu9t5v0__and2_1
-      106 2.99E+03   gf180mcu_fd_sc_mcu9t5v0__and3_1
-       40 1.24E+03   gf180mcu_fd_sc_mcu9t5v0__and4_1
-      151 4.26E+03   gf180mcu_fd_sc_mcu9t5v0__aoi211_1
-      622  1.4E+04   gf180mcu_fd_sc_mcu9t5v0__aoi21_1
-      199 6.18E+03   gf180mcu_fd_sc_mcu9t5v0__aoi221_1
-      158 6.24E+03   gf180mcu_fd_sc_mcu9t5v0__aoi222_1
-      757 1.92E+04   gf180mcu_fd_sc_mcu9t5v0__aoi22_1
-      793 8.95E+03   gf180mcu_fd_sc_mcu9t5v0__clkinv_1
-     1795 1.62E+05   gf180mcu_fd_sc_mcu9t5v0__dffrnq_1
-      170 1.73E+04   gf180mcu_fd_sc_mcu9t5v0__dffsnq_1
-     1101 4.04E+04   gf180mcu_fd_sc_mcu9t5v0__mux2_1
-       11  962.438   gf180mcu_fd_sc_mcu9t5v0__mux4_1
-     2147 3.03E+04   gf180mcu_fd_sc_mcu9t5v0__nand2_1
-      368 7.27E+03   gf180mcu_fd_sc_mcu9t5v0__nand3_1
-      128 3.25E+03   gf180mcu_fd_sc_mcu9t5v0__nand4_1
-      881 1.49E+04   gf180mcu_fd_sc_mcu9t5v0__nor2_1
-      171 3.86E+03   gf180mcu_fd_sc_mcu9t5v0__nor3_1
-      145  4092.48   gf180mcu_fd_sc_mcu9t5v0__nor4_1
-      158 4.46E+03   gf180mcu_fd_sc_mcu9t5v0__oai211_1
+      300  6773.76   gf180mcu_fd_sc_mcu9t5v0__and2_1
+      110  3104.64   gf180mcu_fd_sc_mcu9t5v0__and3_1
+       43 1.33E+03   gf180mcu_fd_sc_mcu9t5v0__and4_1
+      162 4.57E+03   gf180mcu_fd_sc_mcu9t5v0__aoi211_1
+      708  1.6E+04   gf180mcu_fd_sc_mcu9t5v0__aoi21_1
+      245 7.61E+03   gf180mcu_fd_sc_mcu9t5v0__aoi221_1
+      171 6.76E+03   gf180mcu_fd_sc_mcu9t5v0__aoi222_1
+      653 1.66E+04   gf180mcu_fd_sc_mcu9t5v0__aoi22_1
+      874  9867.11   gf180mcu_fd_sc_mcu9t5v0__clkinv_1
+     1838 1.66E+05   gf180mcu_fd_sc_mcu9t5v0__dffrnq_1
+      190 1.93E+04   gf180mcu_fd_sc_mcu9t5v0__dffsnq_1
+     1140 4.18E+04   gf180mcu_fd_sc_mcu9t5v0__mux2_1
+     2053  2.9E+04   gf180mcu_fd_sc_mcu9t5v0__nand2_1
+      304 6.01E+03   gf180mcu_fd_sc_mcu9t5v0__nand3_1
+      118    3E+03   gf180mcu_fd_sc_mcu9t5v0__nand4_1
+      933 1.58E+04   gf180mcu_fd_sc_mcu9t5v0__nor2_1
+      180 4.06E+03   gf180mcu_fd_sc_mcu9t5v0__nor3_1
+      134 3.78E+03   gf180mcu_fd_sc_mcu9t5v0__nor4_1
+      173 4.88E+03   gf180mcu_fd_sc_mcu9t5v0__oai211_1
       685 1.55E+04   gf180mcu_fd_sc_mcu9t5v0__oai21_1
-       39 1.32E+03   gf180mcu_fd_sc_mcu9t5v0__oai221_1
-        1   42.336   gf180mcu_fd_sc_mcu9t5v0__oai222_1
-      215  6068.16   gf180mcu_fd_sc_mcu9t5v0__oai22_1
-      197 5.56E+03   gf180mcu_fd_sc_mcu9t5v0__oai31_1
-       29  982.195   gf180mcu_fd_sc_mcu9t5v0__oai32_1
-        1   39.514   gf180mcu_fd_sc_mcu9t5v0__oai33_1
-      158 3.57E+03   gf180mcu_fd_sc_mcu9t5v0__or2_1
-       25   776.16   gf180mcu_fd_sc_mcu9t5v0__or3_1
-       14  513.677   gf180mcu_fd_sc_mcu9t5v0__or4_1
+       53  1.8E+03   gf180mcu_fd_sc_mcu9t5v0__oai221_1
+        4  169.344   gf180mcu_fd_sc_mcu9t5v0__oai222_1
+      255  7197.12   gf180mcu_fd_sc_mcu9t5v0__oai22_1
+      217 6.12E+03   gf180mcu_fd_sc_mcu9t5v0__oai31_1
+       30 1.02E+03   gf180mcu_fd_sc_mcu9t5v0__oai32_1
+        3  118.541   gf180mcu_fd_sc_mcu9t5v0__oai33_1
+      185 4.18E+03   gf180mcu_fd_sc_mcu9t5v0__or2_1
+       18  558.835   gf180mcu_fd_sc_mcu9t5v0__or3_1
+       19  697.133   gf180mcu_fd_sc_mcu9t5v0__or4_1
         1    11.29   gf180mcu_fd_sc_mcu9t5v0__tieh
         1    11.29   gf180mcu_fd_sc_mcu9t5v0__tiel
-      704 2.38E+04   gf180mcu_fd_sc_mcu9t5v0__xnor2_1
-      165 1.07E+04   gf180mcu_fd_sc_mcu9t5v0__xnor3_1
-      390 1.32E+04   gf180mcu_fd_sc_mcu9t5v0__xor2_1
-       56 3.64E+03   gf180mcu_fd_sc_mcu9t5v0__xor3_1
+      650  2.2E+04   gf180mcu_fd_sc_mcu9t5v0__xnor2_1
+      181 1.17E+04   gf180mcu_fd_sc_mcu9t5v0__xnor3_1
+      378 1.28E+04   gf180mcu_fd_sc_mcu9t5v0__xor2_1
+       51 3.31E+03   gf180mcu_fd_sc_mcu9t5v0__xor3_1
 
    Area for cell type \CHAOTIC_RNG_ANALOG is unknown!
 
-   Chip area for module '\chaotic_rng_macro': 444014.323200
-     of which used for sequential elements: 179391.744000 (40.40%)
+   Chip area for module '\chaotic_rng_macro': 453449.606400
+     of which used for sequential elements: 185307.494400 (40.87%)
 
 20. Executing Verilog backend.
 Dumping module `\chaotic_rng_macro'.
 
-End of script. Logfile hash: e994da34a6, time: 3.59s, user: 3.36s, system: 0.14s, MEM: 157.16 MB peak
+End of script. Logfile hash: 490dccb57b, time: 3.94s, user: 3.61s, system: 0.18s, MEM: 158.41 MB peak
 Yosys 0.64 (git sha1 8449dd470, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3) [the-openroad-project/yosys]
-Time spent: 46% 4x read_verilog (1 sec), 19% 2x write_verilog (0 sec), ...
+Time spent: 40% 4x read_verilog (1 sec), 19% 2x write_verilog (0 sec), ...

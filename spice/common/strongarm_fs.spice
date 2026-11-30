@@ -1,0 +1,74 @@
+* Revision 12 latch with fold-current steering (docs/PROPOSAL_MU_CONTROL.md P3). Used only by the
+* digital-system macro: scripts/build_digital_system.py swaps it for STRONGARM_AP and checks that,
+* apart from the pins and the steering legs below, it is identical to STRONGARM_AP.
+* Unit sink W_STU/L_STU: 0.68 uA at the revision-11 BN and 0.5 V drain, so 31 units = 0.6 of a
+* 1.00 x W_TAIL leg (35 uA); calibrated by scripts/study_mu_control.py --stage cal.
+.param W_STU=0.5u
+.param L_STU=2.87u
+.param W_STS=0.5u
+.subckt STRONGARM_FS H_P H_N D_P D_N LP LN LATCH_P LATCH_N
++ PC_B PHI_L PHI_L_B E_AL E_AM E_AH E_BL E_BM E_BH
++ STR_A0 STR_A1 STR_A2 STR_A3 STR_A4 STR_B0 STR_B1 STR_B2 STR_B3 STR_B4 BN VDD VSS
+* Cross-coupled PMOS/NMOS regeneration.
+MPP OP ON VDD VDD PCH W={W_REGEN_P} L={LMIN}
+MPN ON OP VDD VDD PCH W={W_REGEN_P} L={LMIN}
+MNP OP ON LP VSS NCH W={W_REGEN_N} L={LMIN}
+MNN ON OP LN VSS NCH W={W_REGEN_N} L={LMIN}
+* Four PMOS reset devices: OP, ON, LP and LN precharge high.
+MPR0 OP PC_B VDD VDD PCH W={2*WP_UNIT} L={LMIN}
+MPR1 ON PC_B VDD VDD PCH W={2*WP_UNIT} L={LMIN}
+MPR2 LP PC_B VDD VDD PCH W={2*WP_UNIT} L={LMIN}
+MPR3 LN PC_B VDD VDD PCH W={2*WP_UNIT} L={LMIN}
+CLP LP VSS {C_LATCH}
+CLN LN VSS {C_LATCH}
+* Route pair-current nodes either into the latch or leave them isolated.
+XTGLP LP D_P PHI_L PHI_L_B VDD VSS TG
+XTGLN LN D_N PHI_L PHI_L_B VDD VSS TG
+* Pair A: normal polarity.
+MAP D_P H_P SAP VSS NCH W={W_INPUT} L={LMIN}
+RAM SAP TA {R_DEG}
+MAN D_N H_N SAN VSS NCH W={W_INPUT} L={LMIN}
+RAN SAN TA {R_DEG}
+* Pair B: anti-parallel gate assignment, same output-current nodes.
+MBP D_P H_N SBP VSS NCH W={W_INPUT} L={LMIN}
+RBP SBP TB {R_DEG}
+MBN D_N H_P SBN VSS NCH W={W_INPUT} L={LMIN}
+RBN SBN TB {R_DEG}
+* Pair A selectable L/M/H tail branches. Multipliers approximate 40/130/220 uS targets.
+MSAL TA E_AL NAL VSS NCH W={2*W_SWITCH} L={LMIN}
+MIAL NAL BN VSS VSS NCH W={1.00*W_TAIL} L={LMIN}
+MSAM TA E_AM NAM VSS NCH W={2*W_SWITCH} L={LMIN}
+MIAM NAM BN VSS VSS NCH W={3.25*W_TAIL} L={LMIN}
+MSAH TA E_AH NAH VSS NCH W={2*W_SWITCH} L={LMIN}
+MIAH NAH BN VSS VSS NCH W={5.50*W_TAIL} L={LMIN}
+* Pair B selectable L/M/H tail branches.
+MSBL TB E_BL NBL VSS NCH W={2*W_SWITCH} L={LMIN}
+MIBL NBL BN VSS VSS NCH W={1.00*W_TAIL} L={LMIN}
+MSBM TB E_BM NBM VSS NCH W={2*W_SWITCH} L={LMIN}
+MIBM NBM BN VSS VSS NCH W={3.25*W_TAIL} L={LMIN}
+MSBH TB E_BH NBH VSS NCH W={2*W_SWITCH} L={LMIN}
+MIBH NBH BN VSS VSS NCH W={5.50*W_TAIL} L={LMIN}
+* Revision 12 (P3): fold-current steering. 31 unit sinks from BN in binary groups
+* (1/2/4/8/16), each switched to pair A's tail TA (STR_Ai) or pair B's TB (STR_Bi).
+* The sequencer drives them only during UPDATE (not the first fold), exactly one of
+* STR_Ai/STR_Bi per group, so the total fold current is constant and only the A/B split
+* moves (peak-neutral slope control). All low (reset) = revision 11.
+MSU0 NSU0 BN VSS VSS NCH W={W_STU} L={L_STU} M=1
+MSA0 TA STR_A0 NSU0 VSS NCH W={W_STS} L={LMIN} M=1
+MSB0 TB STR_B0 NSU0 VSS NCH W={W_STS} L={LMIN} M=1
+MSU1 NSU1 BN VSS VSS NCH W={W_STU} L={L_STU} M=2
+MSA1 TA STR_A1 NSU1 VSS NCH W={W_STS} L={LMIN} M=2
+MSB1 TB STR_B1 NSU1 VSS NCH W={W_STS} L={LMIN} M=2
+MSU2 NSU2 BN VSS VSS NCH W={W_STU} L={L_STU} M=4
+MSA2 TA STR_A2 NSU2 VSS NCH W={W_STS} L={LMIN} M=4
+MSB2 TB STR_B2 NSU2 VSS NCH W={W_STS} L={LMIN} M=4
+MSU3 NSU3 BN VSS VSS NCH W={W_STU} L={L_STU} M=8
+MSA3 TA STR_A3 NSU3 VSS NCH W={W_STS} L={LMIN} M=8
+MSB3 TB STR_B3 NSU3 VSS NCH W={W_STS} L={LMIN} M=8
+MSU4 NSU4 BN VSS VSS NCH W={W_STU} L={L_STU} M=16
+MSA4 TA STR_A4 NSU4 VSS NCH W={W_STS} L={LMIN} M=16
+MSB4 TB STR_B4 NSU4 VSS NCH W={W_STS} L={LMIN} M=16
+* Full CMOS level restoration. Note that these invert OP and ON.
+XOP OP LATCH_P VDD VSS OUTBUF
+XON ON LATCH_N VDD VSS OUTBUF
+.ends STRONGARM_FS

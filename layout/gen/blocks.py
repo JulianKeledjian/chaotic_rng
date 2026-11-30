@@ -56,6 +56,11 @@ def mim(C, name):
     return C.B.mim(round(dev["w"] * 1e6, 4), dev["nets"]["top"], dev["nets"]["bot"], stem=name.split("/")[-1])
 
 
+def pnp(C, name):
+    dev = C.d(name)
+    return C.B.pnp(dev["nets"]["c"], dev["nets"]["b"], dev["nets"]["e"], stem=name.split("/")[-1])
+
+
 def antenna(C, net):
     p = C.B.diode(net)
     C.diodes.append(dict(name=f"ANTD_{net}", net=net, area=p.info["area"], perim=p.info["perim"]))
@@ -124,7 +129,36 @@ def latch(C):
           (("AL", 1), ("AM", 2), ("AH", 2), ("BL", 1), ("BM", 2), ("BH", 2))}
     clp, cln = mim(C, p + "XCLP_0"), mim(C, p + "XCLN_0")
     d0, d1 = dummy_mim(C, 5.26, "CL"), dummy_mim(C, 5.26, "CL")
-    rows = [
+    # Revision 12 (P3): fold-current steering. 31 unit sinks (W_STU/L_STU, gate BN) as finger
+    # pairs sharing VSS strips, in the symmetric order 4 3 4 2 4 3 4 1 4 3 4 2 4 3 4 (+ the
+    # single unit of group 0 at the end), over four rows; each group's A/B switches as one
+    # chain TA N TB N TA ... (gates A B B A ...), so A and B of a group share its node.
+    NSU = {k: n(f"XMSU{k}", "d") for k in range(5)}
+    wu, lu = wf_um(C.devs[p + "XMSU0"], 1), round(C.devs[p + "XMSU0"]["l"] * 1e6, 4)
+    plan_u = [[4, 3, 4, 2], [4, 3, 4, 1], [4, 3, 4, 2], [4, 3, 4]]
+    units = []
+    for r, pairs in enumerate(plan_u):
+        strips = ["VSS"]
+        for k in pairs:
+            strips += [NSU[k], "VSS"]
+        if r == len(plan_u) - 1:
+            strips.append(NSU[0])
+        units.append(chain(C, [p + f"XMSU{k}" for k in range(5)] if r == 0 else [], strips,
+                           ["BN"] * (len(strips) - 1), wu, "nmos", l=lu, stem=f"STU{r}"))
+    sws = {}
+    for k in range(5):
+        m = 1 << k
+        strips = [(TA if (j // 2) % 2 == 0 else TB) if j % 2 == 0 else NSU[k] for j in range(2 * m + 1)]
+        gates = [f"STR_A{k}" if (strips[j] if j % 2 == 0 else strips[j + 1]) == TA else f"STR_B{k}"
+                 for j in range(2 * m)]
+        sws[k] = chain(C, [p + f"XMSA{k}", p + f"XMSB{k}"], strips, gates,
+                       wf_um(C.devs[p + f"XMSA{k}"], m), "nmos", stem=f"STSW{k}")
+    # antenna diodes on the small steering gates (0.14..1.12 um2), as on the DAC controls
+    # (group 0, 0.14 um2: next to its switches, so they join below Metal3)
+    st_diodes = [antenna(C, f"STR_{ab}{k}") for k in range(1, 4) for ab in "AB"]
+    d0_ab = [antenna(C, "STR_A0"), antenna(C, "STR_B0")]
+    rows = [(units[0:1], False), (units[1:2], False), (units[2:3], False), (units[3:4], False),
+        (st_diodes, False), ([sws[3], sws[2], sws[1], d0_ab[0], sws[0], d0_ab[1]], False), ([sws[4]], False),
         ([mi["AH"], mi["AM"], mi["AL"], mi["BL"], mi["BM"], mi["BH"]], False),
         ([sw_ah, sw_a, sw_b, sw_bh], False),
         ([r_ap, r_bp, r_bn, r_an], False),
@@ -260,8 +294,10 @@ def bias(C):
     ladder = []
     for k in range(4):
         ladder += [res(C, f"{p}XRRP_{k}"), res(C, f"{p}XRRN_{3 - k}")]
-    rbt = [res(C, f"{p}XRBT_{k}") for k in range(4)]
-    small = [res(C, f"{p}XRBN_0"), res(C, f"{p}XRRC1_0"), res(C, f"{p}XRRC2_0")]
+    # revision 12: legacy (resistor-start) BT/BN resistors and the V/R resistor
+    rbt = [res(C, f"{p}XRLBT_{k}") for k in range(4)] + [res(C, f"{p}XRVR_{k}") for k in range(2)]
+    small = [res(C, f"{p}XRLBN_0"), res(C, f"{p}XRRC1_0"), res(C, f"{p}XRRC2_0")]
+    legacy_sw = [mos(C, p + "XMSBNL", nf=2, stem="SBNL"), mos(C, p + "XMSBTL", stem="SBTL")]
     # XMBT: 1024 x 1 um fingers as 16 chains of 64 (diode, source VSS)
     C.d(p + "XMBT")
     mbt = [C.B.mos_chain("nmos", 1.0, 0.28, [("VSS" if k % 2 == 0 else "BT") for k in range(65)], ["BT"] * 64,
@@ -279,7 +315,7 @@ def bias(C):
     for k in range(8):
         y = col_m.row([mbt[2 * k], mbt[2 * k + 1]], y) + PROW
     y = col_m.row([bn], y) + PROW
-    col_m.row([bpp], y, well=True)
+    col_m.row([bpp] + legacy_sw, y, well=True)
     x = 0.0
     for pre in ("XBRP", "XBRC", "XBRN"):
         sub = Block(pre)
@@ -293,6 +329,66 @@ def bias(C):
     for col in (col_r, col_m, col_b):
         graft(blk, col, x, 0.0)
         x = blk.bbox().right + GAP * PITCH * 3
+    return blk
+
+
+def bandgap(C):
+    """Revision 12 (P1) part of BIAS_REFS_V12, placed as its own column (devices of XBIAS):
+    bandgap, start-up, reference select, V/R converter and the BN/BT reference sources.
+    Matching: Q1 in the centre of the eight Q2 (common centroid), Q3 beside the array;
+    R_BG1 in the middle of the ten R_BG2 units; the PG mirror (M1/M2 symmetric about the
+    MD diode) on one diffusion; both OTA pairs and loads ABBA; the V/R copies (MVR, MBTR
+    and the nine MBNR units) interleaved on two diffusions."""
+    p = "XBIAS/"
+    n = lambda dev, t: C.n(p + dev, t)
+    blk = Block("XBIAS_BG")
+    VA, VB, PG, NBS = n("XM1", "d"), n("XM2", "d"), n("XMD", "d"), n("XMNBP", "d")
+    VBG, OBG = n("XM3", "d"), n("XMX", "g")
+    NT1, NL1 = n("XA1/XMT", "d"), n("XA1/XM1", "d")
+    NT2, NL2, X, VSEL, OVR = n("XA2/XMT", "d"), n("XA2/XM1", "d"), n("XMVR", "d"), n("XA2/XM2", "g"), n("XMVR", "g")
+    NBNR, NBTR = n("XMBNR", "d"), n("XMBTR", "d")
+    # PNPs: rows Q2 Q2 Q2 / Q2 Q1 Q2 / Q2 Q2 Q2, then Q3
+    q = {k: pnp(C, p + f"XQ2{k}") for k in "ABCDEFGH"}
+    q1, q3 = pnp(C, p + "XQ1"), pnp(C, p + "XQ3")
+    pnp_rows = [[q["A"], q["B"], q["C"]], [q["D"], q1, q["E"]], [q["F"], q["G"], q["H"]], [q3]]
+    rb = {k: res(C, p + f"XRBG2{k}_0", stem=f"RBG2{k}") for k in "ABCDEFGHIJ"}
+    rb1 = res(C, p + "XRBG1_0", stem="RBG1")
+    r_rows = [[rb["A"], rb["B"], rb["C"]], [rb["D"], rb1, rb["E"]], [rb["F"], rb["G"], rb["H"]], [rb["I"], rb["J"]]]
+    # PG mirror: NBS VA PG VB VBG (two 2 um fingers each, L 4 um)
+    mir = chain(C, [p + x for x in ("XM1", "XM2", "XM3", "XMD", "XMNBP")],
+                ["VDD", NBS, "VDD", VA, "VDD", PG, "VDD", VB, "VDD", VBG, "VDD"], [PG] * 10, 2.0, "pmos",
+                l=4.0, stem="BGMIR")
+    ota_p_tail = mos(C, p + "XA1/XMT", nf=2, stem="OTAPT")
+    ota_p_pair = chain(C, [p + "XA1/XM1", p + "XA1/XM2"], [NT1, NL1, NT1, OBG, NT1, OBG, NT1, NL1, NT1],
+                       [VA, VA, VB, VB, VB, VB, VA, VA], 2.0, "pmos", l=2.0, stem="OTAPP")
+    ota_p_load = chain(C, [p + "XA1/XM3", p + "XA1/XM4"], ["VSS", NL1, "VSS", OBG, "VSS", OBG, "VSS", NL1, "VSS"],
+                       [NL1] * 8, 1.0, "nmos", l=2.0, stem="OTAPL")
+    ota_n_tail = mos(C, p + "XA2/XMT", nf=2, stem="OTANT")
+    ota_n_pair = chain(C, [p + "XA2/XM1", p + "XA2/XM2"], [NT2, NL2, NT2, OVR, NT2, OVR, NT2, NL2, NT2],
+                       [X, X, VSEL, VSEL, VSEL, VSEL, X, X], 2.0, "nmos", l=1.0, stem="OTANP")
+    ota_n_load = chain(C, [p + "XA2/XM3", p + "XA2/XM4"], ["VDD", NL2, "VDD", OVR, "VDD", OVR, "VDD", NL2, "VDD"],
+                       [NL2] * 8, 1.0, "pmos", l=2.0, stem="OTANL")
+    # V/R copies: 11 units of 4u/4u (two 2 um fingers each), gate OVR
+    vr1 = chain(C, [p + "XMVR", p + "XMBTR", p + "XMBNR"],
+                ["VDD", NBNR, "VDD", NBNR, "VDD", X, "VDD", NBTR, "VDD", NBNR, "VDD", NBNR, "VDD"],
+                [OVR] * 12, 2.0, "pmos", l=4.0, stem="VRMIR1")
+    vr2 = chain(C, [], ["VDD", NBNR, "VDD", NBNR, "VDD", NBNR, "VDD", NBNR, "VDD", NBNR, "VDD"],
+                [OVR] * 10, 2.0, "pmos", l=4.0, stem="VRMIR2")
+    singles_n = [mos(C, p + x, nf=nf, stem=x[1:]) for x, nf in
+                 (("XMX", 1), ("XMSU", 1), ("XMSN", 4), ("XMSD", 1), ("XMOD", 1), ("XMNBD", 1))]
+    singles_p = [mos(C, p + x, stem=x[1:]) for x in ("XMSP", "XMPD", "XMPD2")]
+    tg_p = [mos(C, p + x, stem=x.replace("/", "")[1:]) for x in ("XTGI/XMP0", "XTGE/XMP0")]
+    tg_n = [mos(C, p + x, stem=x.replace("/", "")[1:]) for x in ("XTGI/XMN0", "XTGE/XMN0")]
+    sw_ref = [mos(C, p + "XMSBNR", nf=2, stem="SBNR"), mos(C, p + "XMSBTR", stem="SBTR")]
+    caps = [mim(C, p + "XCC1_0"), mim(C, p + "XCC2_0")]
+    rows = ([(caps, False)] + [(r, False) for r in r_rows] + [(r, False) for r in pnp_rows] +
+            [([ota_p_load] + singles_n[:4], False), ([ota_p_tail, ota_p_pair], True), ([mir], True),
+             (singles_p + tg_p, True), ([ota_n_tail, ota_n_pair] + singles_n[4:] + tg_n, False),
+             ([ota_n_load] + sw_ref, True), ([vr1], True), ([vr2], True)])
+    width = max(sum(q_.bbox.width() for q_ in r) + GAP * PITCH * len(r) for r, _ in rows)
+    y = 0.0
+    for prims, well in rows:
+        y = centre_row(blk, prims, y, width, well=well) + PROW
     return blk
 
 
@@ -328,10 +424,21 @@ def timer(C):
         nn = chain(C, [p + q + "XMN0"], [Y, "VSS"], [A], 1.0, "nmos", stem="TMRINVN")
         return pp, nn
     gates = [nand(q) for q in ("XNG/", "XNS/", "XNP/", "XNA/")] + [inv(q) for q in ("XI1/", "XIP/", "XIA/")]
-    rt = res(C, p + "XRTMR_0", stem="TMRR")
+    # revision 12 (P2): R_TMR as fine-trim sections with gated shunts, then the fixed part
+    rts = {k: res(C, p + f"XRTS{k}_0", stem=f"TMRS{k}") for k in range(5)}
+    rth = {k: res(C, p + f"XRTH{k}_0", stem=f"TMRH{k}") for k in range(1, 5)}
+    rth0a, rth0b = res(C, p + "XRTH0A_0", stem="TMRH0A"), res(C, p + "XRTH0B_0", stem="TMRH0B")
+    rtf = res(C, p + "XRTMF_0", stem="TMRF")
+    r_rows = [[rth[4]], [rth0a, rts[0]], [rth0b, rts[1]], [rth[1], rth[2]], [rth[3], rts[4]], [rts[2], rts[3], rtf]]
+    tg_n = [mos(C, p + f"XTF{k}/XMN0", stem=f"TMRTGN{k}") for k in range(5)]
+    tg_p = [mos(C, p + f"XTF{k}/XMP0", stem=f"TMRTGP{k}") for k in range(5)]
+    if_n = [mos(C, p + f"XIF{k}/XMN0", stem=f"TMRIFN{k}") for k in range(5)]
+    if_p = [mos(C, p + f"XIF{k}/XMP0", stem=f"TMRIFP{k}") for k in range(5)]
+    brst = [mos(C, p + f"XMRT{k}", stem=f"TMRBR{k}") for k in range(3)]   # bottom-plate resets
     caps = [mim(C, p + x) for x in ("XCT_0", "XCT2_0", "XCT1_0", "XCT0_0")]
-    rows = [(caps, False), ([rt], False), ([tail, pair, rst] + trims, False),
-            ([g[1] for g in gates], False), ([mirror, sw] + [g[0] for g in gates], True)]
+    rows = ([(caps, False)] + [(r, False) for r in r_rows] + [([tail, pair, rst] + trims, False),
+            (brst + [g[1] for g in gates], False), (tg_n + if_n, False),
+            ([mirror, sw] + [g[0] for g in gates], True), (tg_p + if_p, True)])
     width = max(sum(q.bbox.width() for q in r) + GAP * PITCH * len(r) for r, _ in rows)
     y = 0.0
     for prims, well in rows:
@@ -352,5 +459,5 @@ def graft(dst, src, x, y):
     return bb.top + dy * PITCH
 
 
-RECIPES = {"XBIAS": bias, "XBANK": bank, "XLATCH": latch, "XINT": integrator, "XDAC": dac, "XTMR": timer,
+RECIPES = {"XBIAS": bias, "XBIAS_BG": bandgap, "XBANK": bank, "XLATCH": latch, "XINT": integrator, "XDAC": dac, "XTMR": timer,
            "XBUFP": lambda C: unity_buffer(C, "XBUFP/"), "XBUFN": lambda C: unity_buffer(C, "XBUFN/")}

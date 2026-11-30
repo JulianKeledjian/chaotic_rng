@@ -1,20 +1,29 @@
 {
  "target": "XBIAS",
  "bbox_um": [
-  285.63,
-  109.2
+  365.63,
+  237.2
  ],
- "area_um2": 31191,
- "devices": 52,
- "prims": 57,
+ "area_um2": 86727,
+ "devices": 112,
+ "prims": 108,
  "dummies": 0,
- "nets_routed": 32,
+ "nets_routed": 67,
  "failed": [],
  "blocks": {
   "XBIAS": [
    278.2,
    96.2
+  ],
+  "XBIAS_BG": [
+   60.9,
+   203.9
   ]
  },
- "seconds": 6.6
+ "supply_shapes": [],
+ "origin_um": [
+  0.57,
+  -16.6
+ ],
+ "seconds": 25.0
 }

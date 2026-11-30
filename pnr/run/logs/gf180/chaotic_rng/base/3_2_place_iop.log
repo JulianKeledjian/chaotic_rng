@@ -15,17 +15,17 @@ source /opt/orfs/flow/platforms/gf180/setRC.tcl
 place_pins -hor_layers Metal3 -ver_layers Metal4
 Found 1 macro blocks.
 Using 2 tracks default min distance between IO pins.
-[INFO PPL-0067] Restrict pins [ BN BP BT VCM VRN ... ] to region 40.00u-380.00u at the BOTTOM edge.
+[INFO PPL-0067] Restrict pins [ BN BP BT VBG VCM ... ] to region 40.00u-460.00u at the BOTTOM edge.
 [INFO PPL-0067] Restrict pins [ clk coarse_bit_o config_fault_o control_fault_o health_fault_o ... ] to region 0.00u-1000.00u at the RIGHT edge.
 [INFO PPL-0001] Number of available slots 3528
-[INFO PPL-0002] Number of I/O             20
-[INFO PPL-0003] Number of I/O w/sink      20
+[INFO PPL-0002] Number of I/O             22
+[INFO PPL-0003] Number of I/O w/sink      22
 [INFO PPL-0004] Number of I/O w/o sink    0
 [INFO PPL-0005] Slots per section         200
 [INFO PPL-0008] Successfully assigned pins to sections.
-[INFO PPL-0012] I/O nets HPWL: 12524.38 um.
-Design area 578237 um^2 63% utilization.
+[INFO PPL-0012] I/O nets HPWL: 14100.63 um.
+Design area 616612 um^2 67% utilization.
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_2_place_iop.odb
-Elapsed time: 0:02.35[h:]min:sec. CPU time: user 2.27 sys 0.08 (99%). Peak memory: 214964KB.
+Elapsed time: 0:03.34[h:]min:sec. CPU time: user 3.16 sys 0.15 (99%). Peak memory: 214988KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-3_2_place_iop             .odb            2            209 b20178cc7e37db533d8f
+3_2_place_iop             .odb            3            209 5df7e118e8470ee8db7e

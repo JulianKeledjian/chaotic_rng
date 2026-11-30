@@ -5,6 +5,8 @@
 // synchronous (reload) clears of the health monitors and the SPI frame fault.
 // Revision 10: adjacent-agreement health test (word 26, monitor bit 23) and
 // the FOLD_TIMER comparator power gate (word 25 bit 4 -> analog_ctrl_o[71]).
+// Revision 12: word 27 mu control -> analog_ctrl_o[90:72] (fine trim, steering,
+// bias and reference select); ID 0x43520C.
 // rst_n is asynchronous; chip integration must supply a reset synchroniser
 // (asynchronous assert, synchronous release).
 `default_nettype none
@@ -13,7 +15,7 @@ module chaotic_rng_digital_top (
     input wire spi_sclk_i, spi_cs_n_i, spi_mosi_i,
     output wire spi_miso_o, spi_miso_oe_o,
     input wire latch_p_i,latch_n_i,
-    output wire [71:0] analog_ctrl_o,
+    output wire [90:0] analog_ctrl_o,
     output wire raw_bit_o,raw_monitor_valid_o,raw_valid_o,coarse_bit_o,
     output wire control_fault_o,health_fault_o,config_fault_o,
     output wire [4:0] phase_o,

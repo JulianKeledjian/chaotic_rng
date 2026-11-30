@@ -2,19 +2,24 @@
  "target": "XTMR",
  "bbox_um": [
   90.0,
-  71.5
+  119.5
  ],
- "area_um2": 6435,
- "devices": 38,
- "prims": 27,
+ "area_um2": 10755,
+ "devices": 72,
+ "prims": 61,
  "dummies": 0,
- "nets_routed": 33,
+ "nets_routed": 54,
  "failed": [],
  "blocks": {
   "XTMR": [
-   57.0,
-   55.1
+   57.2,
+   103.1
   ]
  },
- "seconds": 0.3
+ "supply_shapes": [],
+ "origin_um": [
+  -15.8,
+  0.3
+ ],
+ "seconds": 2.7
 }

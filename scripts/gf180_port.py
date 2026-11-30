@@ -11,10 +11,15 @@ import re
 from build_analog_netlist import audit_library, logical_lines
 
 MIM_MODEL = "cap_mim_2f0_m4m5_noshield"
+# Vertical PNP (10 x 10 um emitter) of the revision-12 bandgap; one Q element = one device.
+PNP_MODEL = "pnp_10p00x10p00"
 EXTERNAL_PINS = {
     "nfet_03v3": ["D", "G", "S", "B"], "pfet_03v3": ["D", "G", "S", "B"],
     "ppolyf_u_1k": ["P", "N", "B"], MIM_MODEL: ["P", "N"],
+    PNP_MODEL: ["C", "B", "E"],
 }
+# Reference subcircuits whose ladder and decoupling the port completes (revision 12 adds V12).
+BIAS_REFS = ("BIAS_REFS_V4", "BIAS_REFS_V12")
 SCALE = {"meg": 1e6, "k": 1e3, "m": 1e-3, "u": 1e-6,
          "n": 1e-9, "p": 1e-12, "f": 1e-15}
 
@@ -110,7 +115,7 @@ def port_library(body: str, profile: dict) -> tuple[str, str]:
             current = tokens[1]
             lines.append(line)
         elif kind == ".ENDS":
-            if current == "BIAS_REFS_V4":
+            if current in BIAS_REFS:
                 for pin in ("VRP", "VCM", "VRN"):
                     count, side = capacitor_geometry(profile["reference_decoupling_F"])
                     for j in range(count):
@@ -120,8 +125,9 @@ def port_library(body: str, profile: dict) -> tuple[str, str]:
                                  count, profile["reference_decoupling_F"], "F", "Reference switching-charge reservoir"])
             lines.append(line)
         elif kind.startswith("M"):
-            arguments = dict(t.split("=", 1) for t in tokens[6:])
-            width, multiplicity = arguments["W"].strip("{}"), "1"
+            arguments = {k.upper(): v for k, v in (t.split("=", 1) for t in tokens[6:])}
+            # M=n on a generic device: n parallel units (revision 12 mirrors and steering legs)
+            width, multiplicity = arguments["W"].strip("{}"), arguments.get("M", "1").strip("{}")
             if width.startswith("MULT*"):
                 width, multiplicity = width[5:], "MULT"
             if width == "1024*WN_UNIT":
@@ -142,7 +148,7 @@ def port_library(body: str, profile: dict) -> tuple[str, str]:
                          "", "", "Parallel complete units; four explicit body terminals"])
         elif kind.startswith("R"):
             expression = tokens[3]
-            if current == "BIAS_REFS_V4" and kind in ("RRP", "RRN"):
+            if current in BIAS_REFS and kind in ("RRP", "RRN"):
                 expression = f'{profile["reference_ladder_outer_ratio"]}*R_REF'
             resistance = number(expression, parameters)
             count, width, length = resistor_geometry(resistance)
@@ -153,6 +159,12 @@ def port_library(body: str, profile: dict) -> tuple[str, str]:
                              f"r_width={width:.12g} r_length={length:.12g}")
             rows.append([current, kind, "ppolyf_u_1k", width, length, count,
                          resistance, "ohm", "Series segments; substrate tied to VSS"])
+        elif kind.startswith("Q"):
+            if tokens[4].upper() != "PNP_V":
+                raise ValueError(f"unmapped BJT model {tokens[4]}")
+            lines.append(f"X{kind} {' '.join(tokens[1:4])} {PNP_MODEL}")
+            rows.append([current, kind, PNP_MODEL, 10e-6, 10e-6, 1, "", "",
+                         "Vertical PNP, collector and base explicit (bandgap)"])
         elif kind.startswith("C"):
             capacitance = number(tokens[3], parameters)
             count, side = capacitor_geometry(capacitance)
@@ -183,7 +195,9 @@ def port_library(body: str, profile: dict) -> tuple[str, str]:
     return text, output.getvalue()
 
 
-def model_include(pdk: Path, profile: dict) -> str:
+def model_include(pdk: Path, profile: dict, bjt: bool = False) -> str:
+    """bjt: also load the bipolar section (profile bjt_corner, default bjt_typical); the
+    revision-12 digital-system macro needs it, the V4/V5 libraries do not."""
     modeldir = pdk / "libs.tech/ngspice"
     for name in ("design.ngspice", "sm141064.ngspice", "sm141064_mim.ngspice"):
         if not (modeldir / name).is_file():
@@ -194,7 +208,9 @@ def model_include(pdk: Path, profile: dict) -> str:
         f'.lib "{modeldir / "sm141064.ngspice"}" {profile["mos_corner"]}\n'
         f'.lib "{modeldir / "sm141064.ngspice"}" {profile["resistor_corner"]}\n'
         f'.lib "{modeldir / "sm141064.ngspice"}" {profile["capacitor_corner"]}\n'
-        f'.temp {profile["temperature_C"]}\n')
+        + (f'.lib "{modeldir / "sm141064.ngspice"}" {profile.get("bjt_corner", "bjt_typical")}\n'
+           if bjt else "")
+        + f'.temp {profile["temperature_C"]}\n')
 
 
 def audit_dimensions(text: str, entry_points: tuple[str, ...]) -> dict:
@@ -238,6 +254,8 @@ def audit_dimensions(text: str, entry_points: tuple[str, ...]) -> dict:
             elif target == MIM_MODEL:
                 if not all(5e-6 <= args[key] <= 100e-6 for key in ("C_WIDTH", "C_LENGTH")):
                     raise ValueError(f"{name}: illegal MIM dimensions")
+            elif target == PNP_MODEL:
+                continue
             elif target == "ppolyf_u_1k":
                 if args["R_WIDTH"] < 1e-6 or not 1e-6 <= args["R_LENGTH"] <= 100e-6:
                     raise ValueError(f"{name}: illegal selected resistor dimensions")

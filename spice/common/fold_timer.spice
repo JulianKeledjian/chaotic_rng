@@ -16,6 +16,15 @@
 *   pulse +/-12 % at fs/sf;
 *   C_RAMP = C_TMR0 + (TMR_T0 + 2 TMR_T1 + 4 TMR_T2) * C_TMR1, so the pulse
 *   is linear in the 3-bit trim (code 4 nominal: 0.6x .. 1.3x of nominal).
+*   Revision 12 (P2, docs/PROPOSAL_MU_CONTROL.md): fine trim TMR_F0..4 of R_TMR, 250 ohm
+*   (0.63 % of the pulse) per code, linear: five series sections R_S,i, each with a shunt
+*   R_SH,i through a transmission gate that conducts while TMR_Fi is LOW, so a section reads
+*   R_S,i when its bit is 1 and R_S,i || R_SH,i when it is 0. Steps 250/500/1k/2k/4k ohm
+*   (R_S,i = 4k/4k/4k/8k/16k); R_SH,i (calibrated, scripts/study_mu_control.py --stage cal)
+*   absorb the gates' on-resistance and capacitance: 104.5 ps per code, steps 101..111 ps. Higher code = longer pulse = larger mu, as for
+*   TMR_T. Code 16 (reset) gives the revision-11 pulse (19.84 ns); 0 .. 31 = -8.4 % .. +7.9 %.
+*   The switched-out trim capacitors' bottom plates are reset to VSS while PHI_U is low,
+*   so they start every ramp at the same charge.
 *   Tracking: the fold gain ~ gm t / C_STATE with poly-degenerated pairs and a
 *   poly-defined tail reference; C_RAMP/C_STATE (MIM) and, to first order,
 *   R_TMR against R_DEG/R_BIAS cancel. MOS corners enter only through the
@@ -24,6 +33,17 @@
 *   and widened the slope spread; results/fold_timer/README.md.)
 .param W_TMR={2*WP_UNIT}
 .param R_TMR=40k
+.param R_TMF=6.11k
+.param R_TS0=4k
+.param R_TH0=77.05k
+.param R_TS1=4k
+.param R_TH1=29.47k
+.param R_TS2=4k
+.param R_TH2=10.38k
+.param R_TS3=8k
+.param R_TH3=23.54k
+.param R_TS4=16k
+.param R_TH4=50.03k
 .param C_TMR0=360f
 .param C_TMR1=60f
 .subckt NAND2 A B Y VDD VSS
@@ -33,10 +53,37 @@ MNA Y A NM VSS NCH W={2*WN_UNIT} L={LMIN}
 MNB NM B VSS VSS NCH W={2*WN_UNIT} L={LMIN}
 .ends NAND2
 .subckt FOLD_TIMER PHI_U PHI_U_B ACT_U ACT_U_B TMR_EN TMR_T0 TMR_T1 TMR_T2 TMR_PG
++ TMR_F0 TMR_F1 TMR_F2 TMR_F3 TMR_F4
 + PHI_UG PHI_UG_B ACT_UG ACT_UG_B VCM BN VDD VSS
 * RC ramp, switched by ACT_U; reset while PHI_U is low
 MSW NS ACT_U_B VDD VDD PCH W={W_TMR} L={LMIN}
-RTMR NS RAMP {R_TMR}
+* R_TMR: fine-trim sections from the switch down, LSB first (its gate's capacitance then
+* sits next to the low-impedance switch), then the fixed part R_TMF. Small gates (1u/2u):
+* their on-resistance is part of R_TH,i, and their channel capacitance, which comes and goes
+* with the bit, stays small against the ramp capacitor.
+RTS0 NS NF0 {R_TS0}
+* R_TH0 as two equal halves (layout: one 75 um poly strip would set the block width)
+RTH0A NH0 NH0M {R_TH0/2}
+RTH0B NH0M NF0 {R_TH0/2}
+XTF0 NS NH0 TFB0 TMR_F0 VDD VSS TG WN={W_SWITCH/2} WP={W_SWITCH}
+XIF0 TMR_F0 TFB0 VDD VSS INV
+RTS1 NF0 NF1 {R_TS1}
+RTH1 NH1 NF1 {R_TH1}
+XTF1 NF0 NH1 TFB1 TMR_F1 VDD VSS TG WN={W_SWITCH/2} WP={W_SWITCH}
+XIF1 TMR_F1 TFB1 VDD VSS INV
+RTS2 NF1 NF2 {R_TS2}
+RTH2 NH2 NF2 {R_TH2}
+XTF2 NF1 NH2 TFB2 TMR_F2 VDD VSS TG WN={W_SWITCH/2} WP={W_SWITCH}
+XIF2 TMR_F2 TFB2 VDD VSS INV
+RTS3 NF2 NF3 {R_TS3}
+RTH3 NH3 NF3 {R_TH3}
+XTF3 NF2 NH3 TFB3 TMR_F3 VDD VSS TG WN={W_SWITCH/2} WP={W_SWITCH}
+XIF3 TMR_F3 TFB3 VDD VSS INV
+RTS4 NF3 NF4 {R_TS4}
+RTH4 NH4 NF4 {R_TH4}
+XTF4 NF3 NH4 TFB4 TMR_F4 VDD VSS TG WN={W_SWITCH/2} WP={W_SWITCH}
+XIF4 TMR_F4 TFB4 VDD VSS INV
+RTMF NF4 RAMP {R_TMF}
 MRST RAMP PHI_U_B VSS VSS NCH W={2*WN_UNIT} L={LMIN}
 * ramp capacitor with binary trim (switched bottom plates)
 CT RAMP VSS {C_TMR0}
@@ -46,6 +93,10 @@ CT1 RAMP NT1 {2*C_TMR1}
 MT1 NT1 TMR_T1 VSS VSS NCH W={4*WN_UNIT} L={LMIN}
 CT2 RAMP NT2 {4*C_TMR1}
 MT2 NT2 TMR_T2 VSS VSS NCH W={8*WN_UNIT} L={LMIN}
+* revision 12: bottom-plate reset while PHI_U is low
+MRT0 NT0 PHI_U_B VSS VSS NCH W={WN_UNIT} L={LMIN}
+MRT1 NT1 PHI_U_B VSS VSS NCH W={WN_UNIT} L={LMIN}
+MRT2 NT2 PHI_U_B VSS VSS NCH W={WN_UNIT} L={LMIN}
 * threshold: RAMP against VCM (EXP rises when RAMP > VCM)
 MPD NM NM VDD VDD PCH W={2*WP_UNIT} L={2*LMIN}
 MPO OC NM VDD VDD PCH W={2*WP_UNIT} L={2*LMIN}

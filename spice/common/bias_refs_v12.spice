@@ -1,0 +1,126 @@
+* Revision 12 bias block (docs/AUDIT_2026-11.md §19, docs/PROPOSAL_MU_CONTROL.md P1). Used only by
+* the digital-system macro: scripts/build_digital_system.py swaps it for BIAS_REFS_V4. The V4/V5
+* libraries are unchanged.
+*
+* BIAS_SEL = 0 (reset): legacy mode. BN and BT are started by poly resistors from VDD, as in
+*   revision 11. A PMOS switch on the VDD side gives the BIAS_SEL control; R_LEG_* include its
+*   on-resistance. The bandgap, V/R converter and start-up draw no current in this mode.
+* BIAS_SEL = 1: reference mode. I_REF = VSEL / R_VR and BN/BT are PMOS copies of it, so they do
+*   not depend on the supply. VSEL is the bandgap (REF_SEL = 0) or the VREF_EXT pin (REF_SEL = 1).
+*   Allow at least 20 us to settle after changing BIAS_SEL or REF_SEL.
+*
+* Bandgap: VBG = VBE3 + (R_BG2/R_BG1) VT ln 8. The core current VT ln 8 / R_BG1 (about 4 uA) flows
+* in three equal PMOS branches: Q1 (1x), R_BG1 + Q2 (8 explicit parallel 10x10 um vertical PNPs),
+* and R_BG2 + Q3 (1x), with collectors and bases on VSS. The OTA_P loop forces VA = VB.
+* Start-up senses current, not voltage: a weak pull-up on SU against an NMOS copy of the core current
+* (NBS). SU is high only while the core current is far below normal, and XMSU then pulls PG low.
+* V/R: OTA_N drives the PMOS MVR so that X = VSEL, giving I_REF = VSEL / R_VR. The BN and BT sources
+* are copies of MVR (same gate OVR, same source, matched units W_VRU/L_VRU), so the supply cancels in
+* their currents; BN = N_BN x I_REF, BT = N_BT x I_REF.
+*
+* Calibration (typical, 3.3 V, 25 C; scripts/study_mu_control.py): R_VR sets reference-mode BN to the
+* revision-11 value; R_LEG_BN and R_LEG_BT reproduce revision 11 in legacy mode.
+.param R_BG1=13.4k
+.param R_BGR=13.7k
+.param R_VR=136.3k
+.param R_LEG_BN=29.44k
+.param R_LEG_BT=318.9k
+.param W_VRU=4u
+.param L_VRU=4u
+* Placeholder for generic simulation only; the GF180 port uses pnp_10p00x10p00.
+.model PNP_V PNP (IS=1e-17 BF=5 NF=1)
+
+* 5-transistor OTA with PMOS inputs. OUT rises when INL > INR. Tail from the PMOS bias PB.
+.subckt OTA_P INL INR OUT PB VDD VSS
+MT NT PB VDD VDD PCH W=4u L=4u
+M1 NL INL NT VDD PCH W=8u L=2u
+M2 OUT INR NT VDD PCH W=8u L=2u
+M3 NL NL VSS VSS NCH W=4u L=2u
+M4 OUT NL VSS VSS NCH W=4u L=2u
+.ends OTA_P
+
+* 5-transistor OTA with NMOS inputs. OUT rises when INL > INR. Tail from the NMOS bias NB.
+.subckt OTA_N INL INR OUT NB VDD VSS
+MT NT NB VSS VSS NCH W=4u L=2u
+M1 NL INL NT VSS NCH W=8u L=1u
+M2 OUT INR NT VSS NCH W=8u L=1u
+M3 NL NL VDD VDD PCH W=4u L=2u
+M4 OUT NL VDD VDD PCH W=4u L=2u
+.ends OTA_N
+
+.subckt BIAS_REFS_V12 VDD VSS BN BP BT VRP VCM VRN
++ BIAS_SEL BIAS_SEL_B REF_SEL REF_SEL_B VREF_EXT VBG
+* ---- bandgap core
+M1 VA PG VDD VDD PCH W=4u L=4u
+M2 VB PG VDD VDD PCH W=4u L=4u
+M3 VBG PG VDD VDD PCH W=4u L=4u
+MD PG PG VDD VDD PCH W=4u L=4u
+MX PG OBG VSS VSS NCH W=2u L=1u
+Q1 VSS VSS VA PNP_V
+RBG1 VB VC {R_BG1}
+Q2A VSS VSS VC PNP_V
+Q2B VSS VSS VC PNP_V
+Q2C VSS VSS VC PNP_V
+Q2D VSS VSS VC PNP_V
+Q2E VSS VSS VC PNP_V
+Q2F VSS VSS VC PNP_V
+Q2G VSS VSS VC PNP_V
+Q2H VSS VSS VC PNP_V
+* R_BG2 = 10 matched units
+RBG2A VBG VD1 {R_BGR}
+RBG2B VD1 VD2 {R_BGR}
+RBG2C VD2 VD3 {R_BGR}
+RBG2D VD3 VD4 {R_BGR}
+RBG2E VD4 VD5 {R_BGR}
+RBG2F VD5 VD6 {R_BGR}
+RBG2G VD6 VD7 {R_BGR}
+RBG2H VD7 VD8 {R_BGR}
+RBG2I VD8 VD9 {R_BGR}
+RBG2J VD9 VD {R_BGR}
+Q3 VSS VSS VD PNP_V
+XA1 VA VB OBG PG VDD VSS OTA_P
+CC1 OBG VSS 1p
+* start-up (reference mode only)
+MSP SU BIAS_SEL_B VDD VDD PCH W=0.5u L=40u
+MSN SU NBS VSS VSS NCH W=8u L=2u
+MSD SU BIAS_SEL_B VSS VSS NCH W=1u L={LMIN}
+MSU PG SU VSS VSS NCH W=0.5u L=4u
+* power-down in legacy mode: PG to VDD, amplifier output low
+MPD PG BIAS_SEL VDD VDD PCH W=1u L={LMIN}
+MOD OBG BIAS_SEL_B VSS VSS NCH W=1u L={LMIN}
+* ---- reference select: bandgap (REF_SEL = 0) or the VREF_EXT pin (REF_SEL = 1)
+XTGI VBG VSEL REF_SEL_B REF_SEL VDD VSS TG
+XTGE VREF_EXT VSEL REF_SEL REF_SEL_B VDD VSS TG
+* ---- V/R converter
+MNBP NBS PG VDD VDD PCH W=4u L=4u
+MNBD NBS NBS VSS VSS NCH W=2u L=2u
+XA2 X VSEL OVR NBS VDD VSS OTA_N
+MVR X OVR VDD VDD PCH W={W_VRU} L={L_VRU}
+RVR X VSS {R_VR}
+CC2 OVR VDD 1p
+MPD2 OVR BIAS_SEL VDD VDD PCH W=1u L={LMIN}
+* ---- BN and BT sources: reference copies (BIAS_SEL = 1) or legacy resistors (BIAS_SEL = 0)
+MBNR NBNR OVR VDD VDD PCH W={W_VRU} L={L_VRU} M=9
+MSBNR BN BIAS_SEL_B NBNR VDD PCH W=8u L={LMIN}
+MBTR NBTR OVR VDD VDD PCH W={W_VRU} L={L_VRU}
+MSBTR BT BIAS_SEL_B NBTR VDD PCH W=4u L={LMIN}
+MSBNL NBNL BIAS_SEL VDD VDD PCH W=8u L={LMIN}
+RLBN NBNL BN {R_LEG_BN}
+MSBTL NBTL BIAS_SEL VDD VDD PCH W=4u L={LMIN}
+RLBT NBTL BT {R_LEG_BT}
+* ---- revision-11 diodes, PMOS replica, DAC reference and ladder (as BIAS_REFS_V4)
+MBN BN BN VSS VSS NCH W={4*WN_UNIT} L={LMIN}
+CBN BN VSS 1p
+MBP_P BP BP VDD VDD PCH W={4*WP_UNIT} L={LMIN}
+MBP_N BP BN VSS VSS NCH W={4*WN_UNIT} L={LMIN}
+CBP BP VSS 1p
+MBT BT BT VSS VSS NCH W={1024*WN_UNIT} L={LMIN}
+CBT BT VSS 1p
+RRP VDD VRP_RAW {17*R_REF}
+RRC1 VRP_RAW VCM_RAW {R_REF}
+RRC2 VCM_RAW VRN_RAW {R_REF}
+RRN VRN_RAW VSS {17*R_REF}
+XBRP VRP_RAW VRP BN VDD VSS REFERENCE_BUFFER
+XBRC VCM_RAW VCM BN VDD VSS REFERENCE_BUFFER
+XBRN VRN_RAW VRN BN VDD VSS REFERENCE_BUFFER
+.ends BIAS_REFS_V12

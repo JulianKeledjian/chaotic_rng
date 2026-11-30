@@ -24,6 +24,11 @@ CONTROLS = (
     "SN0 SN1 SN2 SN3 SN4 SN5 SN6 SN7 SN8 ET ET_B "
     # Fold one-shot enable and trim of the digital-system macro (FOLD_TIMER).
     "TMR_EN TMR_T0 TMR_T1 TMR_T2 TMR_PG "
+    # Revision 12 (digital-system macro): fine fold-timer trim, fold-current steering,
+    # bias and reference selection (docs/AUDIT_2026-11.md §19).
+    "TMR_F0 TMR_F1 TMR_F2 TMR_F3 TMR_F4 "
+    "STR_A0 STR_A1 STR_A2 STR_A3 STR_A4 STR_B0 STR_B1 STR_B2 STR_B3 STR_B4 "
+    "BIAS_SEL BIAS_SEL_B REF_SEL REF_SEL_B "
     # Thermometer segments of the digital-system macro's SEGMENTED_TRIM_DAC.
     + " ".join(f"SPT{j}" for j in range(15)) + " " + " ".join(f"SNT{j}" for j in range(15)) + " "
     "Z0 Z0_B Z1 Z1_B Z2 Z2_B Z3 Z3_B E_A E_A_B R_A R_A_B E_H E_H_B"
@@ -128,7 +133,7 @@ def audit_library(text: str) -> dict[str, Subcircuit]:
         elif kind.startswith("."):
             raise ValueError(f"not a portable analogue library statement: {line}")
         else:
-            if current is None or kind[0] not in "xmrc":
+            if current is None or kind[0] not in "xmrcq":
                 raise ValueError(f"unexpected element outside analogue hierarchy: {line}")
             if kind in names:
                 raise ValueError(f"{current}: duplicate element {tokens[0]}")
@@ -155,6 +160,10 @@ def audit_library(text: str) -> dict[str, Subcircuit]:
                 if not any(t.upper().startswith("W=") for t in tokens[6:]) or not any(
                         t.upper().startswith("L=") for t in tokens[6:]):
                     raise ValueError(f"{name}: missing MOS dimensions")
+            elif kind == "Q":
+                # Bipolar (revision-12 bandgap): Q collector base emitter model
+                if len(tokens) != 5 or tokens[4].upper() not in models:
+                    raise ValueError(f"{name}: malformed BJT or undefined model: {tokens}")
             elif len(tokens) != 4:
                 raise ValueError(f"{name}: malformed passive: {tokens}")
     # Detect recursive subcircuits, which cannot be expanded into a circuit.
@@ -176,6 +185,12 @@ def pin_role(top: str, pin: str) -> tuple[str, str]:
         return "supply", "Supply terminal; all MOS bulk connections are explicit."
     if pin in CONTROLS:
         return "digital_input", "External sequencer drives 0/VDD; follow analogue timing contract."
+    if pin == "VREF_EXT":
+        return "analog_input", ("External reference voltage, used with BIAS_SEL = 1 and REF_SEL = 1 "
+                                "(I_REF = VREF_EXT / R_VR); high impedance, may be left open otherwise.")
+    if pin == "VBG":
+        return "analog_monitor", ("Bandgap output (BIAS_SEL = 1); source impedance about 140 kohm, "
+                                  "observe at >= 1 Gohm or the reading and I_REF shift.")
     if pin in ("LATCH_P", "LATCH_N"):
         return "digital_output", "Dynamic decision rail; capture externally before reset."
     if pin in BIASES:

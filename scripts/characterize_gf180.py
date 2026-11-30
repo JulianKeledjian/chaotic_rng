@@ -112,6 +112,8 @@ def deck(rows, start, stop, ic, inject=None, measures=(), probes=(), override=No
         points.append((end, previous * 3.3))
         lines.append(f"V{pin} {pin} 0 PWL(" + " ".join(f"{t:.3f}n {v:g}" for t, v in points) + ")")
     lines.append("XDUT " + " ".join("0" if p == "VSS" else p for p in pins) + " " + TOP)
+    if "VREF_EXT" in pins:   # revision 12: external reference input (used only with REF_SEL = 1)
+        lines.append(f"VREFX VREF_EXT 0 {os.environ.get('RNG_VREF_EXT', '1.2')}")
     # optional extra elements (e.g. pad loads, scripts/study_pad_loading.py --maps),
     # ';'-separated SPICE lines; unset in every regular characterization
     lines += [x for x in os.environ.get("RNG_DECK_EXTRA", "").split(";") if x.strip()]

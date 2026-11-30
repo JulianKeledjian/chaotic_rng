@@ -58,6 +58,7 @@ bool DigitalConfig::valid(std::string *why) const {
       probe_pairs_log2() > 10 || probe_lo() > probe_hi()) return bad("noise monitor");
   if (timer > 0x1f) return bad("fold one-shot word");
   if (agree > 0x7ff || agree_max() < 513) return bad("agreement test word");
+  if (mu > 0x1fff) return bad("mu control word");
   for (int k = 0; k < 8; ++k)
     if (std::abs(weights[k]) > BOUND[k]) return bad("coefficient bound");
   return true;
@@ -70,7 +71,7 @@ std::array<uint32_t, DigitalConfig::WORDS> DigitalConfig::words() const {
   w[13] = tails; w[14] = uint32_t(calc_cycles) | (uint32_t(coarse_limit) << 16);
   w[15] = uint32_t(rct) | (uint32_t(apt_max) << 7);
   for (int k = 0; k < 8; ++k) w[16 + k] = uint32_t(weights[k]) & 0xffff;
-  w[24] = monitor; w[25] = timer; w[26] = agree;
+  w[24] = monitor; w[25] = timer; w[26] = agree; w[27] = mu;
   return w;
 }
 DigitalConfig DigitalConfig::from_words(const std::array<uint32_t, WORDS> &w) {
@@ -82,7 +83,7 @@ DigitalConfig DigitalConfig::from_words(const std::array<uint32_t, WORDS> &w) {
   c.tails = w[13]; c.calc_cycles = int(w[14] & 0xffff); c.coarse_limit = int((w[14] >> 16) & 127);
   c.rct = int(w[15] & 127); c.apt_max = int((w[15] >> 7) & 1023);
   for (int k = 0; k < 8; ++k) c.weights[k] = int16_t(w[16 + k] & 0xffff);
-  c.monitor = w[24]; c.timer = w[25]; c.agree = w[26];
+  c.monitor = w[24]; c.timer = w[25]; c.agree = w[26]; c.mu = w[27];
   return c;
 }
 
@@ -352,6 +353,13 @@ ImplConfig read_impl_config(const std::string &path) {
     else if (k == "timer_power_gate") d.timer = flag() ? d.timer | 0x10u : d.timer & ~0x10u;
     else if (k == "agreement_test") d.agree = flag() ? d.agree | 0x400u : d.agree & ~0x400u;
     else if (k == "agreement_max") d.agree = (d.agree & 0x400u) | (uint32_t(num()) & 0x3ffu);
+    // Revision 12: mu control (word 27, analogue only; the profile must match it).
+    else if (k == "mu_word") d.mu = uint32_t(std::stoul(v, nullptr, 0));
+    else if (k == "fold_fine") d.mu = (d.mu & ~31u) | (uint32_t(num()) & 31u);
+    else if (k == "steer_code") d.mu = (d.mu & ~(31u << 5)) | (uint32_t(num()) & 31u) << 5;
+    else if (k == "steer_enable") d.mu = flag() ? d.mu | 0x400u : d.mu & ~0x400u;
+    else if (k == "bias_select") d.mu = flag() ? d.mu | 0x800u : d.mu & ~0x800u;
+    else if (k == "ref_select") d.mu = flag() ? d.mu | 0x1000u : d.mu & ~0x1000u;
     else if (k == "output_select") d.control = (d.control & ~0xc00u) | (uint32_t(num()) & 3) << 10;
     else if (k == "background_log2") d.control = (d.control & ~(15u << 19)) | (uint32_t(num()) & 15) << 19;
     else if (k == "no_map") d.control = flag() ? d.control | (1u << 12) : d.control & ~(1u << 12);

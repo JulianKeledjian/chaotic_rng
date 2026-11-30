@@ -1,7 +1,9 @@
 # Proposal: a controllable, stable tent-map slope (μ)
 
-Status: proposal, 2026-11-30. Nothing in the design has changed. Every change below to the analogue
-macro needs your approval.
+Status: approved and implemented as revision 12 (2026-11-30): P1 as a local bandgap plus a selectable
+external reference pin (`VREF_EXT`), P2 as a 5-bit shunted R_TMR trim with the bottom-plate reset, P3
+as 5-bit fold-current steering, all in word 27. See `docs/AUDIT_2026-11.md` §19 and
+`results/mu_control/README.md`. The text below is the proposal as written.
 
 **Evidence** (testbench copies of the GF180 schematic, closed-loop return maps at the 20 MHz reset
 timing):

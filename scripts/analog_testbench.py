@@ -14,6 +14,8 @@ COMPLEMENTS = {
     **{f"{signal}{bank}B": f"{signal}{bank}" for bank in (0, 1) for signal in "PHW"},
     "E_A_B": "E_A", "R_A_B": "R_A", "E_H_B": "E_H",
     **{f"Z{j}_B": f"Z{j}" for j in range(4)},
+    # revision 12 (digital-system macro): bias and reference selects idle at their reset
+    "BIAS_SEL_B": "BIAS_SEL", "REF_SEL_B": "REF_SEL",
 }
 CASES = {
     "tb_v4": ("SINGLE_LATCH_DFE_V4", False),
@@ -37,6 +39,7 @@ def schedule(sc_enabled: bool) -> dict[str, list[tuple[float, float]]]:
         "E_AM": [(950, 1650)], "E_BM": [(950, 1650)],
         "ET": [(920, 1660)], "PHI_U": [(1800, 1843)], "W1": [(1800, 1843)],
         "ACT_U": [(1840, 1842)], "R_A": [(0, STOP_NS)],
+        "TMR_F4": [(0, STOP_NS)],    # revision 12: fine fold trim at its reset code 16
     }
     # Offset-binary c=+200, applied only for the separate raw comparison.
     for bit in range(9):
@@ -96,6 +99,8 @@ def make_deck(name: str, pins: list[str], top: str, sc_enabled: bool,
                          " ".join(f"{time:.8g}n {value*supply:.8g}" for time, value in values) + ")")
         elif pin in BIASES and top.endswith("_CORE"):
             lines.append(f"V{pin} {pin} 0 {biases[pin]:.12g}")
+        elif pin == "VREF_EXT":    # revision 12 input, unused at reset (REF_SEL = 0)
+            lines.append("VVREF_EXT VREF_EXT 0 1.2")
     lines.append("XDUT")
     for start in range(0, len(pins), 12):
         lines.append("+ " + " ".join("0" if p == "VSS" else p for p in pins[start:start+12]))

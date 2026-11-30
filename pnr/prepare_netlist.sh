@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the ORFS input netlist (SYNTH_NETLIST_FILES) from the verified
-# revision-11 mapped netlist (scripts/synth_digital.py --gf180, checked by
+# revision-12 mapped netlist (scripts/synth_digital.py --gf180, checked by
 # scripts/validate_mapped_digital.py) plus the RTL wrapper (two reset-sync flops).
 # Run from OpenRoadUbuntu/:  bash work/chaotic_rng/pnr/prepare_netlist.sh
 set -euo pipefail
