@@ -9,7 +9,7 @@ module chaotic_rng_system (
     output wire raw_bit_o, raw_monitor_valid_o, raw_valid_o, coarse_bit_o,
     output wire control_fault_o, health_fault_o, config_fault_o
 );
-    wire [90:0] analog_ctrl;
+    wire [92:0] analog_ctrl;
     wire LATCH_P, LATCH_N;
     chaotic_rng_digital_top digital (
         .clk(clk), .rst_n(rst_n), .spi_sclk_i(spi_sclk_i), .spi_cs_n_i(spi_cs_n_i),
@@ -113,6 +113,8 @@ module chaotic_rng_system (
         .BIAS_SEL_B(analog_ctrl[88]),
         .REF_SEL(analog_ctrl[89]),
         .REF_SEL_B(analog_ctrl[90]),
+        .CAL_Z(analog_ctrl[91]),
+        .CAL_Z_B(analog_ctrl[92]),
         .B0P(),
         .B0N(),
         .B1P(),
@@ -233,6 +235,8 @@ endmodule
     input wire BIAS_SEL_B,
     input wire REF_SEL,
     input wire REF_SEL_B,
+    input wire CAL_Z,
+    input wire CAL_Z_B,
     output wire B0P,
     output wire B0N,
     output wire B1P,

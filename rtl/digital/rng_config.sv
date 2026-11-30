@@ -17,7 +17,10 @@
 // [4:0] fine fold-time trim (reset 16 = revision 11), [9:5] fold-current steering
 // code, [10] steering enable, [11] bias select (0 = resistor start, as revision 11;
 // 1 = bandgap / external reference current), [12] reference select (0 = bandgap,
-// 1 = VREF_EXT pin). Reset 0x000010 reproduces revision 11. Words 28..31 reserved.
+// 1 = VREF_EXT pin). Reset 0x000010 reproduces revision 11. Word 28 = coarse-offset
+// trim: [9:0] signed code (-256..255), [10] enable, [11] auto-calibrate at each start,
+// [15:12] log2 decisions per step (0..8); reset 0 (off). Register 0x06 reads the live
+// coarse trim {[11] active, [10] calibrated, [9:0] code}. Words 29..31 reserved.
 `default_nettype none
 module rng_config (
     input wire clk, rst_n, write_i,
@@ -26,6 +29,7 @@ module rng_config (
     output logic [23:0] readback_o,
     input wire safe_i,
     input wire [23:0] status_i, samples_i, monitor_i,
+    input wire [11:0] ctrim_i,
     input wire [127:0] weights_i,
     input wire [63:0] seeds_i,
     input wire signed [9:0] trim_i,
@@ -33,7 +37,7 @@ module rng_config (
     output logic pending_o, reload_o, config_fault_o,
     output logic [7:0] generation_o
 );
-    localparam integer WORDS=32, USED=28;
+    localparam integer WORDS=32, USED=29;
     // Bits stored per word. Everything else must be written as zero.
     function automatic [23:0] word_mask(input integer i);
         case (i)
@@ -47,6 +51,7 @@ module rng_config (
             25:           word_mask=24'h00001f; // fold one-shot power gate, trim, enable
             26:           word_mask=24'h0007ff; // agreement test enable, max agreements
             27:           word_mask=24'h001fff; // rev 12: ref/bias select, steering, fine trim
+            28:           word_mask=24'h00ffff; // rev 12: coarse-offset trim and calibration
             4,5,6,7,8,9,10,11,12,16,17,18,19,20,21,22,23:
                           word_mask=24'h00ffff;
             default:      word_mask=24'h000000; // reserved
@@ -74,7 +79,9 @@ module rng_config (
             (shadow[24][3:0]>=4'd2) && (shadow[24][9:4]!=0) &&
             (shadow[24][13:10]>=4'd1 && shadow[24][13:10]<=4'd10) &&
             (shadow[24][17:14]<=shadow[24][21:18]) &&
-            (shadow[26][9:0]>=10'd513);                            // agreement band
+            (shadow[26][9:0]>=10'd513) &&                          // agreement band
+            (shadow[28][15:12]<=4'd8) &&                           // rev 12: at most 2^8 decisions per step
+            ($signed(shadow[28][9:0])>=-10'sd256) && ($signed(shadow[28][9:0])<=10'sd255);
         for (integer j=5; j<=8; j=j+1)
             if (shadow[j]==0) valid_config=0;
         if ($signed(shadow[16][15:0])>16'sd32512 || $signed(shadow[16][15:0])< -16'sd32512)
@@ -102,6 +109,7 @@ module rng_config (
             7'h03: readback_o=samples_i;
             7'h04: readback_o={{14{trim_i[9]}},trim_i};
             7'h05: readback_o=monitor_i;
+            7'h06: readback_o={12'b0,ctrim_i};            // rev 12: live coarse trim
             default: readback_o=0;
         endcase
     end

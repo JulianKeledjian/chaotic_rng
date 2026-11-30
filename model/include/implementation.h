@@ -14,7 +14,7 @@
 
 namespace rng::impl {
 
-// The configuration words of rng_config.sv (revision 12: 0..27 used, 28..31
+// The configuration words of rng_config.sv (revision 12: 0..28 used, 29..31
 // reserved). Defaults equal the rng_config.sv reset bank (10 MHz clock,
 // revision 9: 0.6 pF banks, fold one-shot on); revision-7 timing is set
 // explicitly where needed.
@@ -42,6 +42,8 @@ struct DigitalConfig {
   uint32_t mu = 0x10;          // word 27 (rev 12): mu control {[12] REF_SEL, [11] BIAS_SEL, [10] steering
                                // enable, [9:5] steering code, [4:0] fine fold trim}; analogue only (selects
                                // the profile, as word 25); reset = revision 11
+  uint32_t ctrim = 0;          // word 28 (rev 12): coarse-offset trim {[15:12] log2 decisions per step,
+                               // [11] auto-calibrate, [10] enable, [9:0] signed code}; analogue only
   std::array<int32_t, 8> weights{}; // signed Q8 DAC codes
   // CONTROL bits 8:7, mode-3 coefficient-stream generator:
   //   1 unbuffered MUX chain c[i+1] = lfsr[i] ? code[i] : c[i];
@@ -76,6 +78,10 @@ struct DigitalConfig {
   bool steer_enable() const { return mu & 0x400; }
   bool bias_select() const { return mu & 0x800; }
   bool ref_select() const { return mu & 0x1000; }
+  bool coarse_trim_enable() const { return ctrim & 0x400; }
+  bool coarse_calibrate() const { return ctrim & 0x800; }
+  int coarse_cal_log2() const { return int((ctrim >> 12) & 15); }
+  int coarse_trim_code() const { return int(int32_t(ctrim << 22) >> 22); }
   int agree_max() const { return int(agree & 0x3ff); }
   int tail(int k) const { return int((tails >> (6 * k)) & 63); } // 0 coarse, 1 entropy, 2 fold, 3 first fold
   static constexpr int BOUND[8] = {32512, 25600, 25600, 25600, 16384, 16384, 16384, 16384};

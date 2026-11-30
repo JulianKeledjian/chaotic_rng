@@ -23,9 +23,9 @@ Using 2 tracks default min distance between IO pins.
 [INFO PPL-0004] Number of I/O w/o sink    0
 [INFO PPL-0005] Slots per section         200
 [INFO PPL-0008] Successfully assigned pins to sections.
-[INFO PPL-0012] I/O nets HPWL: 14100.63 um.
-Design area 616612 um^2 67% utilization.
+[INFO PPL-0012] I/O nets HPWL: 11685.53 um.
+Design area 635954 um^2 69% utilization.
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_2_place_iop.odb
-Elapsed time: 0:03.34[h:]min:sec. CPU time: user 3.16 sys 0.15 (99%). Peak memory: 214988KB.
+Elapsed time: 0:03.20[h:]min:sec. CPU time: user 3.05 sys 0.15 (99%). Peak memory: 215832KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-3_2_place_iop             .odb            3            209 5df7e118e8470ee8db7e
+3_2_place_iop             .odb            3            210 8fc982054919ae975a2a

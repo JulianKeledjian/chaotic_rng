@@ -22,10 +22,10 @@ read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/1_2_yosys.sdc
 source /opt/orfs/flow/platforms/gf180/setRC.tcl
 eliminate_dead_logic
 Removed 0 unused instances and 0 unused nets.
-Design area 592238 um^2 100% utilization.
+Design area 611772 um^2 100% utilization.
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/1_synth.odb
 write_sdc -no_timestamp /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/1_synth.sdc
-Elapsed time: 0:04.32[h:]min:sec. CPU time: user 4.14 sys 0.16 (99%). Peak memory: 222176KB.
+Elapsed time: 0:01.28[h:]min:sec. CPU time: user 1.21 sys 0.07 (99%). Peak memory: 223644KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-1_synth                   .odb            4            216 dda8f0deeaadf2cb0790
+1_synth                   .odb            1            218 c379adfbbb0d120509b9
 1_synth                   .sdc                             1873050eb0768785fd47

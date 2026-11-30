@@ -15,13 +15,13 @@ from __future__ import annotations
 import math
 import time
 
-from rng_spi import (RNG, RESET_TAILS, RESET_TIMER, RESET_AGREEMENT, RESET_MU, agreement_test, fold_timer,
-                     mu_control, noise_monitor)
+from rng_spi import (RNG, RESET_TAILS, RESET_TIMER, RESET_AGREEMENT, RESET_MU, RESET_CTRIM, agreement_test,
+                     coarse_trim, fold_timer, mu_control, noise_monitor)
 
 DEVICE_ID = 0x43520C
 RESET_WORDS = {0: 0x42, 1: 23, 2: 23, 3: 8, 4: 4096, 5: 0x1ACE, 6: 0xBEEF, 7: 0x5317, 8: 0xCAFE, 9: 8, 10: 2,
                11: 1, 12: 4, 13: RESET_TAILS, 14: 0, 15: 64 | (768 << 7), 24: 0x3D1898, 25: RESET_TIMER,
-               26: RESET_AGREEMENT, 27: RESET_MU}
+               26: RESET_AGREEMENT, 27: RESET_MU, 28: RESET_CTRIM}
 
 # CONTROL (word 0) bits, docs/DIGITAL_SYSTEM.md
 RUN, FEEDBACK, PRODUCTION, FAST_ADAPT, SLOW_ADAPT = 1, 2, 4, 8, 16

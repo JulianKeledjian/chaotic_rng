@@ -65,7 +65,9 @@ for name, b in pins.items():
     ext = {"L": pya.DBox(0, b.bottom, b.left, b.top), "R": pya.DBox(b.right, b.bottom, W, b.top),
            "B": pya.DBox(b.left, 0, b.right, b.bottom), "T": pya.DBox(b.left, b.top, b.right, H)}[side]
     strip = pya.Region(pya.Box(ext.to_itype(ly.dbu)))
-    if not (m3_all & strip).is_empty():
+    # Metal3 touching the pad is the pad's own net (its route may leave towards the edge)
+    others = m3_all.not_interacting(pya.Region(pya.Box(b.to_itype(ly.dbu))))
+    if not (others & strip).is_empty():
         raise RuntimeError(f"Metal3 between pad {name} and the {side} edge")
     top.shapes(li["M3"]).insert(ext)
     pins[name] = b + ext

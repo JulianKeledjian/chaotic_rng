@@ -15,7 +15,7 @@ from analog_testbench import make_deck, gf180_dac_deck
 
 TOP = "CHAOTIC_RNG_ANALOG"
 OUT = ROOT / "netlists/digital_gf180mcu"
-N_CONTROLS = 91
+N_CONTROLS = 93
 SEGMENTS = 15  # top 4 DAC bits thermometer-coded
 TIMER_PINS = ["TMR_EN", "TMR_T0", "TMR_T1", "TMR_T2", "TMR_PG",   # fold one-shot (controls 67..71)
               "TMR_F0", "TMR_F1", "TMR_F2", "TMR_F3", "TMR_F4"]   # rev 12 fine trim (72..76)
@@ -23,6 +23,7 @@ TIMER_PINS = ["TMR_EN", "TMR_T0", "TMR_T1", "TMR_T2", "TMR_PG",   # fold one-sho
 # select (87..90). Appended after the timer pins so controls 0..71 keep their revision-11 index.
 STEER_PINS = [f"STR_A{i}" for i in range(5)] + [f"STR_B{i}" for i in range(5)]
 BIAS_PINS = ["BIAS_SEL", "BIAS_SEL_B", "REF_SEL", "REF_SEL_B"]
+CAL_PINS = ["CAL_Z", "CAL_Z_B"]     # coarse-offset calibration zero input (91..92)
 ANALOG_PINS = ["VREF_EXT", "VBG"]   # external reference input, bandgap monitor (before VDD)
 
 
@@ -95,7 +96,7 @@ def mu_control(body: str) -> str:
             current = tokens[1].upper()
             if current == "SINGLE_LATCH_DFE_V4":
                 at = tokens.index(TIMER_PINS[-1]) + 1
-                tokens = tokens[:at] + STEER_PINS + BIAS_PINS + tokens[at:]
+                tokens = tokens[:at] + STEER_PINS + BIAS_PINS + CAL_PINS + tokens[at:]
                 at = tokens.index("VDD")
                 line = " ".join(tokens[:at] + ANALOG_PINS + tokens[at:])
         elif line.lower().startswith(".ends"):
@@ -107,6 +108,9 @@ def mu_control(body: str) -> str:
             at = tokens.index("BN")
             line = " ".join(tokens[:at] + STEER_PINS + tokens[at:-1] + ["STRONGARM_FS"])
             swaps["STRONGARM_AP"] += 1
+        elif current == "SINGLE_LATCH_DFE_V4" and tokens[0].upper() == "XBUFN":
+            # coarse-offset calibration: HS_P/HS_N to VCM (spice/common/cal_zero.spice)
+            lines.append("XCALZ HS_P HS_N VCM " + " ".join(CAL_PINS) + " VDD VSS CAL_ZERO")
         lines.append(line)
     if any(n != 1 for n in swaps.values()):
         raise ValueError(f"expected one BIAS_REFS_V4 and one STRONGARM_AP instance: {swaps}")
@@ -172,7 +176,8 @@ def build(out: Path = OUT, check: bool = False, pdk: Path | None = None,
                                      ROOT / "spice/common/segmented_trim_dac.spice",
                                      ROOT / "spice/common/fold_timer.spice",
                                      ROOT / "spice/common/bias_refs_v12.spice",
-                                     ROOT / "spice/common/strongarm_fs.spice"], ROOT)
+                                     ROOT / "spice/common/strongarm_fs.spice",
+                                     ROOT / "spice/common/cal_zero.spice"], ROOT)
     check_steering_latch(body)
     body = mu_control(fold_timer(segment_dac(body)))
     circuits = audit_library(body)

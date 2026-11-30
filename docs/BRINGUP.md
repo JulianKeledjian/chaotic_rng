@@ -99,6 +99,16 @@ COMMIT, wait 20 µs and measure again (schematic, `results/mu_control`):
 
 If the bandgap is wrong, return to BIAS_SEL = 0: that is revision 11.
 
+### 3.2 Revision 12: coarse-offset calibration
+
+Commit word 28 = `coarse_trim()` (`0x004800`: auto-calibrate, 16 decisions per bit) with
+run = 1, then read register `0x06`: bits 11:10 = `11` and the signed code in bits 9:0.
+Simulated: about −4 codes at every corner post-layout (0.63 mV per code); a die's code
+also carries its random comparator offset, so record the spread over dice and
+temperature. Repeat with 2^6 or 2^8 decisions per bit: the codes should agree within
+one or two; a wider scatter means comparator noise dominates. Compare the coarse-bit
+statistics (`coarse_bit_o`) with and without the trim.
+
 ## 4. First runs: bypass, then the recommended configuration
 
 ```python

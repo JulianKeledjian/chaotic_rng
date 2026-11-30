@@ -11,7 +11,7 @@ module tb_rev8;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
     always #1 clk=~clk;
     wire miso,oe,raw,monitor,valid,coarse_bit,cf,hf,cfgfault;
-    wire [90:0] gates;
+    wire [92:0] gates;
     wire [4:0] phase;
     wire [1:0] mode;
     wire signed [9:0] trim;
@@ -29,12 +29,19 @@ module tb_rev8;
     // (uniform noise -31..32 codes), 5 random with a constant coarse decision,
     // 6 constant entropy decision 1, 7 alternating entropy decisions (rev 10).
     integer model=0;
+    integer cal_off=0;
+    reg cal_noise=0;
     reg [15:0] source=16'h1234;
     reg alternate=0;
     integer noise_value;
     always @(negedge clk) begin
         noise_value=$signed({1'b0,source[5:0]})-31;
         if (model==1) begin lp=1; ln=0; end
+        else if (phase==5'd22 || phase==5'd23) begin   // rev 12 calibration: zero input with offset cal_off codes
+            lp=($signed({1'b0,dut.sequencer.cal_trial})-256<cal_off) ^ (cal_noise && source[3:0]==0 &&
+               ($signed({1'b0,dut.sequencer.cal_trial})-256-cal_off)<4 && ($signed({1'b0,dut.sequencer.cal_trial})-256-cal_off)>-4);
+            ln=~lp;
+        end
         else if (phase==P_C_EVAL || phase==P_C_CAPTURE) begin lp=(model==5) ? 1'b1 : source[7]; ln=~lp; end
         else if (phase==P_E_EVAL || phase==P_E_CAPTURE) begin
             case (model)
@@ -46,7 +53,7 @@ module tb_rev8;
             endcase
             ln=~lp;
         end else begin lp=0; ln=0; end
-        if (phase==P_E_RELEASE) source={source[14:0],source[15]^source[13]^source[12]^source[10]};
+        if (phase==P_E_RELEASE || phase==5'd23) source={source[14:0],source[15]^source[13]^source[12]^source[10]};
         if (phase==P_E_RELEASE) alternate=~alternate;
     end
     // SPI
@@ -98,6 +105,19 @@ module tb_rev8;
     reg [4:0] last_phase=0;
     reg check_nomap=0,check_firstfold=0,saw_first=0;
     reg check_steer=0;
+    integer cal_seen=0,cal_bad=0,coarse_dac_seen=0,coarse_dac_bad=0;
+    always @(posedge clk) begin
+        #0.1;
+        if (phase>=5'd21 && phase<=5'd24) begin   // calibration: CAL_Z on, no bank routed, no fold
+            cal_seen=cal_seen+1;
+            if (gates[92:91]!==2'b01 || gates[11] || gates[17] || gates[13] || gates[19] || gates[23]) cal_bad=cal_bad+1;
+            if (phase!=5'd24 && !gates[65]) cal_bad=cal_bad+1;   // DAC on with the trial code
+        end else if (gates[92:91]!==2'b10) cal_bad=cal_bad+1;
+        if ((phase==P_C_EVAL || phase==P_C_CAPTURE) && dut.sequencer.ctrim_o[11]) begin
+            coarse_dac_seen=coarse_dac_seen+1;
+            if (!gates[65] || gates[49:45]!==(9'(256+dut.sequencer.ctrim_o[9:0]) & 9'h1f)) coarse_dac_bad=coarse_dac_bad+1;
+        end
+    end
     reg [4:0] steer_code=0;
     integer steer_bad=0,steered_q0=0,steered_q1=0,steer_first=0;
     integer nomap_bad=0,first_fold_seen=0,first_fold_bad=0,inits=0,probe_acqs=0,entropy_acqs=0;
@@ -180,6 +200,21 @@ module tb_rev8;
         if (!cfgfault) $fatal(1,"word 27 bit 13 accepted");
         wr('h2b,24'h10); apply();
         if (gates[90:72]!=={4'b1010,10'b0,5'd16}) $fatal(1,"word 27 restore %b",gates[90:72]);
+        // ---- Revision 12: word 28 coarse-offset trim and auto-calibration.
+        if (gates[92:91]!==2'b10) $fatal(1,"CAL_Z idle %b",gates[92:91]);
+        cal_off=-37; wr('h2c,24'h2800); wr('h10,24'h27); apply();     // auto, 4 decisions per bit
+        wait_captures(5);
+        rd('h06,word); if (word[11:10]!==2'b11 || $signed(word[9:0])!==cal_off-1) $fatal(1,"calibration %h (want %0d)",word,cal_off-1);
+        if (cal_seen==0 || cal_bad!=0) $fatal(1,"calibration phases: %0d seen, %0d bad gate patterns",cal_seen,cal_bad);
+        if (coarse_dac_bad!=0 || coarse_dac_seen==0) $fatal(1,"coarse trim not applied: %0d/%0d",coarse_dac_bad,coarse_dac_seen);
+        cal_off=55; cal_noise=1; wr('h2c,24'h4800); wr('h10,24'h26); apply(); wr('h10,24'h27); apply();  // 16 decisions, noisy
+        wait_captures(5);
+        rd('h06,word); if ($signed(word[9:0])<cal_off-4 || $signed(word[9:0])>cal_off+2) $fatal(1,"noisy calibration %0d (offset %0d)",$signed(word[9:0]),cal_off);
+        cal_noise=0;
+        wr('h10,24'h26); apply(); wr('h2c,24'h0400|10'h3d3); apply();  // manual code -45, enabled
+        rd('h06,word); if (word[11:10]!==2'b10 || $signed(word[9:0])!==-45) $fatal(1,"manual coarse trim %h",word);
+        wr('h2c,24'h0); apply();
+        rd('h06,word); if (word[11]!==1'b0) $fatal(1,"coarse trim not off %h",word);
         // ---- Output select 0/1/2 (mode 1).
         for (integer s=0;s<3;s=s+1) begin
             select=s; wr('h10,24'h27|(s<<10)); apply(); check_select=1;
@@ -286,8 +321,8 @@ module tb_rev8;
         if (!cfgfault) $fatal(1,"truncated frame not flagged");
         wr('h10,24'h27); apply();
         if (cfgfault) $fatal(1,"frame fault not cleared by COMMIT");
-        $display("PASS rev8: word 27 mu control (steering %0d/%0d folds), fold one-shot and power-gate controls, agreement test, output select (%0d checked), no-map, first fold, CALC_CYCLES, overlap x3, health arming/cutoff, noise monitor x3, escapes, hold, interlock, frame clear",
-                 steered_q0,steered_q1,select_checked);
+        $display("PASS rev8: word 28 coarse-offset calibration (%0d calibration clocks), word 27 mu control (steering %0d/%0d folds), fold one-shot and power-gate controls, agreement test, output select (%0d checked), no-map, first fold, CALC_CYCLES, overlap x3, health arming/cutoff, noise monitor x3, escapes, hold, interlock, frame clear",
+                 cal_seen,steered_q0,steered_q1,select_checked);
         $finish;
     end
     initial begin #40000000; $fatal(1,"rev8 watchdog"); end

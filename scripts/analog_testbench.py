@@ -15,7 +15,7 @@ COMPLEMENTS = {
     "E_A_B": "E_A", "R_A_B": "R_A", "E_H_B": "E_H",
     **{f"Z{j}_B": f"Z{j}" for j in range(4)},
     # revision 12 (digital-system macro): bias and reference selects idle at their reset
-    "BIAS_SEL_B": "BIAS_SEL", "REF_SEL_B": "REF_SEL",
+    "BIAS_SEL_B": "BIAS_SEL", "REF_SEL_B": "REF_SEL", "CAL_Z_B": "CAL_Z",
 }
 CASES = {
     "tb_v4": ("SINGLE_LATCH_DFE_V4", False),

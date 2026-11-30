@@ -8,7 +8,7 @@ accessed merely by importing this module.
 from __future__ import annotations
 import time
 
-WORDS_USED = 28                       # configuration words 0..27 (28..31 reserved; revision 12)
+WORDS_USED = 29                       # configuration words 0..28 (29..31 reserved; revision 12)
 BOUNDS = (32512, 25600, 25600, 25600, 16384, 16384, 16384, 16384)  # Q8 coefficient bounds
 # Tail-enable codes (word 13): {ta, tb}, each 3 bits {H, M, L}.
 TAIL_AH_BL, TAIL_AM_BM = 0o41, 0o22
@@ -17,6 +17,7 @@ RESET_TAILS = 0x4a14a1                # reset: balanced first fold (10 MHz macro
 RESET_TIMER = 0x9                     # word 25 reset: fold one-shot on, trim 4, power gate off
 RESET_AGREEMENT = 0x280               # word 26 reset: agreement test off, max 640 of 1024
 RESET_MU = 0x10                       # word 27 reset (rev 12): fine trim 16, no steering, resistor bias
+RESET_CTRIM = 0                       # word 28 reset (rev 12): coarse-offset trim off
 
 
 def frame(address: int, data: int = 0, write: bool = False) -> bytes:
@@ -126,6 +127,23 @@ def mu_control(fine: int = 16, steer: int | None = None, bias: str = "resistor",
         raise ValueError("bias: resistor | reference; reference: bandgap | external")
     return (fine|((steer or 0)<<5)|(int(steer is not None)<<10)|(int(bias=="reference")<<11)|
             (int(reference=="external")<<12))
+
+
+def coarse_trim(code: int | None = None, calibrate: bool = True, decisions_log2: int = 4) -> int:
+    """Word 28 (revision 12): offset trim of the coarse (fold-direction) comparison.
+    calibrate=True: at every start the sequencer ties the comparator input to zero (CAL_Z),
+    searches the trim-DAC code (successive approximation, 2^decisions_log2 decisions per
+    bit, majority) and applies it to every coarse comparison; register 0x06 reads it back.
+    calibrate=False with a code (-256..255): apply that code. coarse_trim(None, False) = off."""
+    if not 0 <= decisions_log2 <= 8:
+        raise ValueError("decisions_log2 is 0..8")
+    if calibrate:
+        return (1 << 11) | (decisions_log2 << 12)
+    if code is None:
+        return 0
+    if not -256 <= code <= 255:
+        raise ValueError("coarse trim code is -256..255")
+    return (1 << 10) | (code & 0x3ff)
 
 
 def noise_monitor(period_log2: int = 8, delta: int = 9, pairs_log2: int = 6,

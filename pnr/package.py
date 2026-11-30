@@ -124,7 +124,7 @@ def verification_section():
         L += ["### Post-route verification (`scripts/validate_post_route.py`)", "",
               "| Check | Result |", "|---|---|"]
         if "zero_delay" in d:
-            L.append(f"| Routed netlist vs RTL, zero delay, all outputs and 91 controls | "
+            L.append(f"| Routed netlist vs RTL, zero delay, all outputs and 93 controls | "
                      f"{'pass' if d['zero_delay']['passed'] else 'FAIL'}: {d['zero_delay']['result'].replace('PASS post-route: ', '')} |")
         for c, r in d.get("sta", {}).items():
             L.append(f"| STA {r['corner']}, {r['rc']} RC | setup {r['setup_ws_ns']:+.2f} ns, hold {r['hold_ws_ns']:+.2f} ns, "
@@ -152,7 +152,11 @@ def verification_section():
         L += ["### Revision 12 mu control (`scripts/study_mu_control.py`)", "",
               "Calibration, bias block (legacy / bandgap / external reference, start-up at every corner), fold",
               "one-shot fine trim, and return maps against the coarse, fine and steering codes, in both bias",
-              "modes, schematic and post-layout: `signoff/mu_control.md`.", ""]
+              "modes, schematic and post-layout, and the coarse-offset calibration: `signoff/mu_control.md`.", "",
+              "### Coarse Monte Carlo (`scripts/study_mismatch.py`)", "",
+              "Mismatch only (schematic, typical): `signoff/mismatch.md`. The trims, the steering DAC and the",
+              "bias start-up are robust; the map's peak (fold offset) and the comparator offset vary strongly",
+              "with mismatch (open item, docs/AUDIT_2026-11.md §21).", ""]
     tw = ROOT / "results/rev11_20mhz/maps.json"
     if False and tw.exists():
         d = json.loads(tw.read_text())
@@ -194,6 +198,7 @@ def main():
             shutil.copy2(REPORTS / f, OUT / "signoff" / f)
     for src, dst in ((ROOT / "results/post_route/summary.json", "post_route_summary.json"),
                      (ROOT / "results/mu_control/README.md", "mu_control.md"),
+                     (ROOT / "results/mismatch/README.md", "mismatch.md"),
                      (ROOT / "results/post_route/TIMING.md", "TIMING.md")):
         if src.exists():
             shutil.copy2(src, OUT / "signoff" / dst)
@@ -367,6 +372,7 @@ COMMIT. Reset values are in brackets.
 | 25 | Fold one-shot: enable, 3-bit trim, comparator power gate (revision 10) [enabled, trim 4, gate off] | `fold_timer()` |
 | 26 | Adjacent-agreement health test (revision 10): enable, limit [off, 640 of 1024] | `agreement_test()` |
 | 27 | Tent-map slope (mu) control (revision 12): fine fold trim, fold-current steering, bias select (resistor / reference), reference select (bandgap / VREF_EXT) [fine 16, off, resistor, bandgap = revision 11] | `mu_control()` |
+| 28 | Coarse-offset trim (revision 12): manual code or automatic calibration at each start (zero input through CAL_Z, successive approximation); register 0x06 reads it [off] | `coarse_trim()` |
 
 ## Sign-off
 

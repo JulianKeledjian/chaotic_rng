@@ -3,7 +3,7 @@ module tb_digital_top;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
     always #1 clk=~clk;
     wire miso,oe,raw,monitor,valid,cf,hf,cfgfault;
-    wire [90:0] gates;
+    wire [92:0] gates;
     wire [4:0] phase;
     wire [1:0] mode;
     wire signed [9:0] trim;
@@ -65,7 +65,7 @@ module tb_digital_top;
         else begin lp=0;ln=0;end
         if (monitor) source_state={source_state[14:0],source_state[15]^source_state[13]^source_state[12]^source_state[10]};
     end
-    reg [90:0] previous_gates=0;
+    reg [92:0] previous_gates=0;
     reg signed [9:0] previous_trim=0;
     // Independent model of the segmented DAC coding: {SN4..SN0, SNT14..SNT0}.
     function automatic [19:0] dac_sn(input signed [9:0] code);

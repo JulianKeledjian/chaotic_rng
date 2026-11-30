@@ -174,20 +174,42 @@ Devices as drawn plus node and coupling capacitance, no wire resistance.
 
 | map | schematic mu / peak | post-layout mu / peak | mu change |
 |---|---|---|---|
-| reset | 1.6051 / 49.70 | 1.5968 / 43.78 | -0.5 % |
-| fine F=0 | 1.5111 / 52.89 | 1.5029 / 46.75 | -0.5 % |
-| fine F=31 | 1.6861 / 46.89 | 1.6916 / 41.23 | +0.3 % |
-| legacy_corner ss/ss | 1.7648 / 55.06 | 1.7704 / 49.56 | +0.3 % |
-| legacy_corner ff/ff | 1.4157 / 45.19 | 1.3929 / 38.59 | -1.6 % |
-| reference | 1.6048 / 49.70 | 1.5999 / 43.77 | -0.3 % |
-| reference_corner ss/ss | 1.7442 / 54.91 | 1.7653 / 49.70 | +1.2 % |
-| reference_corner ff/ff | 1.4357 / 45.55 | 1.4359 / 39.40 | +0.0 % |
-| steer S=0 | 1.0710 / 47.58 | 1.0015 / 41.07 | -6.5 % |
-| steer S=31 | 1.6371 / 48.79 | 1.6082 / 37.78 | -1.8 % |
-| steer_off | 1.6051 / 49.70 | 1.5867 / 41.84 | -1.1 % |
+| reset | 1.6051 / 49.70 | 1.5740 / 46.23 | -1.9 % |
+| fine F=0 | 1.5111 / 52.89 | 1.4735 / 48.97 | -2.5 % |
+| fine F=31 | 1.6861 / 46.89 | 1.6367 / 42.94 | -2.9 % |
+| legacy_corner ss/ss | 1.7648 / 55.06 | 1.7493 / 51.90 | -0.9 % |
+| legacy_corner ff/ff | 1.4157 / 45.19 | 1.3676 / 41.16 | -3.4 % |
+| reference | 1.6048 / 49.70 | 1.5686 / 45.92 | -2.3 % |
+| reference_corner ss/ss | 1.7442 / 54.91 | 1.7291 / 51.68 | -0.9 % |
+| reference_corner ff/ff | 1.4357 / 45.55 | 1.3704 / 40.99 | -4.5 % |
+| steer S=0 | 1.0710 / 47.58 | 0.9932 / 40.68 | -7.3 % |
+| steer S=31 | 1.6371 / 48.79 | 1.6221 / 42.28 | -0.9 % |
+| steer_off | 1.6051 / 49.70 | 1.5667 / 42.31 | -2.4 % |
+
+## Coarse-offset calibration (word 28)
+
+Zero-input threshold of the coarse comparison (CAL_Z on: both bank read nodes on VCM), as the
+largest trim-DAC code whose decision is 1 (the RTL search's result); about 0.63 mV per code
+(schematic: the threshold moves 8 codes for a 5 mV bank input).
+
+| netlist | tt | ss/ss | ff/ff |
+|---|---|---|---|
+| chaotic_rng_analog.spice | -3 | -4 | -2 |
+| chaotic_rng_analog_pex.spice | -4 | -4 | -4 |
+
+### Post-layout maps with the calibrated code
+
+| corner | trim | mu | peak (mV) | fit rms (mV) | coarse errors (x, mV) |
+|---|---|---|---|---|---|
+| typical | off | 1.5727 | 46.40 | 4.243 | 3 [1.0, 4.0] |
+| typical | code -4 | 1.5727 | 46.40 | 4.239 | 0  |
+| ss | off | 1.7462 | 52.03 | 4.352 | 3 [1.0, 4.0] |
+| ss | code -4 | 1.7463 | 52.03 | 4.349 | 0  |
+| ff | off | 1.3690 | 41.39 | 4.053 | 3 [1.0, 4.0] |
+| ff | code -4 | 1.3690 | 41.39 | 4.048 | 0  |
 
 ## Not covered
 
-- Mismatch / Monte Carlo of the trim and steering DACs and the bandgap;
-- extracted layout (see `results/post_layout`);
+- Mismatch: coarse Monte Carlo in `results/mismatch` (`scripts/study_mismatch.py`);
+- wire resistance in the extraction;
 - closed-loop entropy at mu other than the reset value.

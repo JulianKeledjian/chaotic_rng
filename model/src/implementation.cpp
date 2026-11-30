@@ -59,6 +59,8 @@ bool DigitalConfig::valid(std::string *why) const {
   if (timer > 0x1f) return bad("fold one-shot word");
   if (agree > 0x7ff || agree_max() < 513) return bad("agreement test word");
   if (mu > 0x1fff) return bad("mu control word");
+  if (ctrim > 0xffff || coarse_cal_log2() > 8 || coarse_trim_code() < -256 || coarse_trim_code() > 255)
+    return bad("coarse trim word");
   for (int k = 0; k < 8; ++k)
     if (std::abs(weights[k]) > BOUND[k]) return bad("coefficient bound");
   return true;
@@ -71,7 +73,7 @@ std::array<uint32_t, DigitalConfig::WORDS> DigitalConfig::words() const {
   w[13] = tails; w[14] = uint32_t(calc_cycles) | (uint32_t(coarse_limit) << 16);
   w[15] = uint32_t(rct) | (uint32_t(apt_max) << 7);
   for (int k = 0; k < 8; ++k) w[16 + k] = uint32_t(weights[k]) & 0xffff;
-  w[24] = monitor; w[25] = timer; w[26] = agree; w[27] = mu;
+  w[24] = monitor; w[25] = timer; w[26] = agree; w[27] = mu; w[28] = ctrim;
   return w;
 }
 DigitalConfig DigitalConfig::from_words(const std::array<uint32_t, WORDS> &w) {
@@ -83,7 +85,7 @@ DigitalConfig DigitalConfig::from_words(const std::array<uint32_t, WORDS> &w) {
   c.tails = w[13]; c.calc_cycles = int(w[14] & 0xffff); c.coarse_limit = int((w[14] >> 16) & 127);
   c.rct = int(w[15] & 127); c.apt_max = int((w[15] >> 7) & 1023);
   for (int k = 0; k < 8; ++k) c.weights[k] = int16_t(w[16 + k] & 0xffff);
-  c.monitor = w[24]; c.timer = w[25]; c.agree = w[26]; c.mu = w[27];
+  c.monitor = w[24]; c.timer = w[25]; c.agree = w[26]; c.mu = w[27]; c.ctrim = w[28];
   return c;
 }
 
@@ -360,6 +362,8 @@ ImplConfig read_impl_config(const std::string &path) {
     else if (k == "steer_enable") d.mu = flag() ? d.mu | 0x400u : d.mu & ~0x400u;
     else if (k == "bias_select") d.mu = flag() ? d.mu | 0x800u : d.mu & ~0x800u;
     else if (k == "ref_select") d.mu = flag() ? d.mu | 0x1000u : d.mu & ~0x1000u;
+    // Revision 12: coarse-offset trim (word 28; analogue only, the profile must match it).
+    else if (k == "ctrim_word") d.ctrim = uint32_t(std::stoul(v, nullptr, 0));
     else if (k == "output_select") d.control = (d.control & ~0xc00u) | (uint32_t(num()) & 3) << 10;
     else if (k == "background_log2") d.control = (d.control & ~(15u << 19)) | (uint32_t(num()) & 15) << 19;
     else if (k == "no_map") d.control = flag() ? d.control | (1u << 12) : d.control & ~(1u << 12);

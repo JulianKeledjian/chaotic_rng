@@ -13,9 +13,9 @@ read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_2_route.odb
 read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_1_grt.sdc
 source /opt/orfs/flow/platforms/gf180/setRC.tcl
 filler_placement "gf180mcu_fd_sc_mcu9t5v0__fill_64 gf180mcu_fd_sc_mcu9t5v0__fill_32 gf180mcu_fd_sc_mcu9t5v0__fill_16 gf180mcu_fd_sc_mcu9t5v0__fill_8 gf180mcu_fd_sc_mcu9t5v0__fill_4 gf180mcu_fd_sc_mcu9t5v0__fill_2 gf180mcu_fd_sc_mcu9t5v0__fill_1"
-[INFO DPL-0001] Placed 13502 filler instances.
-Design area 767692 um^2 84% utilization.
+[INFO DPL-0001] Placed 12991 filler instances.
+Design area 792682 um^2 86% utilization.
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_3_fillcell.odb
-Elapsed time: 0:04.89[h:]min:sec. CPU time: user 4.60 sys 0.28 (99%). Peak memory: 264280KB.
+Elapsed time: 0:02.03[h:]min:sec. CPU time: user 1.91 sys 0.12 (99%). Peak memory: 266436KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-5_3_fillcell              .odb            4            258 30f0aae2ce2175da31a1
+5_3_fillcell              .odb            2            260 1800c3c1d6702ce057ff

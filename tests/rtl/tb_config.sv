@@ -64,19 +64,22 @@ module tb_config;
         reject('h2a,'h200|512,'h280);               // agreement test: max below 513
         reject('h2a,'h800|640,'h280);               // agreement word: bit 11 undefined
         reject('h2b,'h2010,'h10);                   // rev 12 mu word: bit 13 undefined
+        reject('h2c,'h9000,'h0);                    // rev 12 word 28: 2^9 decisions per step
+        reject('h2c,'h2ff,'h0);                     // rev 12 word 28: code -257
+        reject('h2c,'h10000,'h0);                   // rev 12 word 28: bit 16 undefined
         // Field-width storage: undefined bits are not kept, but are remembered.
         write_word('h11,'h1ff);
         if (dut.shadow[1]!='hff || !dut.wide[1]) $fatal(1,"narrowed field storage");
         write_word('h11,13);
         if (dut.wide[1]) $fatal(1,"wide flag not cleared by a valid write");
-        // Reserved words 28..31 reject the write itself (revision 12: word 27 is used).
-        write_word('h2c,1);
+        // Reserved words 29..31 reject the write itself (revision 12: words 27, 28 are used).
+        write_word('h2d,1);
         if (!fault) $fatal(1,"reserved word write accepted");
         write_word(2,1);repeat(3) @(negedge clk);
         if (fault || generation!=2) $fatal(1,"valid reconfiguration did not recover");
         if (cfg[13*24 +: 24]!='h4a14a1 || cfg[11*24 +: 24]!=1 || cfg[9*24 +: 24]!=8 || cfg[15*24 +: 24]!='h018040 || cfg[24*24 +: 24]!='h3d1898 || cfg[25*24 +: 24]!='h9 || cfg[26*24 +: 24]!='h280 || cfg[27*24 +: 24]!='h10)
             $fatal(1,"revision-12 reset words not applied");
-        $display("PASS config: frozen pending bank, safe commit, field storage and 30 invalid configurations");
+        $display("PASS config: frozen pending bank, safe commit, field storage and 33 invalid configurations");
         $finish;
     end
 endmodule

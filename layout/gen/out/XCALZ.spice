@@ -1,0 +1,9 @@
+* LVS reference for XCALZ: flattened from /work/chaotic_rng/netlists/digital_gf180mcu/chaotic_rng_analog.spice
+* plus layout-only dummy MIM capacitors tied to VSS (no electrical effect)
+* and antenna diodes (diode_nd2ps, cathode on the control net, anode VSS).
+.subckt XCALZ CAL_Z CAL_Z_B HS_N HS_P VCM VDD VSS
+MXCALZ_XTZP_XMN0 HS_P CAL_Z VCM VSS nfet_03v3 w=1.0000u l=0.2800u m=1
+MXCALZ_XTZP_XMP0 HS_P CAL_Z_B VCM VDD pfet_03v3 w=2.0000u l=0.2800u m=1
+MXCALZ_XTZN_XMN0 HS_N CAL_Z VCM VSS nfet_03v3 w=1.0000u l=0.2800u m=1
+MXCALZ_XTZN_XMP0 HS_N CAL_Z_B VCM VDD pfet_03v3 w=2.0000u l=0.2800u m=1
+.ends XCALZ

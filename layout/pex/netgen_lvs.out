@@ -43,19 +43,6 @@ Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
 
-Circuit 1 cell cap_mim_2f0_m4m5_noshield and Circuit 2 cell cap_mim_2f0_m4m5_noshield are black boxes.
-Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
-Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
-
-Subcircuit pins:
-Circuit 1: cap_mim_2f0_m4m5_noshield       |Circuit 2: cap_mim_2f0_m4m5_noshield       
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0_m4m5_noshield are equivalent.
-
 Circuit 1 cell pnp_10p00x10p00 and Circuit 2 cell pnp_10p00x10p00 are black boxes.
 Warning: Equate pins:  cell pnp_10p00x10p00 is a placeholder, treated as a black box.
 Warning: Equate pins:  cell pnp_10p00x10p00 is a placeholder, treated as a black box.
@@ -70,6 +57,19 @@ Circuit 1: pnp_10p00x10p00                 |Circuit 2: pnp_10p00x10p00
 Cell pin lists are equivalent.
 Device classes pnp_10p00x10p00 and pnp_10p00x10p00 are equivalent.
 
+Circuit 1 cell cap_mim_2f0_m4m5_noshield and Circuit 2 cell cap_mim_2f0_m4m5_noshield are black boxes.
+Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_mim_2f0_m4m5_noshield       |Circuit 2: cap_mim_2f0_m4m5_noshield       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0_m4m5_noshield are equivalent.
+
 Class CHAOTIC_RNG_ANALOG (0):  Merged 3220 parallel devices.
 Class CHAOTIC_RNG_ANALOG (0):  Merged 20 series devices.
 Class CHAOTIC_RNG_ANALOG (1):  Merged 3080 parallel devices.
@@ -77,14 +77,14 @@ Class CHAOTIC_RNG_ANALOG (1):  Merged 20 series devices.
 Subcircuit summary:
 Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG              
 -------------------------------------------|-------------------------------------------
-nfet_03v3 (3336->209)                      |nfet_03v3 (3274->209)                      
-pfet_03v3 (179->93)                        |pfet_03v3 (101->93)                        
+nfet_03v3 (3338->211)                      |nfet_03v3 (3276->211)                      
+pfet_03v3 (181->95)                        |pfet_03v3 (103->95)                        
 ppolyf_u_1k (53->33)                       |ppolyf_u_1k (53->33)                       
-cap_mim_2f0_m4m5_noshield (24)             |cap_mim_2f0_m4m5_noshield (24)             
-diode_nd2ps_03v3 (17)                      |diode_nd2ps_03v3 (17)                      
 pnp_10p00x10p00 (10->3)                    |pnp_10p00x10p00 (10->3)                    
-Number of devices: 379                     |Number of devices: 379                     
-Number of nets: 244                        |Number of nets: 244                        
+diode_nd2ps_03v3 (17)                      |diode_nd2ps_03v3 (17)                      
+cap_mim_2f0_m4m5_noshield (24)             |cap_mim_2f0_m4m5_noshield (24)             
+Number of devices: 383                     |Number of devices: 383                     
+Number of nets: 246                        |Number of nets: 246                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -96,19 +96,14 @@ Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG
 -------------------------------------------|-------------------------------------------
 VRP                                        |VRP                                        
 VRN                                        |VRN                                        
+BN                                         |BN                                         
+BIAS_SEL_B                                 |BIAS_SEL_B                                 
 BP                                         |BP                                         
-H_N                                        |H_N                                        
 H_P                                        |H_P                                        
+H_N                                        |H_N                                        
 D_P                                        |D_P                                        
 D_N                                        |D_N                                        
 PHI_U_B                                    |PHI_U_B                                    
-B0P                                        |B0P                                        
-B1P                                        |B1P                                        
-B0N                                        |B0N                                        
-B1N                                        |B1N                                        
-BIAS_SEL_B                                 |BIAS_SEL_B                                 
-HS_N                                       |HS_N                                       
-HS_P                                       |HS_P                                       
 REF_SEL_B                                  |REF_SEL_B                                  
 REF_SEL                                    |REF_SEL                                    
 VREF_EXT                                   |VREF_EXT                                   
@@ -124,18 +119,20 @@ W0                                         |W0
 W1                                         |W1                                         
 W0B                                        |W0B                                        
 W1B                                        |W1B                                        
+CAL_Z                                      |CAL_Z                                      
+CAL_Z_B                                    |CAL_Z_B                                    
 PHI_L                                      |PHI_L                                      
 PHI_L_B                                    |PHI_L_B                                    
-STR_A0                                     |STR_A0                                     
 STR_A1                                     |STR_A1                                     
 STR_A2                                     |STR_A2                                     
+STR_A0                                     |STR_A0                                     
 STR_A3                                     |STR_A3                                     
-STR_B1                                     |STR_B1                                     
-STR_B0                                     |STR_B0                                     
-STR_B3                                     |STR_B3                                     
 STR_B2                                     |STR_B2                                     
-LATCH_P                                    |LATCH_P                                    
+STR_B0                                     |STR_B0                                     
+STR_B1                                     |STR_B1                                     
+STR_B3                                     |STR_B3                                     
 LATCH_N                                    |LATCH_N                                    
+LATCH_P                                    |LATCH_P                                    
 TMR_PG                                     |TMR_PG                                     
 TMR_EN                                     |TMR_EN                                     
 PHI_U                                      |PHI_U                                      
@@ -149,19 +146,24 @@ SN1                                        |SN1
 SN2                                        |SN2                                        
 SN3                                        |SN3                                        
 ET                                         |ET                                         
-W_N                                        |W_N                                        
 W_P                                        |W_P                                        
+W_N                                        |W_N                                        
 B_CM                                       |B_CM                                       
-VDD                                        |VDD                                        
-BN                                         |BN                                         
-VCM                                        |VCM                                        
-ET_B                                       |ET_B                                       
-LN                                         |LN                                         
 TMR_F0                                     |TMR_F0                                     
 TMR_F1                                     |TMR_F1                                     
-TMR_F4                                     |TMR_F4                                     
 TMR_F2                                     |TMR_F2                                     
 TMR_F3                                     |TMR_F3                                     
+TMR_F4                                     |TMR_F4                                     
+VCM                                        |VCM                                        
+ET_B                                       |ET_B                                       
+HS_N                                       |HS_N                                       
+HS_P                                       |HS_P                                       
+B0P                                        |B0P                                        
+B1P                                        |B1P                                        
+B0N                                        |B0N                                        
+B1N                                        |B1N                                        
+VDD                                        |VDD                                        
+LN                                         |LN                                         
 VSS                                        |VSS                                        
 VBG                                        |VBG                                        
 BIAS_SEL                                   |BIAS_SEL                                   
@@ -175,8 +177,8 @@ E_BH                                       |E_BH
 STR_A4                                     |STR_A4                                     
 STR_B4                                     |STR_B4                                     
 ACT_U_B                                    |ACT_U_B                                    
-TMR_T0                                     |TMR_T0                                     
 TMR_T1                                     |TMR_T1                                     
+TMR_T0                                     |TMR_T0                                     
 TMR_T2                                     |TMR_T2                                     
 SP4                                        |SP4                                        
 SPT0                                       |SPT0                                       

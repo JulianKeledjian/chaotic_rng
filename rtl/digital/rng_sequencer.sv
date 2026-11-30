@@ -52,26 +52,39 @@
 //   stale only in the clock after a COMMIT (config changes with reload_i, which forces
 //   a phase change and so the direct duration_of(next_phase) path). The routed
 //   revision-12 macro failed setup at ss by 3.6 ns on this path.
+// Revision 12, word 28: coarse-comparison offset trim (docs/AUDIT_2026-11.md §20).
+//   [9:0] signed manual code, [10] enable, [11] auto-calibrate, [15:12] log2 decisions
+//   per step. Enabled, the trim DAC also runs during C_ROUTE..C_CAPTURE with the coarse
+//   code (the entropy comparison keeps the correction's code). Auto-calibration: at each
+//   start from IDLE, before INIT, phases CAL_ROUTE/CAL_EVAL/CAL_CAPTURE/CAL_RELEASE repeat
+//   the coarse comparison with CAL_Z high (gates 91/92: both bank read nodes on VCM, no
+//   bank routed, so the input is a true zero) and a successive-approximation search over
+//   the 9-bit DAC offset code, 2^n decisions per bit (majority): the result is the
+//   largest code whose majority decision is 1, minus 256. ctrim_o reads it back. Word 28
+//   = 0 (reset): the calibration phases are unreachable and the DAC stays off outside
+//   the entropy comparison, as revision 11.
 `default_nettype none
 module rng_sequencer (
     input wire clk, rst_n, reload_i, commit_pending_i,
     input wire [767:0] config_i,
     input wire latch_p_i, latch_n_i, correction_pending_i, correction_fault_i,
     input wire signed [9:0] trim_i,
-    output logic [90:0] gates_o,
+    output logic [92:0] gates_o,
     output wire safe_o, start_o, capture_o,
     output wire raw_o, quiet_o,
     output logic coarse_o, bank_o,
     output wire fault_o,
     output logic [4:0] phase_o,
     output logic [7:0] escapes_o,
-    output logic chaos_fault_o, interlock_fault_o
+    output logic chaos_fault_o, interlock_fault_o,
+    output wire [11:0] ctrim_o      // revision 12: {active, calibrated, coarse trim code}
 );
     localparam [4:0] IDLE=0, INIT=1, GUARD=2, C_ROUTE=3, C_EVAL=4,
         C_CAPTURE=5, C_RELEASE=6, CALC_START=7, CALC_WAIT=8,
         E_ROUTE=9, E_SETTLE=10, E_EVAL=11, E_CAPTURE=12, E_RELEASE=13,
         PRESET=14, U_ROUTE=15, U_GUARD=16, UPDATE=17,
-        U_RELEASE=18, COMMIT=19, HALT=20;
+        U_RELEASE=18, COMMIT=19, HALT=20,
+        CAL_ROUTE=21, CAL_EVAL=22, CAL_CAPTURE=23, CAL_RELEASE=24;   // revision 12
     (* ASYNC_REG="TRUE" *) logic [1:0] p_sync,n_sync;
     logic p_prev,n_prev;
     wire good=(p_sync[1]^n_sync[1]) && p_sync[1]==p_prev && n_sync[1]==n_prev;
@@ -97,15 +110,32 @@ module rng_sequencer (
     wire steer_en=config_i[27*24+10];
     wire bias_sel=config_i[27*24+11];
     wire ref_sel=config_i[27*24+12];
+    wire signed [9:0] ctrim_word=config_i[28*24 +: 10];  // word 28 (rev 12): coarse offset trim
+    wire ctrim_en=config_i[28*24+10];
+    wire ccal_en=config_i[28*24+11];
+    wire [3:0] ccal_log2=config_i[28*24+12 +: 4];
     logic [15:0] ticks, duration;
     logic [4:0] next_phase;
     logic next_bank;
-    logic [90:0] next_gates;
+    logic [92:0] next_gates;
     logic [14:0] segments;
     logic read_en, preset0, preset1, route_l,route_u,act_u,trim_en,eval_en;
     logic [2:0] ta,tb;
     logic [5:0] fold;
     logic steer;
+    // coarse-offset trim and calibration (revision 12, word 28)
+    logic [8:0] cal_b;            // SAR result so far (offset-binary DAC code)
+    logic [3:0] cal_bit;          // bit under test, 8..0
+    logic [8:0] cal_count, cal_ones;
+    logic cal_done, cal_valid;
+    logic signed [9:0] ctrim_cal; // calibrated code
+    logic coarse_dac, cal_phase, cal_z;
+    logic signed [9:0] dac_trim;
+    wire [8:0] cal_trial=cal_b | (9'd1<<cal_bit);
+    wire [8:0] cal_n=9'd1<<ccal_log2;
+    wire ctrim_active=ccal_en ? cal_valid : ctrim_en;
+    wire signed [9:0] ctrim_code=ccal_en ? ctrim_cal : ctrim_word;
+    assign ctrim_o={ctrim_active,cal_valid,ctrim_code};
     logic signed [10:0] offset_code;
     logic first_fold, reinit, coarse_seen;
     logic [6:0] coarse_run;
@@ -119,13 +149,13 @@ module rng_sequencer (
     wire one_trip=(coarse_limit!=0) && coarse_limit<=7'd1;   // a fresh run of 1 trips
     wire coarse_trip=(coarse_seen && p_sync[1]==coarse_o) ? run_trip : one_trip;
     wire code_bad=(trim_i>10'sd200 || trim_i< -10'sd200);
-    wire interlock_trip=interlock && (phase_o==C_ROUTE || phase_o==E_SETTLE) &&
+    wire interlock_trip=interlock && (phase_o==C_ROUTE || phase_o==E_SETTLE || phase_o==CAL_ROUTE) &&
                         expired && rails_seen;
     function automatic [15:0] duration_of(input [4:0] phase);
         case (phase)
             INIT,PRESET:duration_of=preset_cycles;
-            C_ROUTE,E_SETTLE:duration_of=settle_cycles;
-            C_EVAL,E_EVAL:duration_of=eval_cycles;
+            C_ROUTE,E_SETTLE,CAL_ROUTE:duration_of=settle_cycles;
+            C_EVAL,E_EVAL,CAL_EVAL:duration_of=eval_cycles;
             UPDATE:duration_of=update_cycles;
             default:duration_of=16'd1;
         endcase
@@ -134,13 +164,14 @@ module rng_sequencer (
     assign start_o=(phase_o==CALC_START && !correction_fault_i && !reload_i);
     assign capture_o=(phase_o==E_CAPTURE && good && correction_pending_i && !correction_fault_i);
     assign raw_o=p_sync[1];
-    assign quiet_o=(phase_o==C_EVAL || phase_o==C_CAPTURE || phase_o==UPDATE);
+    assign quiet_o=(phase_o==C_EVAL || phase_o==C_CAPTURE || phase_o==UPDATE ||
+                    phase_o==CAL_EVAL || phase_o==CAL_CAPTURE);
     assign fault_o=(phase_o==HALT) || correction_fault_i;
     always_comb begin
         case (phase_o)
             INIT,PRESET:duration=preset_cycles;
-            C_ROUTE,E_SETTLE:duration=settle_cycles;
-            C_EVAL,E_EVAL:duration=eval_cycles;
+            C_ROUTE,E_SETTLE,CAL_ROUTE:duration=settle_cycles;
+            C_EVAL,E_EVAL,CAL_EVAL:duration=eval_cycles;
             UPDATE:duration=update_cycles;
             default:duration=16'd1;
         endcase
@@ -148,25 +179,26 @@ module rng_sequencer (
     always_comb begin
         next_phase=phase_o; next_bank=bank_o;
         if (phase_o==IDLE) begin
-            if (run && !commit_pending_i && !reload_i) next_phase=INIT;
+            if (run && !commit_pending_i && !reload_i) next_phase=ccal_en ? CAL_ROUTE : INIT;
         end else if (phase_o==HALT) next_phase=HALT;
         else if (correction_fault_i || code_bad) next_phase=HALT;
         else if (phase_o==CALC_WAIT) begin
             if (correction_pending_i && calc_done)
                 next_phase=E_ROUTE;
-        end else if (phase_o==C_CAPTURE && !good) next_phase=HALT;
+        end else if ((phase_o==C_CAPTURE || phase_o==CAL_CAPTURE) && !good) next_phase=HALT;
         else if (phase_o==E_CAPTURE && (!good || !correction_pending_i)) next_phase=HALT;
         else if (phase_o==COMMIT) begin
             if (run && !commit_pending_i && !reload_i) next_phase=reinit ? INIT : GUARD;
             else next_phase=IDLE;
         end else if (interlock_trip) next_phase=HALT;
-        else if (self_timed && (phase_o==C_EVAL || phase_o==E_EVAL) && good) begin
+        else if (self_timed && (phase_o==C_EVAL || phase_o==E_EVAL || phase_o==CAL_EVAL) && good) begin
             next_phase=phase_o+1'b1;   // resolved: capture now
         end else if (expired) begin
             next_phase=phase_o+1'b1;
             if (phase_o==U_RELEASE) next_bank=~bank_o;
             if (no_map && phase_o==GUARD) next_phase=CALC_START;
             if (no_map && phase_o==PRESET) next_phase=U_RELEASE;
+            if (phase_o==CAL_RELEASE) next_phase=cal_done ? INIT : CAL_ROUTE;
         end
         if (reload_i) begin next_phase=IDLE; next_bank=0; end
         // Next clock's comparisons. A new phase (or reload) starts at tick 0:
@@ -182,25 +214,34 @@ module rng_sequencer (
         end
         // All outputs derived from the next state and captured together.
         next_gates=0;
+        cal_phase=(next_phase>=CAL_ROUTE && next_phase<=CAL_CAPTURE);
+        cal_z=(next_phase>=CAL_ROUTE && next_phase<=CAL_RELEASE);
         route_l=(next_phase>=C_ROUTE && next_phase<=C_CAPTURE) ||
-                (next_phase>=E_ROUTE && next_phase<=E_CAPTURE);
+                (next_phase>=E_ROUTE && next_phase<=E_CAPTURE) || cal_phase;
         route_u=(next_phase>=U_ROUTE && next_phase<=UPDATE);
         eval_en=(next_phase==C_EVAL || next_phase==C_CAPTURE ||
-                 next_phase==E_EVAL || next_phase==E_CAPTURE);
+                 next_phase==E_EVAL || next_phase==E_CAPTURE ||
+                 next_phase==CAL_EVAL || next_phase==CAL_CAPTURE);
         act_u=(next_phase==UPDATE);
         read_en=(next_phase>=C_ROUTE && next_phase<=U_RELEASE);
         preset0=(next_phase==INIT) || ((next_phase==PRESET || next_phase==U_ROUTE) && next_bank);
         preset1=(next_phase==INIT) || ((next_phase==PRESET || next_phase==U_ROUTE) && !next_bank);
-        trim_en=correction_enable && next_phase>=E_ROUTE && next_phase<=E_CAPTURE;
+        // the DAC: correction code in the entropy comparison; coarse code (revision 12) in the
+        // coarse comparison when enabled, and the SAR trial code during calibration
+        coarse_dac=cal_phase || (ctrim_active && next_phase>=C_ROUTE && next_phase<=C_CAPTURE);
+        trim_en=(correction_enable && next_phase>=E_ROUTE && next_phase<=E_CAPTURE) || coarse_dac;
+        dac_trim=cal_phase ? $signed({1'b0,cal_trial})-10'sd256 : coarse_dac ? ctrim_code : trim_i;
         ta=0; tb=0;
         fold=first_fold ? tails[23:18] : tails[17:12];
-        if (next_phase==C_EVAL || next_phase==C_CAPTURE) begin ta=tails[5:3]; tb=tails[2:0]; end
+        if (next_phase==C_EVAL || next_phase==C_CAPTURE || next_phase==CAL_EVAL || next_phase==CAL_CAPTURE) begin
+            ta=tails[5:3]; tb=tails[2:0];
+        end
         if (next_phase==E_EVAL || next_phase==E_CAPTURE) begin ta=tails[11:9]; tb=tails[8:6]; end
         if (act_u) begin
             ta=coarse_o ? fold[5:3] : fold[2:0];
             tb=coarse_o ? fold[2:0] : fold[5:3];
         end
-        offset_code=11'sd256+$signed({trim_i[9],trim_i});
+        offset_code=11'sd256+$signed({dac_trim[9],dac_trim});
         for (integer j=0;j<15;j=j+1) segments[j]=({28'b0,offset_code[8:5]}>j);
         next_gates[0]=eval_en; // PC_B: low means precharge
         next_gates[1]=route_l; next_gates[2]=!route_l;
@@ -227,11 +268,12 @@ module rng_sequencer (
         next_gates[86:82]={5{steer}} & (steer_code ^ {5{coarse_o}});    // STR_B0..4
         next_gates[87]=bias_sel; next_gates[88]=!bias_sel;   // BIAS_SEL, BIAS_SEL_B (static)
         next_gates[89]=ref_sel; next_gates[90]=!ref_sel;     // REF_SEL, REF_SEL_B (static)
+        next_gates[91]=cal_z; next_gates[92]=!cal_z;         // CAL_Z, CAL_Z_B (calibration only)
     end
     // All inactive true controls low; complement controls high.
-    localparam [90:0] SAFE_GATES=(91'd1<<2)|(91'd1<<10)|(91'd1<<12)|
-        (91'd1<<14)|(91'd1<<16)|(91'd1<<18)|(91'd1<<20)|
-        (91'd1<<22)|(91'd1<<24)|(91'd1<<66)|(91'd1<<88)|(91'd1<<90);
+    localparam [92:0] SAFE_GATES=(93'd1<<2)|(93'd1<<10)|(93'd1<<12)|
+        (93'd1<<14)|(93'd1<<16)|(93'd1<<18)|(93'd1<<20)|
+        (93'd1<<22)|(93'd1<<24)|(93'd1<<66)|(93'd1<<88)|(93'd1<<90)|(93'd1<<92);
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             phase_o<=IDLE; bank_o<=0; coarse_o<=0; ticks<=0;
@@ -240,8 +282,25 @@ module rng_sequencer (
             p_sync<=0; n_sync<=0; p_prev<=0; n_prev<=0; gates_o<=SAFE_GATES;
             first_fold<=0; reinit<=0; coarse_seen<=0; coarse_run<=0;
             escapes_o<=0; chaos_fault_o<=0; interlock_fault_o<=0;
+            cal_b<=0; cal_bit<=4'd8; cal_count<=0; cal_ones<=0; cal_done<=0; cal_valid<=0; ctrim_cal<=0;
         end else begin
             p_sync<={p_sync[0],latch_p_i}; n_sync<={n_sync[0],latch_n_i};
+            // revision 12: coarse-offset calibration (successive approximation, majority vote)
+            if (phase_o==IDLE && next_phase==CAL_ROUTE) begin
+                cal_b<=0; cal_bit<=4'd8; cal_count<=0; cal_ones<=0; cal_done<=0; cal_valid<=0;
+            end else if (phase_o==CAL_CAPTURE && good) begin
+                if (cal_count+9'd1==cal_n) begin       // step complete: keep the bit on a majority of 1
+                    if ({cal_ones+{8'd0,p_sync[1]},1'b0}>{1'b0,cal_n}) cal_b<=cal_trial;
+                    cal_count<=0; cal_ones<=0;
+                    if (cal_bit==0) cal_done<=1; else cal_bit<=cal_bit-1'b1;
+                end else begin
+                    cal_count<=cal_count+1'b1; cal_ones<=cal_ones+{8'd0,p_sync[1]};
+                end
+            end
+            if (phase_o==CAL_RELEASE && cal_done) begin
+                ctrim_cal<=$signed({1'b0,cal_b})-10'sd256; cal_valid<=1;
+            end
+            if (reload_i) cal_valid<=0;
             p_prev<=p_sync[1]; n_prev<=n_sync[1];
             phase_o<=next_phase; bank_o<=next_bank; gates_o<=next_gates;
             expired<=expired_next; calc_done<=calc_done_next;

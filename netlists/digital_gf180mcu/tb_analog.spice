@@ -97,6 +97,8 @@ VBIAS_SEL BIAS_SEL 0 PWL(0n 0)
 VBIAS_SEL_B BIAS_SEL_B 0 PWL(0n 3.3)
 VREF_SEL REF_SEL 0 PWL(0n 0)
 VREF_SEL_B REF_SEL_B 0 PWL(0n 3.3)
+VCAL_Z CAL_Z 0 PWL(0n 0)
+VCAL_Z_B CAL_Z_B 0 PWL(0n 3.3)
 VVREF_EXT VREF_EXT 0 1.2
 XDUT
 + LATCH_P LATCH_N PC_B PHI_L PHI_L_B E_AL E_AM E_AH E_BL E_BM E_BH P0
@@ -106,9 +108,9 @@ XDUT
 + SN1 SN2 SN3 SN4 SNT0 SNT1 SNT2 SNT3 SNT4 SNT5 SNT6 SNT7
 + SNT8 SNT9 SNT10 SNT11 SNT12 SNT13 SNT14 ET ET_B TMR_EN TMR_T0 TMR_T1
 + TMR_T2 TMR_PG TMR_F0 TMR_F1 TMR_F2 TMR_F3 TMR_F4 STR_A0 STR_A1 STR_A2 STR_A3 STR_A4
-+ STR_B0 STR_B1 STR_B2 STR_B3 STR_B4 BIAS_SEL BIAS_SEL_B REF_SEL REF_SEL_B B0P B0N B1P
-+ B1N HS_P HS_N H_P H_N D_P D_N LP LN W_P W_N B_CM
-+ BN BP BT VRP VCM VRN VREF_EXT VBG VDD 0
++ STR_B0 STR_B1 STR_B2 STR_B3 STR_B4 BIAS_SEL BIAS_SEL_B REF_SEL REF_SEL_B CAL_Z CAL_Z_B B0P
++ B0N B1P B1N HS_P HS_N H_P H_N D_P D_N LP LN W_P
++ W_N B_CM BN BP BT VRP VCM VRN VREF_EXT VBG VDD 0
 + CHAOTIC_RNG_ANALOG
 .tran .5n 2000n 0 .5n
 .control
@@ -116,7 +118,7 @@ set wr_singlescale
 set wr_vecnames
 set numdgt=15
 run
-wrdata tb_analog.csv v(LATCH_P) v(LATCH_N) v(PC_B) v(PHI_L) v(PHI_L_B) v(E_AL) v(E_AM) v(E_AH) v(E_BL) v(E_BM) v(E_BH) v(P0) v(P0B) v(H0) v(H0B) v(W0) v(W0B) v(P1) v(P1B) v(H1) v(H1B) v(W1) v(W1B) v(PHI_U) v(PHI_U_B) v(ACT_U) v(ACT_U_B) v(SP0) v(SP1) v(SP2) v(SP3) v(SP4) v(SPT0) v(SPT1) v(SPT2) v(SPT3) v(SPT4) v(SPT5) v(SPT6) v(SPT7) v(SPT8) v(SPT9) v(SPT10) v(SPT11) v(SPT12) v(SPT13) v(SPT14) v(SN0) v(SN1) v(SN2) v(SN3) v(SN4) v(SNT0) v(SNT1) v(SNT2) v(SNT3) v(SNT4) v(SNT5) v(SNT6) v(SNT7) v(SNT8) v(SNT9) v(SNT10) v(SNT11) v(SNT12) v(SNT13) v(SNT14) v(ET) v(ET_B) v(TMR_EN) v(TMR_T0) v(TMR_T1) v(TMR_T2) v(TMR_PG) v(TMR_F0) v(TMR_F1) v(TMR_F2) v(TMR_F3) v(TMR_F4) v(STR_A0) v(STR_A1) v(STR_A2) v(STR_A3) v(STR_A4) v(STR_B0) v(STR_B1) v(STR_B2) v(STR_B3) v(STR_B4) v(BIAS_SEL) v(BIAS_SEL_B) v(REF_SEL) v(REF_SEL_B) v(B0P) v(B0N) v(B1P) v(B1N) v(HS_P) v(HS_N) v(H_P) v(H_N) v(D_P) v(D_N) v(LP) v(LN) v(W_P) v(W_N) v(B_CM) v(BN) v(BP) v(BT) v(VRP) v(VCM) v(VRN) v(VREF_EXT) v(VBG)
+wrdata tb_analog.csv v(LATCH_P) v(LATCH_N) v(PC_B) v(PHI_L) v(PHI_L_B) v(E_AL) v(E_AM) v(E_AH) v(E_BL) v(E_BM) v(E_BH) v(P0) v(P0B) v(H0) v(H0B) v(W0) v(W0B) v(P1) v(P1B) v(H1) v(H1B) v(W1) v(W1B) v(PHI_U) v(PHI_U_B) v(ACT_U) v(ACT_U_B) v(SP0) v(SP1) v(SP2) v(SP3) v(SP4) v(SPT0) v(SPT1) v(SPT2) v(SPT3) v(SPT4) v(SPT5) v(SPT6) v(SPT7) v(SPT8) v(SPT9) v(SPT10) v(SPT11) v(SPT12) v(SPT13) v(SPT14) v(SN0) v(SN1) v(SN2) v(SN3) v(SN4) v(SNT0) v(SNT1) v(SNT2) v(SNT3) v(SNT4) v(SNT5) v(SNT6) v(SNT7) v(SNT8) v(SNT9) v(SNT10) v(SNT11) v(SNT12) v(SNT13) v(SNT14) v(ET) v(ET_B) v(TMR_EN) v(TMR_T0) v(TMR_T1) v(TMR_T2) v(TMR_PG) v(TMR_F0) v(TMR_F1) v(TMR_F2) v(TMR_F3) v(TMR_F4) v(STR_A0) v(STR_A1) v(STR_A2) v(STR_A3) v(STR_A4) v(STR_B0) v(STR_B1) v(STR_B2) v(STR_B3) v(STR_B4) v(BIAS_SEL) v(BIAS_SEL_B) v(REF_SEL) v(REF_SEL_B) v(CAL_Z) v(CAL_Z_B) v(B0P) v(B0N) v(B1P) v(B1N) v(HS_P) v(HS_N) v(H_P) v(H_N) v(D_P) v(D_N) v(LP) v(LN) v(W_P) v(W_N) v(B_CM) v(BN) v(BP) v(BT) v(VRP) v(VCM) v(VRN) v(VREF_EXT) v(VBG)
 quit
 .endc
 .end

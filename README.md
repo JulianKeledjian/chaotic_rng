@@ -45,8 +45,10 @@ Revision 12 (ID `0x43520C`, 91-bit bus) adds control of the tent-map slope μ
 or an external reference (`VREF_EXT` pin) can replace the resistor-started
 bias, so μ no longer follows the supply; a 5-bit fine trim of the fold
 one-shot; and fold-current steering that changes μ with the map's peak nearly
-fixed. Word 27 resets to revision 11 exactly. Revision 11 is kept on branch
-`rev11-20mhz`.
+fixed. Word 27 resets to revision 11 exactly. Word 28 trims the coarse
+comparator's offset, calibrated automatically at each start through a zero-input
+switch (CAL_Z). A coarse Monte Carlo (§21, results/mismatch) shows the map's peak
+is sensitive to mismatch: open item. Revision 11 is kept on branch `rev11-20mhz`.
 
 **Hard macro for chip integration:** `deliverables/chaotic_rng_macro/` holds
 the analogue macro and the digital system, placed and routed together on

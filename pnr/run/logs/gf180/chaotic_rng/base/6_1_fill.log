@@ -13,6 +13,6 @@ read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_route.odb
 read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_route.sdc
 source /opt/orfs/flow/platforms/gf180/setRC.tcl
 exec cp /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_route.odb /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/6_1_fill.odb
-Elapsed time: 0:02.88[h:]min:sec. CPU time: user 2.68 sys 0.13 (97%). Peak memory: 233460KB.
+Elapsed time: 0:01.79[h:]min:sec. CPU time: user 1.70 sys 0.09 (99%). Peak memory: 233176KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-6_1_fill                  .odb            2            227 30f0aae2ce2175da31a1
+6_1_fill                  .odb            1            227 1800c3c1d6702ce057ff

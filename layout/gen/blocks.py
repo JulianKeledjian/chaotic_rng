@@ -148,7 +148,9 @@ def latch(C):
     sws = {}
     for k in range(5):
         m = 1 << k
-        strips = [(TA if (j // 2) % 2 == 0 else TB) if j % 2 == 0 else NSU[k] for j in range(2 * m + 1)]
+        # groups 1 and 3 start with TB, the others with TA: 18 diffusion strips on each tail node
+        first, other = (TB, TA) if k in (1, 3) else (TA, TB)
+        strips = [(first if (j // 2) % 2 == 0 else other) if j % 2 == 0 else NSU[k] for j in range(2 * m + 1)]
         gates = [f"STR_A{k}" if (strips[j] if j % 2 == 0 else strips[j + 1]) == TA else f"STR_B{k}"
                  for j in range(2 * m)]
         sws[k] = chain(C, [p + f"XMSA{k}", p + f"XMSB{k}"], strips, gates,
@@ -446,6 +448,21 @@ def timer(C):
     return blk
 
 
+def cal_zero(C):
+    """Revision 12: CAL_ZERO (coarse-offset calibration), HS_P and HS_N to VCM through two small
+    transmission gates; the P-side gate left, the N-side gate right, mirror-symmetric."""
+    p = "XCALZ/"
+    blk = Block("XCALZ")
+    n_row = [mos(C, p + "XTZP/XMN0", stem="CALZPN"), mos(C, p + "XTZN/XMN0", stem="CALZNN")]
+    p_row = [mos(C, p + "XTZP/XMP0", stem="CALZPP"), mos(C, p + "XTZN/XMP0", stem="CALZNP")]
+    rows = [(n_row, False), (p_row, True)]
+    width = max(sum(q.bbox.width() for q in r) + GAP * PITCH * len(r) for r, _ in rows)
+    y = 0.0
+    for prims, well in rows:
+        y = centre_row(blk, prims, y, width, well=well) + PROW
+    return blk
+
+
 def graft(dst, src, x, y):
     """Copy block src into dst with its bbox bottom-left at (x, y) (um, snapped)."""
     import math
@@ -459,5 +476,5 @@ def graft(dst, src, x, y):
     return bb.top + dy * PITCH
 
 
-RECIPES = {"XBIAS": bias, "XBIAS_BG": bandgap, "XBANK": bank, "XLATCH": latch, "XINT": integrator, "XDAC": dac, "XTMR": timer,
+RECIPES = {"XBIAS": bias, "XBIAS_BG": bandgap, "XCALZ": cal_zero, "XBANK": bank, "XLATCH": latch, "XINT": integrator, "XDAC": dac, "XTMR": timer,
            "XBUFP": lambda C: unity_buffer(C, "XBUFP/"), "XBUFN": lambda C: unity_buffer(C, "XBUFN/")}

@@ -1,7 +1,7 @@
 {
   "CHAOTIC_RNG_ANALOG": {
-    "mos_instances": 302,
-    "parallel_mos_units": 3375,
+    "mos_instances": 306,
+    "parallel_mos_units": 3379,
     "minimum_width_m": 5e-07,
     "maximum_width_m": 1.2e-05,
     "minimum_length_m": 2.8e-07,

@@ -1,0 +1,10 @@
+* Revision 12: zero-input path for the coarse-offset calibration (word 28, docs/AUDIT_2026-11.md §20).
+* Used only by the digital-system macro (scripts/build_digital_system.py inserts it).
+* CAL_Z high ties both bank read nodes (the unity-buffer inputs HS_P/HS_N) to VCM while no bank is
+* routed (H0/H1 low), so the latch sees a true zero differential through the same buffers as in
+* operation; the trim DAC then nulls the buffers', the latch's and the layout's offsets together.
+* Small gates (1u/2u): off, they add about 2 fF to each read node, equally on P and N.
+.subckt CAL_ZERO HS_P HS_N VCM CAL_Z CAL_Z_B VDD VSS
+XTZP HS_P VCM CAL_Z CAL_Z_B VDD VSS TG WN={W_SWITCH/2} WP={W_SWITCH}
+XTZN HS_N VCM CAL_Z CAL_Z_B VDD VSS TG WN={W_SWITCH/2} WP={W_SWITCH}
+.ends CAL_ZERO

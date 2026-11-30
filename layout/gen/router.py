@@ -58,6 +58,7 @@ class Router:
         self.klass = {}         # net id -> "s" (sensitive) or "a" (aggressor)
         self.wire = {l: [[FREE] * self.nx for _ in range(self.ny)] for l in self.layers}   # routed nodes
         self.zones = []         # (ix0, iy0, ix1, iy1, exempt net ids): aggressor keep-outs
+        self.apart = {}         # net id -> net ids whose shapes its routed wires may not run beside
 
     def add_keepout(self, b, exempt, layers=("M2", "M3")):
         """No aggressor wire on `layers` over box b (x0, y0, x1, y1), except
@@ -85,15 +86,24 @@ class Router:
         for net in aggressor:
             self.klass[self.nid(net)] = "a"
 
-    def conflict(self, l, ix, iy, k):
-        if k is None:
+    def keep_apart(self, pairs):
+        """Pairwise separation on top of the classes (revision 12): for each (a, b), routed
+        wires of a never take the track beside a shape of b, and vice versa."""
+        for a, b in pairs:
+            ia, ib = self.nid(a), self.nid(b)
+            self.apart.setdefault(ia, set()).add(ib)
+            self.apart.setdefault(ib, set()).add(ia)
+
+    def conflict(self, l, ix, iy, k, n=None):
+        avoid = self.apart.get(n, ()) if n is not None else ()
+        if k is None and not avoid:
             return False
         own = self.owner[l]
         side = ((ix, iy - 1), (ix, iy + 1)) if DIRS[l] == "h" else ((ix - 1, iy), (ix + 1, iy))
         for jx, jy in side:
             if 0 <= jx < self.nx and 0 <= jy < self.ny:
                 o = own[jy][jx]
-                if o >= 0 and self.klass.get(o) not in (None, k):
+                if o >= 0 and ((k is not None and self.klass.get(o) not in (None, k)) or o in avoid):
                     return True
         return False
 
@@ -201,7 +211,7 @@ class Router:
                 if expanded > max_expand:
                     break
                 for nb, cost in self.neighbours(node):
-                    if nb not in targets and (not self.usable(*nb, n) or self.conflict(*nb, k)
+                    if nb not in targets and (not self.usable(*nb, n) or self.conflict(*nb, k, n)
                                               or (k == "a" and self.kept_out(*nb, n))):
                         continue
                     # a via needs both landing nodes usable

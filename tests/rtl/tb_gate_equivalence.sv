@@ -3,7 +3,7 @@
 module tb_gate_equivalence;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
     always #1 clk=~clk;
-    wire [90:0] gates[0:1];
+    wire [92:0] gates[0:1];
     wire [4:0] phase[0:1];
     wire [1:0] mode[0:1];
     wire signed [9:0] trim[0:1];
@@ -25,7 +25,7 @@ module tb_gate_equivalence;
     reg [23:0] monitor_word[0:1];
     reg [15:0] source=16'h9371;
     always @(negedge clk) begin
-        if (phase[0]==4 || phase[0]==5) begin lp=source[7];ln=~lp;end
+        if (phase[0]==4 || phase[0]==5 || phase[0]==22 || phase[0]==23) begin lp=source[7];ln=~lp;end
         else if (phase[0]==11 || phase[0]==12) begin lp=source[0];ln=~lp;end
         else begin lp=0;ln=0;end
         if (monitor[0]) source={source[14:0],source[15]^source[13]^source[12]^source[10]};
@@ -83,6 +83,7 @@ module tb_gate_equivalence;
         // Revision-8 options (docs/AUDIT_2026-11.md), each for >= 70 captures.
         wr('h1d,24'h4a14a1);             // balanced first fold
         wr('h2b,24'h1ec3);               // rev 12 word 27: steering 22, fine 3, reference bias, VREF_EXT
+        wr('h2c,24'h2800);               // rev 12 word 28: auto coarse-offset calibration, 4 decisions per bit
         wr('h1e,24'h40028);              // CALC_CYCLES 40, coarse run limit 4
         wr('h1f,24'h01a010);             // RCT 16, APT max 832
         wr('h28,24'h3d1922);             // probes every 4th, delta 18, 2^6 pairs

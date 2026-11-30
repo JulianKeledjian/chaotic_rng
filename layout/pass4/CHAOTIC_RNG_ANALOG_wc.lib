@@ -9,7 +9,7 @@ library (chaotic_rng_analog_wc) {
   nom_temperature : 25.0 ;
   nom_voltage : 3.3 ;
   cell (CHAOTIC_RNG_ANALOG) {
-    area : 138788.0 ;
+    area : 144512.0 ;
     dont_touch : true ;
     dont_use : true ;
     interface_timing : false ;
@@ -20,6 +20,8 @@ library (chaotic_rng_analog_wc) {
     pin (BN) { direction : inout ; capacitance : 0.050 ; }
     pin (BP) { direction : inout ; capacitance : 0.050 ; }
     pin (BT) { direction : inout ; capacitance : 0.050 ; }
+    pin (CAL_Z) { direction : input ; capacitance : 0.010 ; }
+    pin (CAL_Z_B) { direction : input ; capacitance : 0.010 ; }
     pin (ET) { direction : input ; capacitance : 0.010 ; }
     pin (ET_B) { direction : input ; capacitance : 0.010 ; }
     pin (E_AH) { direction : input ; capacitance : 0.010 ; }

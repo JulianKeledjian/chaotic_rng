@@ -25,6 +25,13 @@ and [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md) §5.4–5.5. Revision 11 is kep
   steering 1.07–1.64 (peak within ±0.6 mV), together 0.75–1.99. μ supply sensitivity
   −19.6 %/V (resistor bias, = revision 11) → −2.1 %/V (bandgap). Post-layout μ within
   −1.6 … +1.2 % of the schematic; coarse decision errs at x = −4 mV (ff: −10 mV).
+- **Coarse-offset calibration (word 28, §20):** CAL_Z zero input + successive approximation at
+  each start; post-layout no coarse-decision error down to ±1 mV after calibration (tt/ss/ff).
+  Latch re-routed (tail nodes kept off the input tracks); analogue macro 459.6 × 314.4 µm; hard
+  macro re-signed off: setup +6.83 ns at ss, DRC/antenna 0, LVS match, post-route equivalence.
+- **Monte Carlo (§21, open):** trims, steering and bias robust; the map's peak (fold offset) varies
+  98 ± 97 mV across 30 dies (4 dies without chaos) and the comparator offset σ ≈ 24 mV. Pre-existing
+  in the fold path; resizing and a fold-offset trim are being evaluated.
 - **Hard macro:** 1000 × 1000 µm, 20 MHz. A timing-only sequencer change (phase-duration
   compare without the incrementer, proven cycle-exact over 720 lockstep configurations)
   closes setup: +5.03 / +27.6 / +33.3 ns, hold +2.66 / +0.87 / +0.08 ns at ss / tt / ff.

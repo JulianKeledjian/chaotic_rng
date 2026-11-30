@@ -4,7 +4,7 @@
   "library": "chaotic_rng_analog.spice",
   "technology": "gf180mcu",
   "nominal_supply_V": 3.3,
-  "sha256": "aafbfc601d9454907a54e213421412434216671e3dbda1f1b370838e2966ee48",
+  "sha256": "94d42df174853bc9c928e5bd7b09eddbaa9258e1f6a22858f9933f5bd8c93c25",
   "pdk_path": "/home/julian/.ciel/ciel/gf180mcu/versions/40cee970d8a9b7eaea35a34fe7d6068f05721f0a/gf180mcuD",
   "profile": {
     "process": "gf180mcuD",
@@ -104,6 +104,10 @@
     {
       "path": "spice/common/strongarm_fs.spice",
       "sha256": "16b458b664f9b3fdbb3f3c943a124e4f386675d327a4e56dfbdaf1fed5010132"
+    },
+    {
+      "path": "spice/common/cal_zero.spice",
+      "sha256": "230f407ed67ac28a082e9f531acacdee1efbc1e7bcbaa8aa584158a774773314"
     }
   ],
   "profile_sha256": "05712ee70caa245094d3cfb3a55aace44227f8b9e469c0c2b7145815dcd93dfd",
@@ -212,6 +216,8 @@
       "BIAS_SEL_B",
       "REF_SEL",
       "REF_SEL_B",
+      "CAL_Z",
+      "CAL_Z_B",
       "B0P",
       "B0N",
       "B1P",
@@ -332,7 +338,9 @@
     "87": "BIAS_SEL",
     "88": "BIAS_SEL_B",
     "89": "REF_SEL",
-    "90": "REF_SEL_B"
+    "90": "REF_SEL_B",
+    "91": "CAL_Z",
+    "92": "CAL_Z_B"
   },
   "digital_inputs": {
     "latch_p_i": "LATCH_P",

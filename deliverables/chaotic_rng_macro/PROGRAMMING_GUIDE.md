@@ -192,9 +192,10 @@ margin. A register access at the maximum SCLK takes about 520 T (26 µs at
 | `0x03` | R | Accepted sample count |
 | `0x04` | R | Current DAC trim code |
 | `0x05` | R | MONITOR |
-| `0x10`–`0x2B` | R/W | Shadow configuration words 0–27 (address = `0x10 + word`) |
-| `0x2C`–`0x2F` | — | Reserved: writes rejected, reads 0 |
-| `0x30`–`0x4B` | R | Active configuration words 0–27 (address = `0x30 + word`) |
+| `0x06` | R | Live coarse-offset trim (revision 12): bit 11 active, bit 10 calibrated, bits 9:0 signed code |
+| `0x10`–`0x2C` | R/W | Shadow configuration words 0–28 (address = `0x10 + word`) |
+| `0x2D`–`0x2F` | — | Reserved: writes rejected, reads 0 |
+| `0x30`–`0x4C` | R | Active configuration words 0–28 (address = `0x30 + word`) |
 | `0x50`–`0x57` | R | Live coefficients w0–w7 |
 | `0x58`–`0x5B` | R | Live stochastic LFSR states 0–3 |
 | others | — | Read 0; writes rejected |
@@ -303,6 +304,7 @@ active bank is all zero (stopped, bypass).
 | 25 | `0x29` | Fold one-shot | 4:0 | `0x000009` | any |
 | 26 | `0x2A` | Adjacent-agreement test | 10:0 | `0x000280` | max 513–1023 |
 | 27 | `0x2B` | μ control (revision 12) | 12:0 | `0x000010` | any |
+| 28 | `0x2C` | Coarse-offset trim (revision 12) | 15:0 | 0 | code −256…255; bits 15:12 ≤ 8 |
 
 ### 5.2 Word 0: CONTROL
 
@@ -472,6 +474,27 @@ COMMIT.
 Values per code: `results/mu_control/README.md`. Section 5.5 gives a tuning
 procedure.
 
+**Word 28: coarse-offset trim (revision 12).** Reset 0: off, as revision 11.
+
+| Bits | Field | Meaning | Reset |
+|---|---|---|---|
+| 9:0 | Code | Signed trim-DAC code applied during every coarse (fold-direction) comparison when bit 10 is set; about 0.63 mV per code at the comparator input | 0 |
+| 10 | Enable | Apply the manual code | 0 |
+| 11 | Auto-calibrate | At every start from IDLE (each COMMIT with run = 1), before INIT: tie the comparator input to zero (CAL_Z), search the code (9-bit successive approximation, majority of 2^n decisions per bit), then apply it. Overrides bits 10:0 | 0 |
+| 15:12 | n | 2^n decisions per search bit, 0–8 (4: 16, about 0.2 ms at 20 MHz with the reset timing) | 0 |
+
+- **What it trims.** The coarse comparison decides on which side of the tent's
+  peak the state lies. Its offset (buffers, latch, layout, mismatch) moves the
+  fold point off zero; the map then overshoots its peak by about μ × offset,
+  which costs headroom near μ = 2. The calibration measures the offset with a
+  true zero input through the same buffers and nulls it to within about one
+  code (0.6 mV) plus noise.
+- **Register `0x06`** reads the code in use: bit 11 = a coarse trim is applied,
+  bit 10 = it comes from a completed calibration.
+- The entropy comparison is unaffected: its offset is part of what the learning
+  correction (word 16, w0) removes.
+- Recommended: `coarse_trim()` (`0x004800`, auto-calibrate, 16 decisions per bit).
+
 ### 5.5 Setting the map slope μ
 
 μ (the effective slope of the tent map) is about 1.60 at reset (typical,
@@ -639,7 +662,7 @@ The register writes are given as `W addr data` and reads as `R addr`.
 rst_n low, then high; wait >= 4 clk
 R 0x00          -> 0x43520C
 R 0x01          -> run 0, no faults (generation 0, mode field 0)
-R 0x10..0x2B    -> reset shadow values (section 5.1); 0x30..0x4B read 0
+R 0x10..0x2C    -> reset shadow values (section 5.1); 0x30..0x4C read 0
 ```
 
 ### 8.2 Start with the recommended configuration
@@ -715,7 +738,7 @@ file.
 
 | File | Contents |
 |---|---|
-| `scripts/rng_spi.py` | `frame()`, `RNG(exchange)` with `read`, `write`, `stage` (refuses while a COMMIT is pending), `coefficient` (bound-checked), `commit` (polls; raises on rejection or timeout) and `monitor` (decodes `0x05`), plus encoders `tails()`, `noise_monitor()`, `fold_timer()`, `agreement_test()` and `mu_control()` (word 27, revision 12) |
+| `scripts/rng_spi.py` | `frame()`, `RNG(exchange)` with `read`, `write`, `stage` (refuses while a COMMIT is pending), `coefficient` (bound-checked), `commit` (polls; raises on rejection or timeout) and `monitor` (decodes `0x05`), plus encoders `tails()`, `noise_monitor()`, `fold_timer()`, `agreement_test()`, `mu_control()` (word 27) and `coarse_trim()` (word 28, revision 12) |
 | `scripts/bringup.py` | `control()` CONTROL encoder; `RESET_WORDS`; profiles `bypass`, `recommended`, `mode1` and `mode3`; class `Bringup` with `identify`, `register_test`, `configure`, `run_profile`, `wait_trained` and `noise_sweep` |
 | `scripts/assess_capture.py` | Statistics of a captured raw-bit file |
 

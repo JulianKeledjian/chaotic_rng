@@ -244,6 +244,7 @@ inline std::string unsupported(const DigitalConfig &d) {
   if (d.tail(0) != 0x21 || d.tail(1) != 0x12 || d.tail(2) != 0x21 || (d.tail(3) != 0x21 && d.tail(3) != 0x12))
     return "tail codes";
   if (d.steer_enable() && d.tail(3) != 0x12) return "steering with an unbalanced first fold";
+  if (d.coarse_trim_enable() || d.coarse_calibrate()) return "coarse-offset trim/calibration (word 28)";
   return "";
 }
 

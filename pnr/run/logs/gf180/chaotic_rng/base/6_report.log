@@ -18,62 +18,62 @@ Deleted 0 routing obstructions
 [INFO RCX-0029] Defined extraction corner X
 [INFO RCX-0435] Reading extraction model file /opt/orfs/flow/platforms/gf180/openROAD/rcx/gf180mcu_1p5m_1tm_9k_sp_smim_OPTB_wst.rules ...
 [INFO RCX-0436] RC segment generation chaotic_rng_macro (max_merge_res 50.0) ...
-[INFO RCX-0040] Final 91121 rc segments
+[INFO RCX-0040] Final 93414 rc segments
 [INFO RCX-0439] Coupling Cap extraction chaotic_rng_macro ...
 [INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
-[INFO RCX-0442] 46% of 171344 wires extracted
-[INFO RCX-0442] 100% of 171344 wires extracted
-[INFO RCX-0045] Extract 15301 nets, 106420 rsegs, 106420 caps, 234025 ccs
-[INFO RCX-0443] 15299 nets finished
+[INFO RCX-0442] 46% of 174663 wires extracted
+[INFO RCX-0442] 100% of 174663 wires extracted
+[INFO RCX-0045] Extract 15825 nets, 109237 rsegs, 109237 caps, 237156 ccs
+[INFO RCX-0443] 15823 nets finished
 [INFO PSM-0040] All shapes on net VDD are connected.
 ########## IR report #################
 Net              : VDD
 Corner           : wc
-Total power      : 1.96e-02 W
+Total power      : 2.04e-02 W
 Supply voltage   : 3.00e+00 V
 Worstcase voltage: 3.00e+00 V
 Average voltage  : 3.00e+00 V
-Average IR drop  : 1.31e-05 V
-Worstcase IR drop: 1.99e-04 V
-Percentage drop  : 0.01 %
+Average IR drop  : 1.33e-05 V
+Worstcase IR drop: 7.70e-05 V
+Percentage drop  : 0.00 %
 ######################################
 [INFO PSM-0040] All shapes on net VSS are connected.
 ########## IR report #################
 Net              : VSS
 Corner           : wc
-Total power      : 1.96e-02 W
+Total power      : 2.04e-02 W
 Supply voltage   : 0.00e+00 V
-Worstcase voltage: 7.40e-05 V
-Average voltage  : 1.28e-05 V
-Average IR drop  : 1.28e-05 V
-Worstcase IR drop: 7.40e-05 V
+Worstcase voltage: 8.55e-05 V
+Average voltage  : 1.33e-05 V
+Average IR drop  : 1.33e-05 V
+Worstcase IR drop: 8.55e-05 V
 Percentage drop  : 0.00 %
 ######################################
 Cell type report:                       Count       Area
-  Macro                                     1  138788.00
+  Macro                                     1  144512.03
   Endcap cell                             380    2145.02
-  Fill cell                             13502  149234.40
-  Tap cell                               3933   22201.00
-  Antenna cell                              2      11.29
-  Tie cell                                  3      33.87
-  Clock buffer                            108   16511.04
-  Timing Repair Buffer                   2140  130228.36
-  Inverter                                874    9900.98
-  Clock inverter                           47    2060.35
-  Sequential cell                        2028  185431.68
-  Multi-Input combinational cell        10156  260380.51
-  Total                                 33174  916926.50
+  Fill cell                             12991  124278.74
+  Tap cell                               3901   22020.36
+  Antenna cell                              3      16.93
+  Tie cell                                  1      11.29
+  Clock buffer                            113   17453.72
+  Timing Repair Buffer                   2218  135128.04
+  Inverter                                846    9579.23
+  Clock inverter                           46    2370.82
+  Sequential cell                        2105  192456.63
+  Multi-Input combinational cell        10553  266987.75
+  Total                                 33158  916960.57
 Report metrics stage 6, finish...
 
 ==========================================================================
 finish report_design_area
 --------------------------------------------------------------------------
-Design area 767692 um^2 84% utilization.
+Design area 792682 um^2 86% utilization.
 [WARNING GUI-0076] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-designer'
 amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
 If they do, bad things may happen!
 [WARNING GUI-0066] Heat map "IR Drop" has not been populated with data.
 [WARNING GUI-0066] Heat map "Routing Congestion" has not been populated with data.
-Elapsed time: 0:52.98[h:]min:sec. CPU time: user 58.32 sys 4.57 (118%). Peak memory: 755340KB.
+Elapsed time: 0:31.51[h:]min:sec. CPU time: user 39.81 sys 3.27 (136%). Peak memory: 768068KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-6_report                                 52            737                  N/A
+6_report                                 31            750                  N/A

@@ -5,7 +5,7 @@ current_design chaotic_rng_macro
 ###############################################################################
 # Timing Constraints
 ###############################################################################
-create_clock -name clk -period 38.7339 [get_ports {clk}]
+create_clock -name clk -period 38.2742 [get_ports {clk}]
 set_clock_uncertainty 1.0000 clk
 set_output_delay 10.0000 -clock [get_clocks {clk}] -add_delay [get_ports {coarse_bit_o}]
 set_output_delay 10.0000 -clock [get_clocks {clk}] -add_delay [get_ports {config_fault_o}]

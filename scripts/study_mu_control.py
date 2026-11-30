@@ -435,7 +435,7 @@ def map_job(job):
     # iteration 0 reads bank 0 and writes bank 1; iteration 1 reads bank 1 and writes bank 0
     src, dst = ("B1", "B0") if it else ("B0", "B1")
     rows = cg.timeline(EXE, WORK, [q << 1 | 1] * (it + 1), mode=1, update=1, tails=ssc.TIMING["tails"],
-                       timer=sp["timer"], mu=sp["mu"])
+                       timer=sp["timer"], mu=sp["mu"], ctrim=sp.get("ctrim", "0"))
     start, stop = cg.first(rows, "GUARD", it), cg.first(rows, "COMMIT", it)
     vcm = sp["vdd"] / 2
     ic = {f"{src}P": vcm + x / 2, f"{src}N": vcm - x / 2}
@@ -465,6 +465,68 @@ def postlayout_specs():
     return [dict(sp, net=str(PEX)) for sp in map_specs() if keep(sp)]
 
 
+# ------------------------------------------------------------------ coarse-offset calibration
+def coarse_decision(net, corner, rc, code, vdd=3.3, temp=25):
+    """One coarse comparison with a true zero input (CAL_Z on, no bank routed) and the trim DAC
+    at `code` (word 28 manual trim; the RTL applies it in C_ROUTE..C_CAPTURE). Returns 1/0."""
+    import study_slope_control as ssc
+    cg = ssc.cg
+    ctrim = f"{(1 << 10) | (code & 0x3ff):x}"
+    rows = cg.timeline(EXE, WORK, [3], mode=1, update=1, tails=ssc.TIMING["tails"], timer="9", mu="10", ctrim=ctrim)
+    start, cap = cg.first(rows, "GUARD"), cg.first(rows, "C_CAPTURE")
+    croute = cg.first(rows, "C_ROUTE")
+
+    def override(c, g):            # characterization only: the calibration phases' gate pattern
+        if croute <= c <= cap:
+            g |= (1 << 91) | (1 << 12) | (1 << 18)
+            g &= ~((1 << 92) | (1 << 11) | (1 << 17))
+        return g
+    tt = lambda c: ssc.CLOCK * (c - start)
+    m = [("lp", "v(LATCH_P)", tt(cap) - .1), ("ln", "v(LATCH_N)", tt(cap) - .1)]
+    text = cg.deck(rows, start, cap + 1, {}, None, measures=m, override=override)
+    text = re.sub(r"\.tran \.5n (\S+) 0 \S+", rf".tran .5n \1 0 {TRAN_MAX}", text)
+    text = ssc.adapt(text, vdd)
+    v = ngspice(text, Path(net), corner, rc, temp)
+    return int(v["lp"] > v["ln"])
+
+
+def threshold_job(job):
+    """Largest code whose zero-input coarse decision is 1 (the RTL search's result)."""
+    net, corner, rc = job
+    lo, hi = -160, 160
+    d_lo, d_hi = coarse_decision(net, corner, rc, lo), coarse_decision(net, corner, rc, hi)
+    out = dict(net=Path(net).name, corner=corner, rc=rc, d_lo=d_lo, d_hi=d_hi)
+    if not (d_lo == 1 and d_hi == 0):
+        return dict(out, error="decision not 1 at -160 and 0 at +160 (polarity or range)")
+    while hi - lo > 1:                      # invariant: d(lo) = 1, d(hi) = 0
+        mid = (lo + hi) // 2
+        if coarse_decision(net, corner, rc, mid):
+            lo = mid
+        else:
+            hi = mid
+    return dict(out, code=lo)
+
+
+def coarsecal_stage(pool, nets):
+    import study_slope_control as ssc
+    jobs = [(str(n), c, r) for n in nets for c, r in (("typical", "typical"), ("ss", "ss"), ("ff", "ff"))]
+    # pre-generate the timelines the bisection can visit
+    codes = set()
+    def visit(lo, hi):
+        codes.update((lo, hi))
+        if hi - lo > 1:
+            mid = (lo + hi) // 2
+            codes.add(mid); visit(lo, mid); visit(mid, hi)
+    visit(-160, 160)
+    for code in sorted(codes):
+        ssc.cg.timeline(EXE, WORK, [3], mode=1, update=1, tails=ssc.TIMING["tails"], timer="9", mu="10",
+                        ctrim=f"{(1 << 10) | (code & 0x3ff):x}")
+    t0 = time.time()
+    res = list(pool.map(threshold_job, jobs))
+    print(f"coarsecal: {len(jobs)} bisections, {time.time() - t0:.0f}s", flush=True)
+    return res
+
+
 def maps_stage(pool, specs=None):
     import study_slope_control as ssc
     from study_post_layout import fit
@@ -472,14 +534,17 @@ def maps_stage(pool, specs=None):
     for sp in specs:                       # timelines are cached files: generate serially
         for q in (0, 1):
             ssc.cg.timeline(EXE, WORK, [q << 1 | 1] * (2 if sp.get("iter1") else 1), mode=1, update=1,
-                            tails=ssc.TIMING["tails"], timer=sp["timer"], mu=sp["mu"])
-    jobs = [(sp, x) for sp in specs for x in XS]
+                            tails=ssc.TIMING["tails"], timer=sp["timer"], mu=sp["mu"], ctrim=sp.get("ctrim", "0"))
+    jobs = [(sp, x) for sp in specs for x in sp.get("xs", XS)]
     t0 = time.time()
     res = list(pool.map(map_job, jobs, chunksize=2))
     print(f"maps: {len(jobs)} decks, {time.time() - t0:.0f}s", flush=True)
     out = []
+    at = 0
     for i, sp in enumerate(specs):
-        rows = res[i * len(XS):(i + 1) * len(XS)]
+        n = len(sp.get("xs", XS))
+        rows = res[at:at + n]
+        at += n
         out.append(dict(sp, fit=fit(rows), coarse_invalid=sum(not r["coarse_valid"] for r in rows),
                         vbn=rows[0]["vbn"], vbg=rows[0]["vbg"],
                         points=[(r["x"], r["xsrc"], r["xnext"]) for r in rows]))
@@ -646,8 +711,29 @@ def report():
                 L.append(f"| {lab} | {a_['effective_slope']:.4f} / {a_['offset_mV']:.2f} | {b_['effective_slope']:.4f} / "
                          f"{b_['offset_mV']:.2f} | {100 * (b_['effective_slope'] / a_['effective_slope'] - 1):+.1f} % |")
         L.append("")
-    L += ["## Not covered", "", "- Mismatch / Monte Carlo of the trim and steering DACs and the bandgap;",
-          "- extracted layout (see `results/post_layout`);", "- closed-loop entropy at mu other than the reset value.", ""]
+    cc = J("coarsecal")
+    if cc:
+        L += ["## Coarse-offset calibration (word 28)", "",
+              "Zero-input threshold of the coarse comparison (CAL_Z on: both bank read nodes on VCM), as the",
+              "largest trim-DAC code whose decision is 1 (the RTL search's result); about 0.63 mV per code",
+              "(schematic: the threshold moves 8 codes for a 5 mV bank input).", "",
+              "| netlist | tt | ss/ss | ff/ff |", "|---|---|---|---|"]
+        for net in dict.fromkeys(c["net"] for c in cc):
+            row = {c["corner"]: c.get("code", c.get("error")) for c in cc if c["net"] == net}
+            L.append(f"| {net} | {row.get('typical')} | {row.get('ss')} | {row.get('ff')} |")
+        L.append("")
+    tr = J("trimmed")
+    if tr:
+        L += ["### Post-layout maps with the calibrated code", "",
+              "| corner | trim | mu | peak (mV) | fit rms (mV) | coarse errors (x, mV) |", "|---|---|---|---|---|---|"]
+        for m in tr:
+            f_ = m["fit"]
+            L.append(f"| {m['corner']} | {('code ' + str(m['code'])) if m['label'] == 'pex_trimmed' else 'off'} | "
+                     f"{f_['effective_slope']:.4f} | {f_['offset_mV']:.2f} | {f_['rms_residual_mV']:.3f} | "
+                     f"{f_['coarse_errors']} {f_['coarse_error_x_mV'] or ''} |")
+        L.append("")
+    L += ["## Not covered", "", "- Mismatch: coarse Monte Carlo in `results/mismatch` (`scripts/study_mismatch.py`);",
+          "- wire resistance in the extraction;", "- closed-loop entropy at mu other than the reset value.", ""]
     (OUT / "README.md").write_text("\n".join(L))
     print(f"wrote {OUT / 'README.md'}")
 
@@ -659,7 +745,7 @@ def main():
     a = ap.parse_args()
     global EXE, WORK
     OUT.mkdir(parents=True, exist_ok=True)
-    if a.stage in ("maps", "postlayout", "secondfold", "all"):   # workers inherit EXE/WORK and the timing (fork)
+    if a.stage in ("maps", "postlayout", "secondfold", "coarsecal", "coarsecal_pex", "trimmed", "all"):   # workers inherit EXE/WORK
         import study_slope_control as ssc
         ssc.cg.CLOCK_NS = ssc.CLOCK          # 50 ns (20 MHz) reset timing, as the revision-11 studies
         ssc.cg.TIMING.clear(); ssc.cg.TIMING.update(ssc.TIMING)
@@ -673,8 +759,24 @@ def main():
                          ("postlayout", lambda pool: maps_stage(pool, postlayout_specs()))):
             if a.stage in (name, "all"):
                 (OUT / f"{name}.json").write_text(json.dumps(fn(pool), indent=1))
+        if a.stage in ("coarsecal", "coarsecal_pex"):
+            nets = [NET / "chaotic_rng_analog.spice"] + ([PEX] if a.stage == "coarsecal_pex" else [])
+            (OUT / "coarsecal.json").write_text(json.dumps(coarsecal_stage(pool, nets), indent=1))
+        if a.stage == "trimmed":           # post-layout maps with the calibrated coarse code (word 28)
+            cal = {(c["net"], c["corner"]): c["code"] for c in json.loads((OUT / "coarsecal.json").read_text())}
+            xs = sorted(XS + [-.002, -.001, .001, .002])
+            specs = []
+            for corner in ("typical", "ss", "ff"):
+                base = dict(label="pex_untrimmed", corner=corner, rc=corner, vdd=3.3, temp=25, coarse=4, fine=16,
+                            steer=None, bs=0, rs=0, vext=1.2, timer="9", mu="10", iter1=False, net=str(PEX), xs=xs)
+                code = cal[(PEX.name, corner)]
+                specs += [base, dict(base, label="pex_trimmed", ctrim=f"{(1 << 10) | (code & 0x3ff):x}", code=code)]
+            (OUT / "trimmed.json").write_text(json.dumps(maps_stage(pool, specs), indent=1))
         if a.stage == "secondfold":       # re-run only the second-fold (steering) maps and merge them
-            for name, specs in (("maps", map_specs()), ("postlayout", postlayout_specs())):
+            # RNG_SECONDFOLD=postlayout: only the post-layout second-fold maps (the schematic ones
+            # do not depend on a layout change)
+            which = os.environ.get("RNG_SECONDFOLD", "maps,postlayout").split(",")
+            for name, specs in [x for x in (("maps", map_specs()), ("postlayout", postlayout_specs())) if x[0] in which]:
                 todo = [sp for sp in specs if sp["iter1"]]
                 new = maps_stage(pool, todo)
                 old = json.loads((OUT / f"{name}.json").read_text()) if (OUT / f"{name}.json").exists() else []

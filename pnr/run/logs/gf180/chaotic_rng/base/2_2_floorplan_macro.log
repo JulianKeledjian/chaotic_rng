@@ -13,15 +13,15 @@ read_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_1_floorplan.o
 read_sdc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_1_floorplan.sdc
 source /opt/orfs/flow/platforms/gf180/setRC.tcl
 source /work/chaotic_rng/pnr/macro.tcl
-[WARNING MPL-0002] Could not align all pins of the macro analog to the track-grid. 8 out of 93 pins were aligned.
-[INFO MPL-0035] Macro analog placed. Bounding box (20.160um, 20.680um), (462.160um, 334.680um). Orientation MY
+[WARNING MPL-0002] Could not align all pins of the macro analog to the track-grid. 10 out of 95 pins were aligned.
+[INFO MPL-0035] Macro analog placed. Bounding box (20.160um, 20.680um), (479.760um, 335.110um). Orientation MY
 rtl_macro_placer -max_num_level 2 -halo_width 20 -halo_height 20 -min_ar 0.33 -area_weight 0.1 -wirelength_weight 100.0 -outline_weight 100.0 -boundary_weight 50.0 -notch_weight 50.0 -report_directory /work/chaotic_rng/pnr/run/objects/gf180/chaotic_rng/base/rtlmp -fence_lx 0.0 -fence_ly 0.0 -fence_ux 0.0 -fence_uy 0.0 -target_util 0.55
 [WARNING MPL-0074] -halo_width/-halo_height are deprecated, use the set_macro_base_halo command instead.
 [INFO MPL-0062] Found fixed macro analog.
 [INFO MPL-0017] No unfixed macros.
 [INFO MPL-0013] Skipping macro placement.
-Design area 592266 um^2 64% utilization.
+Design area 611789 um^2 67% utilization.
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/2_2_floorplan_macro.odb
-Elapsed time: 0:02.75[h:]min:sec. CPU time: user 2.61 sys 0.13 (99%). Peak memory: 210580KB.
+Elapsed time: 0:01.95[h:]min:sec. CPU time: user 1.83 sys 0.12 (99%). Peak memory: 210792KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-2_2_floorplan_macro       .odb            2            205 99db364ebdbd73b82c58
+2_2_floorplan_macro       .odb            1            205 d7b5e55de1bd9c9cd47f

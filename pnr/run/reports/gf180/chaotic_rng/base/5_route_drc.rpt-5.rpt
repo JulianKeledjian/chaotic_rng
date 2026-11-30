@@ -1,0 +1,15 @@
+violation type: Short
+	srcs: net:digital._09027_ net:VSS
+	bbox = (87.2200, 352.3500) - (87.5000, 353.2500) on Layer Metal2
+violation type: Short
+	srcs: net:VDD net:net379
+	bbox = (93.3800, 468.2700) - (93.6600, 469.1700) on Layer Metal2
+violation type: Short
+	srcs: net:VSS net:net342
+	bbox = (310.6600, 705.1500) - (310.9400, 706.0500) on Layer Metal2
+violation type: Short
+	srcs: net:VSS net:clknet_0_clk
+	bbox = (443.8000, 523.7100) - (443.9150, 523.7400) on Layer Metal2
+violation type: Short
+	srcs: net:VSS net:net448
+	bbox = (445.6200, 644.6700) - (445.9000, 645.5700) on Layer Metal2

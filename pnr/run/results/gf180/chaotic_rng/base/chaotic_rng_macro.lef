@@ -14,7 +14,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal4 ;
-        RECT  264.74 0 265.02 0.52 ;
+        RECT  277.06 0 277.34 0.52 ;
     END
   END BN
   PIN BP
@@ -22,7 +22,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal4 ;
-        RECT  288.26 0 288.54 0.52 ;
+        RECT  301.7 0 301.98 0.52 ;
     END
   END BP
   PIN BT
@@ -30,7 +30,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal4 ;
-        RECT  315.14 0 315.42 0.52 ;
+        RECT  333.06 0 333.34 0.52 ;
     END
   END BT
   PIN VBG
@@ -62,7 +62,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal4 ;
-        RECT  197.54 0 197.82 0.52 ;
+        RECT  209.86 0 210.14 0.52 ;
     END
   END VRN
   PIN VRP
@@ -70,7 +70,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal4 ;
-        RECT  233.38 0 233.66 0.52 ;
+        RECT  245.7 0 245.98 0.52 ;
     END
   END VRP
   PIN clk
@@ -78,7 +78,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 30.66 1000 30.94 ;
+        RECT  999.48 26.18 1000 26.46 ;
     END
   END clk
   PIN coarse_bit_o
@@ -86,7 +86,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 431.62 1000 431.9 ;
+        RECT  999.48 386.82 1000 387.1 ;
     END
   END coarse_bit_o
   PIN config_fault_o
@@ -94,7 +94,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 514.5 1000 514.78 ;
+        RECT  999.48 405.86 1000 406.14 ;
     END
   END config_fault_o
   PIN control_fault_o
@@ -102,7 +102,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 449.54 1000 449.82 ;
+        RECT  999.48 383.46 1000 383.74 ;
     END
   END control_fault_o
   PIN health_fault_o
@@ -110,7 +110,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 521.22 1000 521.5 ;
+        RECT  999.48 449.54 1000 449.82 ;
     END
   END health_fault_o
   PIN raw_bit_o
@@ -118,7 +118,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 526.82 1000 527.1 ;
+        RECT  999.48 480.9 1000 481.18 ;
     END
   END raw_bit_o
   PIN raw_monitor_valid_o
@@ -126,7 +126,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 518.98 1000 519.26 ;
+        RECT  999.48 450.66 1000 450.94 ;
     END
   END raw_monitor_valid_o
   PIN raw_valid_o
@@ -134,7 +134,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 511.14 1000 511.42 ;
+        RECT  999.48 389.06 1000 389.34 ;
     END
   END raw_valid_o
   PIN rst_n
@@ -142,7 +142,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 965.86 1000 966.14 ;
+        RECT  999.48 680.26 1000 680.54 ;
     END
   END rst_n
   PIN spi_cs_n_i
@@ -150,7 +150,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 373.38 1000 373.66 ;
+        RECT  999.48 356.58 1000 356.86 ;
     END
   END spi_cs_n_i
   PIN spi_miso_o
@@ -158,7 +158,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 350.98 1000 351.26 ;
+        RECT  999.48 336.42 1000 336.7 ;
     END
   END spi_miso_o
   PIN spi_miso_oe_o
@@ -166,7 +166,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 372.26 1000 372.54 ;
+        RECT  999.48 355.46 1000 355.74 ;
     END
   END spi_miso_oe_o
   PIN spi_mosi_i
@@ -174,7 +174,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 927.78 1000 928.06 ;
+        RECT  999.48 897.54 1000 897.82 ;
     END
   END spi_mosi_i
   PIN spi_sclk_i
@@ -182,7 +182,7 @@ MACRO chaotic_rng_macro
     USE SIGNAL ;
     PORT
       LAYER Metal3 ;
-        RECT  999.48 381.22 1000 381.5 ;
+        RECT  999.48 346.5 1000 346.78 ;
     END
   END spi_sclk_i
   PIN VDD
@@ -190,9 +190,9 @@ MACRO chaotic_rng_macro
     USE POWER ;
     PORT
       LAYER Metal5 ;
-        RECT  463.08 286.72 994 291.2 ;
-        RECT  463.08 197.12 994 201.6 ;
-        RECT  463.08 107.52 994 112 ;
+        RECT  480.68 286.72 994 291.2 ;
+        RECT  480.68 197.12 994 201.6 ;
+        RECT  480.68 107.52 994 112 ;
         RECT  6.16 913.92 994 918.4 ;
         RECT  6.16 824.32 994 828.8 ;
         RECT  6.16 734.72 994 739.2 ;
@@ -215,25 +215,25 @@ MACRO chaotic_rng_macro
         RECT  582.96 6.16 587.44 991.76 ;
         RECT  538.16 6.16 542.64 991.76 ;
         RECT  493.36 6.16 497.84 991.76 ;
-        RECT  448.56 335.24 453.04 991.76 ;
+        RECT  448.56 335.67 453.04 991.76 ;
         RECT  448.56 6.16 453.04 20.12 ;
-        RECT  403.76 335.24 408.24 991.76 ;
+        RECT  403.76 335.67 408.24 991.76 ;
         RECT  403.76 6.16 408.24 20.12 ;
-        RECT  358.96 335.24 363.44 991.76 ;
+        RECT  358.96 335.67 363.44 991.76 ;
         RECT  358.96 6.16 363.44 20.12 ;
-        RECT  314.16 335.24 318.64 991.76 ;
+        RECT  314.16 335.67 318.64 991.76 ;
         RECT  314.16 6.16 318.64 20.12 ;
-        RECT  269.36 335.24 273.84 991.76 ;
+        RECT  269.36 335.67 273.84 991.76 ;
         RECT  269.36 6.16 273.84 20.12 ;
-        RECT  224.56 335.24 229.04 991.76 ;
+        RECT  224.56 335.67 229.04 991.76 ;
         RECT  224.56 6.16 229.04 20.12 ;
-        RECT  179.76 335.24 184.24 991.76 ;
+        RECT  179.76 335.67 184.24 991.76 ;
         RECT  179.76 6.16 184.24 20.12 ;
-        RECT  134.96 335.24 139.44 991.76 ;
+        RECT  134.96 335.67 139.44 991.76 ;
         RECT  134.96 6.16 139.44 20.12 ;
-        RECT  90.16 335.24 94.64 991.76 ;
+        RECT  90.16 335.67 94.64 991.76 ;
         RECT  90.16 6.16 94.64 20.12 ;
-        RECT  45.36 335.24 49.84 991.76 ;
+        RECT  45.36 335.67 49.84 991.76 ;
         RECT  45.36 6.16 49.84 20.12 ;
       LAYER Metal5 ;
         RECT  999.56 986.76 1000 991.76 ;
@@ -256,10 +256,10 @@ MACRO chaotic_rng_macro
     USE GROUND ;
     PORT
       LAYER Metal5 ;
-        RECT  463.08 331.52 994 336 ;
-        RECT  463.08 241.92 994 246.4 ;
-        RECT  463.08 152.32 994 156.8 ;
-        RECT  463.08 62.72 994 67.2 ;
+        RECT  480.68 331.52 994 336 ;
+        RECT  480.68 241.92 994 246.4 ;
+        RECT  480.68 152.32 994 156.8 ;
+        RECT  480.68 62.72 994 67.2 ;
         RECT  6.16 958.72 994 963.2 ;
         RECT  6.16 869.12 994 873.6 ;
         RECT  6.16 779.52 994 784 ;
@@ -283,25 +283,25 @@ MACRO chaotic_rng_macro
         RECT  577.92 6.16 582.4 991.76 ;
         RECT  533.12 6.16 537.6 991.76 ;
         RECT  488.32 6.16 492.8 991.76 ;
-        RECT  443.52 335.24 448 991.76 ;
+        RECT  443.52 335.67 448 991.76 ;
         RECT  443.52 6.16 448 20.12 ;
-        RECT  398.72 335.24 403.2 991.76 ;
+        RECT  398.72 335.67 403.2 991.76 ;
         RECT  398.72 6.16 403.2 20.12 ;
-        RECT  353.92 335.24 358.4 991.76 ;
+        RECT  353.92 335.67 358.4 991.76 ;
         RECT  353.92 6.16 358.4 20.12 ;
-        RECT  309.12 335.24 313.6 991.76 ;
+        RECT  309.12 335.67 313.6 991.76 ;
         RECT  309.12 6.16 313.6 20.12 ;
-        RECT  264.32 335.24 268.8 991.76 ;
+        RECT  264.32 335.67 268.8 991.76 ;
         RECT  264.32 6.16 268.8 20.12 ;
-        RECT  219.52 335.24 224 991.76 ;
+        RECT  219.52 335.67 224 991.76 ;
         RECT  219.52 6.16 224 20.12 ;
-        RECT  174.72 335.24 179.2 991.76 ;
+        RECT  174.72 335.67 179.2 991.76 ;
         RECT  174.72 6.16 179.2 20.12 ;
-        RECT  129.92 335.24 134.4 991.76 ;
+        RECT  129.92 335.67 134.4 991.76 ;
         RECT  129.92 6.16 134.4 20.12 ;
-        RECT  85.12 335.24 89.6 991.76 ;
+        RECT  85.12 335.67 89.6 991.76 ;
         RECT  85.12 6.16 89.6 20.12 ;
-        RECT  40.32 335.24 44.8 991.76 ;
+        RECT  40.32 335.67 44.8 991.76 ;
         RECT  40.32 6.16 44.8 20.12 ;
       LAYER Metal5 ;
         RECT  999.56 979.76 1000 984.76 ;

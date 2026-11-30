@@ -2,8 +2,8 @@
 
 ## Revision 12: tent-map slope (mu) control, word 27
 
-Revision 12 (ID `0x43520C`) adds configuration word 27 and 19 analogue controls
-(bus bits 72..90; the bus is now 91 bits). Word 27 reset `0x000010` reproduces
+Revision 12 (ID `0x43520C`) adds configuration words 27 and 28 and 21 analogue
+controls (bus bits 72..92; the bus is now 93 bits). Word 27 reset `0x000010` reproduces
 revision 11: with word 27 left at reset, gates 0..71 and every other output match
 revision 10/11 on every clock (`tests/rtl/tb_pipeline_equiv.sv`, 30 random
 configurations, 0.94 M clocks), and gates 72..90 hold the revision-11 levels.
@@ -24,6 +24,20 @@ outside that window all ten are low. With the reset fold code (A gets the H leg 
 q = 1) code 31 puts all 31 units on the pair with the larger fold tail and 0 on
 the other: S moves the fold drive by 2S − 31 units at constant total current. The
 first fold is not steered (its balanced code places the map at its peak).
+
+Word 28 (coarse-offset trim, reset 0 = off): [9:0] signed code, [10] enable,
+[11] auto-calibrate, [15:12] log2 decisions per step (0..8). Enabled, the trim DAC
+also runs during C_ROUTE..C_CAPTURE with the coarse code (the entropy comparison
+keeps the correction's code). Auto-calibration runs at every start from IDLE,
+before INIT, in four new phases CAL_ROUTE (21, SETTLE clocks), CAL_EVAL (22,
+EVAL clocks or self-timed), CAL_CAPTURE (23) and CAL_RELEASE (24): CAL_Z (bus bits
+91/92) ties both bank read nodes to VCM with no bank routed, the latch compares
+with the coarse tails, and a 9-bit successive approximation keeps each trial bit
+when the majority of 2^n decisions is 1. The result (largest code with a majority
+1, minus 256) is applied from INIT on and reads back at register 0x06 {[11] active,
+[10] calibrated, [9:0] code}. An unresolved calibration comparison halts, as in
+C_CAPTURE. With word 28 at 0 the calibration phases are unreachable and the DAC
+stays off outside the entropy comparison.
 
 Change BIAS_SEL or REF_SEL only while stopped, then wait at least 20 us before
 setting run: the bias currents settle in 1–8 us after a change (start-up checked
@@ -188,7 +202,7 @@ rail from the INIT preset because the integrator's output conductance
 - Analogue implementation: `CHAOTIC_RNG_ANALOG`, in
   `netlists/digital_gf180mcu/chaotic_rng_analog.spice`.
 - Pin binding: `netlists/digital_gf180mcu/analog_pins.csv` and
-  `analog_manifest.json`. The 91-bit registered control bus (72 before revision 12) maps explicitly
+  `analog_manifest.json`. The 93-bit registered control bus (72 before revision 12) maps explicitly
   onto the transistor gate terminals. Both members of complementary pairs
   are driven. `LATCH_P/N` feed the digital capture synchronizers.
 
@@ -332,7 +346,8 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 | `03` | R | Accepted sample count, saturating at 65,535 |
 | `04` | R | Signed, sign-extended actual DAC code |
 | `05` | R | Monitors: bits 11:0 last noise-monitor difference (signed), 19:12 escape count, 20 chaos (coarse run) fault, 21 noise-alive fault, 22 precharge-interlock halt, 23 adjacent-agreement fault (revision 10) |
-| `10..2F` | R/W | Shadow words 0..31; words 28..31 reserved, writes rejected (27..31 before revision 12) |
+| `06` | R | Revision 12: live coarse-offset trim, bit 11 active, bit 10 calibrated, bits 9:0 signed code |
+| `10..2F` | R/W | Shadow words 0..31; words 29..31 reserved, writes rejected (27..31 before revision 12) |
 | `30..4F` | R | Active configuration words 0..31 |
 | `50..57` | R | Live fast then slow coefficients, signed low 16 bits |
 | `58..5B` | R | Live four LFSR states, low 16 bits |
@@ -359,6 +374,7 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 | 25 | Fold one-shot (FOLD_TIMER): 0 enable (TMR_EN; 0 = the fold lasts UPDATE clocks), 3:1 ramp trim (TMR_T0..2; about 12.8 + 1.75 x trim ns at typical), 4 comparator power gate (TMR_PG, revision 10). Static levels on controls 67..71 | `0x000009`: enabled, trim 4 (about 19.8 ns), always biased |
 | 26 | Revision 10 adjacent-agreement test: 9:0 maximum agreements per 1024 bits (513..1023; minimum = 1024 − maximum), 10 enable | `0x000280`: off, 640 |
 | 27 | Revision 12 mu control: 4:0 fine fold trim (TMR_F0..4), 9:5 steering code, 10 steering enable, 11 BIAS_SEL, 12 REF_SEL (controls 72..90; see the revision-12 section) | `0x000010`: fine 16, no steering, resistor bias, bandgap (= revision 11) |
+| 28 | Revision 12 coarse-offset trim: 9:0 signed code (−256..255), 10 enable, 11 auto-calibrate at each start, 15:12 log2 decisions per step (0..8); CAL_Z on controls 91/92 | 0: off |
 
 CONTROL: bit 0 run, bit 1 feedback enable, bit 2 production enable,
 bit 3 fast adaptation enable, bit 4 slow adaptation enable, bits 6:5 mode,
@@ -449,7 +465,7 @@ rng.commit()
 
 The sequencer performs preset, coarse comparison/capture, digital calculation,
 entropy comparison/capture, physical fold/update, isolation and bank commit.
-All 91 transistor controls are registered together (67..71: the static fold one-shot enable, trim and power gate; 72..76 and 87..90: the static revision-12 fine trim and bias/reference selects; 77..86: the steering switches, active only during UPDATE). DAC coding: with
+All 93 transistor controls are registered together (67..71: the static fold one-shot enable, trim and power gate; 72..76 and 87..90: the static revision-12 fine trim and bias/reference selects; 77..86: the steering switches, active only during UPDATE; 91..92: CAL_Z, only in the calibration phases). DAC coding: with
 `offset = 256 + trim`, SN0..SN4 = `offset[4:0]` and SP0..SP4 their complement;
 SNTj = `offset[8:5] > j` and SPTj its complement (j = 0..14); all DAC switches
 are off and ET_B is high outside the entropy aperture. The DAC code remains

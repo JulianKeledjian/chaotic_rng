@@ -109,10 +109,12 @@ def plan(bl):
     gap = 10.0
     w_dac, h_dac = size("XDAC")
     x = w_dac + gap
-    w_bufs = size("XBUFP")[0] + gap + size("XBUFN")[0]
+    # revision 12: the calibration switches (XCALZ) sit between the two buffers, symmetric
+    w_bufs = size("XBUFP")[0] + gap + size("XCALZ")[0] + gap + size("XBUFN")[0]
     h_bufs = max(size("XBUFP")[1], size("XBUFN")[1])
     pos["XBUFP"] = (x, 0.0)
-    pos["XBUFN"] = (x + size("XBUFP")[0] + gap, 0.0)
+    pos["XCALZ"] = (x + size("XBUFP")[0] + gap, 0.0)
+    pos["XBUFN"] = (x + size("XBUFP")[0] + gap + size("XCALZ")[0] + gap, 0.0)
     pos["XLATCH"] = (x + (w_bufs - size("XLATCH")[0]) / 2, h_bufs + gap)
     x += max(w_bufs, size("XLATCH")[0]) + gap
     pos["XINT"] = (x, 0.0)
@@ -234,6 +236,11 @@ def main():
                  {f"XBIAS/{x}" for x in ("VA", "VB", "VC", "VD", "PG", "OBG", "NBS", "VSEL", "X", "OVR",
                                          "XA1/NL", "XA1/NT", "XA2/NL", "XA2/NT")}) & all_names
     R.set_classes(sensitive, aggressor)
+    # revision 12: the latch tail nodes swing at every comparison and fold; their wires keep a
+    # free track from the latch inputs and vice versa (PEX: 1.6 fF TB-H_N where the steering
+    # rows brought them together moved the coarse decision by about -6 mV)
+    R.keep_apart([(t, h) for t in ("XLATCH/TA", "XLATCH/TB") for h in ("H_P", "H_N", "HS_P", "HS_N")
+                  if t in all_names and h in all_names])
     # Keep-out: switching lines without a terminal in the latch's input,
     # regeneration, precharge and transmission-gate rows may not route over
     # them. Crossing there, the tail enables (A on the left, B on the right)
