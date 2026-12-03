@@ -2,7 +2,7 @@ OpenROAD 26Q2-1164-g08f67ee5ec
 Features included (+) or not (-): +GPU +GUI +Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
-[INFO ORD-0030] Using 12 thread(s).
+[INFO ORD-0030] Using 64 thread(s).
 read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
 read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
 read_liberty -corner tc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib.gz
@@ -17,20 +17,21 @@ Perform buffer insertion and gate resizing...
 repair_design -verbose
 Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
 ---------------------------------------------------------------------
-        0 |     +0.0% |       0 |       0 |             0 |     13692
-     1000 |     +0.0% |       0 |       0 |             0 |     12692
-     2000 |     +0.0% |       0 |       0 |             0 |     11692
-     3000 |     +0.0% |       0 |       0 |             0 |     10692
-     4000 |     +0.0% |       0 |       0 |             0 |      9692
-     5000 |     +0.0% |       0 |       0 |             0 |      8692
-     6000 |     +0.0% |       0 |       0 |             0 |      7692
-     7000 |     +0.0% |       0 |       0 |             0 |      6692
-     8000 |     +0.0% |       0 |       0 |             0 |      5692
-     9000 |     +0.0% |       0 |       0 |             0 |      4692
-    10000 |     +0.0% |       0 |       0 |             0 |      3692
-    11000 |     +0.0% |       0 |       0 |             0 |      2692
-    12000 |     +0.0% |       0 |       0 |             0 |      1692
-    13000 |     +0.0% |       0 |       0 |             0 |       692
+        0 |     +0.0% |       0 |       0 |             0 |     14891
+     1000 |     +0.0% |       0 |       0 |             0 |     13891
+     2000 |     +0.0% |       0 |       0 |             0 |     12891
+     3000 |     +0.0% |       0 |       0 |             0 |     11891
+     4000 |     +0.0% |       0 |       0 |             0 |     10891
+     5000 |     +0.0% |       0 |       0 |             0 |      9891
+     6000 |     +0.0% |       0 |       0 |             0 |      8891
+     7000 |     +0.0% |       0 |       0 |             0 |      7891
+     8000 |     +0.0% |       0 |       0 |             0 |      6891
+     9000 |     +0.0% |       0 |       0 |             0 |      5891
+    10000 |     +0.0% |       0 |       0 |             0 |      4891
+    11000 |     +0.0% |       0 |       0 |             0 |      3891
+    12000 |     +0.0% |       0 |       0 |             0 |      2891
+    13000 |     +0.0% |       0 |       0 |             0 |      1891
+    14000 |     +0.0% |       0 |       0 |             0 |       891
     final |     +0.0% |       0 |       0 |             0 |         0
 ---------------------------------------------------------------------
 Floating nets: 
@@ -39,10 +40,10 @@ Report metrics stage 3, resizer...
 ==========================================================================
 resizer report_design_area
 --------------------------------------------------------------------------
-Design area 644489 um^2 70% utilization.
-Instance count before 17951, after 17951
-Pin count before 50813, after 50813
+Design area 691932 um^2 75% utilization.
+Instance count before 19138, after 19138
+Pin count before 55480, after 55480
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/3_4_place_resized.odb
-Elapsed time: 0:14.24[h:]min:sec. CPU time: user 19.64 sys 2.06 (152%). Peak memory: 322792KB.
+Elapsed time: 0:18.56[h:]min:sec. CPU time: user 27.25 sys 16.14 (233%). Peak memory: 330148KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-3_4_place_resized         .odb           14            315 ef9276894635214be360
+3_4_place_resized         .odb           18            322 de3b4c3b4db5fc733b93

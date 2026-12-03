@@ -15,6 +15,11 @@
 .param W_REGEN_N=2.5u
 .param W_REGEN_P=5u
 .param W_INPUT=4u
+* Revision 13: input-pair length and the integrator update sources as parameters (defaults = the
+* original sizes; the digital-system macro overrides them in configs/digital_system.json).
+.param L_INPUT={LMIN}
+.param W_ICS={6*WP_UNIT}
+.param L_ICS={LMIN}
 .param W_SWITCH=2u
 .param W_TAIL=2u
 .param R_DEG=2k
@@ -143,14 +148,14 @@ CLN LN VSS {C_LATCH}
 XTGLP LP D_P PHI_L PHI_L_B VDD VSS TG
 XTGLN LN D_N PHI_L PHI_L_B VDD VSS TG
 * Pair A: normal polarity.
-MAP D_P H_P SAP VSS NCH W={W_INPUT} L={LMIN}
+MAP D_P H_P SAP VSS NCH W={W_INPUT} L={L_INPUT}
 RAM SAP TA {R_DEG}
-MAN D_N H_N SAN VSS NCH W={W_INPUT} L={LMIN}
+MAN D_N H_N SAN VSS NCH W={W_INPUT} L={L_INPUT}
 RAN SAN TA {R_DEG}
 * Pair B: anti-parallel gate assignment, same output-current nodes.
-MBP D_P H_N SBP VSS NCH W={W_INPUT} L={LMIN}
+MBP D_P H_N SBP VSS NCH W={W_INPUT} L={L_INPUT}
 RBP SBP TB {R_DEG}
-MBN D_N H_P SBN VSS NCH W={W_INPUT} L={LMIN}
+MBN D_N H_P SBN VSS NCH W={W_INPUT} L={L_INPUT}
 RBN SBN TB {R_DEG}
 * Pair A selectable L/M/H tail branches. Multipliers approximate 40/130/220 uS targets.
 MSAL TA E_AL NAL VSS NCH W={2*W_SWITCH} L={LMIN}
@@ -204,9 +209,9 @@ XW1N B1N W_N W1 W1B VDD VSS TG
 XTGPU D_P W_P PHI_U PHI_U_B VDD VSS TG
 XTGNU D_N W_N PHI_U PHI_U_B VDD VSS TG
 * Matched PMOS sourcing paths enabled only during update.
-MPCSP NSP B_CM VDD VDD PCH W={6*WP_UNIT} L={LMIN}
+MPCSP NSP B_CM VDD VDD PCH W={W_ICS} L={L_ICS}
 MCSEP W_P ACT_U_B NSP VDD PCH W={3*WP_UNIT} L={LMIN}
-MPCSN NSN B_CM VDD VDD PCH W={6*WP_UNIT} L={LMIN}
+MPCSN NSN B_CM VDD VDD PCH W={W_ICS} L={L_ICS}
 MCSEN W_N ACT_U_B NSN VDD PCH W={3*WP_UNIT} L={LMIN}
 * Common-mode detector: two signal devices versus two VCM-reference devices.
 MS1 NSIG W_P SS1 VSS NCH W={2*WN_UNIT} L={LMIN}

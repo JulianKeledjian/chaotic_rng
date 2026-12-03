@@ -1,0 +1,102 @@
+* Revision 13: per-branch peak (fold-offset) trim (docs/PROPOSAL_FOLD_OFFSET.md F4, AUDIT §23).
+* Used only by the digital-system macro (scripts/build_digital_system.py inserts it on W_P/W_N).
+*
+* A current trim integrated with the fold: 127 always-on unit sinks in binary groups of 1..64
+* units. Each group is steered to bus M_P while PTPk is high, to M_N while PTNk is high, else to
+* the dump bus M_D (a series pair of 1 um switches gated by both complements; 1 um because their
+* gates sit at the end of the inverter-output wires: antenna rule). Every bus leaves through
+* a cascode (gate BN): M_P -> Y_P, M_N -> Y_N, M_D -> VDD. So every group node sits at a cascode
+* source whatever the code, and the integrator never sees the groups' capacitance (about 1.5 fF a
+* unit: hung directly on W_P/W_N it took up to 10 % of the fold gain). Y_P/Y_N reach W_P/W_N only
+* while ACT_U (the timer-gated ACT_UG) is high, VDD otherwise; their capacitance is the same for
+* every code, so the remaining switching charge is a fixed common-mode step, not a code effect.
+* The digital side drives PTPk = |code| bit k for a positive code of the fold's branch (q), PTNk
+* for a negative one, from U_ROUTE to the end of UPDATE: the group switches settle into VDD before
+* the integration window opens. A positive code sinks from W_P and lowers the peak.
+* Unit current: BT sits in weak inversion (about 0.44 V), where a longer channel's higher threshold
+* changes the current several-fold, so the units cannot copy BT directly at a length that matches
+* well. A local same-geometry mirror: N_PTR copies of the DAC unit (WN_UNIT / LMIN at BT) feed a
+* PMOS mirror into a diode of N_PTD trim units; the units copy that diode. The short copies run at
+* about 2.5 V drain, where drain-induced barrier lowering doubles their weak-inversion current, so
+* N_PTR = 27 gives about 80 nA a unit, 1.4 mV a code at the fold (results/rev13). It tracks BT over process and temperature;
+* W_PTU / L_PTU is chosen for matching only (about 7 % a unit).
+.param W_PTU=4u
+.param L_PTU=1.12u
+.param W_PTS=0.5u
+.param W_PTC=4u
+.param N_PTR=27
+.param N_PTD=16
+.subckt PEAK_TRIM W_P W_N ACT_U ACT_U_B PTP0 PTP1 PTP2 PTP3 PTP4 PTP5 PTP6
++ PTN0 PTN1 PTN2 PTN3 PTN4 PTN5 PTN6 BT BN VDD VSS
+* Unit bias: BT copies -> PMOS mirror -> diode of N_PTD units (gate NPT).
+MRB NR BT VSS VSS NCH W={WN_UNIT} L={LMIN} M={N_PTR}
+MPD NR NR VDD VDD PCH W={2*WP_UNIT} L={4*LMIN}
+MPM NPT NR VDD VDD PCH W={2*WP_UNIT} L={4*LMIN}
+MDD NPT NPT VSS VSS NCH W={W_PTU} L={L_PTU} M={N_PTD}
+* Cascodes: the buses' potentials are fixed by BN; the integrator sees only Y_P/Y_N.
+MCP Y_P BN MP VSS NCH W={W_PTC} L={LMIN}
+MCN Y_N BN MN VSS NCH W={W_PTC} L={LMIN}
+MCD VDD BN MD VSS NCH W={W_PTC} L={LMIN}
+* Output switches: to the integrator only during the fold, to VDD otherwise (1 um: their gates are
+* the only ones on ACT_UG / ACT_UG_B here, at the end of long timer-to-trim wires; antenna rule).
+MOP W_P ACT_U Y_P VSS NCH W={2*W_PTS} L={LMIN}
+MDP VDD ACT_U_B Y_P VSS NCH W={2*W_PTS} L={LMIN}
+MON W_N ACT_U Y_N VSS NCH W={2*W_PTS} L={LMIN}
+MDN VDD ACT_U_B Y_N VSS NCH W={2*W_PTS} L={LMIN}
+* Group 0 (1 unit)
+XIP0 PTP0 PTPB0 VDD VSS INV
+XIN0 PTN0 PTNB0 VDD VSS INV
+MSP0 MP PTP0 NU0 VSS NCH W={W_PTS} L={LMIN}
+MSN0 MN PTN0 NU0 VSS NCH W={W_PTS} L={LMIN}
+MDA0 NU0 PTPB0 ND0 VSS NCH W={2*W_PTS} L={LMIN}
+MDB0 ND0 PTNB0 MD VSS NCH W={2*W_PTS} L={LMIN}
+MI0 NU0 NPT VSS VSS NCH W={W_PTU} L={L_PTU} M=1
+* Group 1 (2 units)
+XIP1 PTP1 PTPB1 VDD VSS INV
+XIN1 PTN1 PTNB1 VDD VSS INV
+MSP1 MP PTP1 NU1 VSS NCH W={W_PTS} L={LMIN}
+MSN1 MN PTN1 NU1 VSS NCH W={W_PTS} L={LMIN}
+MDA1 NU1 PTPB1 ND1 VSS NCH W={2*W_PTS} L={LMIN}
+MDB1 ND1 PTNB1 MD VSS NCH W={2*W_PTS} L={LMIN}
+MI1 NU1 NPT VSS VSS NCH W={W_PTU} L={L_PTU} M=2
+* Group 2 (4 units)
+XIP2 PTP2 PTPB2 VDD VSS INV
+XIN2 PTN2 PTNB2 VDD VSS INV
+MSP2 MP PTP2 NU2 VSS NCH W={W_PTS} L={LMIN}
+MSN2 MN PTN2 NU2 VSS NCH W={W_PTS} L={LMIN}
+MDA2 NU2 PTPB2 ND2 VSS NCH W={2*W_PTS} L={LMIN}
+MDB2 ND2 PTNB2 MD VSS NCH W={2*W_PTS} L={LMIN}
+MI2 NU2 NPT VSS VSS NCH W={W_PTU} L={L_PTU} M=4
+* Group 3 (8 units)
+XIP3 PTP3 PTPB3 VDD VSS INV
+XIN3 PTN3 PTNB3 VDD VSS INV
+MSP3 MP PTP3 NU3 VSS NCH W={W_PTS} L={LMIN}
+MSN3 MN PTN3 NU3 VSS NCH W={W_PTS} L={LMIN}
+MDA3 NU3 PTPB3 ND3 VSS NCH W={2*W_PTS} L={LMIN}
+MDB3 ND3 PTNB3 MD VSS NCH W={2*W_PTS} L={LMIN}
+MI3 NU3 NPT VSS VSS NCH W={W_PTU} L={L_PTU} M=8
+* Group 4 (16 units)
+XIP4 PTP4 PTPB4 VDD VSS INV
+XIN4 PTN4 PTNB4 VDD VSS INV
+MSP4 MP PTP4 NU4 VSS NCH W={W_PTS} L={LMIN}
+MSN4 MN PTN4 NU4 VSS NCH W={W_PTS} L={LMIN}
+MDA4 NU4 PTPB4 ND4 VSS NCH W={2*W_PTS} L={LMIN}
+MDB4 ND4 PTNB4 MD VSS NCH W={2*W_PTS} L={LMIN}
+MI4 NU4 NPT VSS VSS NCH W={W_PTU} L={L_PTU} M=16
+* Group 5 (32 units)
+XIP5 PTP5 PTPB5 VDD VSS INV
+XIN5 PTN5 PTNB5 VDD VSS INV
+MSP5 MP PTP5 NU5 VSS NCH W={W_PTS} L={LMIN}
+MSN5 MN PTN5 NU5 VSS NCH W={W_PTS} L={LMIN}
+MDA5 NU5 PTPB5 ND5 VSS NCH W={2*W_PTS} L={LMIN}
+MDB5 ND5 PTNB5 MD VSS NCH W={2*W_PTS} L={LMIN}
+MI5 NU5 NPT VSS VSS NCH W={W_PTU} L={L_PTU} M=32
+* Group 6 (64 units)
+XIP6 PTP6 PTPB6 VDD VSS INV
+XIN6 PTN6 PTNB6 VDD VSS INV
+MSP6 MP PTP6 NU6 VSS NCH W={W_PTS} L={LMIN}
+MSN6 MN PTN6 NU6 VSS NCH W={W_PTS} L={LMIN}
+MDA6 NU6 PTPB6 ND6 VSS NCH W={2*W_PTS} L={LMIN}
+MDB6 ND6 PTNB6 MD VSS NCH W={2*W_PTS} L={LMIN}
+MI6 NU6 NPT VSS VSS NCH W={W_PTU} L={L_PTU} M=64
+.ends PEAK_TRIM

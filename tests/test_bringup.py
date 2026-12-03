@@ -46,6 +46,16 @@ class FakeDevice:
             d = self.active[24] >> 4 & 63
             f = math.erf(d / self.SIGMA / math.sqrt(2))           # 2*Phi(d/sigma) - 1
             return round(f * (1 << q)) & 0xFFF
+        # revision 12/13: the start-up calibrations' results while running with them enabled
+        if a == 0x06:
+            return ((1 << 11) | (1 << 10) | (-3 & 0x3ff)) if running and self.active[28] >> 11 & 1 else 0
+        if a == 0x07:
+            cal = running and self.active[29] >> 17 & 1
+            return ((1 << 17) | (1 << 16) | (25 << 8) | 31) if cal else (self.active[29] >> 16 & 1) << 17 | (self.active[29] & 0xffff)
+        if a == 0x09:
+            return ((19 << 8) | 27) if running and self.active[29] >> 17 & 1 else self.active[31] & 0xffff
+        if a == 0x08:
+            return ((1 << 9) | (1 << 8) | (4 << 5) | 14) if running and self.active[29] >> 18 & 1 else 0
         if 0x10 <= a < 0x30:
             return self.shadow[a - 0x10]
         if 0x30 <= a < 0x50:
@@ -53,7 +63,7 @@ class FakeDevice:
         return 0
 
     def write(self, a, v):
-        if 0x10 <= a < 0x10 + 27:
+        if 0x10 <= a < 0x10 + 32:                       # words 0..31 (revision 13)
             self.shadow[a - 0x10] = v
         elif a == 0x02 and v == 1:
             self.active = list(self.shadow)
@@ -73,10 +83,14 @@ class BringupTests(unittest.TestCase):
         assert r["passed"]
         assert dev.active[0] == PROFILES["recommended"][0] and dev.active[26] == 0x680
         assert dev.active[0] & 1 and (dev.active[0] >> 5 & 3) == 2
+        assert dev.active[29] >> 17 & 3 == 3 and dev.active[30] == 0x54EC1F and dev.active[28] >> 11 & 1
+        c = b.calibration()
+        assert c["passed"] and c["peak"]["code0"] == 31 and c["timer"]["fine"] == 14 and c["coarse"]["code"] == -3
+        assert c["peak_bank1"] == dict(code0=27, code1=19)
         assert b.wait_trained(timeout=1.0, poll=0)["passed"]
         n = b.noise_sweep(settle=0)
         assert n["passed"] and abs(n["sigma_codes"] - FakeDevice.SIGMA) < 0.3
-        assert len(log) == 5 + len(n["rows"])
+        assert len(log) == 6 + len(n["rows"])
 
     def test_profiles_are_valid_control_words(self):
         for name, words in PROFILES.items():

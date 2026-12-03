@@ -70,82 +70,88 @@ Circuit 1: cap_mim_2f0_m4m5_noshield       |Circuit 2: cap_mim_2f0_m4m5_noshield
 Cell pin lists are equivalent.
 Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0_m4m5_noshield are equivalent.
 
-Class CHAOTIC_RNG_ANALOG (0):  Merged 3220 parallel devices.
+Class CHAOTIC_RNG_ANALOG (0):  Merged 3387 parallel devices.
 Class CHAOTIC_RNG_ANALOG (0):  Merged 20 series devices.
-Class CHAOTIC_RNG_ANALOG (1):  Merged 3080 parallel devices.
+Class CHAOTIC_RNG_ANALOG (1):  Merged 3241 parallel devices.
 Class CHAOTIC_RNG_ANALOG (1):  Merged 20 series devices.
 Subcircuit summary:
 Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG              
 -------------------------------------------|-------------------------------------------
-nfet_03v3 (3338->211)                      |nfet_03v3 (3276->211)                      
-pfet_03v3 (181->95)                        |pfet_03v3 (103->95)                        
+nfet_03v3 (3557->269)                      |nfet_03v3 (3495->269)                      
+diode_nd2ps_03v3 (33)                      |diode_nd2ps_03v3 (33)                      
+pfet_03v3 (203->111)                       |pfet_03v3 (119->111)                       
 ppolyf_u_1k (53->33)                       |ppolyf_u_1k (53->33)                       
 pnp_10p00x10p00 (10->3)                    |pnp_10p00x10p00 (10->3)                    
-diode_nd2ps_03v3 (17)                      |diode_nd2ps_03v3 (17)                      
 cap_mim_2f0_m4m5_noshield (24)             |cap_mim_2f0_m4m5_noshield (24)             
-Number of devices: 383                     |Number of devices: 383                     
-Number of nets: 246                        |Number of nets: 246                        
+Number of devices: 473                     |Number of devices: 473                     
+Number of nets: 295                        |Number of nets: 295                        
 ---------------------------------------------------------------------------------------
-Resolving symmetries by property value.
-Resolving symmetries by pin name.
-Resolving symmetries by net name.
-Netlists match with 3 symmetries.
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG              
+
+---------------------------------------------------------------------------------------
+Net: XQ1_70_0/pnp_bjt_0/pnp_10p00x10p00_0. |Net: XBIAS/VA                              
+  pnp_10p00x10p00/1 = 1                    |  pnp_10p00x10p00/3 = 1                    
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  pfet_03v3/(1|3) = 1                      |  pfet_03v3/(1|3) = 1                      
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: XQ3_71_0/pnp_bjt_0/pnp_10p00x10p00_0. |Net: XBIAS/VD                              
+  ppolyf_u_1k/(1|2) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+  pnp_10p00x10p00/1 = 1                    |  pnp_10p00x10p00/3 = 1                    
+                                           |                                           
+Net: XQ2A_62_0/pnp_bjt_0/pnp_10p00x10p00_0 |Net: XBIAS/VC                              
+  ppolyf_u_1k/(1|2) = 1                    |  ppolyf_u_1k/(1|2) = 1                    
+  pnp_10p00x10p00/1 = 1                    |  pnp_10p00x10p00/3 = 1                    
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: VSS                                   |Net: VSS                                   
+  nfet_03v3/4 = 269                        |  nfet_03v3/4 = 269                        
+  diode_nd2ps_03v3/anode = 33              |  diode_nd2ps_03v3/anode = 33              
+  nfet_03v3/(1|3) = 100                    |  nfet_03v3/(1|3) = 100                    
+  ppolyf_u_1k/3 = 33                       |  ppolyf_u_1k/3 = 33                       
+  pnp_10p00x10p00/2 = 3                    |  pnp_10p00x10p00/2 = 3                    
+  pnp_10p00x10p00/3 = 3                    |  pnp_10p00x10p00/1 = 3                    
+  ppolyf_u_1k/(1|2) = 2                    |  ppolyf_u_1k/(1|2) = 2                    
+  cap_mim_2f0_m4m5_noshield/2 = 15         |  cap_mim_2f0_m4m5_noshield/2 = 15         
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG              
+
+---------------------------------------------------------------------------------------
+Instance: pnp_10p00x10p00:3298             |Instance: pnp_10p00x10p00:QXBIAS_XQ3       
+  1 = 2                                    |  1 = 458                                  
+  2 = 458                                  |  2 = 458                                  
+  3 = 458                                  |  3 = 2                                    
+                                           |                                           
+Instance: pnp_10p00x10p00:1176             |Instance: pnp_10p00x10p00:QXBIAS_XQ2A      
+  1 = 2                                    |  1 = 458                                  
+  2 = 458                                  |  2 = 458                                  
+  3 = 458                                  |  3 = 2                                    
+                                           |                                           
+Instance: pnp_10p00x10p00:154              |Instance: pnp_10p00x10p00:QXBIAS_XQ1       
+  1 = 3                                    |  1 = 458                                  
+  2 = 458                                  |  2 = 458                                  
+  3 = 458                                  |  3 = 3                                    
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
 
 Subcircuit pins:
 Circuit 1: CHAOTIC_RNG_ANALOG              |Circuit 2: CHAOTIC_RNG_ANALOG              
 -------------------------------------------|-------------------------------------------
-VRP                                        |VRP                                        
-VRN                                        |VRN                                        
 BN                                         |BN                                         
-BIAS_SEL_B                                 |BIAS_SEL_B                                 
 BP                                         |BP                                         
 H_P                                        |H_P                                        
 H_N                                        |H_N                                        
 D_P                                        |D_P                                        
 D_N                                        |D_N                                        
 PHI_U_B                                    |PHI_U_B                                    
-REF_SEL_B                                  |REF_SEL_B                                  
-REF_SEL                                    |REF_SEL                                    
-VREF_EXT                                   |VREF_EXT                                   
-P0                                         |P0                                         
-P1                                         |P1                                         
-P0B                                        |P0B                                        
-P1B                                        |P1B                                        
-H0                                         |H0                                         
-H1                                         |H1                                         
-H0B                                        |H0B                                        
-H1B                                        |H1B                                        
-W0                                         |W0                                         
-W1                                         |W1                                         
-W0B                                        |W0B                                        
-W1B                                        |W1B                                        
-CAL_Z                                      |CAL_Z                                      
-CAL_Z_B                                    |CAL_Z_B                                    
-PHI_L                                      |PHI_L                                      
-PHI_L_B                                    |PHI_L_B                                    
-STR_A1                                     |STR_A1                                     
-STR_A2                                     |STR_A2                                     
-STR_A0                                     |STR_A0                                     
-STR_A3                                     |STR_A3                                     
-STR_B2                                     |STR_B2                                     
-STR_B0                                     |STR_B0                                     
-STR_B1                                     |STR_B1                                     
-STR_B3                                     |STR_B3                                     
-LATCH_N                                    |LATCH_N                                    
-LATCH_P                                    |LATCH_P                                    
-TMR_PG                                     |TMR_PG                                     
-TMR_EN                                     |TMR_EN                                     
-PHI_U                                      |PHI_U                                      
-ACT_U                                      |ACT_U                                      
-SP0                                        |SP0                                        
-SP3                                        |SP3                                        
-SP1                                        |SP1                                        
-SP2                                        |SP2                                        
-SN0                                        |SN0                                        
-SN1                                        |SN1                                        
-SN2                                        |SN2                                        
-SN3                                        |SN3                                        
-ET                                         |ET                                         
+VDD                                        |VDD                                        
+VRP                                        |VRP                                        
+VRN                                        |VRN                                        
 W_P                                        |W_P                                        
 W_N                                        |W_N                                        
 B_CM                                       |B_CM                                       
@@ -156,67 +162,122 @@ TMR_F3                                     |TMR_F3
 TMR_F4                                     |TMR_F4                                     
 VCM                                        |VCM                                        
 ET_B                                       |ET_B                                       
+BIAS_SEL_B                                 |BIAS_SEL_B                                 
 HS_N                                       |HS_N                                       
 HS_P                                       |HS_P                                       
-B0P                                        |B0P                                        
-B1P                                        |B1P                                        
-B0N                                        |B0N                                        
+B0P                                        |B1P **Mismatch**                           
+B1P                                        |B0P **Mismatch**                           
 B1N                                        |B1N                                        
-VDD                                        |VDD                                        
+B0N                                        |B0N                                        
+REF_SEL_B                                  |REF_SEL_B                                  
+REF_SEL                                    |REF_SEL                                    
+VREF_EXT                                   |VREF_EXT                                   
+H1                                         |H1                                         
+H0                                         |H0                                         
+H0B                                        |H1B **Mismatch**                           
+H1B                                        |H0B **Mismatch**                           
+W1                                         |W1                                         
+W0                                         |W0                                         
+P0                                         |P1 **Mismatch**                            
+P1                                         |P0 **Mismatch**                            
+P0B                                        |P1B **Mismatch**                           
+P1B                                        |P0B **Mismatch**                           
+W1B                                        |W1B                                        
+W0B                                        |W0B                                        
+CAL_Z                                      |CAL_Z                                      
+CAL_Z_B                                    |CAL_Z_B                                    
+PHI_L                                      |PHI_L                                      
+PHI_L_B                                    |PHI_L_B                                    
+STR_A0                                     |STR_A3 **Mismatch**                        
+STR_A1                                     |STR_A2 **Mismatch**                        
+STR_A2                                     |STR_A1 **Mismatch**                        
+STR_A3                                     |STR_A0 **Mismatch**                        
+STR_B2                                     |STR_B3 **Mismatch**                        
+STR_B0                                     |STR_B2 **Mismatch**                        
+STR_B1                                     |STR_B1                                     
+STR_B3                                     |STR_B0 **Mismatch**                        
+LATCH_N                                    |LATCH_N                                    
+LATCH_P                                    |LATCH_P                                    
+TMR_PG                                     |TMR_PG                                     
+PHI_U                                      |PHI_U                                      
+TMR_EN                                     |TMR_EN                                     
+ACT_U                                      |ACT_U                                      
+SP0                                        |SP3 **Mismatch**                           
+SP3                                        |SP2 **Mismatch**                           
+SP1                                        |SP1                                        
+SP2                                        |SP0 **Mismatch**                           
+SN0                                        |SN3 **Mismatch**                           
+SN1                                        |SN2 **Mismatch**                           
+SN2                                        |SN1 **Mismatch**                           
+SN3                                        |SN0 **Mismatch**                           
+ET                                         |ET                                         
+BT                                         |BT                                         
 LN                                         |LN                                         
 VSS                                        |VSS                                        
 VBG                                        |VBG                                        
 BIAS_SEL                                   |BIAS_SEL                                   
 PC_B                                       |PC_B                                       
+PTN3                                       |PTN6 **Mismatch**                          
+PTN0                                       |PTN5 **Mismatch**                          
+PTN4                                       |PTN4                                       
+PTN5                                       |PTN3 **Mismatch**                          
+PTN1                                       |PTN2 **Mismatch**                          
+PTN2                                       |PTN1 **Mismatch**                          
+PTN6                                       |PTN0 **Mismatch**                          
+PTP1                                       |PTP6 **Mismatch**                          
+PTP3                                       |PTP5 **Mismatch**                          
+PTP4                                       |PTP4                                       
+PTP5                                       |PTP3 **Mismatch**                          
+PTP6                                       |PTP2 **Mismatch**                          
+PTP2                                       |PTP1 **Mismatch**                          
+PTP0                                       |PTP0                                       
+E_AM                                       |E_AH **Mismatch**                          
+E_AH                                       |E_AM **Mismatch**                          
 E_AL                                       |E_AL                                       
-E_AM                                       |E_AM                                       
-E_AH                                       |E_AH                                       
-E_BL                                       |E_BL                                       
-E_BM                                       |E_BM                                       
 E_BH                                       |E_BH                                       
+E_BL                                       |E_BM **Mismatch**                          
+E_BM                                       |E_BL **Mismatch**                          
 STR_A4                                     |STR_A4                                     
 STR_B4                                     |STR_B4                                     
 ACT_U_B                                    |ACT_U_B                                    
-TMR_T1                                     |TMR_T1                                     
-TMR_T0                                     |TMR_T0                                     
-TMR_T2                                     |TMR_T2                                     
-SP4                                        |SP4                                        
-SPT0                                       |SPT0                                       
-SPT1                                       |SPT1                                       
-SPT2                                       |SPT2                                       
-SPT3                                       |SPT3                                       
-SPT4                                       |SPT4                                       
-SPT5                                       |SPT5                                       
-SPT6                                       |SPT6                                       
+TMR_T1                                     |TMR_T2 **Mismatch**                        
+TMR_T0                                     |TMR_T1 **Mismatch**                        
+TMR_T2                                     |TMR_T0 **Mismatch**                        
+SPT13                                      |SPT14 **Mismatch**                         
+SPT5                                       |SPT13 **Mismatch**                         
+SPT0                                       |SPT12 **Mismatch**                         
+SPT12                                      |SPT11 **Mismatch**                         
+SP4                                        |SPT10 **Mismatch**                         
+SPT3                                       |SPT9 **Mismatch**                          
+SPT10                                      |SPT8 **Mismatch**                          
 SPT7                                       |SPT7                                       
-SPT8                                       |SPT8                                       
-SPT9                                       |SPT9                                       
-SPT10                                      |SPT10                                      
-SPT11                                      |SPT11                                      
-SPT12                                      |SPT12                                      
-SPT13                                      |SPT13                                      
-SPT14                                      |SPT14                                      
-SN4                                        |SN4                                        
-SNT0                                       |SNT0                                       
-SNT1                                       |SNT1                                       
-SNT2                                       |SNT2                                       
-SNT3                                       |SNT3                                       
-SNT4                                       |SNT4                                       
-SNT5                                       |SNT5                                       
-SNT6                                       |SNT6                                       
-SNT7                                       |SNT7                                       
-SNT8                                       |SNT8                                       
-SNT9                                       |SNT9                                       
-SNT10                                      |SNT10                                      
-SNT11                                      |SNT11                                      
-SNT12                                      |SNT12                                      
-SNT13                                      |SNT13                                      
+SPT8                                       |SPT6 **Mismatch**                          
+SPT11                                      |SPT5 **Mismatch**                          
+SPT6                                       |SPT4 **Mismatch**                          
+SPT2                                       |SPT3 **Mismatch**                          
+SPT1                                       |SPT2 **Mismatch**                          
+SPT4                                       |SPT1 **Mismatch**                          
+SPT9                                       |SPT0 **Mismatch**                          
+SPT14                                      |SP4 **Mismatch**                           
 SNT14                                      |SNT14                                      
-BT                                         |BT                                         
+SNT8                                       |SNT13 **Mismatch**                         
+SNT6                                       |SNT12 **Mismatch**                         
+SNT1                                       |SNT11 **Mismatch**                         
+SN4                                        |SNT10 **Mismatch**                         
+SNT7                                       |SNT9 **Mismatch**                          
+SNT13                                      |SNT8 **Mismatch**                          
+SNT2                                       |SNT7 **Mismatch**                          
+SNT3                                       |SNT6 **Mismatch**                          
+SNT4                                       |SNT5 **Mismatch**                          
+SNT9                                       |SNT4 **Mismatch**                          
+SNT0                                       |SNT3 **Mismatch**                          
+SNT12                                      |SNT2 **Mismatch**                          
+SNT10                                      |SNT1 **Mismatch**                          
+SNT5                                       |SNT0 **Mismatch**                          
+SNT11                                      |SN4 **Mismatch**                           
 LP                                         |LP                                         
 ---------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
+Cell pin lists for CHAOTIC_RNG_ANALOG and CHAOTIC_RNG_ANALOG altered to match.
 Device classes CHAOTIC_RNG_ANALOG and CHAOTIC_RNG_ANALOG are equivalent.
 
-Final result: Circuits match uniquely.
-.
+Final result: Top level cell failed pin matching.

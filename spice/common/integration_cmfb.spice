@@ -4,9 +4,9 @@
 XTGPU D_P W_P PHI_U PHI_U_B VDD VSS TG
 XTGNU D_N W_N PHI_U PHI_U_B VDD VSS TG
 * Matched PMOS sourcing paths enabled only during update.
-MPCSP NSP B_CM VDD VDD PCH W={6*WP_UNIT} L={LMIN}
+MPCSP NSP B_CM VDD VDD PCH W={W_ICS} L={L_ICS}
 MCSEP W_P ACT_U_B NSP VDD PCH W={3*WP_UNIT} L={LMIN}
-MPCSN NSN B_CM VDD VDD PCH W={6*WP_UNIT} L={LMIN}
+MPCSN NSN B_CM VDD VDD PCH W={W_ICS} L={L_ICS}
 MCSEN W_N ACT_U_B NSN VDD PCH W={3*WP_UNIT} L={LMIN}
 * Common-mode detector: two signal devices versus two VCM-reference devices.
 MS1 NSIG W_P SS1 VSS NCH W={2*WN_UNIT} L={LMIN}

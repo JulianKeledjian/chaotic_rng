@@ -2,7 +2,7 @@
   "schema_version": 1,
   "library": "chaotic_rng_analog.spice",
   "technology": "gf180mcu",
-  "sha256": "d850b846985ffe84e1905e3e90521ac01a63131f315280c4e2681604a7cf15ee",
+  "sha256": "a3a587b73baf4304902c692be54719c8fa86c1b6e6e435a981a06773929c0b9b",
   "model": "GF180MCU-D foundry compact models",
   "nominal_supply_V": 3.3,
   "profile": {
@@ -48,7 +48,7 @@
     },
     {
       "path": "spice/common/design_params.inc",
-      "sha256": "752d6618db469da0ade050bcc7e6b38c5b65dc02d9d8891a8126bc1286c0287f"
+      "sha256": "72314bfd01fa9fae4db3bf711d10a8fc1cc3d313b62aa6895af5a632fa281c73"
     },
     {
       "path": "spice/common/generic_cmos_models.spice",
@@ -72,7 +72,7 @@
     },
     {
       "path": "spice/common/strongarm_ap.spice",
-      "sha256": "4e6d5421c02f9aafd6b9b39ab432e13677861c087e4c16c50f32b319516685ae"
+      "sha256": "b6446ad3ad1110a9e1d48f4593f9b487ce60a8b8e40d5614e8a368a190445060"
     },
     {
       "path": "spice/common/storage_banks.spice",
@@ -80,7 +80,7 @@
     },
     {
       "path": "spice/common/integration_cmfb.spice",
-      "sha256": "838ed23825f06b248548210734031027fc97d1f4e501026afa984ca770bfde38"
+      "sha256": "34949ed4b620c9e8b28968dec0acb892945842130e0443a790c8ce64137647d1"
     },
     {
       "path": "spice/common/binary_trim_dac.spice",

@@ -12,7 +12,11 @@ min-entropy per bit; the assessment is the minimum over the ten estimators.
 from __future__ import annotations
 import math
 import numpy as np
-from numba import njit
+try:
+    from numba import njit
+except ImportError:          # same results, pure Python (slower): the container image has no numba
+    def njit(*a, **k):
+        return a[0] if a and callable(a[0]) else (lambda f: f)
 
 Z = 2.576  # 99 % one-sided bound used throughout §6.3
 

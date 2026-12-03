@@ -8,6 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from build_digital_system import build, TOP
 from gf180_port import audit_dimensions
 from rng_spi import frame, RNG, tails, noise_monitor, mu_control, coarse_trim, TAIL_AM_BM, DEFAULT_TAILS, RESET_MU
+from rng_spi import peak_trim, peak_trim_bank1, cal_targets, RESET_PEAK, RESET_PEAK_B1, RESET_TARGETS
 
 
 class DigitalExportTests(unittest.TestCase):
@@ -20,9 +21,13 @@ class DigitalExportTests(unittest.TestCase):
             for removed in ("SC_SLOW_TRIM","SC_LANE","HELD_GM","BIAS_REFS_V5","V5_CORE"):
                 self.assertNotIn(removed,text)
             self.assertEqual(list(manifest["entry_points"]),[TOP])
-            self.assertEqual(len(manifest["entry_points"][TOP]),120)   # rev 12: +21 controls, VREF_EXT, VBG
+            self.assertEqual(len(manifest["entry_points"][TOP]),134)   # rev 12: +21 controls, VREF_EXT, VBG; rev 13: +14
             gates=manifest["control_bus"]
-            self.assertEqual(len(gates),93)
+            self.assertEqual(len(gates),107)
+            # revision 13: the peak-trim controls follow (0..92 unchanged)
+            self.assertEqual([gates[str(i)] for i in range(93,107)],
+                             [f"PTP{k}" for k in range(7)]+[f"PTN{k}" for k in range(7)])
+            self.assertIn("PEAK_TRIM",text)
             # revision 12 controls follow the revision-11 ones (0..71 unchanged)
             self.assertEqual([gates[str(i)] for i in range(67,93)],
                              ["TMR_EN","TMR_T0","TMR_T1","TMR_T2","TMR_PG"]+[f"TMR_F{k}" for k in range(5)]+
@@ -41,8 +46,11 @@ class DigitalExportTests(unittest.TestCase):
             self.assertIn("XINT D_P D_N W_P W_N PHI_UG PHI_UG_B ACT_UG ACT_UG_B",text)  # fold one-shot gates the integration
             self.assertNotIn("BINARY_TRIM_DAC",text)
             audit=audit_dimensions(text,(TOP,))[TOP]
-            self.assertEqual(audit["mos_instances"],306)  # rev 12: +35 bias, +23 fold timer, +15 steering, +4 CAL_ZERO
-            self.assertEqual(audit["parallel_mos_units"],3379)
+            # rev 12: +35 bias, +23 fold timer, +15 steering, +4 CAL_ZERO; rev 13: +74 PEAK_TRIM
+            self.assertEqual(audit["mos_instances"],380)
+            # rev 13 PEAK_TRIM: 27 BT copies, 2 PMOS mirror, 16 diode, 3 cascodes, 4 output switches,
+            # 7 x (two inverters + four switches) = 56, 127 units: +235
+            self.assertEqual(audit["parallel_mos_units"],3614)
             wrapper=(out/"chaotic_rng_system.v").read_text()
             for i,pin in gates.items():
                 self.assertIn(f".{pin}(analog_ctrl[{i}])",wrapper)
@@ -74,7 +82,18 @@ class SPIHostTests(unittest.TestCase):
         driver.stage(28,coarse_trim())                                              # rev 12 word 28
         self.assertEqual(transfers[-1],frame(0x2c,0x4800,True))
         self.assertEqual(coarse_trim(-45,False),0x400|(-45&0x3ff))
-        with self.assertRaises(ValueError):driver.stage(29,0)
+        driver.stage(29,peak_trim(calibrate_peak=True,calibrate_mu=True))          # rev 13 words 29/30
+        self.assertEqual(transfers[-1],frame(0x2d,0x071c1c,True))
+        self.assertEqual(peak_trim(),RESET_PEAK)
+        self.assertEqual(peak_trim(-5,9),0x0109fb)
+        self.assertEqual(cal_targets(),RESET_TARGETS)     # 50 mV, mu 1.60 at the post-layout DAC scale
+        self.assertEqual(cal_targets(skew=-5),0xb4ec1f)
+        with self.assertRaises(ValueError):cal_targets(skew=8)
+        with self.assertRaises(ValueError):peak_trim(-128)
+        driver.stage(31,peak_trim_bank1(-3,7))                                     # rev 13 word 31
+        self.assertEqual(transfers[-1],frame(0x2f,0x0007fd,True))
+        self.assertEqual(peak_trim_bank1(),RESET_PEAK_B1)
+        with self.assertRaises(ValueError):driver.stage(32,0)
         self.assertEqual(tails(),DEFAULT_TAILS)
         self.assertEqual(tails(first_fold=TAIL_AM_BM),0x4a14a1)
         self.assertEqual(noise_monitor(),0x3d1898)

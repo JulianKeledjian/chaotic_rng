@@ -93,7 +93,24 @@ def bias_job(seed):
 
 
 def die_path(seed):
-    return NETS / f"die{seed}.spice"
+    return NETS / f"{DIE_PREFIX}die{seed}.spice"
+
+
+DIE_PREFIX = ""
+
+
+def ota4_dies(n):
+    """Dies with the bandgap amplifier's (OTA_P) devices at four times the area (MULT = 4): stage bias_ota4."""
+    global DIE_PREFIX
+    DIE_PREFIX = "ota4_"
+    for seed in range(1, n + 1):
+        src, dst = NETS / f"die{seed}.spice", die_path(seed)
+        if not dst.exists():
+            t = src.read_text()
+            m = re.search(r"\.subckt OTA_P .*?\.ends OTA_P", t, re.S)
+            b, k = re.subn(r"MULT=\{1\}", "MULT={4}", m[0])
+            assert k == 5, k
+            dst.write_text(t[:m.start()] + b + t[m.end():])
 
 
 # ------------------------------------------------------------------ steering units (DC)
@@ -223,26 +240,44 @@ def branch_fit(rows):
 
 
 # ------------------------------------------------------------------ block breakdown
-GROUPS = {"integrator": ("INTEGRATION_CMFB",), "latch": ("STRONGARM_FS",), "buffers": ("UNITY_BUFFER",),
+# A group lists subcircuits ("SUB": every device in it) or instances ("SUB:XA,XB": only those
+# devices of SUB). The latch is split by role to point at the devices worth resizing.
+GROUPS = {"integrator": ("INTEGRATION_CMFB",), "buffers": ("UNITY_BUFFER",),
+          "latch_input": ("STRONGARM_FS:XMAP,XMAN,XMBP,XMBN,XRAM_0,XRAN_0,XRBP_0,XRBN_0",),
+          "latch_tail": ("STRONGARM_FS:XMSAL,XMIAL,XMSAM,XMIAM,XMSAH,XMIAH,XMSBL,XMIBL,XMSBM,XMIBM,XMSBH,XMIBH",),
+          "latch_regen": ("STRONGARM_FS:XMPP,XMPN,XMNP,XMNN,XMPR0,XMPR1,XMPR2,XMPR3",),
+          "latch_steer": ("STRONGARM_FS:" + ",".join(f"XMS{k}{i}" for k in "UAB" for i in range(5)),),
           "switches": ("TG", "INV", "OUTBUF", "NAND2"),
           "bias": ("BIAS_REFS_V12", "OTA_P", "OTA_N", "REFERENCE_BUFFER")}
 N_BREAK = 10
 
 
+def _keep_spec(group):
+    whole, inst = set(), {}
+    for spec in GROUPS[group]:
+        sub, _, names = spec.partition(":")
+        if names:
+            inst.setdefault(sub.upper(), set()).update(n.upper() for n in names.split(","))
+        else:
+            whole.add(sub.upper())
+    return whole, inst
+
+
 def group_netlist(group, seed):
-    """Die `seed` with MOS mismatch only in the subcircuits of `group` (others use mismatch-free
-    wrappers); resistor mismatch only in those subcircuits too."""
+    """Die `seed` with MOS mismatch only in the devices of `group` (others use mismatch-free
+    wrappers); resistor mismatch only in those devices too."""
     p = NETS / f"{group}_die{seed}.spice"
     if p.exists():
         return p
-    keep, out, cur = set(GROUPS[group]), [], None
+    (whole, inst), out, cur = _keep_spec(group), [], None
     for line in BASE.splitlines():
         tok = line.split()
         if tok and tok[0].lower() == ".subckt":
             cur = tok[1].upper()
         elif tok and tok[0].lower() == ".ends":
             cur = None
-        if cur is not None and cur not in keep and not cur.startswith("GF180_"):
+        kept = cur in whole or (cur in inst and tok and tok[0].upper() in inst[cur])
+        if cur is not None and not kept and not cur.startswith("GF180_"):
             line = re.sub(r"\bGF180_([NP])MOS\b(?!_IDEAL)", r"GF180_\1MOS_IDEAL", line)
             line = re.sub(r"r_length=\{(\S+?)\*\(1\+agauss\([^)]*\)\)\}", r"r_length=\1", line)
         out.append(line)
@@ -284,6 +319,14 @@ def report():
               f"- Tail current, legacy (resistor) mode: {fmt(stats([r['legacy_tail_uA'] for r in b]), ' µA', 2)}",
               f"- DAC unit current, reference mode: {fmt(stats([r['ref_dac_nA'] for r in b]), ' nA', 2)}",
               f"- Settled in both modes: {sum(r['ref_settled'] and r['legacy_settled'] for r in b)} of {len(b)}", ""]
+    b4 = J("bias_ota4")
+    if b4:
+        L += ["### Bandgap amplifier at four times the area (stage bias_ota4)", "",
+              "OTA_P's five devices at MULT = 4, so four times its area and its current (the same dies otherwise):", "",
+              f"- VBG: {fmt(stats([r['ref_vbg'] for r in b4]), ' V', 4)}",
+              f"- Tail current, reference mode: {fmt(stats([r['ref_tail_uA'] for r in b4]), ' µA', 2)}",
+              f"- DAC unit current, reference mode: {fmt(stats([r['ref_dac_nA'] for r in b4]), ' nA', 2)}",
+              f"- Settled in both modes: {sum(r['ref_settled'] and r['legacy_settled'] for r in b4)} of {len(b4)}", ""]
     u = J("units")
     if u:
         steps_min, nonmono = [], 0
@@ -333,6 +376,26 @@ def report():
               f"{fmt(stats([r['branch']['slope_neg'] for r in m]), '', 4)}",
               f"- Skew (relative slope difference): {fmt(stats([r['branch']['skew'] for r in m]), '', 4)}",
               f"- Apex jump: {fmt(stats([r['branch']['jump_mV'] for r in m]), ' mV', 2)}", ""]
+    bd = J("breakdown")
+    if bd:
+        groups = list(dict.fromkeys(r["group"] for r in bd))
+        nom_peak = 49.70                               # schematic reset map, results/mu_control
+        L += ["## Block breakdown (return map at reset)", "",
+              f"Mismatch in one group of devices at a time, the same {N_BREAK} seeds per group. Peak deviation is",
+              f"from the mismatch-free {nom_peak:.2f} mV. σ over the seeds; RSS = root-sum-square of the groups.", "",
+              "| group | σ peak (mV) | σ jump (mV) | σ mu | σ skew |", "|---|---|---|---|---|"]
+        tot = dict(p=0.0, j=0.0, m=0.0, s=0.0)
+        for g in groups:
+            rows = [r for r in bd if r["group"] == g]
+            sp = float(np.sqrt(np.mean([(r["fit"]["offset_mV"] - nom_peak) ** 2 for r in rows])))
+            sj = float(np.sqrt(np.mean([r["branch"]["jump_mV"] ** 2 for r in rows])))
+            sm = stats([r["fit"]["effective_slope"] for r in rows])["sigma"]
+            ss = stats([r["branch"]["skew"] for r in rows])["sigma"]
+            for k, v in zip("pjms", (sp, sj, sm, ss)):
+                tot[k] += v * v
+            L.append(f"| {g} | {sp:.1f} | {sj:.1f} | {sm:.4f} | {ss:.4f} |")
+        L.append(f"| **RSS** | {tot['p'] ** .5:.1f} | {tot['j'] ** .5:.1f} | {tot['m'] ** .5:.4f} | {tot['s'] ** .5:.4f} |")
+        L.append("")
     (OUT / "README.md").write_text("\n".join(L))
     print(f"wrote {OUT / 'README.md'}")
 
@@ -355,11 +418,17 @@ def main():
     s.EXE = ssc.cg.compile_timeline(s.WORK)
     if a.stage in ("coarse", "all"):
         coarse_timelines()
-    if a.stage in ("maps", "all"):
+    if a.stage in ("maps", "breakdown", "all"):
         for q in (0, 1):
             ssc.cg.timeline(s.EXE, s.WORK, [q << 1 | 1], mode=1, update=1, tails=ssc.TIMING["tails"], timer="9",
                             mu="10", ctrim="0")
+    if a.stage == "bias_ota4":
+        ota4_dies(N_BIAS)
     with futures.ProcessPoolExecutor(a.jobs) as pool:
+        if a.stage == "bias_ota4":
+            res = list(pool.map(bias_job, range(1, N_BIAS + 1)))
+            (OUT / "bias_ota4.json").write_text(json.dumps(res, indent=1))
+            print(f"bias_ota4: {N_BIAS} dies", flush=True)
         for name, fn, n in (("bias", bias_job, N_BIAS), ("units", units_job, N_UNITS), ("fine", fine_job, N_FINE),
                             ("coarse", coarse_job, N_COARSE)):
             if a.stage in (name, "all"):

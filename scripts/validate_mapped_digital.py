@@ -30,7 +30,7 @@ def main():
              str(out/"mapped_for_test.v"),str(models/"primitives.v"),
              str(models/"gf180mcu_fd_sc_mcu9t5v0.v"),"tests/rtl/tb_gate_equivalence.sv"]
     run(command,out/"equivalence_compile.log")
-    stdout=run(["vvp",str(out/"equivalence.vvp")],out/"equivalence.log",timeout=1200)
+    stdout=run(["vvp",str(out/"equivalence.vvp")],out/"equivalence.log",timeout=5400)   # rev 13: the start-up calibrations lengthen it
     if "PASS mapped" not in stdout:raise RuntimeError("missing success marker")
     report["functional_equivalence"]=dict(passed=True,output=stdout,
         scope="cycle comparison with GF180 functional models; no SDF delays",

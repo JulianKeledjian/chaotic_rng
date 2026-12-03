@@ -10,6 +10,9 @@
 .param W_REGEN_N=2.5u
 .param W_REGEN_P=5u
 .param W_INPUT=4u
+.param L_INPUT={LMIN}
+.param W_ICS={6*WP_UNIT}
+.param L_ICS={LMIN}
 .param W_SWITCH=2u
 .param W_TAIL=2u
 .param R_DEG=2k
@@ -44,94 +47,94 @@ XMNR NR IN NT VSS GF180_NMOS W={2*(WDIFF)} L={2*LMIN} MULT={1}
 XMTAIL NT BN VSS VSS GF180_NMOS W={WTAIL} L={LMIN} MULT={1}
 XMOP OUT NR VDD VDD GF180_PMOS W={WOUTP} L={LMIN} MULT={1}
 XMON OUT BN VSS VSS GF180_NMOS W={2*WN_UNIT} L={LMIN} MULT={1}
-XRZ_0 NR NZ VSS ppolyf_u_1k r_width=1e-06 r_length=4.681177e-06
-XCC_0 NZ OUT cap_mim_2f0_m4m5_noshield c_width=6.85335915343e-06 c_length=6.85335915343e-06
+XRZ_0 NR NZ VSS ppolyf_u_1k r_width=1e-06 r_length=4.68e-06
+XCC_0 NZ OUT cap_mim_2f0_m4m5_noshield c_width=6.85e-06 c_length=6.85e-06
 .ends UNITY_BUFFER
 .subckt REFERENCE_BUFFER IN OUT BN VDD VSS
 XBUF IN OUT BN VDD VSS UNITY_BUFFER
 .ends REFERENCE_BUFFER
 .subckt BIAS_REFS_V4 VDD VSS BN BP BT VRP VCM VRN
-XRBN_0 VDD BN VSS ppolyf_u_1k r_width=1e-06 r_length=2.8941177e-05
+XRBN_0 VDD BN VSS ppolyf_u_1k r_width=1e-06 r_length=2.894e-05
 XMBN BN BN VSS VSS GF180_NMOS W={4*WN_UNIT} L={LMIN} MULT={1}
-XCBN_0 BN VSS cap_mim_2f0_m4m5_noshield c_width=2.2178573836e-05 c_length=2.2178573836e-05
+XCBN_0 BN VSS cap_mim_2f0_m4m5_noshield c_width=2.218e-05 c_length=2.218e-05
 XMBP_P BP BP VDD VDD GF180_PMOS W={4*WP_UNIT} L={LMIN} MULT={1}
 XMBP_N BP BN VSS VSS GF180_NMOS W={4*WN_UNIT} L={LMIN} MULT={1}
-XCBP_0 BP VSS cap_mim_2f0_m4m5_noshield c_width=2.2178573836e-05 c_length=2.2178573836e-05
-XRBT_0 VDD BT VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
+XCBP_0 BP VSS cap_mim_2f0_m4m5_noshield c_width=2.218e-05 c_length=2.218e-05
+XRBT_0 VDD BT VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
 XMBT BT BT VSS VSS GF180_NMOS W={WN_UNIT} L={LMIN} MULT={1024}
-XCBT_0 BT VSS cap_mim_2f0_m4m5_noshield c_width=2.2178573836e-05 c_length=2.2178573836e-05
-XRRP_0 VDD RRP_series1 VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
-XRRP_1 RRP_series1 RRP_series2 VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
-XRRP_2 RRP_series2 RRP_series3 VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
-XRRP_3 RRP_series3 VRP_RAW VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
-XRRC1_0 VRP_RAW VCM_RAW VSS ppolyf_u_1k r_width=1e-06 r_length=9.533177e-06
-XRRC2_0 VCM_RAW VRN_RAW VSS ppolyf_u_1k r_width=1e-06 r_length=9.533177e-06
-XRRN_0 VRN_RAW RRN_series1 VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
-XRRN_1 RRN_series1 RRN_series2 VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
-XRRN_2 RRN_series2 RRN_series3 VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
-XRRN_3 RRN_series3 VSS VSS ppolyf_u_1k r_width=1e-06 r_length=7.7461177e-05
+XCBT_0 BT VSS cap_mim_2f0_m4m5_noshield c_width=2.218e-05 c_length=2.218e-05
+XRRP_0 VDD RRP_series1 VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
+XRRP_1 RRP_series1 RRP_series2 VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
+XRRP_2 RRP_series2 RRP_series3 VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
+XRRP_3 RRP_series3 VRP_RAW VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
+XRRC1_0 VRP_RAW VCM_RAW VSS ppolyf_u_1k r_width=1e-06 r_length=9.53e-06
+XRRC2_0 VCM_RAW VRN_RAW VSS ppolyf_u_1k r_width=1e-06 r_length=9.53e-06
+XRRN_0 VRN_RAW RRN_series1 VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
+XRRN_1 RRN_series1 RRN_series2 VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
+XRRN_2 RRN_series2 RRN_series3 VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
+XRRN_3 RRN_series3 VSS VSS ppolyf_u_1k r_width=1e-06 r_length=7.746e-05
 XBRP VRP_RAW VRP BN VDD VSS REFERENCE_BUFFER
 XBRC VCM_RAW VCM BN VDD VSS REFERENCE_BUFFER
 XBRN VRN_RAW VRN BN VDD VSS REFERENCE_BUFFER
-XDEC_VRP_0 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_1 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_2 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_3 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_4 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_5 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_6 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_7 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_8 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_9 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRP_10 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_0 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_1 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_2 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_3 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_4 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_5 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_6 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_7 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_8 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_9 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VCM_10 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_0 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_1 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_2 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_3 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_4 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_5 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_6 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_7 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_8 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_9 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
-XDEC_VRN_10 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.7350097752e-05 c_length=6.7350097752e-05
+XDEC_VRP_0 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_1 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_2 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_3 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_4 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_5 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_6 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_7 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_8 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_9 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRP_10 VRP VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_0 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_1 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_2 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_3 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_4 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_5 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_6 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_7 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_8 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_9 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VCM_10 VCM VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_0 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_1 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_2 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_3 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_4 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_5 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_6 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_7 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_8 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_9 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
+XDEC_VRN_10 VRN VSS cap_mim_2f0_m4m5_noshield c_width=6.735e-05 c_length=6.735e-05
 .ends BIAS_REFS_V4
 .subckt BIAS_REFS_V5 VDD VSS BN BP BT BSCN BSCP VRP VCM VRN
 XV4 VDD VSS BN BP BT VRP VCM VRN BIAS_REFS_V4
-XRSC_0 VDD RSC_series1 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_1 RSC_series1 RSC_series2 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_2 RSC_series2 RSC_series3 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_3 RSC_series3 RSC_series4 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_4 RSC_series4 RSC_series5 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_5 RSC_series5 RSC_series6 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_6 RSC_series6 RSC_series7 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_7 RSC_series7 RSC_series8 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_8 RSC_series8 RSC_series9 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_9 RSC_series9 RSC_series10 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_10 RSC_series10 RSC_series11 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_11 RSC_series11 RSC_series12 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_12 RSC_series12 RSC_series13 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_13 RSC_series13 RSC_series14 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_14 RSC_series14 RSC_series15 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_15 RSC_series15 RSC_series16 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_16 RSC_series16 RSC_series17 VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
-XRSC_17 RSC_series17 BSCN VSS ppolyf_u_1k r_width=1e-06 r_length=9.6869177e-05
+XRSC_0 VDD RSC_series1 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_1 RSC_series1 RSC_series2 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_2 RSC_series2 RSC_series3 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_3 RSC_series3 RSC_series4 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_4 RSC_series4 RSC_series5 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_5 RSC_series5 RSC_series6 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_6 RSC_series6 RSC_series7 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_7 RSC_series7 RSC_series8 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_8 RSC_series8 RSC_series9 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_9 RSC_series9 RSC_series10 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_10 RSC_series10 RSC_series11 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_11 RSC_series11 RSC_series12 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_12 RSC_series12 RSC_series13 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_13 RSC_series13 RSC_series14 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_14 RSC_series14 RSC_series15 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_15 RSC_series15 RSC_series16 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_16 RSC_series16 RSC_series17 VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
+XRSC_17 RSC_series17 BSCN VSS ppolyf_u_1k r_width=1e-06 r_length=9.687e-05
 XMSCN BSCN BSCN VSS VSS GF180_NMOS W={8*WN_UNIT} L={LMIN} MULT={1}
-XCSCN_0 BSCN VSS cap_mim_2f0_m4m5_noshield c_width=2.2178573836e-05 c_length=2.2178573836e-05
+XCSCN_0 BSCN VSS cap_mim_2f0_m4m5_noshield c_width=2.218e-05 c_length=2.218e-05
 XMSCP_P BSCP BSCP VDD VDD GF180_PMOS W={8*WP_UNIT} L={LMIN} MULT={1}
 XMSCP_N BSCP BSCN VSS VSS GF180_NMOS W={8*WN_UNIT} L={LMIN} MULT={1}
-XCSCP_0 BSCP VSS cap_mim_2f0_m4m5_noshield c_width=2.2178573836e-05 c_length=2.2178573836e-05
+XCSCP_0 BSCP VSS cap_mim_2f0_m4m5_noshield c_width=2.218e-05 c_length=2.218e-05
 .ends BIAS_REFS_V5
 .subckt STRONGARM_AP H_P H_N D_P D_N LP LN LATCH_P LATCH_N PC_B PHI_L PHI_L_B E_AL E_AM E_AH E_BL E_BM E_BH BN VDD VSS
 XMPP OP ON VDD VDD GF180_PMOS W={W_REGEN_P} L={LMIN} MULT={1}
@@ -142,18 +145,18 @@ XMPR0 OP PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
 XMPR1 ON PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
 XMPR2 LP PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
 XMPR3 LN PC_B VDD VDD GF180_PMOS W={2*WP_UNIT} L={LMIN} MULT={1}
-XCLP_0 LP VSS cap_mim_2f0_m4m5_noshield c_width=5.25669326756e-06 c_length=5.25669326756e-06
-XCLN_0 LN VSS cap_mim_2f0_m4m5_noshield c_width=5.25669326756e-06 c_length=5.25669326756e-06
+XCLP_0 LP VSS cap_mim_2f0_m4m5_noshield c_width=5.26e-06 c_length=5.26e-06
+XCLN_0 LN VSS cap_mim_2f0_m4m5_noshield c_width=5.26e-06 c_length=5.26e-06
 XTGLP LP D_P PHI_L PHI_L_B VDD VSS TG
 XTGLN LN D_N PHI_L PHI_L_B VDD VSS TG
-XMAP D_P H_P SAP VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
-XRAM_0 SAP TA VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
-XMAN D_N H_N SAN VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
-XRAN_0 SAN TA VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
-XMBP D_P H_N SBP VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
-XRBP_0 SBP TB VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
-XMBN D_N H_P SBN VSS GF180_NMOS W={W_INPUT} L={LMIN} MULT={1}
-XRBN_0 SBN TB VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XMAP D_P H_P SAP VSS GF180_NMOS W={W_INPUT} L={L_INPUT} MULT={1}
+XRAM_0 SAP TA VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
+XMAN D_N H_N SAN VSS GF180_NMOS W={W_INPUT} L={L_INPUT} MULT={1}
+XRAN_0 SAN TA VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
+XMBP D_P H_N SBP VSS GF180_NMOS W={W_INPUT} L={L_INPUT} MULT={1}
+XRBP_0 SBP TB VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
+XMBN D_N H_P SBN VSS GF180_NMOS W={W_INPUT} L={L_INPUT} MULT={1}
+XRBN_0 SBN TB VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMSAL TA E_AL NAL VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
 XMIAL NAL BN VSS VSS GF180_NMOS W={1.00*W_TAIL} L={LMIN} MULT={1}
 XMSAM TA E_AM NAM VSS GF180_NMOS W={2*W_SWITCH} L={LMIN} MULT={1}
@@ -172,16 +175,16 @@ XON ON LATCH_N VDD VSS OUTBUF
 .subckt STORAGE_BANKS VRP VRN HS_P HS_N W_P W_N B0P B0N B1P B1N P0 P0B H0 H0B W0 W0B P1 P1B H1 H1B W1 W1B VDD VSS
 XP0P VRP B0P P0 P0B VDD VSS TG
 XP0N VRN B0N P0 P0B VDD VSS TG
-XCH0P_0 B0P VSS cap_mim_2f0_m4m5_noshield c_width=9.7884570203e-06 c_length=9.7884570203e-06
-XCH0N_0 B0N VSS cap_mim_2f0_m4m5_noshield c_width=9.7884570203e-06 c_length=9.7884570203e-06
+XCH0P_0 B0P VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
+XCH0N_0 B0N VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
 XH0P B0P HS_P H0 H0B VDD VSS TG
 XH0N B0N HS_N H0 H0B VDD VSS TG
 XW0P B0P W_P W0 W0B VDD VSS TG
 XW0N B0N W_N W0 W0B VDD VSS TG
 XP1P VRP B1P P1 P1B VDD VSS TG
 XP1N VRN B1N P1 P1B VDD VSS TG
-XCH1P_0 B1P VSS cap_mim_2f0_m4m5_noshield c_width=9.7884570203e-06 c_length=9.7884570203e-06
-XCH1N_0 B1N VSS cap_mim_2f0_m4m5_noshield c_width=9.7884570203e-06 c_length=9.7884570203e-06
+XCH1P_0 B1P VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
+XCH1N_0 B1N VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
 XH1P B1P HS_P H1 H1B VDD VSS TG
 XH1N B1N HS_N H1 H1B VDD VSS TG
 XW1P B1P W_P W1 W1B VDD VSS TG
@@ -190,21 +193,21 @@ XW1N B1N W_N W1 W1B VDD VSS TG
 .subckt INTEGRATION_CMFB D_P D_N W_P W_N PHI_U PHI_U_B ACT_U ACT_U_B BN BP VCM B_CM VDD VSS
 XTGPU D_P W_P PHI_U PHI_U_B VDD VSS TG
 XTGNU D_N W_N PHI_U PHI_U_B VDD VSS TG
-XMPCSP NSP B_CM VDD VDD GF180_PMOS W={6*WP_UNIT} L={LMIN} MULT={1}
+XMPCSP NSP B_CM VDD VDD GF180_PMOS W={W_ICS} L={L_ICS} MULT={1}
 XMCSEP W_P ACT_U_B NSP VDD GF180_PMOS W={3*WP_UNIT} L={LMIN} MULT={1}
-XMPCSN NSN B_CM VDD VDD GF180_PMOS W={6*WP_UNIT} L={LMIN} MULT={1}
+XMPCSN NSN B_CM VDD VDD GF180_PMOS W={W_ICS} L={L_ICS} MULT={1}
 XMCSEN W_N ACT_U_B NSN VDD GF180_PMOS W={3*WP_UNIT} L={LMIN} MULT={1}
 XMS1 NSIG W_P SS1 VSS GF180_NMOS W={2*WN_UNIT} L={LMIN} MULT={1}
-XRS1_0 SS1 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRS1_0 SS1 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMS2 NSIG W_N SS2 VSS GF180_NMOS W={2*WN_UNIT} L={LMIN} MULT={1}
-XRS2_0 SS2 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRS2_0 SS2 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMR1 B_CM VCM SR1 VSS GF180_NMOS W={2*WN_UNIT} L={LMIN} MULT={1}
-XRR1_0 SR1 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRR1_0 SR1 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMR2 B_CM VCM SR2 VSS GF180_NMOS W={2*WN_UNIT} L={LMIN} MULT={1}
-XRR2_0 SR2 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRR2_0 SR2 NTAIL VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMCML NSIG NSIG VDD VDD GF180_PMOS W={4*WP_UNIT} L={LMIN} MULT={1}
 XMCMR B_CM NSIG VDD VDD GF180_PMOS W={4*WP_UNIT} L={LMIN} MULT={1}
-XCPCM_0 B_CM VSS cap_mim_2f0_m4m5_noshield c_width=9.7884570203e-06 c_length=9.7884570203e-06
+XCPCM_0 B_CM VSS cap_mim_2f0_m4m5_noshield c_width=9.79e-06 c_length=9.79e-06
 XMEN NTAIL ACT_U NT2 VSS GF180_NMOS W={2*WN_UNIT} L={LMIN} MULT={1}
 XMTL NT2 BN VSS VSS GF180_NMOS W={4*WN_UNIT} L={LMIN} MULT={1}
 XCLAMP BP B_CM ACT_U_B ACT_U VDD VSS TG
@@ -263,13 +266,13 @@ XMNE NEN E_A VSS VSS GF180_NMOS W={2*WN_UNIT} L={LMIN} MULT={1}
 XMPEH NPS E_H_B VDD VDD GF180_PMOS W={3*WP_UNIT} L={LMIN} MULT={1}
 XMPSH NPT BSCP NPS VDD GF180_PMOS W={4*WP_UNIT} L={LMIN} MULT={1}
 XMPL LP A_N SPL VDD GF180_PMOS W={4*WP_UNIT} L={LMIN} MULT={1}
-XRPL_0 SPL NPT VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRPL_0 SPL NPT VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMPN LN A_P SPN VDD GF180_PMOS W={4*WP_UNIT} L={LMIN} MULT={1}
-XRPN_0 SPN NPT VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRPN_0 SPN NPT VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMNL LP A_N SNL VSS GF180_NMOS W={4*WN_UNIT} L={LMIN} MULT={1}
-XRNL_0 SNL NNT VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRNL_0 SNL NNT VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMNN LN A_P SNN VSS GF180_NMOS W={4*WN_UNIT} L={LMIN} MULT={1}
-XRNN_0 SNN NNT VSS ppolyf_u_1k r_width=1e-06 r_length=1.769977e-06
+XRNN_0 SNN NNT VSS ppolyf_u_1k r_width=1e-06 r_length=1.77e-06
 XMNSH NNT BSCN NEN VSS GF180_NMOS W={4*WN_UNIT} L={LMIN} MULT={1}
 XMNEH NEN E_H VSS VSS GF180_NMOS W={3*WN_UNIT} L={LMIN} MULT={1}
 .ends HELD_GM
@@ -278,8 +281,8 @@ XSC0 A_P A_N Z0 Z0_B E_A E_A_B BSCN BSCP VDD VSS SC_LANE MULT=1
 XSC1 A_P A_N Z1 Z1_B E_A E_A_B BSCN BSCP VDD VSS SC_LANE MULT=1
 XSC2 A_P A_N Z2 Z2_B E_A E_A_B BSCN BSCP VDD VSS SC_LANE MULT=1
 XSC3 A_P A_N Z3 Z3_B E_A E_A_B BSCN BSCP VDD VSS SC_LANE MULT=1
-XCAP_0 A_P VCM cap_mim_2f0_m4m5_noshield c_width=3.14635384031e-05 c_length=3.14635384031e-05
-XCAN_0 A_N VCM cap_mim_2f0_m4m5_noshield c_width=3.14635384031e-05 c_length=3.14635384031e-05
+XCAP_0 A_P VCM cap_mim_2f0_m4m5_noshield c_width=3.146e-05 c_length=3.146e-05
+XCAN_0 A_N VCM cap_mim_2f0_m4m5_noshield c_width=3.146e-05 c_length=3.146e-05
 XRAP A_P VCM R_A R_A_B VDD VSS TG
 XRAN A_N VCM R_A R_A_B VDD VSS TG
 XHOLD A_P A_N LP LN E_H E_H_B BSCN BSCP VDD VSS HELD_GM

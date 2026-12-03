@@ -104,6 +104,56 @@ def rect(b):
     return f"RECT {b.left:.3f} {b.bottom:.3f} {b.right:.3f} {b.top:.3f} ;"
 
 
+def antenna_areas():
+    """Per-net gate and diffusion area (um^2) from the extracted macro (layout/pex), for the pins'
+    ANTENNAGATEAREA / ANTENNADIFFAREA: without them the router's antenna repair cannot see that a
+    control pin drives gates inside the macro (sign-off found a 500 um control route with no diode)."""
+    import os, re
+    pex = f"{ROOT}/layout/pex/chaotic_rng_analog_pex.spice"
+    if not os.path.exists(pex) or os.path.getmtime(pex) < os.path.getmtime(SRC):
+        raise SystemExit(f"abstract: {pex} missing or older than {SRC}: run build/pex.sh first")
+    scale = dict(f=1e-15, p=1e-12, n=1e-9, u=1e-6, m=1e-3)
+    num = lambda s: float(s[:-1]) * scale[s[-1]] if s[-1] in scale else float(s)
+    gate, diff, body, inside = {}, {}, [], False
+    for line in open(pex):
+        if line.startswith(".subckt CHAOTIC_RNG_ANALOG_PEX"):
+            inside = True; continue
+        if inside and line.startswith(".ends"):
+            break
+        if inside:
+            if line.startswith("+") and body:
+                body[-1] += " " + line[1:].strip()
+            else:
+                body.append(line.strip())
+    for line in body:
+        f = line.split()
+        if not f:
+            continue
+        kv = dict(x.split("=", 1) for x in f if "=" in x)
+        if f[0][0] in "XM" and len(f) > 5 and re.match(r"[np]fet", f[5]):
+            d, g, s_ = f[1], f[2], f[3]
+            w, l, m = num(kv["w"]) * 1e6, num(kv["l"]) * 1e6, float(kv.get("m", kv.get("mult", 1)))
+            gate[g] = gate.get(g, 0.0) + w * l * m
+            diff[d] = diff.get(d, 0.0) + num(kv.get("ad", "0")) * 1e12 * m
+            diff[s_] = diff.get(s_, 0.0) + num(kv.get("as", "0")) * 1e12 * m
+        elif f[0][0] == "D" and len(f) > 3:
+            for n in f[1:3]:
+                diff[n] = diff.get(n, 0.0) + num(kv.get("area", "0")) * 1e12
+    return gate, diff
+
+
+GATE, DIFF = antenna_areas()
+
+
+def antenna(name):
+    out = []
+    if GATE.get(name, 0.0) > 0:
+        out.append(f"    ANTENNAGATEAREA {GATE[name]:.4f} ;")
+    if DIFF.get(name, 0.0) > 0:
+        out.append(f"    ANTENNADIFFAREA {DIFF[name]:.4f} ;")
+    return out
+
+
 lef = ["VERSION 5.8 ;", 'BUSBITCHARS "[]" ;', 'DIVIDERCHAR "/" ;', "",
        f"MACRO {TOP}", "  CLASS BLOCK ;", f"  FOREIGN {TOP} 0 0 ;", "  ORIGIN 0 0 ;",
        f"  SIZE {W:.3f} BY {H:.3f} ;", "  SYMMETRY X Y ;"]
@@ -114,7 +164,7 @@ for name in sorted(pins):
         direction, use = "OUTPUT", "SIGNAL"
     else:
         direction, use = "INOUT", "ANALOG"
-    lef += [f"  PIN {name}", f"    DIRECTION {direction} ;", f"    USE {use} ;", "    PORT",
+    lef += [f"  PIN {name}", f"    DIRECTION {direction} ;", f"    USE {use} ;"] + antenna(name) + ["    PORT",
             "      LAYER Metal3 ;", f"        {rect(pins[name])}", "    END", f"  END {name}"]
 for name, use in (("VDD", "POWER"), ("VSS", "GROUND")):
     lef += [f"  PIN {name}", "    DIRECTION INOUT ;", f"    USE {use} ;", "    PORT"]

@@ -1,4 +1,4 @@
-Netgen 1.5.323 compiled on Sat Oct 24 09:01:36 UTC 2026
+Netgen 1.5.323 compiled on Tue Dec  1 02:26:49 UTC 2026
 Warning: netgen command 'format' use fully-qualified name '::netgen::format'
 Warning: netgen command 'global' use fully-qualified name '::netgen::global'
 Reading netlist file ext_devices.spice for ext_devices.spice CHAOTIC_RNG_ANALOG
@@ -115,52 +115,52 @@ Circuit pnp_10p00x10p00 contains no devices.
 Circuit cap_mim_2f0_m4m5_noshield contains no devices.
 
 Contents of circuit 1:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 3623 device instances.
-  Class: diode_nd2ps_03v3      instances:  17
+Circuit CHAOTIC_RNG_ANALOG contains 3880 device instances.
+  Class: diode_nd2ps_03v3      instances:  33
   Class: pnp_10p00x10p00       instances:  10
   Class: cap_mim_2f0_m4m5_noshield instances:  24
-  Class: nfet_03v3             instances: 3338
+  Class: nfet_03v3             instances: 3557
   Class: ppolyf_u_1k           instances:  53
-  Class: pfet_03v3             instances: 181
-Circuit contains 266 nets.
+  Class: pfet_03v3             instances: 203
+Circuit contains 315 nets.
 Contents of circuit 2:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 3483 device instances.
-  Class: diode_nd2ps_03v3      instances:  17
+Circuit CHAOTIC_RNG_ANALOG contains 3734 device instances.
+  Class: diode_nd2ps_03v3      instances:  33
   Class: pnp_10p00x10p00       instances:  10
   Class: cap_mim_2f0_m4m5_noshield instances:  24
-  Class: nfet_03v3             instances: 3276
+  Class: nfet_03v3             instances: 3495
   Class: ppolyf_u_1k           instances:  53
-  Class: pfet_03v3             instances: 103
-Circuit contains 266 nets.
+  Class: pfet_03v3             instances: 119
+Circuit contains 315 nets.
 
 Circuit was modified by parallel/series device merging.
 New circuit summary:
 
 Contents of circuit 1:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 383 device instances.
-  Class: diode_nd2ps_03v3      instances:  17
+Circuit CHAOTIC_RNG_ANALOG contains 473 device instances.
+  Class: diode_nd2ps_03v3      instances:  33
   Class: pnp_10p00x10p00       instances:   3
   Class: cap_mim_2f0_m4m5_noshield instances:  24
-  Class: nfet_03v3             instances: 211
+  Class: nfet_03v3             instances: 269
   Class: ppolyf_u_1k           instances:  33
-  Class: pfet_03v3             instances:  95
-Circuit contains 246 nets.
+  Class: pfet_03v3             instances: 111
+Circuit contains 295 nets.
 Contents of circuit 2:  Circuit: 'CHAOTIC_RNG_ANALOG'
-Circuit CHAOTIC_RNG_ANALOG contains 383 device instances.
-  Class: diode_nd2ps_03v3      instances:  17
+Circuit CHAOTIC_RNG_ANALOG contains 473 device instances.
+  Class: diode_nd2ps_03v3      instances:  33
   Class: pnp_10p00x10p00       instances:   3
   Class: cap_mim_2f0_m4m5_noshield instances:  24
-  Class: nfet_03v3             instances: 211
+  Class: nfet_03v3             instances: 269
   Class: ppolyf_u_1k           instances:  33
-  Class: pfet_03v3             instances:  95
-Circuit contains 246 nets.
+  Class: pfet_03v3             instances: 111
+Circuit contains 295 nets.
 
-Circuit 1 contains 383 devices, Circuit 2 contains 383 devices.
-Circuit 1 contains 246 nets,    Circuit 2 contains 246 nets.
+Circuit 1 contains 473 devices, Circuit 2 contains 473 devices.
+Circuit 1 contains 295 nets,    Circuit 2 contains 295 nets.
 
 
 Final result: 
-Circuits match uniquely.
-.
+Top level cell failed pin matching.
+
 Logging to file "netgen_lvs.out" disabled
 LVS Done.

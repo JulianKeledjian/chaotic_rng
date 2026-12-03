@@ -2,7 +2,7 @@ OpenROAD 26Q2-1164-g08f67ee5ec
 Features included (+) or not (-): +GPU +GUI +Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
-[INFO ORD-0030] Using 12 thread(s).
+[INFO ORD-0030] Using 64 thread(s).
 read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
 read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
 read_liberty -corner tc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib.gz
@@ -18,62 +18,60 @@ Deleted 0 routing obstructions
 [INFO RCX-0029] Defined extraction corner X
 [INFO RCX-0435] Reading extraction model file /opt/orfs/flow/platforms/gf180/openROAD/rcx/gf180mcu_1p5m_1tm_9k_sp_smim_OPTB_wst.rules ...
 [INFO RCX-0436] RC segment generation chaotic_rng_macro (max_merge_res 50.0) ...
-[INFO RCX-0040] Final 93414 rc segments
+[INFO RCX-0040] Final 121057 rc segments
 [INFO RCX-0439] Coupling Cap extraction chaotic_rng_macro ...
 [INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
-[INFO RCX-0442] 46% of 174663 wires extracted
-[INFO RCX-0442] 100% of 174663 wires extracted
-[INFO RCX-0045] Extract 15825 nets, 109237 rsegs, 109237 caps, 237156 ccs
-[INFO RCX-0443] 15823 nets finished
+[INFO RCX-0442] 46% of 235334 wires extracted
+[INFO RCX-0442] 100% of 235334 wires extracted
+[INFO RCX-0045] Extract 17283 nets, 138338 rsegs, 138338 caps, 340028 ccs
+[INFO RCX-0443] 17281 nets finished
 [INFO PSM-0040] All shapes on net VDD are connected.
 ########## IR report #################
 Net              : VDD
 Corner           : wc
-Total power      : 2.04e-02 W
+Total power      : 2.39e-02 W
 Supply voltage   : 3.00e+00 V
 Worstcase voltage: 3.00e+00 V
 Average voltage  : 3.00e+00 V
-Average IR drop  : 1.33e-05 V
-Worstcase IR drop: 7.70e-05 V
+Average IR drop  : 1.53e-05 V
+Worstcase IR drop: 1.40e-04 V
 Percentage drop  : 0.00 %
 ######################################
 [INFO PSM-0040] All shapes on net VSS are connected.
 ########## IR report #################
 Net              : VSS
 Corner           : wc
-Total power      : 2.04e-02 W
+Total power      : 2.39e-02 W
 Supply voltage   : 0.00e+00 V
-Worstcase voltage: 8.55e-05 V
-Average voltage  : 1.33e-05 V
-Average IR drop  : 1.33e-05 V
-Worstcase IR drop: 8.55e-05 V
+Worstcase voltage: 1.19e-04 V
+Average voltage  : 1.49e-05 V
+Average IR drop  : 1.49e-05 V
+Worstcase IR drop: 1.19e-04 V
 Percentage drop  : 0.00 %
 ######################################
 Cell type report:                       Count       Area
-  Macro                                     1  144512.03
+  Macro                                     1  145331.45
   Endcap cell                             380    2145.02
-  Fill cell                             12991  124278.74
-  Tap cell                               3901   22020.36
-  Antenna cell                              3      16.93
+  Fill cell                              8577   56298.41
+  Tap cell                               3889   21952.63
+  Antenna cell                              6      33.87
   Tie cell                                  1      11.29
-  Clock buffer                            113   17453.72
-  Timing Repair Buffer                   2218  135128.04
-  Inverter                                846    9579.23
-  Clock inverter                           46    2370.82
-  Sequential cell                        2105  192456.63
-  Multi-Input combinational cell        10553  266987.75
-  Total                                 33158  916960.57
+  Clock buffer                            101   16149.77
+  Timing Repair Buffer                   2508  152660.79
+  Inverter                                844    9663.90
+  Clock inverter                           67    2991.74
+  Sequential cell                        2317  212193.68
+  Multi-Input combinational cell        11507  297102.76
+  Total                                 30198  916535.32
 Report metrics stage 6, finish...
 
 ==========================================================================
 finish report_design_area
 --------------------------------------------------------------------------
-Design area 792682 um^2 86% utilization.
+Design area 860237 um^2 94% utilization.
 [WARNING GUI-0076] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-designer'
-amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
-If they do, bad things may happen!
 [WARNING GUI-0066] Heat map "IR Drop" has not been populated with data.
 [WARNING GUI-0066] Heat map "Routing Congestion" has not been populated with data.
-Elapsed time: 0:31.51[h:]min:sec. CPU time: user 39.81 sys 3.27 (136%). Peak memory: 768068KB.
+Elapsed time: 0:42.24[h:]min:sec. CPU time: user 55.80 sys 40.13 (227%). Peak memory: 750412KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-6_report                                 31            750                  N/A
+6_report                                 42            732                  N/A

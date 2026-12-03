@@ -53,10 +53,13 @@ def manifest():
 
 
 def compile_timeline(work: Path) -> Path:
+    # private file, then an atomic rename: a running study keeps starting vvp on this path
     exe = work / "timeline.vvp"
-    subprocess.run(["iverilog", "-g2012", "-s", "tb_timeline", "-o", str(exe), "-c",
+    tmp = work / f"timeline.{os.getpid()}.vvp"
+    subprocess.run(["iverilog", "-g2012", "-s", "tb_timeline", "-o", str(tmp), "-c",
                     "rtl/digital/files.f", "tests/rtl/tb_timeline.sv"], cwd=ROOT, check=True,
                    capture_output=True, text=True)
+    os.replace(tmp, exe)
     return exe
 
 
@@ -65,15 +68,19 @@ def timeline(exe: Path, work: Path, decisions, **args):
     tag = hashlib.sha1(json.dumps([decisions, sorted({**TIMING, **args}.items()), CLOCK_NS]).encode()).hexdigest()[:12]
     trace = work / f"timeline_{tag}.txt"
     if not trace.exists():
-        dec = work / f"decisions_{tag}.hex"
+        # parallel callers may ask for the same timeline: private files, then an atomic rename
+        dec = work / f"decisions_{tag}.{os.getpid()}.hex"
         dec.write_text("".join(f"{d:x}\n" for d in decisions))
         args = {**TIMING, **args}
         plus = [f"+{k}={v}" for k, v in args.items()] + [f"+half={CLOCK_NS / 2}"]
-        proc = subprocess.run(["vvp", str(exe), f"+decisions={dec}", f"+trace={trace}",
+        tmp = work / f"timeline_{tag}.{os.getpid()}.tmp"
+        proc = subprocess.run(["vvp", str(exe), f"+decisions={dec}", f"+trace={tmp}",
                                f"+iterations={len(decisions)}", *plus],
                               capture_output=True, text=True, timeout=120)
         if "PASS timeline" not in proc.stdout:
             raise RuntimeError(proc.stdout + proc.stderr)
+        os.replace(tmp, trace)
+        dec.unlink(missing_ok=True)
     rows = []
     for line in trace.read_text().split("\n"):
         if line:

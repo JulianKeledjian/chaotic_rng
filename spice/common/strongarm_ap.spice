@@ -18,14 +18,14 @@ CLN LN VSS {C_LATCH}
 XTGLP LP D_P PHI_L PHI_L_B VDD VSS TG
 XTGLN LN D_N PHI_L PHI_L_B VDD VSS TG
 * Pair A: normal polarity.
-MAP D_P H_P SAP VSS NCH W={W_INPUT} L={LMIN}
+MAP D_P H_P SAP VSS NCH W={W_INPUT} L={L_INPUT}
 RAM SAP TA {R_DEG}
-MAN D_N H_N SAN VSS NCH W={W_INPUT} L={LMIN}
+MAN D_N H_N SAN VSS NCH W={W_INPUT} L={L_INPUT}
 RAN SAN TA {R_DEG}
 * Pair B: anti-parallel gate assignment, same output-current nodes.
-MBP D_P H_N SBP VSS NCH W={W_INPUT} L={LMIN}
+MBP D_P H_N SBP VSS NCH W={W_INPUT} L={L_INPUT}
 RBP SBP TB {R_DEG}
-MBN D_N H_P SBN VSS NCH W={W_INPUT} L={LMIN}
+MBN D_N H_P SBN VSS NCH W={W_INPUT} L={L_INPUT}
 RBN SBN TB {R_DEG}
 * Pair A selectable L/M/H tail branches. Multipliers approximate 40/130/220 uS targets.
 MSAL TA E_AL NAL VSS NCH W={2*W_SWITCH} L={LMIN}

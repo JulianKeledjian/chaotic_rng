@@ -116,8 +116,10 @@ def latch(C):
     inv_nr = chain(C, [p + "XON/X0/XMN0"], ["VSS", "LATCH_N"], [ON], 1.0, "nmos", stem="INVNR")
     # input quad, common centroid: MAP MBP | MBN MAN (pairs A at 0/3, B at 1/2)
     SAP, SAN, SBP, SBN = n("XMAP", "s"), n("XMAN", "s"), n("XMBP", "s"), n("XMBN", "s")
-    in_l = chain(C, [p + "XMAP", p + "XMBP"], [SAP, "D_P", SBP], ["H_P", "H_N"], 4.0, "nmos", stem="INL")
-    in_r = chain(C, [p + "XMBN", p + "XMAN"], [SBN, "D_N", SAN], ["H_P", "H_N"], 4.0, "nmos", stem="INR")
+    # revision 13 (F2): the quad's width and length come from the netlist (8 / 0.56 um)
+    w_in, l_in = wf_um(C.devs[p + "XMAP"], 1), round(C.devs[p + "XMAP"]["l"] * 1e6, 4)
+    in_l = chain(C, [p + "XMAP", p + "XMBP"], [SAP, "D_P", SBP], ["H_P", "H_N"], w_in, "nmos", l=l_in, stem="INL")
+    in_r = chain(C, [p + "XMBN", p + "XMAN"], [SBN, "D_N", SAN], ["H_P", "H_N"], w_in, "nmos", l=l_in, stem="INR")
     r_ap, r_bp, r_bn, r_an = (res(C, p + x) for x in ("XRAM_0", "XRBP_0", "XRBN_0", "XRAN_0"))
     NAL, NAM, NAH = n("XMSAL", "s"), n("XMSAM", "s"), n("XMSAH", "s")
     NBL, NBM, NBH = n("XMSBL", "s"), n("XMSBM", "s"), n("XMSBH", "s")
@@ -212,9 +214,14 @@ def integrator(C):
     # FOLD_TIMER-gated controls (PHI_UG/ACT_UG); take the gate nets from the netlist
     PU, PUB = n("XTGPU/XMN0", "g"), n("XTGPU/XMP0", "g")
     AU, AUB = n("XMEN", "g"), n("XMCSEP", "g")
-    csp = chain(C, [p + "XMPCSP"], ["VDD", NSP, "VDD"], ["B_CM", "B_CM"], 6.0, "pmos", stem="CSP")
+    # revision 13 (F1): the update sources as 6 um fingers, count and length from the netlist (24 / 1 um)
+    ncs = max(2, round(C.devs[p + "XMPCSP"]["w"] * C.devs[p + "XMPCSP"]["m"] * 1e6 / 6.0))
+    lcs = round(C.devs[p + "XMPCSP"]["l"] * 1e6, 4)
+    csp = chain(C, [p + "XMPCSP"], [("VDD" if k % 2 == 0 else NSP) for k in range(ncs + 1)], ["B_CM"] * ncs,
+                6.0, "pmos", l=lcs, stem="CSP")
     cep = chain(C, [p + "XMCSEP"], [NSP, "W_P"], [AUB], 6.0, "pmos", stem="CEP")
-    csn = chain(C, [p + "XMPCSN"], ["VDD", NSN, "VDD"], ["B_CM", "B_CM"], 6.0, "pmos", stem="CSN")
+    csn = chain(C, [p + "XMPCSN"], [("VDD" if k % 2 == 0 else NSN) for k in range(ncs + 1)], ["B_CM"] * ncs,
+                6.0, "pmos", l=lcs, stem="CSN")
     cen = chain(C, [p + "XMCSEN"], ["W_N", NSN], [AUB], 6.0, "pmos", stem="CEN")
     cm = chain(C, [p + "XMCML", p + "XMCMR"], [NSIG, "VDD", "B_CM", "VDD", NSIG], [NSIG, NSIG, NSIG, NSIG],
                4.0, "pmos", stem="CMLOAD")
@@ -463,6 +470,75 @@ def cal_zero(C):
     return blk
 
 
+def peak_trim(C):
+    """Revision 13 (F4): PEAK_TRIM. The 127 units and the 16-unit bias diode (W_PTU / L_PTU, gate
+    NPT) as finger pairs sharing VSS strips: pair slot i (1..63) belongs to group 6 - tz(i) (tz =
+    trailing zeros), so every group's centroid is the array's centre; the diode's 8 pairs at the
+    two ends, group 0's single unit last. Then the BT copies and the PMOS mirror, the cascodes and
+    output switches, each group's steering and dump switches, the inverters (complements), and
+    antenna diodes on the 14 control nets and on ACT_UG / ACT_UG_B (small gates)."""
+    p = "XPTRIM/"
+    n = lambda dev, t: C.n(p + dev, t)
+    blk = Block("XPTRIM")
+    NR, NPT = n("XMRB", "d"), n("XMDD", "d")
+    MP, MN, MD = n("XMCP", "s"), n("XMCN", "s"), n("XMCD", "s")
+    YP, YN = n("XMCP", "d"), n("XMCN", "d")
+    AU, AUB = n("XMOP", "g"), n("XMDP", "g")
+    NU = {k: n(f"XMI{k}", "d") for k in range(7)}
+    ND = {k: n(f"XMDA{k}", "s") if n(f"XMDA{k}", "s") != NU[k] else n(f"XMDA{k}", "d") for k in range(7)}
+    du = C.devs[p + "XMI0"]
+    wu, lu = wf_um(du, 1), round(du["l"] * 1e6, 4)
+    for k in range(7):
+        C.d(p + f"XMI{k}")
+    C.d(p + "XMDD")
+    tz = lambda i: (i & -i).bit_length() - 1
+    pairs = [NPT] * 4 + [NU[6 - tz(i)] for i in range(1, 64)] + [NPT] * 4
+    rows_u, per = [], 36                       # two wide rows: the block fits above the timer
+    for r in range(0, len(pairs), per):
+        chunk = pairs[r:r + per]
+        strips = ["VSS"]
+        for d_ in chunk:
+            strips += [d_, "VSS"]
+        if r + per >= len(pairs):
+            strips.append(NU[0])            # group 0: one unit at the very end
+        rows_u.append(C.B.mos_chain("nmos", wu, lu, strips, [NPT] * (len(strips) - 1), tie="VSS",
+                                    stem=f"PTU{r // per}"))
+    nrb = C.devs[p + "XMRB"]["m"]
+    rb = chain(C, [p + "XMRB"], [("VSS" if k % 2 == 0 else NR) for k in range(nrb + 1)], ["BT"] * nrb,
+               wf_um(C.devs[p + "XMRB"], nrb), "nmos", stem="PTRB")
+    wpm = wf_um(C.devs[p + "XMPD"], 2)
+    pmir = chain(C, [p + "XMPD", p + "XMPM"], ["VDD", NR, "VDD", NPT, "VDD"], [NR] * 4, wpm, "pmos",
+                 l=round(C.devs[p + "XMPD"]["l"] * 1e6, 4), stem="PTPM")
+    cas = [mos(C, p + x, stem=f"PTC{x[-1]}") for x in ("XMCP", "XMCD", "XMCN")]
+    wo = wf_um(C.devs[p + "XMOP"], 1)
+    outp = chain(C, [p + "XMOP", p + "XMDP"], ["W_P", YP, "VDD"], [AU, AUB], wo, "nmos", stem="PTOP")
+    outn = chain(C, [p + "XMDN", p + "XMON"], ["VDD", YN, "W_N"], [AUB, AU], wo, "nmos", stem="PTON")
+    steer, dump, invn, invp = [], [], [], []
+    for k in range(7):
+        PB, NB = n(f"XMDA{k}", "g"), n(f"XMDB{k}", "g")
+        steer.append(chain(C, [p + f"XMSP{k}", p + f"XMSN{k}"], [MP, NU[k], MN], [f"PTP{k}", f"PTN{k}"], 0.5,
+                           "nmos", stem=f"PTS{k}"))
+        dump.append(chain(C, [p + f"XMDA{k}", p + f"XMDB{k}"], [NU[k], ND[k], MD], [PB, NB],
+                          wf_um(C.devs[p + f"XMDA{k}"], 1), "nmos", stem=f"PTD{k}"))
+        for q, a_, y_ in (("XIP", f"PTP{k}", PB), ("XIN", f"PTN{k}", NB)):
+            invp.append(chain(C, [p + f"{q}{k}/XMP0"], ["VDD", y_], [a_], wf_um(C.devs[p + f"{q}{k}/XMP0"], 1),
+                              "pmos", stem=f"PTIP{k}"))
+            invn.append(chain(C, [p + f"{q}{k}/XMN0"], [y_, "VSS"], [a_], wf_um(C.devs[p + f"{q}{k}/XMN0"], 1),
+                              "nmos", stem=f"PTIN{k}"))
+    # the 14 controls, and the timer-gated ACT_UG / ACT_UG_B, whose only gates here are the 0.5 um
+    # output switches (a 52 um Metal2 run reached them before the drivers joined: ANT.16 ratio 410)
+    diodes = [antenna(C, f"PT{s}{k}") for k in range(7) for s in "PN"] + [antenna(C, AU), antenna(C, AUB)]
+    rows = ([(r, False) for r in ([u] for u in rows_u)] +
+            [([rb] + cas + [outp, diodes[14], diodes[15], outn] + steer, False), (dump + diodes[:14], False),
+             (invn, False),
+             ([pmir] + invp, True)])
+    width = max(sum(q.bbox.width() for q in r) + GAP * PITCH * len(r) for r, _ in rows)
+    y = 0.0
+    for prims, well in rows:
+        y = centre_row(blk, prims, y, width, well=well) + PROW
+    return blk
+
+
 def graft(dst, src, x, y):
     """Copy block src into dst with its bbox bottom-left at (x, y) (um, snapped)."""
     import math
@@ -476,5 +552,5 @@ def graft(dst, src, x, y):
     return bb.top + dy * PITCH
 
 
-RECIPES = {"XBIAS": bias, "XBIAS_BG": bandgap, "XCALZ": cal_zero, "XBANK": bank, "XLATCH": latch, "XINT": integrator, "XDAC": dac, "XTMR": timer,
+RECIPES = {"XBIAS": bias, "XBIAS_BG": bandgap, "XCALZ": cal_zero, "XPTRIM": peak_trim, "XBANK": bank, "XLATCH": latch, "XINT": integrator, "XDAC": dac, "XTMR": timer,
            "XBUFP": lambda C: unity_buffer(C, "XBUFP/"), "XBUFN": lambda C: unity_buffer(C, "XBUFN/")}

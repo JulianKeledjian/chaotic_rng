@@ -120,6 +120,9 @@ def plan(bl):
     pos["XINT"] = (x, 0.0)
     pos["XBANK"] = (x, size("XINT")[1] + gap)
     pos["XTMR"] = (x + max(size("XINT")[0], size("XBANK")[0]) + gap, 0.0)
+    # revision 13: the peak trim above the timer and the bandgap column (its outputs go to W_P/W_N
+    # at the integrator, left of the timer), within the top row's height
+    pos["XPTRIM"] = (pos["XTMR"][0], size("XTMR")[1] + gap)
     pos["XDAC"] = (0.0, 0.0)
     pos["XBIAS"] = (0.0, -size("XBIAS")[1] - gap)
     # revision 12: the bandgap / V/R column of XBIAS, right of the timer, from the bias row up
@@ -229,7 +232,8 @@ def main():
     controls = set(json.load(open(MANIFEST))["control_bus"].values())
     aggressor = (controls | {"LATCH_P", "LATCH_N", "PHI_UG", "PHI_UG_B", "ACT_UG", "ACT_UG_B", "XTMR/STOP_B"}) & all_names
     sensitive = ({"B0P", "B0N", "B1P", "B1N", "HS_P", "HS_N", "W_P", "W_N", "D_P", "D_N", "H_P", "H_N",
-                  "LP", "LN", "B_CM", "VCM", "VRP", "VRN", "BN", "BP", "BT", "XTMR/RAMP", "VBG", "VREF_EXT"} |
+                  "LP", "LN", "B_CM", "VCM", "VRP", "VRN", "BN", "BP", "BT", "XTMR/RAMP", "VBG", "VREF_EXT",
+                  "XPTRIM/NPT", "XPTRIM/NR"} |   # revision 13: the peak-trim unit bias
                  {n for n in all_names if n.startswith("XLATCH/")} |
                  # revision 12: the bandgap and V/R nodes (the fine-trim nodes of the ramp path
                  # are not listed: like the rest of R_TMR they are low impedance next to RAMP)

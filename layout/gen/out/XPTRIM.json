@@ -1,0 +1,25 @@
+{
+ "target": "XPTRIM",
+ "bbox_um": [
+  124.42,
+  94.0
+ ],
+ "area_um2": 11695,
+ "devices": 74,
+ "prims": 65,
+ "dummies": 0,
+ "nets_routed": 57,
+ "failed": [],
+ "blocks": {
+  "XPTRIM": [
+   124.4,
+   61.3
+  ]
+ },
+ "supply_shapes": [],
+ "origin_um": [
+  0.68,
+  -15.8
+ ],
+ "seconds": 2.5
+}

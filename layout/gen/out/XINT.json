@@ -1,10 +1,10 @@
 {
  "target": "XINT",
  "bbox_um": [
-  74.0,
+  81.2,
   82.8
  ],
- "area_um2": 6127,
+ "area_um2": 6723,
  "devices": 23,
  "prims": 19,
  "dummies": 0,
@@ -12,9 +12,14 @@
  "failed": [],
  "blocks": {
   "XINT": [
-   40.7,
+   48.2,
    49.5
   ]
  },
- "seconds": 0.3
+ "supply_shapes": [],
+ "origin_um": [
+  -15.8,
+  -16.6
+ ],
+ "seconds": 0.4
 }

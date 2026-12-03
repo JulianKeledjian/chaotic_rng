@@ -14,7 +14,10 @@ export VERILOG_FILES   = $(DESIGN_DIR)/rtl/system/chaotic_rng_macro.v \
                          $(DESIGN_DIR)/rtl/digital/rng_health.sv \
                          $(DESIGN_DIR)/rtl/digital/noise_monitor.sv \
                          $(DESIGN_DIR)/rtl/digital/chaotic_rng_digital_top.sv
-export SDC_FILE        = $(DESIGN_DIR)/pnr/constraint.sdc
+# Place and route against 47 ns (3 ns over-constraint: the correction datapath sits at the 50 ns
+# limit at wc and routed at -0.66 ns otherwise); build/digital_chain.sh restores 50 ns in
+# 6_final.sdc before sign-off, the abstract, post-route STA and the deliverable.
+export SDC_FILE        = $(DESIGN_DIR)/pnr/constraint_pnr47.sdc
 # Synthesis is skipped: the verified revision-12 mapped netlist (scripts/synth_digital.py --gf180,
 # equivalent to the RTL by scripts/validate_mapped_digital.py) plus the wrapper, cleaned by
 # pnr/prepare_netlist.sh. ORFS's own synthesis gave 563-700k um2 against 412k um2.
@@ -74,4 +77,7 @@ export PRE_GLOBAL_ROUTE_TCL = $(DESIGN_DIR)/pnr/pre_grt.tcl
 
 export TAPCELL_TCL     = $(DESIGN_DIR)/pnr/tapcell.tcl
 export PLACE_DENSITY   = 0.55
+# Revision 13: about 2,100 hold buffers at ff take the core to 74 % after CTS, and the default
+# (diamond-search) legaliser left 3 cells unplaced in a dense pocket; the negotiation legaliser places them.
+export USE_NEGOTIATION = 1
 export TNS_END_PERCENT = 100

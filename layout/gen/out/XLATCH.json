@@ -2,9 +2,9 @@
  "target": "XLATCH",
  "bbox_um": [
   80.4,
-  148.03
+  152.03
  ],
- "area_um2": 11902,
+ "area_um2": 12223,
  "devices": 53,
  "prims": 50,
  "dummies": 2,
@@ -13,7 +13,7 @@
  "blocks": {
   "XLATCH": [
    47.7,
-   131.1
+   135.1
   ]
  },
  "supply_shapes": [],
@@ -21,5 +21,5 @@
   -15.8,
   0.57
  ],
- "seconds": 0.9
+ "seconds": 1.5
 }

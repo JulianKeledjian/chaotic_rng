@@ -2,7 +2,7 @@ OpenROAD 26Q2-1164-g08f67ee5ec
 Features included (+) or not (-): +GPU +GUI +Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
-[INFO ORD-0030] Using 12 thread(s).
+[INFO ORD-0030] Using 64 thread(s).
 read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
 read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
 read_liberty -corner tc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib.gz
@@ -31,25 +31,31 @@ Number of vias:       69
 Number of viarulegen: 18
 
 [INFO DRT-0150] Reading design.
-[WARNING DRT-0120] Large net net307 has 116 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net310 has 121 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net342 has 449 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net452 has 253 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net446 has 282 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net445 has 261 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net448 has 474 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net450 has 482 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net412 has 288 pins which may impact routing performance. Consider optimization.
-[WARNING DRT-0120] Large net net323 has 122 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net411 has 123 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net453 has 276 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net426 has 121 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net452 has 234 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net441 has 114 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net591 has 476 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net590 has 102 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net589 has 275 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net587 has 486 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net582 has 102 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net546 has 290 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net538 has 105 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net511 has 112 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net517 has 123 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net585 has 285 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net584 has 293 pins which may impact routing performance. Consider optimization.
 
 Design:                   chaotic_rng_macro
 Die area:                 ( 0 0 ) ( 2000000 2000000 )
 Number of track patterns: 10
 Number of DEF vias:       0
-Number of components:     20156
+Number of components:     21578
 Number of terminals:      26
 Number of snets:          4
-Number of nets:           15815
+Number of nets:           17244
 
 [INFO DRT-0167] List of default vias:
   Layer Via2
@@ -60,7 +66,7 @@ Number of nets:           15815
     default via: Via4_1_VH
 [INFO DRT-0162] Library cell analysis.
 [INFO DRT-0163] Instance analysis.
-[INFO DRT-0164] Number of unique instances = 143.
+[INFO DRT-0164] Number of unique instances = 159.
 [INFO DRT-0168] Init region query.
 [INFO DRT-0024]   Complete Poly2.
 [INFO DRT-0024]   Complete CON.
@@ -75,35 +81,34 @@ Number of nets:           15815
 [INFO DRT-0024]   Complete Metal5.
 [INFO DRT-0033] Poly2 shape region query size = 0.
 [INFO DRT-0033] CON shape region query size = 0.
-[INFO DRT-0033] Metal1 shape region query size = 427428.
-[INFO DRT-0033] Via1 shape region query size = 54096.
-[INFO DRT-0033] Metal2 shape region query size = 6763.
-[INFO DRT-0033] Via2 shape region query size = 54096.
-[INFO DRT-0033] Metal3 shape region query size = 6994.
-[INFO DRT-0033] Via3 shape region query size = 54096.
-[INFO DRT-0033] Metal4 shape region query size = 4441.
-[INFO DRT-0033] Via4 shape region query size = 13504.
-[INFO DRT-0033] Metal5 shape region query size = 1008.
+[INFO DRT-0033] Metal1 shape region query size = 466643.
+[INFO DRT-0033] Via1 shape region query size = 53936.
+[INFO DRT-0033] Metal2 shape region query size = 6743.
+[INFO DRT-0033] Via2 shape region query size = 53936.
+[INFO DRT-0033] Metal3 shape region query size = 7001.
+[INFO DRT-0033] Via3 shape region query size = 53936.
+[INFO DRT-0033] Metal4 shape region query size = 4427.
+[INFO DRT-0033] Via4 shape region query size = 13448.
+[INFO DRT-0033] Metal5 shape region query size = 1002.
 [INFO DRT-0165] Start pin access.
-[INFO DRT-0078]   Complete 869 pins.
+[INFO DRT-0078]   Complete 985 pins.
 [INFO DRT-0079]   Complete 100 unique inst patterns.
-[INFO DRT-0081]   Complete 138 unique inst patterns.
-[INFO DRT-0084]   Complete 8457 groups.
-#scanned instances     = 20156
-#unique  instances     = 143
-#stdCellGenAp          = 4460
+[INFO DRT-0081]   Complete 154 unique inst patterns.
+[INFO DRT-0084]   Complete 8289 groups.
+#scanned instances     = 21578
+#unique  instances     = 159
+#stdCellGenAp          = 5243
 #stdCellValidPlanarAp  = 0
-#stdCellValidViaAp     = 3301
+#stdCellValidViaAp     = 3774
 #stdCellPinNoAp        = 0
-#stdCellPinCnt         = 55045
+#stdCellPinCnt         = 60163
 #instTermValidViaApCnt = 0
-#macroGenAp            = 559
-#macroValidPlanarAp    = 502
+#macroGenAp            = 569
+#macroValidPlanarAp    = 509
 #macroValidViaAp       = 0
 #macroNoAp             = 0
 [INFO DRT-0166] Complete pin access.
-[INFO DRT-0267] cpu time = 00:01:44, elapsed time = 00:00:12, memory = 266.09 (MB), peak = 274.05 (MB)
-Took 13 seconds: pin_access
+[INFO DRT-0267] cpu time = 00:01:42, elapsed time = 00:00:03, memory = 279.61 (MB), peak = 277.36 (MB)
 global_route -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
 [INFO GRT-0020] Min routing layer: Metal2
 [INFO GRT-0021] Max routing layer: Metal5
@@ -115,20 +120,20 @@ global_route -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/cha
 [INFO GRT-0088] Layer Metal4  Track-Pitch = 0.5600  line-2-Via Pitch: 0.5600
 [INFO GRT-0088] Layer Metal5  Track-Pitch = 0.9000  line-2-Via Pitch: 0.8200
 [INFO GRT-0003] Macros: 1
-[INFO GRT-0004] Blockages: 112
-[INFO GRT-0019] Found 86 clock nets.
+[INFO GRT-0004] Blockages: 126
+[INFO GRT-0019] Found 90 clock nets.
 [INFO GRT-0001] Minimum degree: 2
-[INFO GRT-0002] Maximum degree: 482
+[INFO GRT-0002] Maximum degree: 486
 
 [INFO GRT-0053] Routing resources analysis:
           Routing      Original      Derated      Resource
 Layer     Direction    Resources     Resources    Reduction (%)
 ---------------------------------------------------------------
 Metal1     Horizontal          0             0          0.00%
-Metal2     Vertical       154764        113631          26.58%
-Metal3     Horizontal     172848        125717          27.27%
-Metal4     Vertical       141967        103396          27.17%
-Metal5     Horizontal      97219         66086          32.02%
+Metal2     Vertical       154208        113209          26.59%
+Metal3     Horizontal     172812        125713          27.25%
+Metal4     Vertical       141532        103064          27.18%
+Metal5     Horizontal      97276         66148          32.00%
 ---------------------------------------------------------------
 
 [INFO GRT-0101] Running extra iterations to remove overflow.
@@ -136,215 +141,2271 @@ Metal5     Horizontal      97219         66086          32.02%
 [INFO GRT-0102] Start extra iteration 2/30
 [INFO GRT-0102] Start extra iteration 3/30
 [INFO GRT-0102] Start extra iteration 4/30
-[INFO GRT-0197] Via related to pin nodes: 106460
-[INFO GRT-0198] Via related Steiner nodes: 2933
+[INFO GRT-0197] Via related to pin nodes: 120572
+[INFO GRT-0198] Via related Steiner nodes: 4294
 [INFO GRT-0199] Via filling finished.
-[INFO GRT-0111] Final number of vias: 140119
-[INFO GRT-0112] Final usage 3D: 562602
+[INFO GRT-0111] Final number of vias: 164638
+[INFO GRT-0112] Final usage 3D: 680410
 
 [INFO GRT-0096] Final congestion report:
 Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
 ---------------------------------------------------------------------------------------
 Metal1               0             0            0.00%             0 /  0 /  0
-Metal2          113631         57732           50.81%             0 /  0 /  0
-Metal3          125717         62415           49.65%             0 /  0 /  0
-Metal4          103396         11115           10.75%             0 /  0 /  0
-Metal5           66086         10983           16.62%             0 /  0 /  0
+Metal2          113209         77375           68.35%             0 /  0 /  0
+Metal3          125713         61423           48.86%             0 /  0 /  0
+Metal4          103064         36786           35.69%             0 /  0 /  0
+Metal5           66148         10912           16.50%             0 /  0 /  0
 ---------------------------------------------------------------------------------------
-Total           408830        142245           34.79%             0 /  0 /  0
+Total           408134        186496           45.69%             0 /  0 /  0
 
-[INFO GRT-0018] Total wirelength: 1650196 um
-[INFO GRT-0014] Routed nets: 15815
-[INFO GRT-0303] Global routing runtime = 00:00:05
-Took 5 seconds: global_route -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
+[INFO GRT-0018] Total wirelength: 2130450 um
+[INFO GRT-0014] Routed nets: 17244
+[INFO GRT-0303] Global routing runtime = 00:00:08
+Took 9 seconds: global_route -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
 estimate_parasitics -global_routing
 Perform buffer insertion and gate resizing...
 repair_design -verbose
 Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
 ---------------------------------------------------------------------
-        0 |     +0.0% |       0 |       0 |             0 |     15897
-     1000 |     +0.0% |       0 |       0 |             0 |     14897
-     2000 |     +0.0% |       0 |       0 |             0 |     13897
-     3000 |     +0.0% |       0 |       0 |             0 |     12897
-     4000 |     +0.0% |       0 |       0 |             0 |     11897
-     5000 |     +0.0% |       0 |       0 |             0 |     10897
-     6000 |     +0.0% |       0 |       0 |             0 |      9897
-     7000 |     +0.0% |       0 |       0 |             0 |      8897
-     8000 |     +0.0% |       0 |       0 |             0 |      7897
-     9000 |     +0.0% |       0 |       0 |             0 |      6897
-    10000 |     +0.0% |       0 |       0 |             0 |      5897
-    11000 |     +0.0% |       0 |       0 |             0 |      4897
-    12000 |     +0.1% |       0 |       3 |             1 |      3897
-    13000 |     +0.1% |       0 |       3 |             1 |      2897
-    14000 |     +0.1% |       0 |       3 |             1 |      1897
-    15000 |     +0.1% |       0 |       3 |             1 |       897
-    final |     +0.1% |       0 |       3 |             1 |         0
+        0 |     +0.0% |       0 |       0 |             0 |     17331
+     1000 |     +0.0% |       0 |       0 |             0 |     16331
+     2000 |     +0.0% |       0 |       0 |             0 |     15331
+     3000 |     +0.0% |       0 |       0 |             0 |     14331
+     4000 |     +0.0% |       0 |       0 |             0 |     13331
+     5000 |     +0.0% |       0 |       0 |             0 |     12331
+     6000 |     +0.0% |       0 |       0 |             0 |     11331
+     7000 |     +0.0% |       0 |       0 |             0 |     10331
+     8000 |     +0.0% |       0 |       0 |             0 |      9331
+     9000 |     +0.0% |       0 |       0 |             0 |      8331
+    10000 |     +0.0% |       0 |       0 |             0 |      7331
+    11000 |     +0.0% |       0 |       0 |             0 |      6331
+    12000 |     +0.0% |       0 |       0 |             0 |      5331
+    13000 |     +0.1% |       0 |       6 |             2 |      4331
+    14000 |     +0.1% |       0 |       6 |             2 |      3331
+    15000 |     +0.1% |       0 |       6 |             2 |      2331
+    16000 |     +0.1% |       0 |       6 |             2 |      1331
+    17000 |     +0.1% |       0 |       6 |             2 |       331
+    final |     +0.1% |       0 |       6 |             2 |         0
 ---------------------------------------------------------------------
-[INFO RSZ-0034] Found 1 slew violations.
-[INFO RSZ-0038] Inserted 3 buffers in 1 nets.
-Took 5 seconds: repair_design -verbose
+[INFO RSZ-0034] Found 2 slew violations.
+[INFO RSZ-0038] Inserted 6 buffers in 2 nets.
+Took 9 seconds: repair_design -verbose
 global_route -start_incremental
-detailed_placement
-[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 647393.64 um^2, Utilization: 70.4%
+detailed_placement -use_negotiation
+[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 708958.66 um^2, Utilization: 77.1%
 [INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
-[INFO DPL-1101] Legalizing using diamond search.
-Movements Summary
----------------------------------------
-Total cells:                   15877
-Diamond Move Success:          15877 (100.00%)
-Diamond Move Failure:              0
-Rip-up and replace Success:        0 (  0.00% of diamond failures)
-Rip-up and replace Failure:        0
-Total Placement Failures:          0
----------------------------------------
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+Negotiation iteration 0: total overflow 557.
+Negotiation iteration 1: total overflow 623.
+Negotiation iteration 2: total overflow 737.
+Negotiation iteration 3: total overflow 704.
+Negotiation iteration 4: total overflow 696.
+Negotiation iteration 5: total overflow 657.
+Negotiation iteration 6: total overflow 577.
+Negotiation iteration 7: total overflow 596.
+Negotiation iteration 8: total overflow 640.
+Negotiation iteration 9: total overflow 622.
+Negotiation iteration 10: total overflow 539.
+Negotiation iteration 11: total overflow 543.
+Negotiation iteration 12: total overflow 580.
+Negotiation iteration 13: total overflow 533.
+Negotiation iteration 14: total overflow 642.
+Negotiation iteration 15: total overflow 683.
+Negotiation iteration 16: total overflow 689.
+Negotiation iteration 17: total overflow 702.
+Negotiation iteration 18: total overflow 620.
+Negotiation iteration 19: total overflow 602.
+Negotiation iteration 20: total overflow 620.
+Negotiation iteration 21: total overflow 734.
+Negotiation iteration 22: total overflow 657.
+Negotiation iteration 23: total overflow 640.
+Negotiation iteration 24: total overflow 645.
+Negotiation iteration 25: total overflow 676.
+Negotiation iteration 26: total overflow 708.
+Negotiation iteration 27: total overflow 669.
+Negotiation iteration 28: total overflow 689.
+Negotiation iteration 29: total overflow 725.
+Negotiation iteration 30: total overflow 639.
+Negotiation iteration 31: total overflow 655.
+Negotiation iteration 32: total overflow 677.
+Negotiation iteration 33: total overflow 789.
+Negotiation iteration 34: total overflow 688.
+Negotiation iteration 35: total overflow 734.
+Negotiation iteration 36: total overflow 693.
+Negotiation iteration 37: total overflow 636.
+Negotiation iteration 38: total overflow 674.
+Negotiation iteration 39: total overflow 756.
+Negotiation iteration 40: total overflow 731.
+Negotiation iteration 41: total overflow 775.
+Negotiation iteration 42: total overflow 877.
+Negotiation iteration 43: total overflow 848.
+Negotiation iteration 44: total overflow 913.
+Negotiation iteration 45: total overflow 979.
+Negotiation iteration 46: total overflow 889.
+Negotiation iteration 47: total overflow 952.
+Negotiation iteration 48: total overflow 1093.
+Negotiation iteration 49: total overflow 1193.
+Negotiation iteration 50: total overflow 1367.
+Negotiation iteration 51: total overflow 1427.
+Negotiation iteration 52: total overflow 1360.
+Negotiation iteration 53: total overflow 1457.
+Negotiation iteration 54: total overflow 1584.
+Negotiation iteration 55: total overflow 1625.
+Negotiation iteration 56: total overflow 1650.
+Negotiation iteration 57: total overflow 1356.
+Negotiation iteration 58: total overflow 1626.
+Negotiation iteration 59: total overflow 1397.
+Negotiation iteration 60: total overflow 1516.
+Negotiation iteration 61: total overflow 1390.
+Negotiation iteration 62: total overflow 1494.
+Negotiation iteration 63: total overflow 1501.
+Negotiation iteration 64: total overflow 1471.
+Negotiation iteration 65: total overflow 1418.
+Negotiation iteration 66: total overflow 1400.
+Negotiation iteration 67: total overflow 1588.
+Negotiation iteration 68: total overflow 1465.
+Negotiation iteration 69: total overflow 1698.
+Negotiation iteration 70: total overflow 1736.
+Negotiation iteration 71: total overflow 1975.
+Negotiation iteration 72: total overflow 1816.
+Negotiation iteration 73: total overflow 1814.
+Negotiation iteration 74: total overflow 1865.
+Negotiation iteration 75: total overflow 1916.
+Negotiation iteration 76: total overflow 1841.
+Negotiation iteration 77: total overflow 1806.
+Negotiation iteration 78: total overflow 1828.
+Negotiation iteration 79: total overflow 1746.
+Negotiation iteration 80: total overflow 1761.
+Negotiation iteration 81: total overflow 1674.
+Negotiation iteration 82: total overflow 1711.
+Negotiation iteration 83: total overflow 1760.
+Negotiation iteration 84: total overflow 1589.
+Negotiation iteration 85: total overflow 1766.
+Negotiation iteration 86: total overflow 1759.
+Negotiation iteration 87: total overflow 1570.
+Negotiation iteration 88: total overflow 1619.
+Negotiation iteration 89: total overflow 1647.
+Negotiation iteration 90: total overflow 1599.
+Negotiation iteration 91: total overflow 1486.
+Negotiation iteration 92: total overflow 1586.
+Negotiation iteration 93: total overflow 1645.
+Negotiation iteration 94: total overflow 1519.
+Negotiation iteration 95: total overflow 1479.
+Negotiation iteration 96: total overflow 1382.
+Negotiation iteration 97: total overflow 1335.
+Negotiation iteration 98: total overflow 1203.
+Negotiation iteration 99: total overflow 1164.
+Negotiation iteration 100: total overflow 1198.
+Negotiation iteration 101: total overflow 1183.
+Negotiation iteration 102: total overflow 1183.
+Negotiation iteration 103: total overflow 1175.
+Negotiation iteration 104: total overflow 1105.
+Negotiation iteration 105: total overflow 1213.
+Negotiation iteration 106: total overflow 1191.
+Negotiation iteration 107: total overflow 1129.
+Negotiation iteration 108: total overflow 1065.
+Negotiation iteration 109: total overflow 1172.
+Negotiation iteration 110: total overflow 1116.
+Negotiation iteration 111: total overflow 1070.
+Negotiation iteration 112: total overflow 1004.
+Negotiation iteration 113: total overflow 1172.
+Negotiation iteration 114: total overflow 1069.
+Negotiation iteration 115: total overflow 1055.
+Negotiation iteration 116: total overflow 1051.
+Negotiation iteration 117: total overflow 1068.
+Negotiation iteration 118: total overflow 1269.
+Negotiation iteration 119: total overflow 1093.
+Negotiation iteration 120: total overflow 1218.
+Negotiation iteration 121: total overflow 1132.
+Negotiation iteration 122: total overflow 1162.
+Negotiation iteration 123: total overflow 1221.
+Negotiation iteration 124: total overflow 1101.
+Negotiation iteration 125: total overflow 1116.
+Negotiation iteration 126: total overflow 1034.
+Negotiation iteration 127: total overflow 979.
+Negotiation iteration 128: total overflow 1012.
+Negotiation iteration 129: total overflow 1000.
+Negotiation iteration 130: total overflow 941.
+Negotiation iteration 131: total overflow 1058.
+Negotiation iteration 132: total overflow 935.
+Negotiation iteration 133: total overflow 882.
+Negotiation iteration 134: total overflow 1048.
+Negotiation iteration 135: total overflow 1105.
+Negotiation iteration 136: total overflow 1075.
+Negotiation iteration 137: total overflow 1009.
+Negotiation iteration 138: total overflow 1054.
+Negotiation iteration 139: total overflow 1100.
+Negotiation iteration 140: total overflow 1022.
+Negotiation iteration 141: total overflow 999.
+Negotiation iteration 142: total overflow 1031.
+Negotiation iteration 143: total overflow 1007.
+Negotiation iteration 144: total overflow 961.
+Negotiation iteration 145: total overflow 884.
+Negotiation iteration 146: total overflow 849.
+Negotiation iteration 147: total overflow 950.
+Negotiation iteration 148: total overflow 914.
+Negotiation iteration 149: total overflow 781.
+Negotiation iteration 150: total overflow 901.
+Negotiation iteration 151: total overflow 949.
+Negotiation iteration 152: total overflow 892.
+Negotiation iteration 153: total overflow 745.
+Negotiation iteration 154: total overflow 700.
+Negotiation iteration 155: total overflow 750.
+Negotiation iteration 156: total overflow 790.
+Negotiation iteration 157: total overflow 713.
+Negotiation iteration 158: total overflow 691.
+Negotiation iteration 159: total overflow 657.
+Negotiation iteration 160: total overflow 604.
+Negotiation iteration 161: total overflow 620.
+Negotiation iteration 162: total overflow 778.
+Negotiation iteration 163: total overflow 657.
+Negotiation iteration 164: total overflow 650.
+Negotiation iteration 165: total overflow 610.
+Negotiation iteration 166: total overflow 663.
+Negotiation iteration 167: total overflow 707.
+Negotiation iteration 168: total overflow 667.
+Negotiation iteration 169: total overflow 594.
+Negotiation iteration 170: total overflow 607.
+Negotiation iteration 171: total overflow 619.
+Negotiation iteration 172: total overflow 524.
+Negotiation iteration 173: total overflow 469.
+Negotiation iteration 174: total overflow 572.
+Negotiation iteration 175: total overflow 486.
+Negotiation iteration 176: total overflow 453.
+Negotiation iteration 177: total overflow 445.
+Negotiation iteration 178: total overflow 419.
+Negotiation iteration 179: total overflow 425.
+Negotiation iteration 180: total overflow 425.
+Negotiation iteration 181: total overflow 367.
+Negotiation iteration 182: total overflow 450.
+Negotiation iteration 183: total overflow 396.
+Negotiation iteration 184: total overflow 426.
+Negotiation iteration 185: total overflow 422.
+Negotiation iteration 186: total overflow 467.
+Negotiation iteration 187: total overflow 466.
+Negotiation iteration 188: total overflow 450.
+Negotiation iteration 189: total overflow 402.
+Negotiation iteration 190: total overflow 447.
+Negotiation iteration 191: total overflow 365.
+Negotiation iteration 192: total overflow 350.
+Negotiation iteration 193: total overflow 431.
+Negotiation iteration 194: total overflow 438.
+Negotiation iteration 195: total overflow 422.
+Negotiation iteration 196: total overflow 382.
+Negotiation iteration 197: total overflow 401.
+Negotiation iteration 198: total overflow 404.
+Negotiation iteration 199: total overflow 413.
+Negotiation iteration 200: total overflow 424.
+Negotiation iteration 201: total overflow 500.
+Negotiation iteration 202: total overflow 426.
+Negotiation iteration 203: total overflow 518.
+Negotiation iteration 204: total overflow 441.
+Negotiation iteration 205: total overflow 399.
+Negotiation iteration 206: total overflow 514.
+Negotiation iteration 207: total overflow 469.
+Negotiation iteration 208: total overflow 458.
+Negotiation iteration 209: total overflow 439.
+Negotiation iteration 210: total overflow 488.
+Negotiation iteration 211: total overflow 507.
+Negotiation iteration 212: total overflow 491.
+Negotiation iteration 213: total overflow 468.
+Negotiation iteration 214: total overflow 472.
+Negotiation iteration 215: total overflow 434.
+Negotiation iteration 216: total overflow 481.
+Negotiation iteration 217: total overflow 439.
+Negotiation iteration 218: total overflow 489.
+Negotiation iteration 219: total overflow 464.
+Negotiation iteration 220: total overflow 531.
+Negotiation iteration 221: total overflow 516.
+Negotiation iteration 222: total overflow 488.
+Negotiation iteration 223: total overflow 456.
+Negotiation iteration 224: total overflow 532.
+Negotiation iteration 225: total overflow 545.
+Negotiation iteration 226: total overflow 569.
+Negotiation iteration 227: total overflow 560.
+Negotiation iteration 228: total overflow 496.
+Negotiation iteration 229: total overflow 517.
+Negotiation iteration 230: total overflow 487.
+Negotiation iteration 231: total overflow 508.
+Negotiation iteration 232: total overflow 484.
+Negotiation iteration 233: total overflow 445.
+Negotiation iteration 234: total overflow 467.
+Negotiation iteration 235: total overflow 495.
+Negotiation iteration 236: total overflow 376.
+Negotiation iteration 237: total overflow 327.
+Negotiation iteration 238: total overflow 311.
+Negotiation iteration 239: total overflow 301.
+Negotiation iteration 240: total overflow 329.
+Negotiation iteration 241: total overflow 336.
+Negotiation iteration 242: total overflow 306.
+Negotiation iteration 243: total overflow 289.
+Negotiation iteration 244: total overflow 274.
+Negotiation iteration 245: total overflow 222.
+Negotiation iteration 246: total overflow 231.
+Negotiation iteration 247: total overflow 196.
+Negotiation iteration 248: total overflow 172.
+Negotiation iteration 249: total overflow 178.
+Negotiation iteration 250: total overflow 142.
+Negotiation iteration 251: total overflow 174.
+Negotiation iteration 252: total overflow 123.
+Negotiation iteration 253: total overflow 121.
+Negotiation iteration 254: total overflow 147.
+Negotiation iteration 255: total overflow 137.
+Negotiation iteration 256: total overflow 162.
+Negotiation iteration 257: total overflow 180.
+Negotiation iteration 258: total overflow 174.
+Negotiation iteration 259: total overflow 153.
+Negotiation iteration 260: total overflow 134.
+Negotiation iteration 261: total overflow 151.
+Negotiation iteration 262: total overflow 141.
+Negotiation iteration 263: total overflow 130.
+Negotiation iteration 264: total overflow 129.
+Negotiation iteration 265: total overflow 135.
+Negotiation iteration 266: total overflow 113.
+Negotiation iteration 267: total overflow 100.
+Negotiation iteration 268: total overflow 96.
+Negotiation iteration 269: total overflow 81.
+Negotiation iteration 270: total overflow 82.
+Negotiation iteration 271: total overflow 74.
+Negotiation iteration 272: total overflow 53.
+Negotiation iteration 273: total overflow 83.
+Negotiation iteration 274: total overflow 121.
+Negotiation iteration 275: total overflow 92.
+Negotiation iteration 276: total overflow 105.
+Negotiation iteration 277: total overflow 86.
+Negotiation iteration 278: total overflow 128.
+Negotiation iteration 279: total overflow 130.
+Negotiation iteration 280: total overflow 130.
+Negotiation iteration 281: total overflow 83.
+Negotiation iteration 282: total overflow 113.
+Negotiation iteration 283: total overflow 101.
+Negotiation iteration 284: total overflow 113.
+Negotiation iteration 285: total overflow 104.
+Negotiation iteration 286: total overflow 140.
+Negotiation iteration 287: total overflow 109.
+Negotiation iteration 288: total overflow 90.
+Negotiation iteration 289: total overflow 61.
+Negotiation iteration 290: total overflow 138.
+Negotiation iteration 291: total overflow 112.
+Negotiation iteration 292: total overflow 116.
+Negotiation iteration 293: total overflow 105.
+Negotiation iteration 294: total overflow 112.
+Negotiation iteration 295: total overflow 94.
+Negotiation iteration 296: total overflow 129.
+Negotiation iteration 297: total overflow 121.
+Negotiation iteration 298: total overflow 97.
+Negotiation iteration 299: total overflow 112.
+Negotiation iteration 300: total overflow 105.
+Negotiation iteration 301: total overflow 84.
+Negotiation iteration 302: total overflow 83.
+Negotiation iteration 303: total overflow 70.
+Negotiation iteration 304: total overflow 71.
+Negotiation iteration 305: total overflow 103.
+Negotiation iteration 306: total overflow 94.
+Negotiation iteration 307: total overflow 86.
+Negotiation iteration 308: total overflow 68.
+Negotiation iteration 309: total overflow 51.
+Negotiation iteration 310: total overflow 25.
+Negotiation iteration 311: total overflow 34.
+Negotiation iteration 312: total overflow 44.
+Negotiation iteration 313: total overflow 53.
+Negotiation iteration 314: total overflow 45.
+Negotiation iteration 315: total overflow 37.
+Negotiation iteration 316: total overflow 34.
+Negotiation iteration 317: total overflow 32.
+Negotiation iteration 318: total overflow 20.
+Negotiation iteration 319: total overflow 12.
+Negotiation iteration 320: total overflow 12.
+Negotiation iteration 321: total overflow 20.
+Negotiation iteration 322: total overflow 20.
+Negotiation iteration 323: total overflow 6.
+Negotiation iteration 324: total overflow 0.
 Placement Analysis
 ---------------------------------
-total displacement       4801.4 u
-average displacement        0.2 u
-max displacement           78.4 u
-original HPWL         1009559.0 u
-legalized HPWL        1015378.5 u
-delta HPWL                    1 %
+total displacement       6748.6 u
+average displacement        0.3 u
+max displacement            5.0 u
+original HPWL         1329413.9 u
+legalized HPWL        1374293.9 u
+delta HPWL                    3 %
 
+Took 27 seconds: detailed_placement -use_negotiation
 global_route -end_incremental -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/congestion_post_repair_design.rpt
 Repair setup and hold violations...
 estimate_parasitics -global_routing
 repair_timing -setup_margin 10.0 -hold_margin 0.1 -repair_tns 100 -verbose
 [INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
-[INFO RSZ-0094] Found 62 endpoints with setup violations.
-[INFO RSZ-0099] Repairing 62 out of 62 (100.00%) violating endpoints...
+[INFO RSZ-0094] Found 251 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 251 out of 251 (100.00%) violating endpoints...
    Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
           | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
 ------------------------------------------------------------------------------------------------------------------------------
-       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |    7.733 |        0.0 |        0.0 |     62 | digital._24589_/D
-       7* |       0 |       5 |        1 |      0 |     0 |    +0.0% |    8.298 |        0.0 |        0.0 |     62 | digital._24307_/D
-      10* |       0 |       7 |        1 |      0 |     0 |    +0.0% |    8.298 |        0.0 |        0.0 |     62 | digital._24307_/D
-      10* |       0 |       7 |        1 |      0 |     0 |    +0.0% |    8.298 |        0.0 |        0.0 |     62 | digital._24307_/D
-      14* |       0 |      10 |        1 |      0 |     0 |    +0.0% |    8.323 |        0.0 |        0.0 |     62 | digital._24098_/D
-      17* |       0 |      11 |        2 |      0 |     0 |    +0.0% |    8.323 |        0.0 |        0.0 |     62 | digital._24098_/D
-      20* |       0 |      13 |        2 |      0 |     0 |    +0.0% |    8.323 |        0.0 |        0.0 |     62 | digital._24098_/D
-      20* |       0 |      13 |        2 |      0 |     0 |    +0.0% |    8.323 |        0.0 |        0.0 |     62 | digital._24098_/D
-      21* |       0 |      13 |        2 |      0 |     0 |    +0.0% |    8.323 |        0.0 |        0.0 |     62 | digital._24098_/D
-      24* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      25* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      26* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      27* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      28* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      29* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      30* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      30* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      31* |       0 |      15 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      33* |       0 |      16 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      34* |       0 |      16 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      36* |       0 |      17 |        2 |      0 |     0 |    +0.1% |    8.643 |        0.0 |        0.0 |     62 | digital._24184_/D
-      39* |       0 |      19 |        2 |      0 |     0 |    +0.1% |    8.676 |        0.0 |        0.0 |     62 | digital._24289_/D
-      40* |       0 |      19 |        2 |      0 |     0 |    +0.1% |    8.676 |        0.0 |        0.0 |     62 | digital._24289_/D
-      40* |       0 |      19 |        2 |      0 |     0 |    +0.1% |    8.676 |        0.0 |        0.0 |     62 | digital._24289_/D
-      46* |       0 |      24 |        2 |      0 |     0 |    +0.1% |    8.933 |        0.0 |        0.0 |     62 | digital._23668_/D
-      47* |       0 |      24 |        2 |      0 |     0 |    +0.1% |    8.933 |        0.0 |        0.0 |     62 | digital._23668_/D
-      48* |       0 |      24 |        2 |      0 |     0 |    +0.1% |    8.933 |        0.0 |        0.0 |     62 | digital._23668_/D
-      49* |       0 |      24 |        2 |      0 |     0 |    +0.1% |    8.933 |        0.0 |        0.0 |     62 | digital._23668_/D
-      50* |       0 |      24 |        2 |      0 |     0 |    +0.1% |    8.933 |        0.0 |        0.0 |     62 | digital._23668_/D
-      50* |       0 |      24 |        2 |      0 |     0 |    +0.1% |    8.933 |        0.0 |        0.0 |     62 | digital._23668_/D
-      53* |       0 |      26 |        2 |      0 |     0 |    +0.1% |    8.947 |        0.0 |        0.0 |     62 | digital._24096_/D
-      55* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      56* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      57* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      58* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      59* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      60* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      60* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      61* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      62* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      63* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      64* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      65* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      66* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      67* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      68* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      69* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      70* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      70* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      71* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      72* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      73* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      74* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      75* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      76* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      77* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      78* |       0 |      27 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      80* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      80* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      81* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      82* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      83* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      84* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      85* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      86* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      87* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      88* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      89* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      90* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      90* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      91* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      92* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-      92* |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |     62 | digital._24589_/D
-    final |       0 |      28 |        2 |      0 |     0 |    +0.1% |    9.738 |        0.0 |        0.0 |      1 | digital._24589_/D
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |    0.216 |        0.0 |        0.0 |    251 | digital._25707_/D
+      10* |       0 |       9 |        0 |      0 |     0 |    +0.0% |    5.106 |        0.0 |        0.0 |    251 | digital._25712_/D
+      20* |       0 |      17 |        0 |      0 |     2 |    +0.0% |    5.764 |        0.0 |        0.0 |    251 | digital._26731_/D
+      30* |       0 |      25 |        1 |      0 |     3 |    +0.1% |    6.170 |        0.0 |        0.0 |    251 | digital._25712_/D
+      40* |       0 |      35 |        1 |      0 |     3 |    +0.1% |    6.444 |        0.0 |        0.0 |    251 | digital._25848_/D
+      50* |       0 |      45 |        1 |      0 |     3 |    +0.1% |    6.526 |        0.0 |        0.0 |    251 | digital._26731_/D
+      60* |       0 |      51 |        2 |      0 |     6 |    +0.1% |    6.782 |        0.0 |        0.0 |    251 | digital._26731_/D
+      70* |       0 |      56 |        5 |      0 |     8 |    +0.1% |    6.976 |        0.0 |        0.0 |    251 | digital._26731_/D
+      80* |       0 |      66 |        5 |      0 |     8 |    +0.2% |    7.093 |        0.0 |        0.0 |    251 | digital._25848_/D
+      90* |       0 |      75 |        6 |      0 |     8 |    +0.2% |    7.285 |        0.0 |        0.0 |    251 | digital._26731_/D
+     100* |       0 |      85 |        6 |      0 |     8 |    +0.2% |    7.523 |        0.0 |        0.0 |    251 | digital._26118_/D
+     110* |       0 |      95 |        6 |      0 |     8 |    +0.2% |    7.692 |        0.0 |        0.0 |    251 | digital._26644_/D
+     120* |       0 |     105 |        6 |      0 |     8 |    +0.2% |    7.893 |        0.0 |        0.0 |    251 | digital._26210_/D
+     130* |       0 |     112 |        6 |      0 |    11 |    +0.3% |    7.996 |        0.0 |        0.0 |    251 | digital._26118_/D
+     132* |       0 |     114 |        6 |      0 |    11 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     138* |       0 |     116 |        8 |      0 |    13 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     140* |       0 |     117 |        8 |      0 |    13 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     150* |       0 |     125 |        9 |      0 |    14 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     154* |       0 |     128 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     155* |       0 |     128 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     156* |       0 |     128 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     157* |       0 |     128 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     160* |       0 |     130 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     162* |       0 |     132 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     163* |       0 |     132 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     164* |       0 |     132 |        9 |      0 |    15 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     169* |       0 |     134 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     170* |       0 |     134 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     170* |       0 |     134 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     172* |       0 |     135 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     173* |       0 |     135 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     174* |       0 |     135 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     175* |       0 |     135 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     176* |       0 |     135 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     177* |       0 |     135 |       11 |      0 |    16 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     180* |       0 |     136 |       11 |      0 |    17 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     190* |       0 |     144 |       11 |      0 |    19 |    +0.3% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     200* |       0 |     150 |       12 |      0 |    22 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     205* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     206* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     207* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     208* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     209* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     210* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     210* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     211* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     212* |       0 |     154 |       12 |      0 |    23 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     220* |       0 |     160 |       12 |      0 |    24 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     228* |       0 |     166 |       12 |      0 |    26 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     229* |       0 |     166 |       12 |      0 |    26 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     230* |       0 |     166 |       12 |      0 |    26 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     239* |       0 |     172 |       14 |      0 |    27 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     240* |       0 |     172 |       14 |      0 |    27 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     240* |       0 |     172 |       14 |      0 |    27 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     241* |       0 |     172 |       14 |      0 |    27 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     250* |       0 |     176 |       16 |      1 |    28 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     257* |       0 |     179 |       16 |      1 |    28 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     258* |       0 |     179 |       16 |      1 |    28 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     260* |       0 |     180 |       16 |      1 |    28 |    +0.4% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     261* |       0 |     181 |       16 |      1 |    28 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     262* |       0 |     181 |       16 |      1 |    28 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     268* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     269* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     270* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     270* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     273* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     274* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     275* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     276* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     277* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     278* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     279* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     280* |       0 |     185 |       16 |      1 |    29 |    +0.5% |    8.030 |        0.0 |        0.0 |    251 | digital._26102_/D
+     290* |       0 |     192 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     290* |       0 |     192 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     293* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     294* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     295* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     296* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     297* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     298* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     299* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     300* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     300* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     301* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     302* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     303* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     304* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     305* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     306* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     307* |       0 |     194 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     310* |       0 |     196 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     313* |       0 |     199 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     314* |       0 |     199 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     315* |       0 |     199 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     316* |       0 |     199 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     317* |       0 |     199 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     318* |       0 |     199 |       16 |      1 |    32 |    +0.5% |    8.067 |        0.0 |        0.0 |    251 | digital._26796_/D
+     320* |       0 |     200 |       16 |      1 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     328* |       0 |     208 |       16 |      1 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     329* |       0 |     208 |       16 |      1 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     330* |       0 |     208 |       16 |      1 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     330* |       0 |     208 |       16 |      1 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     331* |       0 |     208 |       16 |      1 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     332* |       0 |     208 |       16 |      1 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     340* |       0 |     214 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     341* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     342* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     343* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     344* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     345* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     346* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     347* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     348* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     349* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     350* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     350* |       0 |     215 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     352* |       0 |     216 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     359* |       0 |     216 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     360* |       0 |     216 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     366* |       0 |     216 |       16 |      2 |    32 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     370* |       0 |     217 |       17 |      2 |    33 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     375* |       0 |     222 |       17 |      2 |    33 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     380* |       0 |     225 |       17 |      2 |    34 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     384* |       0 |     228 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     385* |       0 |     228 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     387* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     388* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     390* |       0 |     230 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     395* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     396* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     397* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     398* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     399* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     400* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     400* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     401* |       0 |     229 |       17 |      2 |    35 |    +0.5% |    8.078 |        0.0 |        0.0 |    251 | digital._26210_/D
+     410* |       0 |     235 |       17 |      2 |    37 |    +0.6% |    8.222 |        0.0 |        0.0 |    251 | digital._26692_/D
+     418* |       0 |     241 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     420* |       0 |     242 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     420* |       0 |     242 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     421* |       0 |     242 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     425* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     426* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     427* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     428* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     429* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     430* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     430* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     431* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     432* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     433* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     434* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     435* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     436* |       0 |     245 |       17 |      2 |    39 |    +0.6% |    8.373 |        0.0 |        0.0 |    251 | digital._26178_/D
+     439* |       0 |     247 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     440* |       0 |     247 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     440* |       0 |     247 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     445* |       0 |     251 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     448* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     449* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     450* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     450* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     451* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     452* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     453* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     454* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     455* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     456* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     457* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     458* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     459* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     460* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     460* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     461* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     462* |       0 |     253 |       17 |      2 |    39 |    +0.6% |    8.398 |        0.0 |        0.0 |    251 | digital._26051_/D
+     467* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     468* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     469* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     470* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     470* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     471* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     472* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     473* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     474* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     475* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     476* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     477* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     478* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     479* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     480* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     480* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     481* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     482* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     483* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     484* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     485* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     486* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     487* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     488* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     489* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     490* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     490* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     491* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     492* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     493* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     494* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     495* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     496* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     497* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     498* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     499* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     500* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     500* |       0 |     257 |       17 |      2 |    39 |    +0.6% |    9.010 |        0.0 |        0.0 |    251 | digital._26658_/D
+     507* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     508* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     509* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     510* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     510* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     511* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     512* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     513* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     514* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     515* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     516* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     517* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     518* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     519* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     520* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     520* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     521* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     522* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     523* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     524* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     525* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     526* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     527* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     528* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     529* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     530* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     530* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     531* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     532* |       0 |     261 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     534* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     535* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     536* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     537* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     538* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     539* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     540* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     540* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     541* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     542* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     543* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     544* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     545* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     546* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     547* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     548* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     549* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     550* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     550* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     551* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     552* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     553* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     554* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     555* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     556* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     557* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     558* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     559* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     560* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     560* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     561* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     562* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     563* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     564* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     565* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     566* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     567* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     568* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     569* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     570* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     570* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     571* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     572* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     573* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     574* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     575* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     576* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     577* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     578* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     579* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     580* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     580* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     581* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     582* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     583* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     584* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     585* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     586* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     587* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     588* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     589* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     590* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     590* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     591* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     592* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     593* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     594* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     595* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+     595* |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |    251 | digital._26118_/D
+    final |       0 |     262 |       17 |      2 |    41 |    +0.6% |    9.632 |        0.0 |        0.0 |      5 | digital._26118_/D
 ------------------------------------------------------------------------------------------------------------------------------
-[INFO RSZ-0045] Inserted 2 buffers, 2 to split loads.
-[INFO RSZ-0051] Resized 28 instances: 28 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0045] Inserted 17 buffers, 1 to split loads.
+[INFO RSZ-0051] Resized 262 instances: 262 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 41 instances.
+[INFO RSZ-0049] Cloned 2 instances.
 [WARNING RSZ-0062] Unable to repair all setup violations.
-[INFO RSZ-0046] Found 3 endpoints with hold violations.
+[INFO RSZ-0046] Found 169 endpoints with hold violations.
 Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
 --------------------------------------------------------------------------------------
-        0 |       0 |       0 |            0 |    +0.0% |   0.086 |   0.000 | digital._22697_/D
-    final |       0 |       3 |            0 |    +0.0% |   0.108 |   0.000 | digital._22699_/D
+        0 |       0 |       0 |            0 |    +0.0% |  -0.016 |  -0.054 | digital._26154_/RN
+       10 |       0 |       4 |            0 |    +0.0% |   0.013 |   0.000 | digital._25019_/D
+       20 |       0 |       4 |            0 |    +0.0% |   0.013 |   0.000 | digital._25019_/D
+       30 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+       40 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+       50 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+       60 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+       70 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+       80 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+       90 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+      100 |       0 |       5 |            0 |    +0.0% |   0.060 |   0.000 | digital._26023_/D
+      110 |       0 |       6 |            0 |    +0.0% |   0.063 |   0.000 | digital._25900_/D
+      120 |       0 |       7 |            0 |    +0.1% |   0.067 |   0.000 | digital._24574_/D
+      130 |       0 |       7 |            0 |    +0.1% |   0.067 |   0.000 | digital._24574_/D
+      140 |       0 |       8 |            0 |    +0.1% |   0.071 |   0.000 | digital._25931_/D
+      150 |       0 |       9 |            0 |    +0.1% |   0.074 |   0.000 | digital._24557_/D
+      160 |       0 |      10 |            0 |    +0.1% |   0.079 |   0.000 | digital._24993_/D
+    final |       0 |      12 |            0 |    +0.1% |   0.110 |   0.000 | digital._24825_/D
 --------------------------------------------------------------------------------------
-[INFO RSZ-0032] Inserted 3 hold buffers.
-Took 7 seconds: repair_timing -setup_margin 10.0 -hold_margin 0.1 -repair_tns 100 -verbose
+[INFO RSZ-0032] Inserted 12 hold buffers.
+Took 63 seconds: repair_timing -setup_margin 10.0 -hold_margin 0.1 -repair_tns 100 -verbose
 global_route -start_incremental
-detailed_placement
-[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 648152.87 um^2, Utilization: 70.5%
+detailed_placement -use_negotiation
+[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 714871.58 um^2, Utilization: 77.8%
 [INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
-[INFO DPL-1101] Legalizing using diamond search.
-Movements Summary
----------------------------------------
-Total cells:                   15882
-Diamond Move Success:          15882 (100.00%)
-Diamond Move Failure:              0
-Rip-up and replace Success:        0 (  0.00% of diamond failures)
-Rip-up and replace Failure:        0
-Total Placement Failures:          0
----------------------------------------
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+Negotiation iteration 0: total overflow 2768.
+Negotiation iteration 1: total overflow 3427.
+Negotiation iteration 2: total overflow 3614.
+Negotiation iteration 3: total overflow 3541.
+Negotiation iteration 4: total overflow 3639.
+Negotiation iteration 5: total overflow 3424.
+Negotiation iteration 6: total overflow 3461.
+Negotiation iteration 7: total overflow 3319.
+Negotiation iteration 8: total overflow 3180.
+Negotiation iteration 9: total overflow 3300.
+Negotiation iteration 10: total overflow 3143.
+Negotiation iteration 11: total overflow 3215.
+Negotiation iteration 12: total overflow 2993.
+Negotiation iteration 13: total overflow 3186.
+Negotiation iteration 14: total overflow 3036.
+Negotiation iteration 15: total overflow 2823.
+Negotiation iteration 16: total overflow 2819.
+Negotiation iteration 17: total overflow 2775.
+Negotiation iteration 18: total overflow 2754.
+Negotiation iteration 19: total overflow 2977.
+Negotiation iteration 20: total overflow 2824.
+Negotiation iteration 21: total overflow 2808.
+Negotiation iteration 22: total overflow 2775.
+Negotiation iteration 23: total overflow 2518.
+Negotiation iteration 24: total overflow 2643.
+Negotiation iteration 25: total overflow 2698.
+Negotiation iteration 26: total overflow 2734.
+Negotiation iteration 27: total overflow 2688.
+Negotiation iteration 28: total overflow 2558.
+Negotiation iteration 29: total overflow 2654.
+Negotiation iteration 30: total overflow 2618.
+Negotiation iteration 31: total overflow 2806.
+Negotiation iteration 32: total overflow 2820.
+Negotiation iteration 33: total overflow 2572.
+Negotiation iteration 34: total overflow 2647.
+Negotiation iteration 35: total overflow 2492.
+Negotiation iteration 36: total overflow 2596.
+Negotiation iteration 37: total overflow 2617.
+Negotiation iteration 38: total overflow 2629.
+Negotiation iteration 39: total overflow 2950.
+Negotiation iteration 40: total overflow 2637.
+Negotiation iteration 41: total overflow 2819.
+Negotiation iteration 42: total overflow 3021.
+Negotiation iteration 43: total overflow 2827.
+Negotiation iteration 44: total overflow 2875.
+Negotiation iteration 45: total overflow 2815.
+Negotiation iteration 46: total overflow 2946.
+Negotiation iteration 47: total overflow 2799.
+Negotiation iteration 48: total overflow 2675.
+Negotiation iteration 49: total overflow 2654.
+Negotiation iteration 50: total overflow 2808.
+Negotiation iteration 51: total overflow 2779.
+Negotiation iteration 52: total overflow 2570.
+Negotiation iteration 53: total overflow 2622.
+Negotiation iteration 54: total overflow 2961.
+Negotiation iteration 55: total overflow 3029.
+Negotiation iteration 56: total overflow 2950.
+Negotiation iteration 57: total overflow 3197.
+Negotiation iteration 58: total overflow 2895.
+Negotiation iteration 59: total overflow 2985.
+Negotiation iteration 60: total overflow 3211.
+Negotiation iteration 61: total overflow 2885.
+Negotiation iteration 62: total overflow 3161.
+Negotiation iteration 63: total overflow 3245.
+Negotiation iteration 64: total overflow 3184.
+Negotiation iteration 65: total overflow 3242.
+Negotiation iteration 66: total overflow 3430.
+Negotiation iteration 67: total overflow 3231.
+Negotiation iteration 68: total overflow 3205.
+Negotiation iteration 69: total overflow 3269.
+Negotiation iteration 70: total overflow 3332.
+Negotiation iteration 71: total overflow 3483.
+Negotiation iteration 72: total overflow 3354.
+Negotiation iteration 73: total overflow 3272.
+Negotiation iteration 74: total overflow 3140.
+Negotiation iteration 75: total overflow 3143.
+Negotiation iteration 76: total overflow 3038.
+Negotiation iteration 77: total overflow 3185.
+Negotiation iteration 78: total overflow 3008.
+Negotiation iteration 79: total overflow 3116.
+Negotiation iteration 80: total overflow 3210.
+Negotiation iteration 81: total overflow 3253.
+Negotiation iteration 82: total overflow 2920.
+Negotiation iteration 83: total overflow 3053.
+Negotiation iteration 84: total overflow 3074.
+Negotiation iteration 85: total overflow 3235.
+Negotiation iteration 86: total overflow 3084.
+Negotiation iteration 87: total overflow 3300.
+Negotiation iteration 88: total overflow 3071.
+Negotiation iteration 89: total overflow 3195.
+Negotiation iteration 90: total overflow 2874.
+Negotiation iteration 91: total overflow 3071.
+Negotiation iteration 92: total overflow 2972.
+Negotiation iteration 93: total overflow 2973.
+Negotiation iteration 94: total overflow 3031.
+Negotiation iteration 95: total overflow 2756.
+Negotiation iteration 96: total overflow 2947.
+Negotiation iteration 97: total overflow 2951.
+Negotiation iteration 98: total overflow 2868.
+Negotiation iteration 99: total overflow 2735.
+Negotiation iteration 100: total overflow 2613.
+Negotiation iteration 101: total overflow 2825.
+Negotiation iteration 102: total overflow 2782.
+Negotiation iteration 103: total overflow 2630.
+Negotiation iteration 104: total overflow 2462.
+Negotiation iteration 105: total overflow 2369.
+Negotiation iteration 106: total overflow 2327.
+Negotiation iteration 107: total overflow 2352.
+Negotiation iteration 108: total overflow 2257.
+Negotiation iteration 109: total overflow 2404.
+Negotiation iteration 110: total overflow 2316.
+Negotiation iteration 111: total overflow 2216.
+Negotiation iteration 112: total overflow 2154.
+Negotiation iteration 113: total overflow 2093.
+Negotiation iteration 114: total overflow 2222.
+Negotiation iteration 115: total overflow 2327.
+Negotiation iteration 116: total overflow 2228.
+Negotiation iteration 117: total overflow 2055.
+Negotiation iteration 118: total overflow 2010.
+Negotiation iteration 119: total overflow 2123.
+Negotiation iteration 120: total overflow 2062.
+Negotiation iteration 121: total overflow 1832.
+Negotiation iteration 122: total overflow 1847.
+Negotiation iteration 123: total overflow 1733.
+Negotiation iteration 124: total overflow 1611.
+Negotiation iteration 125: total overflow 1616.
+Negotiation iteration 126: total overflow 1817.
+Negotiation iteration 127: total overflow 1691.
+Negotiation iteration 128: total overflow 1724.
+Negotiation iteration 129: total overflow 1820.
+Negotiation iteration 130: total overflow 1780.
+Negotiation iteration 131: total overflow 1835.
+Negotiation iteration 132: total overflow 1747.
+Negotiation iteration 133: total overflow 1819.
+Negotiation iteration 134: total overflow 1841.
+Negotiation iteration 135: total overflow 1792.
+Negotiation iteration 136: total overflow 1749.
+Negotiation iteration 137: total overflow 1755.
+Negotiation iteration 138: total overflow 1817.
+Negotiation iteration 139: total overflow 1843.
+Negotiation iteration 140: total overflow 1580.
+Negotiation iteration 141: total overflow 1544.
+Negotiation iteration 142: total overflow 1455.
+Negotiation iteration 143: total overflow 1346.
+Negotiation iteration 144: total overflow 1417.
+Negotiation iteration 145: total overflow 1275.
+Negotiation iteration 146: total overflow 1433.
+Negotiation iteration 147: total overflow 1466.
+Negotiation iteration 148: total overflow 1425.
+Negotiation iteration 149: total overflow 1584.
+Negotiation iteration 150: total overflow 1541.
+Negotiation iteration 151: total overflow 1485.
+Negotiation iteration 152: total overflow 1493.
+Negotiation iteration 153: total overflow 1419.
+Negotiation iteration 154: total overflow 1455.
+Negotiation iteration 155: total overflow 1443.
+Negotiation iteration 156: total overflow 1338.
+Negotiation iteration 157: total overflow 1246.
+Negotiation iteration 158: total overflow 1293.
+Negotiation iteration 159: total overflow 1340.
+Negotiation iteration 160: total overflow 1267.
+Negotiation iteration 161: total overflow 1323.
+Negotiation iteration 162: total overflow 1330.
+Negotiation iteration 163: total overflow 1272.
+Negotiation iteration 164: total overflow 1321.
+Negotiation iteration 165: total overflow 1257.
+Negotiation iteration 166: total overflow 1329.
+Negotiation iteration 167: total overflow 1324.
+Negotiation iteration 168: total overflow 1281.
+Negotiation iteration 169: total overflow 1231.
+Negotiation iteration 170: total overflow 1207.
+Negotiation iteration 171: total overflow 1243.
+Negotiation iteration 172: total overflow 1109.
+Negotiation iteration 173: total overflow 1016.
+Negotiation iteration 174: total overflow 1078.
+Negotiation iteration 175: total overflow 1103.
+Negotiation iteration 176: total overflow 1132.
+Negotiation iteration 177: total overflow 1103.
+Negotiation iteration 178: total overflow 1134.
+Negotiation iteration 179: total overflow 1184.
+Negotiation iteration 180: total overflow 1196.
+Negotiation iteration 181: total overflow 1205.
+Negotiation iteration 182: total overflow 1185.
+Negotiation iteration 183: total overflow 1148.
+Negotiation iteration 184: total overflow 1235.
+Negotiation iteration 185: total overflow 1178.
+Negotiation iteration 186: total overflow 1197.
+Negotiation iteration 187: total overflow 1226.
+Negotiation iteration 188: total overflow 1029.
+Negotiation iteration 189: total overflow 1100.
+Negotiation iteration 190: total overflow 1077.
+Negotiation iteration 191: total overflow 1064.
+Negotiation iteration 192: total overflow 971.
+Negotiation iteration 193: total overflow 924.
+Negotiation iteration 194: total overflow 896.
+Negotiation iteration 195: total overflow 910.
+Negotiation iteration 196: total overflow 842.
+Negotiation iteration 197: total overflow 883.
+Negotiation iteration 198: total overflow 864.
+Negotiation iteration 199: total overflow 916.
+Negotiation iteration 200: total overflow 838.
+Negotiation iteration 201: total overflow 834.
+Negotiation iteration 202: total overflow 824.
+Negotiation iteration 203: total overflow 886.
+Negotiation iteration 204: total overflow 1000.
+Negotiation iteration 205: total overflow 936.
+Negotiation iteration 206: total overflow 888.
+Negotiation iteration 207: total overflow 863.
+Negotiation iteration 208: total overflow 904.
+Negotiation iteration 209: total overflow 792.
+Negotiation iteration 210: total overflow 756.
+Negotiation iteration 211: total overflow 735.
+Negotiation iteration 212: total overflow 706.
+Negotiation iteration 213: total overflow 644.
+Negotiation iteration 214: total overflow 649.
+Negotiation iteration 215: total overflow 629.
+Negotiation iteration 216: total overflow 678.
+Negotiation iteration 217: total overflow 709.
+Negotiation iteration 218: total overflow 701.
+Negotiation iteration 219: total overflow 765.
+Negotiation iteration 220: total overflow 695.
+Negotiation iteration 221: total overflow 696.
+Negotiation iteration 222: total overflow 719.
+Negotiation iteration 223: total overflow 647.
+Negotiation iteration 224: total overflow 612.
+Negotiation iteration 225: total overflow 599.
+Negotiation iteration 226: total overflow 554.
+Negotiation iteration 227: total overflow 504.
+Negotiation iteration 228: total overflow 573.
+Negotiation iteration 229: total overflow 496.
+Negotiation iteration 230: total overflow 496.
+Negotiation iteration 231: total overflow 487.
+Negotiation iteration 232: total overflow 462.
+Negotiation iteration 233: total overflow 454.
+Negotiation iteration 234: total overflow 464.
+Negotiation iteration 235: total overflow 526.
+Negotiation iteration 236: total overflow 496.
+Negotiation iteration 237: total overflow 450.
+Negotiation iteration 238: total overflow 475.
+Negotiation iteration 239: total overflow 441.
+Negotiation iteration 240: total overflow 441.
+Negotiation iteration 241: total overflow 462.
+Negotiation iteration 242: total overflow 443.
+Negotiation iteration 243: total overflow 439.
+Negotiation iteration 244: total overflow 468.
+Negotiation iteration 245: total overflow 473.
+Negotiation iteration 246: total overflow 399.
+Negotiation iteration 247: total overflow 397.
+Negotiation iteration 248: total overflow 432.
+Negotiation iteration 249: total overflow 489.
+Negotiation iteration 250: total overflow 482.
+Negotiation iteration 251: total overflow 471.
+Negotiation iteration 252: total overflow 505.
+Negotiation iteration 253: total overflow 587.
+Negotiation iteration 254: total overflow 521.
+Negotiation iteration 255: total overflow 567.
+Negotiation iteration 256: total overflow 520.
+Negotiation iteration 257: total overflow 449.
+Negotiation iteration 258: total overflow 407.
+Negotiation iteration 259: total overflow 318.
+Negotiation iteration 260: total overflow 318.
+Negotiation iteration 261: total overflow 344.
+Negotiation iteration 262: total overflow 380.
+Negotiation iteration 263: total overflow 353.
+Negotiation iteration 264: total overflow 349.
+Negotiation iteration 265: total overflow 365.
+Negotiation iteration 266: total overflow 384.
+Negotiation iteration 267: total overflow 308.
+Negotiation iteration 268: total overflow 349.
+Negotiation iteration 269: total overflow 337.
+Negotiation iteration 270: total overflow 338.
+Negotiation iteration 271: total overflow 309.
+Negotiation iteration 272: total overflow 333.
+Negotiation iteration 273: total overflow 337.
+Negotiation iteration 274: total overflow 346.
+Negotiation iteration 275: total overflow 314.
+Negotiation iteration 276: total overflow 322.
+Negotiation iteration 277: total overflow 340.
+Negotiation iteration 278: total overflow 374.
+Negotiation iteration 279: total overflow 383.
+Negotiation iteration 280: total overflow 329.
+Negotiation iteration 281: total overflow 310.
+Negotiation iteration 282: total overflow 286.
+Negotiation iteration 283: total overflow 342.
+Negotiation iteration 284: total overflow 351.
+Negotiation iteration 285: total overflow 351.
+Negotiation iteration 286: total overflow 286.
+Negotiation iteration 287: total overflow 288.
+Negotiation iteration 288: total overflow 288.
+Negotiation iteration 289: total overflow 215.
+Negotiation iteration 290: total overflow 234.
+Negotiation iteration 291: total overflow 247.
+Negotiation iteration 292: total overflow 248.
+Negotiation iteration 293: total overflow 269.
+Negotiation iteration 294: total overflow 220.
+Negotiation iteration 295: total overflow 227.
+Negotiation iteration 296: total overflow 188.
+Negotiation iteration 297: total overflow 209.
+Negotiation iteration 298: total overflow 281.
+Negotiation iteration 299: total overflow 193.
+Negotiation iteration 300: total overflow 180.
+Negotiation iteration 301: total overflow 171.
+Negotiation iteration 302: total overflow 199.
+Negotiation iteration 303: total overflow 243.
+Negotiation iteration 304: total overflow 158.
+Negotiation iteration 305: total overflow 208.
+Negotiation iteration 306: total overflow 206.
+Negotiation iteration 307: total overflow 211.
+Negotiation iteration 308: total overflow 210.
+Negotiation iteration 309: total overflow 218.
+Negotiation iteration 310: total overflow 189.
+Negotiation iteration 311: total overflow 202.
+Negotiation iteration 312: total overflow 241.
+Negotiation iteration 313: total overflow 243.
+Negotiation iteration 314: total overflow 234.
+Negotiation iteration 315: total overflow 238.
+Negotiation iteration 316: total overflow 228.
+Negotiation iteration 317: total overflow 200.
+Negotiation iteration 318: total overflow 184.
+Negotiation iteration 319: total overflow 260.
+Negotiation iteration 320: total overflow 305.
+Negotiation iteration 321: total overflow 273.
+Negotiation iteration 322: total overflow 293.
+Negotiation iteration 323: total overflow 334.
+Negotiation iteration 324: total overflow 347.
+Negotiation iteration 325: total overflow 266.
+Negotiation iteration 326: total overflow 263.
+Negotiation iteration 327: total overflow 272.
+Negotiation iteration 328: total overflow 280.
+Negotiation iteration 329: total overflow 302.
+Negotiation iteration 330: total overflow 385.
+Negotiation iteration 331: total overflow 327.
+Negotiation iteration 332: total overflow 290.
+Negotiation iteration 333: total overflow 272.
+Negotiation iteration 334: total overflow 225.
+Negotiation iteration 335: total overflow 260.
+Negotiation iteration 336: total overflow 239.
+Negotiation iteration 337: total overflow 293.
+Negotiation iteration 338: total overflow 255.
+Negotiation iteration 339: total overflow 256.
+Negotiation iteration 340: total overflow 255.
+Negotiation iteration 341: total overflow 373.
+Negotiation iteration 342: total overflow 328.
+Negotiation iteration 343: total overflow 361.
+Negotiation iteration 344: total overflow 320.
+Negotiation iteration 345: total overflow 345.
+Negotiation iteration 346: total overflow 298.
+Negotiation iteration 347: total overflow 227.
+Negotiation iteration 348: total overflow 289.
+Negotiation iteration 349: total overflow 292.
+Negotiation iteration 350: total overflow 251.
+Negotiation iteration 351: total overflow 295.
+Negotiation iteration 352: total overflow 247.
+Negotiation iteration 353: total overflow 269.
+Negotiation iteration 354: total overflow 297.
+Negotiation iteration 355: total overflow 290.
+Negotiation iteration 356: total overflow 322.
+Negotiation iteration 357: total overflow 288.
+Negotiation iteration 358: total overflow 326.
+Negotiation iteration 359: total overflow 301.
+Negotiation iteration 360: total overflow 311.
+Negotiation iteration 361: total overflow 306.
+Negotiation iteration 362: total overflow 308.
+Negotiation iteration 363: total overflow 271.
+Negotiation iteration 364: total overflow 236.
+Negotiation iteration 365: total overflow 227.
+Negotiation iteration 366: total overflow 198.
+Negotiation iteration 367: total overflow 222.
+Negotiation iteration 368: total overflow 224.
+Negotiation iteration 369: total overflow 201.
+Negotiation iteration 370: total overflow 230.
+Negotiation iteration 371: total overflow 213.
+Negotiation iteration 372: total overflow 177.
+Negotiation iteration 373: total overflow 180.
+Negotiation iteration 374: total overflow 191.
+Negotiation iteration 375: total overflow 188.
+Negotiation iteration 376: total overflow 185.
+Negotiation iteration 377: total overflow 209.
+Negotiation iteration 378: total overflow 195.
+Negotiation iteration 379: total overflow 163.
+Negotiation iteration 380: total overflow 154.
+Negotiation iteration 381: total overflow 170.
+Negotiation iteration 382: total overflow 154.
+Negotiation iteration 383: total overflow 154.
+Negotiation iteration 384: total overflow 153.
+Negotiation iteration 385: total overflow 142.
+Negotiation iteration 386: total overflow 123.
+Negotiation iteration 387: total overflow 118.
+Negotiation iteration 388: total overflow 135.
+Negotiation iteration 389: total overflow 123.
+Negotiation iteration 390: total overflow 124.
+Negotiation iteration 391: total overflow 122.
+Negotiation iteration 392: total overflow 123.
+Negotiation iteration 393: total overflow 113.
+Negotiation iteration 394: total overflow 118.
+Negotiation iteration 395: total overflow 112.
+Negotiation iteration 396: total overflow 111.
+Negotiation iteration 397: total overflow 111.
+Negotiation iteration 398: total overflow 117.
+Negotiation iteration 399: total overflow 112.
+Negotiation iteration 400: total overflow 140.
+Negotiation iteration 401: total overflow 152.
+Negotiation iteration 402: total overflow 112.
+Negotiation iteration 403: total overflow 108.
+Negotiation iteration 404: total overflow 126.
+Negotiation iteration 405: total overflow 138.
+Negotiation iteration 406: total overflow 141.
+Negotiation iteration 407: total overflow 122.
+Negotiation iteration 408: total overflow 136.
+Negotiation iteration 409: total overflow 128.
+Negotiation iteration 410: total overflow 123.
+Negotiation iteration 411: total overflow 107.
+Negotiation iteration 412: total overflow 122.
+Negotiation iteration 413: total overflow 118.
+Negotiation iteration 414: total overflow 124.
+Negotiation iteration 415: total overflow 133.
+Negotiation iteration 416: total overflow 132.
+Negotiation iteration 417: total overflow 119.
+Negotiation iteration 418: total overflow 112.
+Negotiation iteration 419: total overflow 130.
+Negotiation iteration 420: total overflow 121.
+Negotiation iteration 421: total overflow 118.
+Negotiation iteration 422: total overflow 139.
+Negotiation iteration 423: total overflow 123.
+Negotiation iteration 424: total overflow 137.
+Negotiation iteration 425: total overflow 134.
+Negotiation iteration 426: total overflow 176.
+Negotiation iteration 427: total overflow 160.
+Negotiation iteration 428: total overflow 168.
+Negotiation iteration 429: total overflow 156.
+Negotiation iteration 430: total overflow 164.
+Negotiation iteration 431: total overflow 137.
+Negotiation iteration 432: total overflow 150.
+Negotiation iteration 433: total overflow 160.
+Negotiation iteration 434: total overflow 138.
+Negotiation iteration 435: total overflow 155.
+Negotiation iteration 436: total overflow 150.
+Negotiation iteration 437: total overflow 140.
+Negotiation iteration 438: total overflow 172.
+Negotiation iteration 439: total overflow 166.
+Negotiation iteration 440: total overflow 173.
+Negotiation iteration 441: total overflow 173.
+Negotiation iteration 442: total overflow 164.
+Negotiation iteration 443: total overflow 158.
+Negotiation iteration 444: total overflow 174.
+Negotiation iteration 445: total overflow 232.
+Negotiation iteration 446: total overflow 265.
+Negotiation iteration 447: total overflow 247.
+Negotiation iteration 448: total overflow 272.
+Negotiation iteration 449: total overflow 287.
+Negotiation iteration 450: total overflow 305.
+Negotiation iteration 451: total overflow 250.
+Negotiation iteration 452: total overflow 275.
+Negotiation iteration 453: total overflow 278.
+Negotiation iteration 454: total overflow 248.
+Negotiation iteration 455: total overflow 235.
+Negotiation iteration 456: total overflow 229.
+Negotiation iteration 457: total overflow 290.
+Negotiation iteration 458: total overflow 254.
+Negotiation iteration 459: total overflow 238.
+Negotiation iteration 460: total overflow 248.
+Negotiation iteration 461: total overflow 242.
+Negotiation iteration 462: total overflow 221.
+Negotiation iteration 463: total overflow 263.
+Negotiation iteration 464: total overflow 216.
+Negotiation iteration 465: total overflow 238.
+Negotiation iteration 466: total overflow 227.
+Negotiation iteration 467: total overflow 251.
+Negotiation iteration 468: total overflow 253.
+Negotiation iteration 469: total overflow 250.
+Negotiation iteration 470: total overflow 253.
+Negotiation iteration 471: total overflow 251.
+Negotiation iteration 472: total overflow 221.
+Negotiation iteration 473: total overflow 245.
+Negotiation iteration 474: total overflow 203.
+Negotiation iteration 475: total overflow 212.
+Negotiation iteration 476: total overflow 212.
+Negotiation iteration 477: total overflow 218.
+Negotiation iteration 478: total overflow 219.
+Negotiation iteration 479: total overflow 244.
+Negotiation iteration 480: total overflow 250.
+Negotiation iteration 481: total overflow 250.
+Negotiation iteration 482: total overflow 263.
+Negotiation iteration 483: total overflow 256.
+Negotiation iteration 484: total overflow 249.
+Negotiation iteration 485: total overflow 239.
+Negotiation iteration 486: total overflow 233.
+Negotiation iteration 487: total overflow 180.
+Negotiation iteration 488: total overflow 175.
+Negotiation iteration 489: total overflow 162.
+Negotiation iteration 490: total overflow 188.
+Negotiation iteration 491: total overflow 175.
+Negotiation iteration 492: total overflow 134.
+Negotiation iteration 493: total overflow 187.
+Negotiation iteration 494: total overflow 202.
+Negotiation iteration 495: total overflow 218.
+Negotiation iteration 496: total overflow 190.
+Negotiation iteration 497: total overflow 234.
+Negotiation iteration 498: total overflow 287.
+Negotiation iteration 499: total overflow 280.
+Negotiation iteration 500: total overflow 330.
+Negotiation iteration 501: total overflow 312.
+Negotiation iteration 502: total overflow 324.
+Negotiation iteration 503: total overflow 342.
+Negotiation iteration 504: total overflow 397.
+Negotiation iteration 505: total overflow 416.
+Negotiation iteration 506: total overflow 381.
+Negotiation iteration 507: total overflow 353.
+Negotiation iteration 508: total overflow 331.
+Negotiation iteration 509: total overflow 302.
+Negotiation iteration 510: total overflow 295.
+Negotiation iteration 511: total overflow 305.
+Negotiation iteration 512: total overflow 290.
+Negotiation iteration 513: total overflow 316.
+Negotiation iteration 514: total overflow 286.
+Negotiation iteration 515: total overflow 285.
+Negotiation iteration 516: total overflow 272.
+Negotiation iteration 517: total overflow 299.
+Negotiation iteration 518: total overflow 237.
+Negotiation iteration 519: total overflow 255.
+Negotiation iteration 520: total overflow 281.
+Negotiation iteration 521: total overflow 277.
+Negotiation iteration 522: total overflow 258.
+Negotiation iteration 523: total overflow 273.
+Negotiation iteration 524: total overflow 232.
+Negotiation iteration 525: total overflow 215.
+Negotiation iteration 526: total overflow 236.
+Negotiation iteration 527: total overflow 231.
+Negotiation iteration 528: total overflow 223.
+Negotiation iteration 529: total overflow 246.
+Negotiation iteration 530: total overflow 216.
+Negotiation iteration 531: total overflow 195.
+Negotiation iteration 532: total overflow 207.
+Negotiation iteration 533: total overflow 234.
+Negotiation iteration 534: total overflow 182.
+Negotiation iteration 535: total overflow 176.
+Negotiation iteration 536: total overflow 184.
+Negotiation iteration 537: total overflow 164.
+Negotiation iteration 538: total overflow 168.
+Negotiation iteration 539: total overflow 198.
+Negotiation iteration 540: total overflow 195.
+Negotiation iteration 541: total overflow 201.
+Negotiation iteration 542: total overflow 247.
+Negotiation iteration 543: total overflow 242.
+Negotiation iteration 544: total overflow 260.
+Negotiation iteration 545: total overflow 241.
+Negotiation iteration 546: total overflow 293.
+Negotiation iteration 547: total overflow 276.
+Negotiation iteration 548: total overflow 269.
+Negotiation iteration 549: total overflow 301.
+Negotiation iteration 550: total overflow 217.
+Negotiation iteration 551: total overflow 256.
+Negotiation iteration 552: total overflow 280.
+Negotiation iteration 553: total overflow 280.
+Negotiation iteration 554: total overflow 282.
+Negotiation iteration 555: total overflow 331.
+Negotiation iteration 556: total overflow 338.
+Negotiation iteration 557: total overflow 321.
+Negotiation iteration 558: total overflow 299.
+Negotiation iteration 559: total overflow 291.
+Negotiation iteration 560: total overflow 260.
+Negotiation iteration 561: total overflow 235.
+Negotiation iteration 562: total overflow 250.
+Negotiation iteration 563: total overflow 215.
+Negotiation iteration 564: total overflow 193.
+Negotiation iteration 565: total overflow 148.
+Negotiation iteration 566: total overflow 142.
+Negotiation iteration 567: total overflow 154.
+Negotiation iteration 568: total overflow 167.
+Negotiation iteration 569: total overflow 131.
+Negotiation iteration 570: total overflow 120.
+Negotiation iteration 571: total overflow 139.
+Negotiation iteration 572: total overflow 132.
+Negotiation iteration 573: total overflow 113.
+Negotiation iteration 574: total overflow 120.
+Negotiation iteration 575: total overflow 127.
+Negotiation iteration 576: total overflow 147.
+Negotiation iteration 577: total overflow 159.
+Negotiation iteration 578: total overflow 103.
+Negotiation iteration 579: total overflow 128.
+Negotiation iteration 580: total overflow 131.
+Negotiation iteration 581: total overflow 133.
+Negotiation iteration 582: total overflow 112.
+Negotiation iteration 583: total overflow 98.
+Negotiation iteration 584: total overflow 56.
+Negotiation iteration 585: total overflow 55.
+Negotiation iteration 586: total overflow 66.
+Negotiation iteration 587: total overflow 58.
+Negotiation iteration 588: total overflow 60.
+Negotiation iteration 589: total overflow 75.
+Negotiation iteration 590: total overflow 78.
+Negotiation iteration 591: total overflow 87.
+Negotiation iteration 592: total overflow 59.
+Negotiation iteration 593: total overflow 70.
+Negotiation iteration 594: total overflow 88.
+Negotiation iteration 595: total overflow 105.
+Negotiation iteration 596: total overflow 102.
+Negotiation iteration 597: total overflow 86.
+Negotiation iteration 598: total overflow 87.
+Negotiation iteration 599: total overflow 84.
+Negotiation iteration 600: total overflow 92.
+Negotiation iteration 601: total overflow 87.
+Negotiation iteration 602: total overflow 117.
+Negotiation iteration 603: total overflow 107.
+Negotiation iteration 604: total overflow 88.
+Negotiation iteration 605: total overflow 124.
+Negotiation iteration 606: total overflow 95.
+Negotiation iteration 607: total overflow 91.
+Negotiation iteration 608: total overflow 90.
+Negotiation iteration 609: total overflow 72.
+Negotiation iteration 610: total overflow 67.
+Negotiation iteration 611: total overflow 59.
+Negotiation iteration 612: total overflow 58.
+Negotiation iteration 613: total overflow 52.
+Negotiation iteration 614: total overflow 47.
+Negotiation iteration 615: total overflow 59.
+Negotiation iteration 616: total overflow 36.
+Negotiation iteration 617: total overflow 24.
+Negotiation iteration 618: total overflow 30.
+Negotiation iteration 619: total overflow 20.
+Negotiation iteration 620: total overflow 26.
+Negotiation iteration 621: total overflow 30.
+Negotiation iteration 622: total overflow 14.
+Negotiation iteration 623: total overflow 23.
+Negotiation iteration 624: total overflow 24.
+Negotiation iteration 625: total overflow 12.
+Negotiation iteration 626: total overflow 14.
+Negotiation iteration 627: total overflow 20.
+Negotiation iteration 628: total overflow 14.
+Negotiation iteration 629: total overflow 16.
+Negotiation iteration 630: total overflow 18.
+Negotiation iteration 631: total overflow 20.
+Negotiation iteration 632: total overflow 18.
+Negotiation iteration 633: total overflow 15.
+Negotiation iteration 634: total overflow 36.
+Negotiation iteration 635: total overflow 38.
+Negotiation iteration 636: total overflow 44.
+Negotiation iteration 637: total overflow 43.
+Negotiation iteration 638: total overflow 42.
+Negotiation iteration 639: total overflow 38.
+Negotiation iteration 640: total overflow 54.
+Negotiation iteration 641: total overflow 43.
+Negotiation iteration 642: total overflow 46.
+Negotiation iteration 643: total overflow 38.
+Negotiation iteration 644: total overflow 40.
+Negotiation iteration 645: total overflow 34.
+Negotiation iteration 646: total overflow 41.
+Negotiation iteration 647: total overflow 34.
+Negotiation iteration 648: total overflow 43.
+Negotiation iteration 649: total overflow 34.
+Negotiation iteration 650: total overflow 52.
+Negotiation iteration 651: total overflow 58.
+Negotiation iteration 652: total overflow 54.
+Negotiation iteration 653: total overflow 56.
+Negotiation iteration 654: total overflow 52.
+Negotiation iteration 655: total overflow 59.
+Negotiation iteration 656: total overflow 60.
+Negotiation iteration 657: total overflow 63.
+Negotiation iteration 658: total overflow 61.
+Negotiation iteration 659: total overflow 54.
+Negotiation iteration 660: total overflow 58.
+Negotiation iteration 661: total overflow 62.
+Negotiation iteration 662: total overflow 78.
+Negotiation iteration 663: total overflow 84.
+Negotiation iteration 664: total overflow 86.
+Negotiation iteration 665: total overflow 66.
+Negotiation iteration 666: total overflow 72.
+Negotiation iteration 667: total overflow 59.
+Negotiation iteration 668: total overflow 84.
+Negotiation iteration 669: total overflow 79.
+Negotiation iteration 670: total overflow 64.
+Negotiation iteration 671: total overflow 63.
+Negotiation iteration 672: total overflow 62.
+Negotiation iteration 673: total overflow 60.
+Negotiation iteration 674: total overflow 62.
+Negotiation iteration 675: total overflow 60.
+Negotiation iteration 676: total overflow 55.
+Negotiation iteration 677: total overflow 57.
+Negotiation iteration 678: total overflow 58.
+Negotiation iteration 679: total overflow 61.
+Negotiation iteration 680: total overflow 60.
+Negotiation iteration 681: total overflow 48.
+Negotiation iteration 682: total overflow 43.
+Negotiation iteration 683: total overflow 38.
+Negotiation iteration 684: total overflow 51.
+Negotiation iteration 685: total overflow 45.
+Negotiation iteration 686: total overflow 48.
+Negotiation iteration 687: total overflow 72.
+Negotiation iteration 688: total overflow 94.
+Negotiation iteration 689: total overflow 76.
+Negotiation iteration 690: total overflow 80.
+Negotiation iteration 691: total overflow 76.
+Negotiation iteration 692: total overflow 81.
+Negotiation iteration 693: total overflow 64.
+Negotiation iteration 694: total overflow 67.
+Negotiation iteration 695: total overflow 82.
+Negotiation iteration 696: total overflow 84.
+Negotiation iteration 697: total overflow 57.
+Negotiation iteration 698: total overflow 45.
+Negotiation iteration 699: total overflow 49.
+Negotiation iteration 700: total overflow 50.
+Negotiation iteration 701: total overflow 50.
+Negotiation iteration 702: total overflow 49.
+Negotiation iteration 703: total overflow 50.
+Negotiation iteration 704: total overflow 46.
+Negotiation iteration 705: total overflow 52.
+Negotiation iteration 706: total overflow 54.
+Negotiation iteration 707: total overflow 50.
+Negotiation iteration 708: total overflow 52.
+Negotiation iteration 709: total overflow 50.
+Negotiation iteration 710: total overflow 44.
+Negotiation iteration 711: total overflow 45.
+Negotiation iteration 712: total overflow 52.
+Negotiation iteration 713: total overflow 50.
+Negotiation iteration 714: total overflow 51.
+Negotiation iteration 715: total overflow 60.
+Negotiation iteration 716: total overflow 58.
+Negotiation iteration 717: total overflow 64.
+Negotiation iteration 718: total overflow 62.
+Negotiation iteration 719: total overflow 56.
+Negotiation iteration 720: total overflow 40.
+Negotiation iteration 721: total overflow 72.
+Negotiation iteration 722: total overflow 76.
+Negotiation iteration 723: total overflow 74.
+Negotiation iteration 724: total overflow 74.
+Negotiation iteration 725: total overflow 84.
+Negotiation iteration 726: total overflow 79.
+Negotiation iteration 727: total overflow 70.
+Negotiation iteration 728: total overflow 62.
+Negotiation iteration 729: total overflow 58.
+Negotiation iteration 730: total overflow 57.
+Negotiation iteration 731: total overflow 56.
+Negotiation iteration 732: total overflow 66.
+Negotiation iteration 733: total overflow 77.
+Negotiation iteration 734: total overflow 60.
+Negotiation iteration 735: total overflow 70.
+Negotiation iteration 736: total overflow 34.
+Negotiation iteration 737: total overflow 30.
+Negotiation iteration 738: total overflow 26.
+Negotiation iteration 739: total overflow 50.
+Negotiation iteration 740: total overflow 29.
+Negotiation iteration 741: total overflow 50.
+Negotiation iteration 742: total overflow 46.
+Negotiation iteration 743: total overflow 40.
+Negotiation iteration 744: total overflow 36.
+Negotiation iteration 745: total overflow 45.
+Negotiation iteration 746: total overflow 42.
+Negotiation iteration 747: total overflow 45.
+Negotiation iteration 748: total overflow 40.
+Negotiation iteration 749: total overflow 51.
+Negotiation iteration 750: total overflow 44.
+Negotiation iteration 751: total overflow 34.
+Negotiation iteration 752: total overflow 22.
+Negotiation iteration 753: total overflow 18.
+Negotiation iteration 754: total overflow 18.
+Negotiation iteration 755: total overflow 18.
+Negotiation iteration 756: total overflow 26.
+Negotiation iteration 757: total overflow 18.
+Negotiation iteration 758: total overflow 26.
+Negotiation iteration 759: total overflow 24.
+Negotiation iteration 760: total overflow 25.
+Negotiation iteration 761: total overflow 25.
+Negotiation iteration 762: total overflow 26.
+Negotiation iteration 763: total overflow 26.
+Negotiation iteration 764: total overflow 26.
+Negotiation iteration 765: total overflow 26.
+[WARNING DPL-0702] Negotiation phase 2: overflow stuck at 26 for 3 consecutive iterations.
+diamondRecovery: cell digital._16112_ recovered at (135, 75).
+diamondRecovery: cell digital._14492_ recovered at (295, 86).
+diamondRecovery: cell digital._16285_ recovered at (188, 91).
+diamondRecovery: recovered 3/14814 stuck cells.
 Placement Analysis
 ---------------------------------
-total displacement       2476.3 u
-average displacement        0.1 u
-max displacement           91.3 u
-original HPWL         1017367.9 u
-legalized HPWL        1019930.7 u
-delta HPWL                    0 %
+total displacement      16642.1 u
+average displacement        0.8 u
+max displacement            5.0 u
+original HPWL         1377114.7 u
+legalized HPWL        1467857.0 u
+delta HPWL                    7 %
 
+Took 128 seconds: detailed_placement -use_negotiation
 global_route -end_incremental -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/congestion_post_repair_timing.rpt
+Took 6 seconds: global_route -end_incremental -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/congestion_post_repair_timing.rpt
 global_route -start_incremental
 global_route -end_incremental -congestion_report_file /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base/congestion_post_recover_power.rpt
 Repair antennas...
-[INFO GRT-0012] Found 6 antenna violations.
-[INFO GRT-0302] Inserted 5 jumpers for 5 nets.
-[INFO GRT-0012] Found 1 antenna violations.
-[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 648158.52 um^2, Utilization: 70.5%
+[INFO GRT-0012] Found 8 antenna violations.
+[INFO GRT-0302] Inserted 4 jumpers for 4 nets.
+[INFO GRT-0012] Found 4 antenna violations.
+[INFO DPL-0006] Core area: 919142.78 um^2, Instances area: 714894.16 um^2, Utilization: 77.8%
 [INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
-[INFO DPL-1101] Legalizing using diamond search.
-Movements Summary
----------------------------------------
-Total cells:                   15881
-Diamond Move Success:          15881 (100.00%)
-Diamond Move Failure:              0
-Rip-up and replace Success:        0 (  0.00% of diamond failures)
-Rip-up and replace Failure:        0
-Total Placement Failures:          0
----------------------------------------
-[INFO GRT-0015] Inserted 1 diodes.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+Negotiation iteration 0: total overflow 34.
+Negotiation iteration 1: total overflow 67.
+Negotiation iteration 2: total overflow 74.
+Negotiation iteration 3: total overflow 92.
+Negotiation iteration 4: total overflow 50.
+Negotiation iteration 5: total overflow 65.
+Negotiation iteration 6: total overflow 60.
+Negotiation iteration 7: total overflow 65.
+Negotiation iteration 8: total overflow 76.
+Negotiation iteration 9: total overflow 102.
+Negotiation iteration 10: total overflow 78.
+Negotiation iteration 11: total overflow 59.
+Negotiation iteration 12: total overflow 55.
+Negotiation iteration 13: total overflow 67.
+Negotiation iteration 14: total overflow 72.
+Negotiation iteration 15: total overflow 49.
+Negotiation iteration 16: total overflow 40.
+Negotiation iteration 17: total overflow 58.
+Negotiation iteration 18: total overflow 56.
+Negotiation iteration 19: total overflow 89.
+Negotiation iteration 20: total overflow 80.
+Negotiation iteration 21: total overflow 113.
+Negotiation iteration 22: total overflow 99.
+Negotiation iteration 23: total overflow 73.
+Negotiation iteration 24: total overflow 99.
+Negotiation iteration 25: total overflow 83.
+Negotiation iteration 26: total overflow 79.
+Negotiation iteration 27: total overflow 87.
+Negotiation iteration 28: total overflow 67.
+Negotiation iteration 29: total overflow 106.
+Negotiation iteration 30: total overflow 139.
+Negotiation iteration 31: total overflow 147.
+Negotiation iteration 32: total overflow 185.
+Negotiation iteration 33: total overflow 151.
+Negotiation iteration 34: total overflow 204.
+Negotiation iteration 35: total overflow 150.
+Negotiation iteration 36: total overflow 161.
+Negotiation iteration 37: total overflow 180.
+Negotiation iteration 38: total overflow 205.
+Negotiation iteration 39: total overflow 128.
+Negotiation iteration 40: total overflow 127.
+Negotiation iteration 41: total overflow 142.
+Negotiation iteration 42: total overflow 121.
+Negotiation iteration 43: total overflow 141.
+Negotiation iteration 44: total overflow 161.
+Negotiation iteration 45: total overflow 127.
+Negotiation iteration 46: total overflow 142.
+Negotiation iteration 47: total overflow 198.
+Negotiation iteration 48: total overflow 159.
+Negotiation iteration 49: total overflow 152.
+Negotiation iteration 50: total overflow 128.
+Negotiation iteration 51: total overflow 151.
+Negotiation iteration 52: total overflow 149.
+Negotiation iteration 53: total overflow 157.
+Negotiation iteration 54: total overflow 168.
+Negotiation iteration 55: total overflow 153.
+Negotiation iteration 56: total overflow 166.
+Negotiation iteration 57: total overflow 138.
+Negotiation iteration 58: total overflow 148.
+Negotiation iteration 59: total overflow 187.
+Negotiation iteration 60: total overflow 187.
+Negotiation iteration 61: total overflow 152.
+Negotiation iteration 62: total overflow 168.
+Negotiation iteration 63: total overflow 191.
+Negotiation iteration 64: total overflow 159.
+Negotiation iteration 65: total overflow 188.
+Negotiation iteration 66: total overflow 210.
+Negotiation iteration 67: total overflow 182.
+Negotiation iteration 68: total overflow 182.
+Negotiation iteration 69: total overflow 141.
+Negotiation iteration 70: total overflow 200.
+Negotiation iteration 71: total overflow 206.
+Negotiation iteration 72: total overflow 227.
+Negotiation iteration 73: total overflow 247.
+Negotiation iteration 74: total overflow 223.
+Negotiation iteration 75: total overflow 205.
+Negotiation iteration 76: total overflow 225.
+Negotiation iteration 77: total overflow 235.
+Negotiation iteration 78: total overflow 219.
+Negotiation iteration 79: total overflow 218.
+Negotiation iteration 80: total overflow 176.
+Negotiation iteration 81: total overflow 227.
+Negotiation iteration 82: total overflow 244.
+Negotiation iteration 83: total overflow 190.
+Negotiation iteration 84: total overflow 182.
+Negotiation iteration 85: total overflow 218.
+Negotiation iteration 86: total overflow 204.
+Negotiation iteration 87: total overflow 240.
+Negotiation iteration 88: total overflow 186.
+Negotiation iteration 89: total overflow 190.
+Negotiation iteration 90: total overflow 214.
+Negotiation iteration 91: total overflow 258.
+Negotiation iteration 92: total overflow 298.
+Negotiation iteration 93: total overflow 242.
+Negotiation iteration 94: total overflow 272.
+Negotiation iteration 95: total overflow 246.
+Negotiation iteration 96: total overflow 357.
+Negotiation iteration 97: total overflow 306.
+Negotiation iteration 98: total overflow 371.
+Negotiation iteration 99: total overflow 298.
+Negotiation iteration 100: total overflow 356.
+Negotiation iteration 101: total overflow 397.
+Negotiation iteration 102: total overflow 297.
+Negotiation iteration 103: total overflow 300.
+Negotiation iteration 104: total overflow 342.
+Negotiation iteration 105: total overflow 358.
+Negotiation iteration 106: total overflow 362.
+Negotiation iteration 107: total overflow 409.
+Negotiation iteration 108: total overflow 389.
+Negotiation iteration 109: total overflow 401.
+Negotiation iteration 110: total overflow 374.
+Negotiation iteration 111: total overflow 370.
+Negotiation iteration 112: total overflow 302.
+Negotiation iteration 113: total overflow 376.
+Negotiation iteration 114: total overflow 415.
+Negotiation iteration 115: total overflow 422.
+Negotiation iteration 116: total overflow 339.
+Negotiation iteration 117: total overflow 318.
+Negotiation iteration 118: total overflow 336.
+Negotiation iteration 119: total overflow 295.
+Negotiation iteration 120: total overflow 316.
+Negotiation iteration 121: total overflow 346.
+Negotiation iteration 122: total overflow 342.
+Negotiation iteration 123: total overflow 433.
+Negotiation iteration 124: total overflow 430.
+Negotiation iteration 125: total overflow 361.
+Negotiation iteration 126: total overflow 360.
+Negotiation iteration 127: total overflow 446.
+Negotiation iteration 128: total overflow 393.
+Negotiation iteration 129: total overflow 467.
+Negotiation iteration 130: total overflow 429.
+Negotiation iteration 131: total overflow 508.
+Negotiation iteration 132: total overflow 416.
+Negotiation iteration 133: total overflow 499.
+Negotiation iteration 134: total overflow 458.
+Negotiation iteration 135: total overflow 562.
+Negotiation iteration 136: total overflow 481.
+Negotiation iteration 137: total overflow 475.
+Negotiation iteration 138: total overflow 502.
+Negotiation iteration 139: total overflow 495.
+Negotiation iteration 140: total overflow 430.
+Negotiation iteration 141: total overflow 524.
+Negotiation iteration 142: total overflow 552.
+Negotiation iteration 143: total overflow 599.
+Negotiation iteration 144: total overflow 739.
+Negotiation iteration 145: total overflow 641.
+Negotiation iteration 146: total overflow 500.
+Negotiation iteration 147: total overflow 533.
+Negotiation iteration 148: total overflow 507.
+Negotiation iteration 149: total overflow 464.
+Negotiation iteration 150: total overflow 452.
+Negotiation iteration 151: total overflow 511.
+Negotiation iteration 152: total overflow 495.
+Negotiation iteration 153: total overflow 533.
+Negotiation iteration 154: total overflow 570.
+Negotiation iteration 155: total overflow 514.
+Negotiation iteration 156: total overflow 618.
+Negotiation iteration 157: total overflow 628.
+Negotiation iteration 158: total overflow 583.
+Negotiation iteration 159: total overflow 590.
+Negotiation iteration 160: total overflow 630.
+Negotiation iteration 161: total overflow 625.
+Negotiation iteration 162: total overflow 553.
+Negotiation iteration 163: total overflow 615.
+Negotiation iteration 164: total overflow 562.
+Negotiation iteration 165: total overflow 546.
+Negotiation iteration 166: total overflow 545.
+Negotiation iteration 167: total overflow 533.
+Negotiation iteration 168: total overflow 627.
+Negotiation iteration 169: total overflow 616.
+Negotiation iteration 170: total overflow 574.
+Negotiation iteration 171: total overflow 682.
+Negotiation iteration 172: total overflow 596.
+Negotiation iteration 173: total overflow 628.
+Negotiation iteration 174: total overflow 641.
+Negotiation iteration 175: total overflow 607.
+Negotiation iteration 176: total overflow 596.
+Negotiation iteration 177: total overflow 586.
+Negotiation iteration 178: total overflow 656.
+Negotiation iteration 179: total overflow 681.
+Negotiation iteration 180: total overflow 711.
+Negotiation iteration 181: total overflow 813.
+Negotiation iteration 182: total overflow 718.
+Negotiation iteration 183: total overflow 693.
+Negotiation iteration 184: total overflow 702.
+Negotiation iteration 185: total overflow 819.
+Negotiation iteration 186: total overflow 705.
+Negotiation iteration 187: total overflow 722.
+Negotiation iteration 188: total overflow 752.
+Negotiation iteration 189: total overflow 711.
+Negotiation iteration 190: total overflow 623.
+Negotiation iteration 191: total overflow 659.
+Negotiation iteration 192: total overflow 704.
+Negotiation iteration 193: total overflow 732.
+Negotiation iteration 194: total overflow 735.
+Negotiation iteration 195: total overflow 693.
+Negotiation iteration 196: total overflow 736.
+Negotiation iteration 197: total overflow 825.
+Negotiation iteration 198: total overflow 793.
+Negotiation iteration 199: total overflow 702.
+Negotiation iteration 200: total overflow 844.
+Negotiation iteration 201: total overflow 744.
+Negotiation iteration 202: total overflow 727.
+Negotiation iteration 203: total overflow 750.
+Negotiation iteration 204: total overflow 796.
+Negotiation iteration 205: total overflow 796.
+Negotiation iteration 206: total overflow 844.
+Negotiation iteration 207: total overflow 817.
+Negotiation iteration 208: total overflow 948.
+Negotiation iteration 209: total overflow 944.
+Negotiation iteration 210: total overflow 932.
+Negotiation iteration 211: total overflow 885.
+Negotiation iteration 212: total overflow 909.
+Negotiation iteration 213: total overflow 832.
+Negotiation iteration 214: total overflow 1052.
+Negotiation iteration 215: total overflow 944.
+Negotiation iteration 216: total overflow 974.
+Negotiation iteration 217: total overflow 952.
+Negotiation iteration 218: total overflow 946.
+Negotiation iteration 219: total overflow 998.
+Negotiation iteration 220: total overflow 1091.
+Negotiation iteration 221: total overflow 1123.
+Negotiation iteration 222: total overflow 1045.
+Negotiation iteration 223: total overflow 1051.
+Negotiation iteration 224: total overflow 1004.
+Negotiation iteration 225: total overflow 1033.
+Negotiation iteration 226: total overflow 1121.
+Negotiation iteration 227: total overflow 1113.
+Negotiation iteration 228: total overflow 1103.
+Negotiation iteration 229: total overflow 1019.
+Negotiation iteration 230: total overflow 1126.
+Negotiation iteration 231: total overflow 1018.
+Negotiation iteration 232: total overflow 1027.
+Negotiation iteration 233: total overflow 923.
+Negotiation iteration 234: total overflow 867.
+Negotiation iteration 235: total overflow 1054.
+Negotiation iteration 236: total overflow 894.
+Negotiation iteration 237: total overflow 966.
+Negotiation iteration 238: total overflow 997.
+Negotiation iteration 239: total overflow 967.
+Negotiation iteration 240: total overflow 995.
+Negotiation iteration 241: total overflow 941.
+Negotiation iteration 242: total overflow 943.
+Negotiation iteration 243: total overflow 942.
+Negotiation iteration 244: total overflow 1034.
+Negotiation iteration 245: total overflow 1079.
+Negotiation iteration 246: total overflow 970.
+Negotiation iteration 247: total overflow 1090.
+Negotiation iteration 248: total overflow 952.
+Negotiation iteration 249: total overflow 914.
+Negotiation iteration 250: total overflow 1043.
+Negotiation iteration 251: total overflow 931.
+Negotiation iteration 252: total overflow 931.
+Negotiation iteration 253: total overflow 1008.
+Negotiation iteration 254: total overflow 1042.
+Negotiation iteration 255: total overflow 930.
+Negotiation iteration 256: total overflow 962.
+Negotiation iteration 257: total overflow 986.
+Negotiation iteration 258: total overflow 1024.
+Negotiation iteration 259: total overflow 1009.
+Negotiation iteration 260: total overflow 1032.
+Negotiation iteration 261: total overflow 885.
+Negotiation iteration 262: total overflow 827.
+Negotiation iteration 263: total overflow 867.
+Negotiation iteration 264: total overflow 813.
+Negotiation iteration 265: total overflow 765.
+Negotiation iteration 266: total overflow 843.
+Negotiation iteration 267: total overflow 800.
+Negotiation iteration 268: total overflow 843.
+Negotiation iteration 269: total overflow 825.
+Negotiation iteration 270: total overflow 794.
+Negotiation iteration 271: total overflow 744.
+Negotiation iteration 272: total overflow 766.
+Negotiation iteration 273: total overflow 789.
+Negotiation iteration 274: total overflow 818.
+Negotiation iteration 275: total overflow 816.
+Negotiation iteration 276: total overflow 769.
+Negotiation iteration 277: total overflow 683.
+Negotiation iteration 278: total overflow 728.
+Negotiation iteration 279: total overflow 870.
+Negotiation iteration 280: total overflow 863.
+Negotiation iteration 281: total overflow 825.
+Negotiation iteration 282: total overflow 915.
+Negotiation iteration 283: total overflow 1086.
+Negotiation iteration 284: total overflow 887.
+Negotiation iteration 285: total overflow 950.
+Negotiation iteration 286: total overflow 923.
+Negotiation iteration 287: total overflow 844.
+Negotiation iteration 288: total overflow 837.
+Negotiation iteration 289: total overflow 815.
+Negotiation iteration 290: total overflow 731.
+Negotiation iteration 291: total overflow 787.
+Negotiation iteration 292: total overflow 874.
+Negotiation iteration 293: total overflow 864.
+Negotiation iteration 294: total overflow 796.
+Negotiation iteration 295: total overflow 847.
+Negotiation iteration 296: total overflow 969.
+Negotiation iteration 297: total overflow 757.
+Negotiation iteration 298: total overflow 761.
+Negotiation iteration 299: total overflow 807.
+Negotiation iteration 300: total overflow 915.
+Negotiation iteration 301: total overflow 766.
+Negotiation iteration 302: total overflow 727.
+Negotiation iteration 303: total overflow 766.
+Negotiation iteration 304: total overflow 772.
+Negotiation iteration 305: total overflow 747.
+Negotiation iteration 306: total overflow 652.
+Negotiation iteration 307: total overflow 648.
+Negotiation iteration 308: total overflow 679.
+Negotiation iteration 309: total overflow 682.
+Negotiation iteration 310: total overflow 657.
+Negotiation iteration 311: total overflow 581.
+Negotiation iteration 312: total overflow 565.
+Negotiation iteration 313: total overflow 590.
+Negotiation iteration 314: total overflow 619.
+Negotiation iteration 315: total overflow 673.
+Negotiation iteration 316: total overflow 601.
+Negotiation iteration 317: total overflow 568.
+Negotiation iteration 318: total overflow 604.
+Negotiation iteration 319: total overflow 587.
+Negotiation iteration 320: total overflow 607.
+Negotiation iteration 321: total overflow 659.
+Negotiation iteration 322: total overflow 593.
+Negotiation iteration 323: total overflow 610.
+Negotiation iteration 324: total overflow 762.
+Negotiation iteration 325: total overflow 712.
+Negotiation iteration 326: total overflow 740.
+Negotiation iteration 327: total overflow 693.
+Negotiation iteration 328: total overflow 649.
+Negotiation iteration 329: total overflow 582.
+Negotiation iteration 330: total overflow 631.
+Negotiation iteration 331: total overflow 711.
+Negotiation iteration 332: total overflow 616.
+Negotiation iteration 333: total overflow 600.
+Negotiation iteration 334: total overflow 634.
+Negotiation iteration 335: total overflow 544.
+Negotiation iteration 336: total overflow 610.
+Negotiation iteration 337: total overflow 589.
+Negotiation iteration 338: total overflow 541.
+Negotiation iteration 339: total overflow 489.
+Negotiation iteration 340: total overflow 534.
+Negotiation iteration 341: total overflow 515.
+Negotiation iteration 342: total overflow 502.
+Negotiation iteration 343: total overflow 517.
+Negotiation iteration 344: total overflow 463.
+Negotiation iteration 345: total overflow 416.
+Negotiation iteration 346: total overflow 418.
+Negotiation iteration 347: total overflow 460.
+Negotiation iteration 348: total overflow 428.
+Negotiation iteration 349: total overflow 409.
+Negotiation iteration 350: total overflow 455.
+Negotiation iteration 351: total overflow 400.
+Negotiation iteration 352: total overflow 374.
+Negotiation iteration 353: total overflow 388.
+Negotiation iteration 354: total overflow 460.
+Negotiation iteration 355: total overflow 432.
+Negotiation iteration 356: total overflow 479.
+Negotiation iteration 357: total overflow 506.
+Negotiation iteration 358: total overflow 487.
+Negotiation iteration 359: total overflow 452.
+Negotiation iteration 360: total overflow 498.
+Negotiation iteration 361: total overflow 463.
+Negotiation iteration 362: total overflow 499.
+Negotiation iteration 363: total overflow 525.
+Negotiation iteration 364: total overflow 409.
+Negotiation iteration 365: total overflow 506.
+Negotiation iteration 366: total overflow 483.
+Negotiation iteration 367: total overflow 435.
+Negotiation iteration 368: total overflow 399.
+Negotiation iteration 369: total overflow 313.
+Negotiation iteration 370: total overflow 340.
+Negotiation iteration 371: total overflow 305.
+Negotiation iteration 372: total overflow 276.
+Negotiation iteration 373: total overflow 337.
+Negotiation iteration 374: total overflow 289.
+Negotiation iteration 375: total overflow 319.
+Negotiation iteration 376: total overflow 370.
+Negotiation iteration 377: total overflow 394.
+Negotiation iteration 378: total overflow 396.
+Negotiation iteration 379: total overflow 424.
+Negotiation iteration 380: total overflow 382.
+Negotiation iteration 381: total overflow 415.
+Negotiation iteration 382: total overflow 400.
+Negotiation iteration 383: total overflow 363.
+Negotiation iteration 384: total overflow 403.
+Negotiation iteration 385: total overflow 314.
+Negotiation iteration 386: total overflow 299.
+Negotiation iteration 387: total overflow 314.
+Negotiation iteration 388: total overflow 309.
+Negotiation iteration 389: total overflow 352.
+Negotiation iteration 390: total overflow 257.
+Negotiation iteration 391: total overflow 352.
+Negotiation iteration 392: total overflow 293.
+Negotiation iteration 393: total overflow 325.
+Negotiation iteration 394: total overflow 317.
+Negotiation iteration 395: total overflow 317.
+Negotiation iteration 396: total overflow 318.
+Negotiation iteration 397: total overflow 456.
+Negotiation iteration 398: total overflow 395.
+Negotiation iteration 399: total overflow 382.
+Negotiation iteration 400: total overflow 376.
+Negotiation iteration 401: total overflow 300.
+Negotiation iteration 402: total overflow 285.
+Negotiation iteration 403: total overflow 247.
+Negotiation iteration 404: total overflow 234.
+Negotiation iteration 405: total overflow 262.
+Negotiation iteration 406: total overflow 293.
+Negotiation iteration 407: total overflow 285.
+Negotiation iteration 408: total overflow 231.
+Negotiation iteration 409: total overflow 281.
+Negotiation iteration 410: total overflow 202.
+Negotiation iteration 411: total overflow 202.
+Negotiation iteration 412: total overflow 203.
+Negotiation iteration 413: total overflow 225.
+Negotiation iteration 414: total overflow 192.
+Negotiation iteration 415: total overflow 202.
+Negotiation iteration 416: total overflow 221.
+Negotiation iteration 417: total overflow 212.
+Negotiation iteration 418: total overflow 170.
+Negotiation iteration 419: total overflow 146.
+Negotiation iteration 420: total overflow 161.
+Negotiation iteration 421: total overflow 113.
+Negotiation iteration 422: total overflow 133.
+Negotiation iteration 423: total overflow 122.
+Negotiation iteration 424: total overflow 145.
+Negotiation iteration 425: total overflow 151.
+Negotiation iteration 426: total overflow 140.
+Negotiation iteration 427: total overflow 123.
+Negotiation iteration 428: total overflow 176.
+Negotiation iteration 429: total overflow 132.
+Negotiation iteration 430: total overflow 132.
+Negotiation iteration 431: total overflow 130.
+Negotiation iteration 432: total overflow 134.
+Negotiation iteration 433: total overflow 191.
+Negotiation iteration 434: total overflow 180.
+Negotiation iteration 435: total overflow 176.
+Negotiation iteration 436: total overflow 162.
+Negotiation iteration 437: total overflow 171.
+Negotiation iteration 438: total overflow 208.
+Negotiation iteration 439: total overflow 147.
+Negotiation iteration 440: total overflow 140.
+Negotiation iteration 441: total overflow 146.
+Negotiation iteration 442: total overflow 156.
+Negotiation iteration 443: total overflow 167.
+Negotiation iteration 444: total overflow 186.
+Negotiation iteration 445: total overflow 142.
+Negotiation iteration 446: total overflow 149.
+Negotiation iteration 447: total overflow 156.
+Negotiation iteration 448: total overflow 154.
+Negotiation iteration 449: total overflow 121.
+Negotiation iteration 450: total overflow 98.
+Negotiation iteration 451: total overflow 122.
+Negotiation iteration 452: total overflow 130.
+Negotiation iteration 453: total overflow 117.
+Negotiation iteration 454: total overflow 125.
+Negotiation iteration 455: total overflow 111.
+Negotiation iteration 456: total overflow 105.
+Negotiation iteration 457: total overflow 105.
+Negotiation iteration 458: total overflow 118.
+Negotiation iteration 459: total overflow 132.
+Negotiation iteration 460: total overflow 101.
+Negotiation iteration 461: total overflow 93.
+Negotiation iteration 462: total overflow 96.
+Negotiation iteration 463: total overflow 86.
+Negotiation iteration 464: total overflow 81.
+Negotiation iteration 465: total overflow 97.
+Negotiation iteration 466: total overflow 129.
+Negotiation iteration 467: total overflow 150.
+Negotiation iteration 468: total overflow 135.
+Negotiation iteration 469: total overflow 128.
+Negotiation iteration 470: total overflow 139.
+Negotiation iteration 471: total overflow 133.
+Negotiation iteration 472: total overflow 131.
+Negotiation iteration 473: total overflow 136.
+Negotiation iteration 474: total overflow 139.
+Negotiation iteration 475: total overflow 116.
+Negotiation iteration 476: total overflow 98.
+Negotiation iteration 477: total overflow 128.
+Negotiation iteration 478: total overflow 132.
+Negotiation iteration 479: total overflow 114.
+Negotiation iteration 480: total overflow 130.
+Negotiation iteration 481: total overflow 100.
+Negotiation iteration 482: total overflow 117.
+Negotiation iteration 483: total overflow 116.
+Negotiation iteration 484: total overflow 110.
+Negotiation iteration 485: total overflow 118.
+Negotiation iteration 486: total overflow 101.
+Negotiation iteration 487: total overflow 132.
+Negotiation iteration 488: total overflow 127.
+Negotiation iteration 489: total overflow 96.
+Negotiation iteration 490: total overflow 97.
+Negotiation iteration 491: total overflow 112.
+Negotiation iteration 492: total overflow 119.
+Negotiation iteration 493: total overflow 106.
+Negotiation iteration 494: total overflow 127.
+Negotiation iteration 495: total overflow 103.
+Negotiation iteration 496: total overflow 95.
+Negotiation iteration 497: total overflow 72.
+Negotiation iteration 498: total overflow 83.
+Negotiation iteration 499: total overflow 86.
+Negotiation iteration 500: total overflow 87.
+Negotiation iteration 501: total overflow 76.
+Negotiation iteration 502: total overflow 70.
+Negotiation iteration 503: total overflow 71.
+Negotiation iteration 504: total overflow 70.
+Negotiation iteration 505: total overflow 124.
+Negotiation iteration 506: total overflow 79.
+Negotiation iteration 507: total overflow 61.
+Negotiation iteration 508: total overflow 81.
+Negotiation iteration 509: total overflow 117.
+Negotiation iteration 510: total overflow 103.
+Negotiation iteration 511: total overflow 95.
+Negotiation iteration 512: total overflow 117.
+Negotiation iteration 513: total overflow 112.
+Negotiation iteration 514: total overflow 114.
+Negotiation iteration 515: total overflow 112.
+Negotiation iteration 516: total overflow 106.
+Negotiation iteration 517: total overflow 116.
+Negotiation iteration 518: total overflow 118.
+Negotiation iteration 519: total overflow 115.
+Negotiation iteration 520: total overflow 116.
+Negotiation iteration 521: total overflow 111.
+Negotiation iteration 522: total overflow 120.
+Negotiation iteration 523: total overflow 112.
+Negotiation iteration 524: total overflow 104.
+Negotiation iteration 525: total overflow 102.
+Negotiation iteration 526: total overflow 96.
+Negotiation iteration 527: total overflow 96.
+Negotiation iteration 528: total overflow 75.
+Negotiation iteration 529: total overflow 77.
+Negotiation iteration 530: total overflow 55.
+Negotiation iteration 531: total overflow 72.
+Negotiation iteration 532: total overflow 66.
+Negotiation iteration 533: total overflow 106.
+Negotiation iteration 534: total overflow 84.
+Negotiation iteration 535: total overflow 64.
+Negotiation iteration 536: total overflow 69.
+Negotiation iteration 537: total overflow 95.
+Negotiation iteration 538: total overflow 83.
+Negotiation iteration 539: total overflow 83.
+Negotiation iteration 540: total overflow 82.
+Negotiation iteration 541: total overflow 77.
+Negotiation iteration 542: total overflow 64.
+Negotiation iteration 543: total overflow 74.
+Negotiation iteration 544: total overflow 61.
+Negotiation iteration 545: total overflow 56.
+Negotiation iteration 546: total overflow 54.
+Negotiation iteration 547: total overflow 59.
+Negotiation iteration 548: total overflow 62.
+Negotiation iteration 549: total overflow 60.
+Negotiation iteration 550: total overflow 57.
+Negotiation iteration 551: total overflow 60.
+Negotiation iteration 552: total overflow 47.
+Negotiation iteration 553: total overflow 42.
+Negotiation iteration 554: total overflow 48.
+Negotiation iteration 555: total overflow 67.
+Negotiation iteration 556: total overflow 74.
+Negotiation iteration 557: total overflow 73.
+Negotiation iteration 558: total overflow 63.
+Negotiation iteration 559: total overflow 66.
+Negotiation iteration 560: total overflow 90.
+Negotiation iteration 561: total overflow 93.
+Negotiation iteration 562: total overflow 91.
+Negotiation iteration 563: total overflow 85.
+Negotiation iteration 564: total overflow 106.
+Negotiation iteration 565: total overflow 93.
+Negotiation iteration 566: total overflow 90.
+Negotiation iteration 567: total overflow 114.
+Negotiation iteration 568: total overflow 100.
+Negotiation iteration 569: total overflow 116.
+Negotiation iteration 570: total overflow 113.
+Negotiation iteration 571: total overflow 131.
+Negotiation iteration 572: total overflow 119.
+Negotiation iteration 573: total overflow 132.
+Negotiation iteration 574: total overflow 144.
+Negotiation iteration 575: total overflow 124.
+Negotiation iteration 576: total overflow 104.
+Negotiation iteration 577: total overflow 127.
+Negotiation iteration 578: total overflow 105.
+Negotiation iteration 579: total overflow 98.
+Negotiation iteration 580: total overflow 85.
+Negotiation iteration 581: total overflow 76.
+Negotiation iteration 582: total overflow 88.
+Negotiation iteration 583: total overflow 83.
+Negotiation iteration 584: total overflow 76.
+Negotiation iteration 585: total overflow 76.
+Negotiation iteration 586: total overflow 104.
+Negotiation iteration 587: total overflow 89.
+Negotiation iteration 588: total overflow 130.
+Negotiation iteration 589: total overflow 115.
+Negotiation iteration 590: total overflow 124.
+Negotiation iteration 591: total overflow 140.
+Negotiation iteration 592: total overflow 138.
+Negotiation iteration 593: total overflow 172.
+Negotiation iteration 594: total overflow 167.
+Negotiation iteration 595: total overflow 185.
+Negotiation iteration 596: total overflow 199.
+Negotiation iteration 597: total overflow 196.
+Negotiation iteration 598: total overflow 172.
+Negotiation iteration 599: total overflow 205.
+Negotiation iteration 600: total overflow 190.
+Negotiation iteration 601: total overflow 189.
+Negotiation iteration 602: total overflow 178.
+Negotiation iteration 603: total overflow 168.
+Negotiation iteration 604: total overflow 154.
+Negotiation iteration 605: total overflow 146.
+Negotiation iteration 606: total overflow 135.
+Negotiation iteration 607: total overflow 179.
+Negotiation iteration 608: total overflow 155.
+Negotiation iteration 609: total overflow 152.
+Negotiation iteration 610: total overflow 144.
+Negotiation iteration 611: total overflow 219.
+Negotiation iteration 612: total overflow 189.
+Negotiation iteration 613: total overflow 166.
+Negotiation iteration 614: total overflow 181.
+Negotiation iteration 615: total overflow 194.
+Negotiation iteration 616: total overflow 224.
+Negotiation iteration 617: total overflow 233.
+Negotiation iteration 618: total overflow 229.
+Negotiation iteration 619: total overflow 186.
+Negotiation iteration 620: total overflow 223.
+Negotiation iteration 621: total overflow 162.
+Negotiation iteration 622: total overflow 201.
+Negotiation iteration 623: total overflow 197.
+Negotiation iteration 624: total overflow 135.
+Negotiation iteration 625: total overflow 138.
+Negotiation iteration 626: total overflow 124.
+Negotiation iteration 627: total overflow 103.
+Negotiation iteration 628: total overflow 104.
+Negotiation iteration 629: total overflow 82.
+Negotiation iteration 630: total overflow 88.
+Negotiation iteration 631: total overflow 78.
+Negotiation iteration 632: total overflow 64.
+Negotiation iteration 633: total overflow 78.
+Negotiation iteration 634: total overflow 70.
+Negotiation iteration 635: total overflow 89.
+Negotiation iteration 636: total overflow 90.
+Negotiation iteration 637: total overflow 97.
+Negotiation iteration 638: total overflow 87.
+Negotiation iteration 639: total overflow 96.
+Negotiation iteration 640: total overflow 81.
+Negotiation iteration 641: total overflow 74.
+Negotiation iteration 642: total overflow 30.
+Negotiation iteration 643: total overflow 28.
+Negotiation iteration 644: total overflow 20.
+Negotiation iteration 645: total overflow 27.
+Negotiation iteration 646: total overflow 25.
+Negotiation iteration 647: total overflow 24.
+Negotiation iteration 648: total overflow 20.
+Negotiation iteration 649: total overflow 35.
+Negotiation iteration 650: total overflow 35.
+Negotiation iteration 651: total overflow 37.
+Negotiation iteration 652: total overflow 40.
+Negotiation iteration 653: total overflow 36.
+Negotiation iteration 654: total overflow 50.
+Negotiation iteration 655: total overflow 24.
+Negotiation iteration 656: total overflow 42.
+Negotiation iteration 657: total overflow 56.
+Negotiation iteration 658: total overflow 56.
+Negotiation iteration 659: total overflow 52.
+Negotiation iteration 660: total overflow 41.
+Negotiation iteration 661: total overflow 34.
+Negotiation iteration 662: total overflow 40.
+Negotiation iteration 663: total overflow 48.
+Negotiation iteration 664: total overflow 46.
+Negotiation iteration 665: total overflow 48.
+Negotiation iteration 666: total overflow 40.
+Negotiation iteration 667: total overflow 30.
+Negotiation iteration 668: total overflow 33.
+Negotiation iteration 669: total overflow 30.
+Negotiation iteration 670: total overflow 30.
+Negotiation iteration 671: total overflow 30.
+Negotiation iteration 672: total overflow 31.
+Negotiation iteration 673: total overflow 30.
+Negotiation iteration 674: total overflow 30.
+Negotiation iteration 675: total overflow 51.
+Negotiation iteration 676: total overflow 50.
+Negotiation iteration 677: total overflow 62.
+Negotiation iteration 678: total overflow 59.
+Negotiation iteration 679: total overflow 52.
+Negotiation iteration 680: total overflow 49.
+Negotiation iteration 681: total overflow 52.
+Negotiation iteration 682: total overflow 52.
+Negotiation iteration 683: total overflow 46.
+Negotiation iteration 684: total overflow 52.
+Negotiation iteration 685: total overflow 57.
+Negotiation iteration 686: total overflow 57.
+Negotiation iteration 687: total overflow 48.
+Negotiation iteration 688: total overflow 86.
+Negotiation iteration 689: total overflow 73.
+Negotiation iteration 690: total overflow 63.
+Negotiation iteration 691: total overflow 50.
+Negotiation iteration 692: total overflow 65.
+Negotiation iteration 693: total overflow 63.
+Negotiation iteration 694: total overflow 41.
+Negotiation iteration 695: total overflow 16.
+Negotiation iteration 696: total overflow 40.
+Negotiation iteration 697: total overflow 29.
+Negotiation iteration 698: total overflow 26.
+Negotiation iteration 699: total overflow 20.
+Negotiation iteration 700: total overflow 28.
+Negotiation iteration 701: total overflow 26.
+Negotiation iteration 702: total overflow 18.
+Negotiation iteration 703: total overflow 28.
+Negotiation iteration 704: total overflow 14.
+Negotiation iteration 705: total overflow 18.
+Negotiation iteration 706: total overflow 18.
+Negotiation iteration 707: total overflow 18.
+Negotiation iteration 708: total overflow 12.
+Negotiation iteration 709: total overflow 18.
+Negotiation iteration 710: total overflow 6.
+Negotiation iteration 711: total overflow 9.
+Negotiation iteration 712: total overflow 13.
+Negotiation iteration 713: total overflow 10.
+Negotiation iteration 714: total overflow 18.
+Negotiation iteration 715: total overflow 18.
+Negotiation iteration 716: total overflow 18.
+Negotiation iteration 717: total overflow 20.
+Negotiation iteration 718: total overflow 20.
+Negotiation iteration 719: total overflow 20.
+Negotiation iteration 720: total overflow 20.
+[WARNING DPL-0702] Negotiation phase 2: overflow stuck at 20 for 3 consecutive iterations.
+diamondRecovery: cell digital._16121_ recovered at (104, 117).
+diamondRecovery: cell digital._14702_ recovered at (363, 106).
+diamondRecovery: recovered 2/5965 stuck cells.
+[INFO GRT-0015] Inserted 4 diodes.
 [INFO GRT-0012] Found 0 antenna violations.
 [INFO ANT-0002] Found 0 net violations.
 [INFO ANT-0001] Found 0 pin violations.
@@ -355,14 +2416,14 @@ Report metrics stage 5, global route...
 ==========================================================================
 global route report_design_area
 --------------------------------------------------------------------------
-Design area 792671 um^2 86% utilization.
-[INFO FLW-0007] clock clk period 50.000000
-[INFO FLW-0008] Clock clk period 38.274
-[INFO FLW-0009] Clock clk slack 9.711
-[INFO FLW-0011] Path endpoint path count 4402
+Design area 860226 um^2 94% utilization.
+[INFO FLW-0007] clock clk period 47.000000
+[INFO FLW-0008] Clock clk period 37.606
+[INFO FLW-0009] Clock clk slack 7.415
+[INFO FLW-0011] Path endpoint path count 4848
 write_db /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_1_grt.odb
 write_sdc -no_timestamp /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/5_1_grt.sdc
-Elapsed time: 1:16.36[h:]min:sec. CPU time: user 314.03 sys 8.12 (421%). Peak memory: 984252KB.
+Elapsed time: 5:44.21[h:]min:sec. CPU time: user 1440.20 sys 71.15 (439%). Peak memory: 1438696KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-5_1_grt                   .odb           76            961 ebbfd9beb182fa93dd4a
-5_1_grt                   .sdc                             3c9c364d621f0c5fd48f
+5_1_grt                   .odb          344           1404 9ec89284d90ba40d4f08
+5_1_grt                   .sdc                             ac969e0d170a38fe11a4

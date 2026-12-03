@@ -61,6 +61,10 @@ bool DigitalConfig::valid(std::string *why) const {
   if (mu > 0x1fff) return bad("mu control word");
   if (ctrim > 0xffff || coarse_cal_log2() > 8 || coarse_trim_code() < -256 || coarse_trim_code() > 255)
     return bad("coarse trim word");
+  if (peak > 0x7ffff || peak_code(0) == -128 || peak_code(1) == -128) return bad("peak trim word");
+  if ((peak_calibrate() || mu_calibrate()) && (control & (1u << 12))) return bad("calibration with the no-map baseline");
+  if (targets > 0xffffff || fold_cal_log2() > 8) return bad("calibration target word");
+  if (peak_b1 > 0xffff || (peak_b1 & 0xff) == 0x80 || ((peak_b1 >> 8) & 0xff) == 0x80) return bad("peak trim word (bank 1)");
   for (int k = 0; k < 8; ++k)
     if (std::abs(weights[k]) > BOUND[k]) return bad("coefficient bound");
   return true;
@@ -74,6 +78,7 @@ std::array<uint32_t, DigitalConfig::WORDS> DigitalConfig::words() const {
   w[15] = uint32_t(rct) | (uint32_t(apt_max) << 7);
   for (int k = 0; k < 8; ++k) w[16 + k] = uint32_t(weights[k]) & 0xffff;
   w[24] = monitor; w[25] = timer; w[26] = agree; w[27] = mu; w[28] = ctrim;
+  w[29] = peak; w[30] = targets; w[31] = peak_b1;
   return w;
 }
 DigitalConfig DigitalConfig::from_words(const std::array<uint32_t, WORDS> &w) {
@@ -86,6 +91,7 @@ DigitalConfig DigitalConfig::from_words(const std::array<uint32_t, WORDS> &w) {
   c.rct = int(w[15] & 127); c.apt_max = int((w[15] >> 7) & 1023);
   for (int k = 0; k < 8; ++k) c.weights[k] = int16_t(w[16 + k] & 0xffff);
   c.monitor = w[24]; c.timer = w[25]; c.agree = w[26]; c.mu = w[27]; c.ctrim = w[28];
+  c.peak = w[29]; c.targets = w[30]; c.peak_b1 = w[31];
   return c;
 }
 
@@ -364,6 +370,9 @@ ImplConfig read_impl_config(const std::string &path) {
     else if (k == "ref_select") d.mu = flag() ? d.mu | 0x1000u : d.mu & ~0x1000u;
     // Revision 12: coarse-offset trim (word 28; analogue only, the profile must match it).
     else if (k == "ctrim_word") d.ctrim = uint32_t(std::stoul(v, nullptr, 0));
+    else if (k == "peak_word") d.peak = uint32_t(std::stoul(v, nullptr, 0));
+    else if (k == "targets_word") d.targets = uint32_t(std::stoul(v, nullptr, 0));
+    else if (k == "peak_b1_word") d.peak_b1 = uint32_t(std::stoul(v, nullptr, 0));
     else if (k == "output_select") d.control = (d.control & ~0xc00u) | (uint32_t(num()) & 3) << 10;
     else if (k == "background_log2") d.control = (d.control & ~(15u << 19)) | (uint32_t(num()) & 15) << 19;
     else if (k == "no_map") d.control = flag() ? d.control | (1u << 12) : d.control & ~(1u << 12);

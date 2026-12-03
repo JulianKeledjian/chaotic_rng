@@ -11,6 +11,7 @@ module tb_config;
     rng_config dut(.clk(clk),.rst_n(rst_n),.write_i(wr),.address_i(addr),
         .data_i(data),.readback_o(readback),.safe_i(safe),.status_i(24'b0),
         .samples_i(24'b0),.monitor_i(24'b0),.weights_i(128'b0),.seeds_i(64'b0),.trim_i(10'sd0),
+        .ctrim_i(12'b0),.ptrim_i(18'b0),.ptrim1_i(16'b0),.mucal_i(10'b0),
         .config_o(cfg),.pending_o(pending),.reload_o(reload),.config_fault_o(fault),
         .generation_o(generation));
     task automatic write_word(input [6:0] address,input [23:0] value);
@@ -67,19 +68,31 @@ module tb_config;
         reject('h2c,'h9000,'h0);                    // rev 12 word 28: 2^9 decisions per step
         reject('h2c,'h2ff,'h0);                     // rev 12 word 28: code -257
         reject('h2c,'h10000,'h0);                   // rev 12 word 28: bit 16 undefined
+        reject('h2d,'h011c80,'h011c1c);             // rev 13 word 29: code -128 (q = 0)
+        reject('h2d,'h01801c,'h011c1c);             // rev 13 word 29: code -128 (q = 1)
+        reject('h2d,'h080000,'h011c1c);             // rev 13 word 29: bit 19 undefined
+        reject('h2e,'h59ec1f,'h54ec1f);             // rev 13 word 30: 2^9 decisions per step
+        write_word('h2d,'h051c1c);                  // rev 13: peak calibration with the no-map baseline
+        reject('h10,'h1022,'h22);
+        write_word('h2d,'h011c1c);
         // Field-width storage: undefined bits are not kept, but are remembered.
         write_word('h11,'h1ff);
         if (dut.shadow[1]!='hff || !dut.wide[1]) $fatal(1,"narrowed field storage");
         write_word('h11,13);
         if (dut.wide[1]) $fatal(1,"wide flag not cleared by a valid write");
-        // Reserved words 29..31 reject the write itself (revision 12: words 27, 28 are used).
-        write_word('h2d,1);
-        if (!fault) $fatal(1,"reserved word write accepted");
+        // Revision 13: word 31 (peak codes for folds reading bank 1) checks its codes and width.
+        reject('h2f,'h001c80,'h001c1c);             // code -128 (q = 0)
+        reject('h2f,'h010000,'h001c1c);             // bit 16 undefined
         write_word(2,1);repeat(3) @(negedge clk);
-        if (fault || generation!=2) $fatal(1,"valid reconfiguration did not recover");
-        if (cfg[13*24 +: 24]!='h4a14a1 || cfg[11*24 +: 24]!=1 || cfg[9*24 +: 24]!=8 || cfg[15*24 +: 24]!='h018040 || cfg[24*24 +: 24]!='h3d1898 || cfg[25*24 +: 24]!='h9 || cfg[26*24 +: 24]!='h280 || cfg[27*24 +: 24]!='h10)
-            $fatal(1,"revision-12 reset words not applied");
-        $display("PASS config: frozen pending bank, safe commit, field storage and 33 invalid configurations");
+        if (fault) $fatal(1,"valid configuration rejected");
+        write_word(7'h50,1);                        // a read-only address
+        if (!fault) $fatal(1,"write to a read-only address accepted");
+        write_word(2,1);repeat(3) @(negedge clk);
+        if (fault || generation!=3) $fatal(1,"valid reconfiguration did not recover");
+        if (cfg[13*24 +: 24]!='h4a14a1 || cfg[11*24 +: 24]!=1 || cfg[9*24 +: 24]!=8 || cfg[15*24 +: 24]!='h018040 || cfg[24*24 +: 24]!='h3d1898 || cfg[25*24 +: 24]!='h9 || cfg[26*24 +: 24]!='h280 || cfg[27*24 +: 24]!='h10 ||
+            cfg[29*24 +: 24]!='h011c1c || cfg[30*24 +: 24]!='h54ec1f || cfg[31*24 +: 24]!='h001c1c)
+            $fatal(1,"revision-13 reset words not applied");
+        $display("PASS config: frozen pending bank, safe commit, field storage and 40 invalid configurations");
         $finish;
     end
 endmodule

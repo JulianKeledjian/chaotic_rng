@@ -15,7 +15,7 @@ from analog_testbench import make_deck, gf180_dac_deck
 
 TOP = "CHAOTIC_RNG_ANALOG"
 OUT = ROOT / "netlists/digital_gf180mcu"
-N_CONTROLS = 93
+N_CONTROLS = 107
 SEGMENTS = 15  # top 4 DAC bits thermometer-coded
 TIMER_PINS = ["TMR_EN", "TMR_T0", "TMR_T1", "TMR_T2", "TMR_PG",   # fold one-shot (controls 67..71)
               "TMR_F0", "TMR_F1", "TMR_F2", "TMR_F3", "TMR_F4"]   # rev 12 fine trim (72..76)
@@ -24,6 +24,8 @@ TIMER_PINS = ["TMR_EN", "TMR_T0", "TMR_T1", "TMR_T2", "TMR_PG",   # fold one-sho
 STEER_PINS = [f"STR_A{i}" for i in range(5)] + [f"STR_B{i}" for i in range(5)]
 BIAS_PINS = ["BIAS_SEL", "BIAS_SEL_B", "REF_SEL", "REF_SEL_B"]
 CAL_PINS = ["CAL_Z", "CAL_Z_B"]     # coarse-offset calibration zero input (91..92)
+# Revision 13 (docs/PROPOSAL_FOLD_OFFSET.md F4): per-branch peak trim, PTP0..6 (93..99), PTN0..6 (100..106)
+TRIM_PINS = [f"PTP{j}" for j in range(7)] + [f"PTN{j}" for j in range(7)]
 ANALOG_PINS = ["VREF_EXT", "VBG"]   # external reference input, bandgap monitor (before VDD)
 
 
@@ -86,7 +88,8 @@ def fold_timer(body: str) -> str:
 
 
 def mu_control(body: str) -> str:
-    """Revision 12: swap the macro's BIAS_REFS_V4 for BIAS_REFS_V12 (bandgap / external reference,
+    """Revision 13: also inserts PEAK_TRIM (XPTRIM) after the integrator and its TRIM_PINS after CAL_PINS.
+    Revision 12: swap the macro's BIAS_REFS_V4 for BIAS_REFS_V12 (bandgap / external reference,
     legacy resistor start at reset) and its STRONGARM_AP for STRONGARM_FS (fold-current steering).
     STEER_PINS + BIAS_PINS follow the timer pins and ANALOG_PINS precede VDD in the pin list."""
     lines, current, swaps = [], None, {"BIAS_REFS_V4": 0, "STRONGARM_AP": 0}
@@ -96,7 +99,7 @@ def mu_control(body: str) -> str:
             current = tokens[1].upper()
             if current == "SINGLE_LATCH_DFE_V4":
                 at = tokens.index(TIMER_PINS[-1]) + 1
-                tokens = tokens[:at] + STEER_PINS + BIAS_PINS + CAL_PINS + tokens[at:]
+                tokens = tokens[:at] + STEER_PINS + BIAS_PINS + CAL_PINS + TRIM_PINS + tokens[at:]
                 at = tokens.index("VDD")
                 line = " ".join(tokens[:at] + ANALOG_PINS + tokens[at:])
         elif line.lower().startswith(".ends"):
@@ -111,6 +114,11 @@ def mu_control(body: str) -> str:
         elif current == "SINGLE_LATCH_DFE_V4" and tokens[0].upper() == "XBUFN":
             # coarse-offset calibration: HS_P/HS_N to VCM (spice/common/cal_zero.spice)
             lines.append("XCALZ HS_P HS_N VCM " + " ".join(CAL_PINS) + " VDD VSS CAL_ZERO")
+        elif current == "SINGLE_LATCH_DFE_V4" and tokens[-1].upper() == "INTEGRATION_CMFB":
+            # revision 13: peak trim on the integrator nodes, gated by the timer's ACT_UG, cascoded at BN
+            # (spice/common/peak_trim.spice); fold_timer() has already gated this instance
+            lines.append(line)
+            line = ("XPTRIM W_P W_N ACT_UG ACT_UG_B " + " ".join(TRIM_PINS) + " BT BN VDD VSS PEAK_TRIM")
         lines.append(line)
     if any(n != 1 for n in swaps.values()):
         raise ValueError(f"expected one BIAS_REFS_V4 and one STRONGARM_AP instance: {swaps}")
@@ -177,7 +185,8 @@ def build(out: Path = OUT, check: bool = False, pdk: Path | None = None,
                                      ROOT / "spice/common/fold_timer.spice",
                                      ROOT / "spice/common/bias_refs_v12.spice",
                                      ROOT / "spice/common/strongarm_fs.spice",
-                                     ROOT / "spice/common/cal_zero.spice"], ROOT)
+                                     ROOT / "spice/common/cal_zero.spice",
+                                     ROOT / "spice/common/peak_trim.spice"], ROOT)
     check_steering_latch(body)
     body = mu_control(fold_timer(segment_dac(body)))
     circuits = audit_library(body)
@@ -209,8 +218,8 @@ def build(out: Path = OUT, check: bool = False, pdk: Path | None = None,
     override_path = ROOT / "configs/digital_system.json"
     overrides = json.loads(override_path.read_text()) if override_path.exists() else {}
     profile = dict(profile, **overrides.get("profile", {}),
-                   parameters=dict(profile["parameters"], **overrides.get("parameters", {}),
-                                   **(parameters or {})))
+                   parameters={**profile["parameters"], **overrides.get("parameters", {}),
+                               **(parameters or {})})   # study overrides win over the macro's
     pdk = (pdk or Path(os.environ.get("PDK_ROOT", str(Path.home()/".ciel"))) /
            profile["process"]).expanduser().resolve()
     text, sizing = port_library(body, profile)

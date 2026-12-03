@@ -9,7 +9,7 @@ module tb_rtl_spice;
         if (!$value$plusargs("half=%f",half)) half=1.0;
         forever #(half) clk=~clk;
     end
-    wire [92:0] gates;
+    wire [106:0] gates;
     wire [4:0] phase;
     wire [1:0] mode;
     wire signed [9:0] trim;

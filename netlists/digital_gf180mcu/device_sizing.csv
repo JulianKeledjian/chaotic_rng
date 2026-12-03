@@ -16,9 +16,9 @@ STORAGE_BANKS,CH0P,cap_mim_2f0_m4m5_noshield,1.713e-05,1.713e-05,1,6e-13,F,Paral
 STORAGE_BANKS,CH0N,cap_mim_2f0_m4m5_noshield,1.713e-05,1.713e-05,1,6e-13,F,Parallel MIM tiles; minimum plate enforced
 STORAGE_BANKS,CH1P,cap_mim_2f0_m4m5_noshield,1.713e-05,1.713e-05,1,6e-13,F,Parallel MIM tiles; minimum plate enforced
 STORAGE_BANKS,CH1N,cap_mim_2f0_m4m5_noshield,1.713e-05,1.713e-05,1,6e-13,F,Parallel MIM tiles; minimum plate enforced
-INTEGRATION_CMFB,MPCSP,GF180_PMOS,6*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MPCSP,GF180_PMOS,W_ICS,{L_ICS},1,,,Parallel complete units; four explicit body terminals
 INTEGRATION_CMFB,MCSEP,GF180_PMOS,3*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
-INTEGRATION_CMFB,MPCSN,GF180_PMOS,6*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+INTEGRATION_CMFB,MPCSN,GF180_PMOS,W_ICS,{L_ICS},1,,,Parallel complete units; four explicit body terminals
 INTEGRATION_CMFB,MCSEN,GF180_PMOS,3*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
 INTEGRATION_CMFB,MS1,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
 INTEGRATION_CMFB,RS1,ppolyf_u_1k,1e-06,1.77e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
@@ -58,12 +58,12 @@ FOLD_TIMER,RTS4,ppolyf_u_1k,1e-06,1.5360000000000002e-05,1,16000.0,ohm,Series se
 FOLD_TIMER,RTH4,ppolyf_u_1k,1e-06,4.838e-05,1,50030.0,ohm,Series segments; substrate tied to VSS
 FOLD_TIMER,RTMF,ppolyf_u_1k,1e-06,5.76e-06,1,6110.0,ohm,Series segments; substrate tied to VSS
 FOLD_TIMER,MRST,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
-FOLD_TIMER,CT,cap_mim_2f0_m4m5_noshield,1.321e-05,1.321e-05,1,3.6000000000000003e-13,F,Parallel MIM tiles; minimum plate enforced
-FOLD_TIMER,CT0,cap_mim_2f0_m4m5_noshield,5.2600000000000005e-06,5.2600000000000005e-06,1,6.000000000000001e-14,F,Parallel MIM tiles; minimum plate enforced
+FOLD_TIMER,CT,cap_mim_2f0_m4m5_noshield,8.98e-06,8.98e-06,1,1.69e-13,F,Parallel MIM tiles; minimum plate enforced
+FOLD_TIMER,CT0,cap_mim_2f0_m4m5_noshield,5.02e-06,5.02e-06,1,5.5000000000000005e-14,F,Parallel MIM tiles; minimum plate enforced
 FOLD_TIMER,MT0,GF180_NMOS,2*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
-FOLD_TIMER,CT1,cap_mim_2f0_m4m5_noshield,7.53e-06,7.53e-06,1,1.2000000000000002e-13,F,Parallel MIM tiles; minimum plate enforced
+FOLD_TIMER,CT1,cap_mim_2f0_m4m5_noshield,7.2000000000000005e-06,7.2000000000000005e-06,1,1.1000000000000001e-13,F,Parallel MIM tiles; minimum plate enforced
 FOLD_TIMER,MT1,GF180_NMOS,4*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
-FOLD_TIMER,CT2,cap_mim_2f0_m4m5_noshield,1.075e-05,1.075e-05,1,2.4000000000000004e-13,F,Parallel MIM tiles; minimum plate enforced
+FOLD_TIMER,CT2,cap_mim_2f0_m4m5_noshield,1.028e-05,1.028e-05,1,2.2000000000000002e-13,F,Parallel MIM tiles; minimum plate enforced
 FOLD_TIMER,MT2,GF180_NMOS,8*WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
 FOLD_TIMER,MRT0,GF180_NMOS,WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
 FOLD_TIMER,MRT1,GF180_NMOS,WN_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
@@ -155,13 +155,13 @@ STRONGARM_FS,MPR2,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four 
 STRONGARM_FS,MPR3,GF180_PMOS,2*WP_UNIT,{LMIN},1,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,CLP,cap_mim_2f0_m4m5_noshield,5.2600000000000005e-06,5.2600000000000005e-06,1,6.000000000000001e-14,F,Parallel MIM tiles; minimum plate enforced
 STRONGARM_FS,CLN,cap_mim_2f0_m4m5_noshield,5.2600000000000005e-06,5.2600000000000005e-06,1,6.000000000000001e-14,F,Parallel MIM tiles; minimum plate enforced
-STRONGARM_FS,MAP,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_FS,MAP,GF180_NMOS,W_INPUT,{L_INPUT},1,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,RAM,ppolyf_u_1k,1e-06,1.77e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
-STRONGARM_FS,MAN,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_FS,MAN,GF180_NMOS,W_INPUT,{L_INPUT},1,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,RAN,ppolyf_u_1k,1e-06,1.77e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
-STRONGARM_FS,MBP,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_FS,MBP,GF180_NMOS,W_INPUT,{L_INPUT},1,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,RBP,ppolyf_u_1k,1e-06,1.77e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
-STRONGARM_FS,MBN,GF180_NMOS,W_INPUT,{LMIN},1,,,Parallel complete units; four explicit body terminals
+STRONGARM_FS,MBN,GF180_NMOS,W_INPUT,{L_INPUT},1,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,RBN,ppolyf_u_1k,1e-06,1.77e-06,1,2000.0,ohm,Series segments; substrate tied to VSS
 STRONGARM_FS,MSAL,GF180_NMOS,2*W_SWITCH,{LMIN},1,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,MIAL,GF180_NMOS,1.00*W_TAIL,{LMIN},1,,,Parallel complete units; four explicit body terminals
@@ -190,3 +190,49 @@ STRONGARM_FS,MSB3,GF180_NMOS,W_STS,{LMIN},8,,,Parallel complete units; four expl
 STRONGARM_FS,MSU4,GF180_NMOS,W_STU,{L_STU},16,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,MSA4,GF180_NMOS,W_STS,{LMIN},16,,,Parallel complete units; four explicit body terminals
 STRONGARM_FS,MSB4,GF180_NMOS,W_STS,{LMIN},16,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MRB,GF180_NMOS,WN_UNIT,{LMIN},N_PTR,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MPD,GF180_PMOS,2*WP_UNIT,{4*LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MPM,GF180_PMOS,2*WP_UNIT,{4*LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDD,GF180_NMOS,W_PTU,{L_PTU},N_PTD,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MCP,GF180_NMOS,W_PTC,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MCN,GF180_NMOS,W_PTC,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MCD,GF180_NMOS,W_PTC,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MOP,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDP,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MON,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDN,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSP0,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSN0,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDA0,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDB0,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MI0,GF180_NMOS,W_PTU,{L_PTU},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSP1,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSN1,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDA1,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDB1,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MI1,GF180_NMOS,W_PTU,{L_PTU},2,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSP2,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSN2,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDA2,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDB2,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MI2,GF180_NMOS,W_PTU,{L_PTU},4,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSP3,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSN3,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDA3,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDB3,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MI3,GF180_NMOS,W_PTU,{L_PTU},8,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSP4,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSN4,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDA4,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDB4,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MI4,GF180_NMOS,W_PTU,{L_PTU},16,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSP5,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSN5,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDA5,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDB5,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MI5,GF180_NMOS,W_PTU,{L_PTU},32,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSP6,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MSN6,GF180_NMOS,W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDA6,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MDB6,GF180_NMOS,2*W_PTS,{LMIN},1,,,Parallel complete units; four explicit body terminals
+PEAK_TRIM,MI6,GF180_NMOS,W_PTU,{L_PTU},64,,,Parallel complete units; four explicit body terminals

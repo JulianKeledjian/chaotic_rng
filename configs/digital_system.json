@@ -2,13 +2,22 @@
   "description": "Parameter overrides applied only to the digital-correction system macro (netlists/digital_gf180mcu). The retained V4/V5 reference libraries keep configs/gf180mcu.json unchanged.",
   "parameters": {
     "R_TRIM": "320k",
-    "C_STATE": "0.6p"
+    "C_STATE": "0.6p",
+    "W_INPUT": "8u",
+    "L_INPUT": "0.56u",
+    "W_ICS": "24u",
+    "L_ICS": "1u",
+    "C_TMR0": "169f",
+    "C_TMR1": "55f"
   },
   "rationale": {
     "R_TRIM": "Trim DAC unit current reduced 4.9x (80k -> 320k; 129 nA -> 26.6 nA per code) so one DAC code is 0.33 mV referred to an M-pair input instead of 1.71 mV (+/-200 codes = +/-65 mV, model +/-80 mV). This restores the behavioural model's noise-shaping result at the study's 3 mV noise assumption. See docs/MODEL_IMPLEMENTATION.md.",
     "reference_decoupling_F": "User layout constraint (2026-11-22): decoupling capacitors at most 1 pF each on VRP/VCM/VRN (was 100 pF, 33 x 9 pF MIM segments, 38 % of the pass-2 layout area).",
     "C_STATE": "Storage banks 0.6 pF per side with the fold one-shot (FOLD_TIMER, docs/AUDIT_2026-11.md \u00a710): the one-shot sets a ~19.5 ns fold (200 fF-equivalent 7.5 ns), so the map no longer depends on the digital clock. 0.6 pF keeps the charge-sharing ratio at 0.969 (Lyapunov 0.61 vs 0.49 at 200 fF; rng_fold_sc study, \u00a79) at 18 % of the step-1 3.333 pF area. Step 1 used 3.333 pF (UPDATE 1 x 100 ns clock-counted fold).",
-    "FOLD_TIMER": "spice/common/fold_timer.spice: replica-biased (BP) ramp, C_TMR0 360 fF + 3-bit x 60 fF trim, inverter threshold; TMR_EN low gives the clock-counted fold."
+    "FOLD_TIMER": "spice/common/fold_timer.spice: replica-biased (BP) ramp, C_TMR0 360 fF + 3-bit x 60 fF trim, inverter threshold; TMR_EN low gives the clock-counted fold.",
+    "W_INPUT/L_INPUT": "Revision 13 (docs/PROPOSAL_FOLD_OFFSET.md F2, AUDIT \u00a722): latch input pairs 4/0.28 -> 8/0.56 um (same W/L). Their mismatch set 64 mV RMS of the map's peak and 41 mV of the apex jump; resized 30 / 26 mV. Longer channels also remove the output-conductance loss that made mu supply- and process-dependent.",
+    "W_ICS/L_ICS": "Revision 13 (F1): integrator update sources XMPCSP/XMPCSN 12/0.28 -> 24/1 um; their mismatch is a differential current integrated onto the bank (48 -> 8.6 mV RMS of the peak). The CMFB loop sets their current.",
+    "C_TMR0/C_TMR1": "Revision 13 (F3): the fold-timer ramp capacitance at the reset code scaled x 0.635 (600 -> 389 fF) so that the reset codes give mu ~ 1.6 again with the higher loop gain of the resized fold (results/fold_offset, stage tune). C_TMR1 stays >= 55 fF (5 um MIM plate minimum), so C_TMR0 takes the rest (169 fF tuned in SPICE for mu 1.60, results/rev13): coarse step about 14 % of the ramp, inside the fine trim's 16 % range."
   },
   "profile": {
     "reference_decoupling_F": 1e-12

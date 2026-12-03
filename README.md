@@ -48,7 +48,18 @@ one-shot; and fold-current steering that changes μ with the map's peak nearly
 fixed. Word 27 resets to revision 11 exactly. Word 28 trims the coarse
 comparator's offset, calibrated automatically at each start through a zero-input
 switch (CAL_Z). A coarse Monte Carlo (§21, results/mismatch) shows the map's peak
-is sensitive to mismatch: open item. Revision 11 is kept on branch `rev11-20mhz`.
+is sensitive to mismatch.
+Revision 13 (ID `0x43520D`, 107-bit bus) fixes it (docs/PROPOSAL_FOLD_OFFSET.md,
+docs/AUDIT_2026-11.md §22–23, results/rev13). It has:
+- resized integrator sources and latch input pairs;
+- a per-branch peak trim (PEAK_TRIM) with codes per fold branch and per source bank (words 29 and
+  31);
+- an automatic peak and μ calibration at each start (word 30: targets and a branch skew that
+  removes a systematic post-layout offset).
+
+On the extracted macro, calibration takes the apex jump from −13 mV to within ±3 mV and the map's
+residual to about 1 mV, with μ 1.49–1.57.
+Revision 11 is kept on branch `rev11-20mhz`.
 
 **Hard macro for chip integration:** `deliverables/chaotic_rng_macro/` holds
 the analogue macro and the digital system, placed and routed together on

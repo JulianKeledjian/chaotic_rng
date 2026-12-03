@@ -1,34 +1,34 @@
 pin,direction,use,side,position_um,layer,rect_um,purpose
 VREF_EXT,INOUT,SIGNAL,bottom,40.880,Metal4,40.740 0.000 41.020 0.520,"analogue input (revision 12): external reference for the bias currents (word 27 BIAS_SEL = REF_SEL = 1); high impedance, open when unused"
 VBG,INOUT,SIGNAL,bottom,42.000,Metal4,41.860 0.000 42.140 0.520,"analogue observation (revision 12): bandgap, about 1.21 V with word 27 BIAS_SEL = 1; ~140 kOhm source, observe at >= 1 GOhm"
-VRN,INOUT,SIGNAL,bottom,210.000,Metal4,209.860 0.000 210.140 0.520,"analogue observation: negative reference, buffer output"
-VRP,INOUT,SIGNAL,bottom,245.840,Metal4,245.700 0.000 245.980 0.520,"analogue observation: positive reference, buffer output"
-BN,INOUT,SIGNAL,bottom,277.200,Metal4,277.060 0.000 277.340 0.520,analogue observation: NMOS bias (diode-connected)
-BP,INOUT,SIGNAL,bottom,301.840,Metal4,301.700 0.000 301.980 0.520,analogue observation: PMOS bias (diode-connected)
-BT,INOUT,SIGNAL,bottom,333.200,Metal4,333.060 0.000 333.340 0.520,analogue observation: trim-DAC current-source bias (diode-connected)
+VRN,INOUT,SIGNAL,bottom,206.640,Metal4,206.500 0.000 206.780 0.520,"analogue observation: negative reference, buffer output"
+VRP,INOUT,SIGNAL,bottom,243.600,Metal4,243.460 0.000 243.740 0.520,"analogue observation: positive reference, buffer output"
+BN,INOUT,SIGNAL,bottom,267.120,Metal4,266.980 0.000 267.260 0.520,analogue observation: NMOS bias (diode-connected)
+BP,INOUT,SIGNAL,bottom,298.480,Metal4,298.340 0.000 298.620 0.520,analogue observation: PMOS bias (diode-connected)
+BT,INOUT,SIGNAL,bottom,327.600,Metal4,327.460 0.000 327.740 0.520,analogue observation: trim-DAC current-source bias (diode-connected)
 VCM,INOUT,SIGNAL,bottom,459.760,Metal4,459.620 0.000 459.900 0.520,"analogue observation: common-mode reference, buffer output"
 clk,INPUT,SIGNAL,right,26.320,Metal3,999.480 26.180 1000.000 26.460,"system clock, 20 MHz (50 ns) signed off"
-spi_miso_o,OUTPUT,SIGNAL,right,336.560,Metal3,999.480 336.420 1000.000 336.700,SPI data out
-spi_sclk_i,INPUT,SIGNAL,right,346.640,Metal3,999.480 346.500 1000.000 346.780,"SPI clock, mode 0; oversampled, half-period >= 4 clk periods (<= clk/8)"
-spi_miso_oe_o,OUTPUT,SIGNAL,right,355.600,Metal3,999.480 355.460 1000.000 355.740,SPI data-out enable (for a tristate pad)
-spi_cs_n_i,INPUT,SIGNAL,right,356.720,Metal3,999.480 356.580 1000.000 356.860,"SPI chip select, active low; one 64-clock frame per assertion"
-control_fault_o,OUTPUT,SIGNAL,right,383.600,Metal3,999.480 383.460 1000.000 383.740,"sequencer halted: unresolved latch, precharge interlock, arithmetic fault or saturation"
-coarse_bit_o,OUTPUT,SIGNAL,right,386.960,Metal3,999.480 386.820 1000.000 387.100,coarse comparison q of the same acquisition
-raw_valid_o,OUTPUT,SIGNAL,right,389.200,Metal3,999.480 389.060 1000.000 389.340,"one-clk strobe: raw_bit_o is an eligible output bit (all faults clear, running)"
-config_fault_o,OUTPUT,SIGNAL,right,406.000,Metal3,999.480 405.860 1000.000 406.140,configuration rejected or malformed SPI frame
-health_fault_o,OUTPUT,SIGNAL,right,449.680,Metal3,999.480 449.540 1000.000 449.820,"repetition, proportion or adjacent-agreement test alarm"
-raw_monitor_valid_o,OUTPUT,SIGNAL,right,450.800,Metal3,999.480 450.660 1000.000 450.940,"one-clk strobe: every acquisition (raw_bit_o, coarse_bit_o)"
-raw_bit_o,OUTPUT,SIGNAL,right,481.040,Metal3,999.480 480.900 1000.000 481.180,generated bit (source chosen by CONTROL bits 11:10)
-rst_n,INPUT,SIGNAL,right,680.400,Metal3,999.480 680.260 1000.000 680.540,"active-low reset; asynchronous assert, release synchronised (2 flops)"
-spi_mosi_i,INPUT,SIGNAL,right,897.680,Metal3,999.480 897.540 1000.000 897.820,"SPI data in, MSB first"
+coarse_bit_o,OUTPUT,SIGNAL,right,376.880,Metal3,999.480 376.740 1000.000 377.020,coarse comparison q of the same acquisition
+control_fault_o,OUTPUT,SIGNAL,right,449.680,Metal3,999.480 449.540 1000.000 449.820,"sequencer halted: unresolved latch, precharge interlock, arithmetic fault or saturation"
+config_fault_o,OUTPUT,SIGNAL,right,497.840,Metal3,999.480 497.700 1000.000 497.980,configuration rejected or malformed SPI frame
+health_fault_o,OUTPUT,SIGNAL,right,518.000,Metal3,999.480 517.860 1000.000 518.140,"repetition, proportion or adjacent-agreement test alarm"
+raw_valid_o,OUTPUT,SIGNAL,right,524.720,Metal3,999.480 524.580 1000.000 524.860,"one-clk strobe: raw_bit_o is an eligible output bit (all faults clear, running)"
+raw_monitor_valid_o,OUTPUT,SIGNAL,right,537.040,Metal3,999.480 536.900 1000.000 537.180,"one-clk strobe: every acquisition (raw_bit_o, coarse_bit_o)"
+spi_miso_o,OUTPUT,SIGNAL,right,638.960,Metal3,999.480 638.820 1000.000 639.100,SPI data out
+raw_bit_o,OUTPUT,SIGNAL,right,724.080,Metal3,999.480 723.940 1000.000 724.220,generated bit (source chosen by CONTROL bits 11:10)
+spi_cs_n_i,INPUT,SIGNAL,right,910.000,Metal3,999.480 909.860 1000.000 910.140,"SPI chip select, active low; one 64-clock frame per assertion"
+spi_miso_oe_o,OUTPUT,SIGNAL,right,911.120,Metal3,999.480 910.980 1000.000 911.260,SPI data-out enable (for a tristate pad)
+spi_sclk_i,INPUT,SIGNAL,right,923.440,Metal3,999.480 923.300 1000.000 923.580,"SPI clock, mode 0; oversampled, half-period >= 4 clk periods (<= clk/8)"
+rst_n,INPUT,SIGNAL,right,971.600,Metal3,999.480 971.460 1000.000 971.740,"active-low reset; asynchronous assert, release synchronised (2 flops)"
+spi_mosi_i,INPUT,SIGNAL,right,972.720,Metal3,999.480 972.580 1000.000 972.860,"SPI data in, MSB first"
 VDD,INOUT,POWER,left,8.660,Metal5,0.000 6.160 0.440 11.160,digital 3.3 V supply (core ring)
 VDD,INOUT,POWER,left,8.660,Metal5,0.000 6.160 1000.000 11.160,digital 3.3 V supply (core ring)
 VSS,INOUT,GROUND,left,15.660,Metal5,0.000 13.160 0.440 18.160,digital ground (core ring)
 VSS,INOUT,GROUND,left,15.660,Metal5,0.000 13.160 1000.000 18.160,digital ground (core ring)
-VDDA,INOUT,POWER,left,117.280,Metal5,0.000 115.780 2.000 118.780,analogue 3.3 V supply (analogue macro ring)
-VSSA,INOUT,GROUND,left,125.280,Metal5,0.000 123.780 2.000 126.780,analogue ground (analogue macro ring)
-VDDA,INOUT,POWER,left,230.080,Metal5,0.000 228.580 2.000 231.580,analogue 3.3 V supply (analogue macro ring)
-VSSA,INOUT,GROUND,left,238.080,Metal5,0.000 236.580 2.000 239.580,analogue ground (analogue macro ring)
+VDDA,INOUT,POWER,left,118.880,Metal5,0.000 117.380 2.000 120.380,analogue 3.3 V supply (analogue macro ring)
+VSSA,INOUT,GROUND,left,126.880,Metal5,0.000 125.380 2.000 128.380,analogue ground (analogue macro ring)
+VDDA,INOUT,POWER,left,232.480,Metal5,0.000 230.980 2.000 233.980,analogue 3.3 V supply (analogue macro ring)
+VSSA,INOUT,GROUND,left,240.480,Metal5,0.000 238.980 2.000 241.980,analogue ground (analogue macro ring)
 VSS,INOUT,GROUND,left,982.260,Metal5,0.000 979.760 0.440 984.760,digital ground (core ring)
 VSS,INOUT,GROUND,left,982.260,Metal5,0.000 979.760 1000.000 984.760,digital ground (core ring)
 VDD,INOUT,POWER,left,989.260,Metal5,0.000 986.760 0.440 991.760,digital 3.3 V supply (core ring)

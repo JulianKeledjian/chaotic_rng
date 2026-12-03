@@ -1,4 +1,35 @@
-# Implementation status — 2026-11-30
+# Implementation status — 2026-12-03
+
+## Update 2026-12-03: revision 13, fold offset (words 29–31)
+
+See [AUDIT_2026-11.md](AUDIT_2026-11.md) §22–23, [results/rev13](../results/rev13/README.md) and
+[PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md) §5.4.
+- **Analogue:**
+  - input pairs 8 / 0.56 µm; integrator sources 24 / 1 µm; fold-timer capacitors 169 / 55 fF;
+  - PEAK_TRIM, a cascoded 7-bit + sign current-steering trim of each fold's peak.
+- **RTL (ID `0x43520D`, 107-bit control bus):**
+  - word 29: peak codes for folds reading bank 0, enable, peak / μ calibration at each start;
+  - word 30: targets, decisions per step, branch skew;
+  - word 31: peak codes for folds reading bank 1;
+  - registers 0x07–0x09.
+- **Verified:**
+  - RTL suite and lint; Python tests;
+  - closed-loop RTL–SPICE calibration: 30 Monte Carlo dies and corners on the schematic; tt / ss /
+    ff on the extracted macro, in both bank directions;
+  - SystemC-model output quality at 1M samples (`results/rev13/dynamics`).
+- **Post-layout result:**
+  - apex jump −2.6 … +1.4 mV after calibration (−13 mV at the reset codes);
+  - μ 1.49–1.57;
+  - map fit residual about 1 mV.
+- **Analogue macro:** 456.4 × 318.43 µm. DRC 0, antenna 0, LVS match. Abstract pins carry antenna
+  areas.
+- **Hard macro:**
+  - mapped equivalence passes;
+  - placed and routed against 47 ns, signed off at 50 ns: setup +2.77 ns, hold +2.66 ns
+    (ss / 125 °C / 3.0 V);
+  - LVS match, DRC 0, antenna 0;
+  - post-route zero-delay and SDF (ss, ff) simulation pass.
+
 
 ## Update 2026-11-30: revision 12, μ control (word 27)
 
@@ -29,9 +60,12 @@ and [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md) §5.4–5.5. Revision 11 is kep
   each start; post-layout no coarse-decision error down to ±1 mV after calibration (tt/ss/ff).
   Latch re-routed (tail nodes kept off the input tracks); analogue macro 459.6 × 314.4 µm; hard
   macro re-signed off: setup +6.83 ns at ss, DRC/antenna 0, LVS match, post-route equivalence.
-- **Monte Carlo (§21, open):** trims, steering and bias robust; the map's peak (fold offset) varies
+- **Monte Carlo (§21–22, open):** trims, steering and bias robust; the map's peak (fold offset) varies
   98 ± 97 mV across 30 dies (4 dies without chaos) and the comparator offset σ ≈ 24 mV. Pre-existing
-  in the fold path; resizing and a fold-offset trim are being evaluated.
+  in the fold path: the latch input pairs and the integrator's update sources (both minimum length),
+  plus the buffers for the apex jump. Proposed (`docs/PROPOSAL_FOLD_OFFSET.md`, not implemented):
+  resize both, re-scale the fold timer, and add a per-branch peak trim calibrated at start-up. In
+  simulation: 47.6 ± 1.3 mV peak and 0.3 ± 2.2 mV jump over 30 dies.
 - **Hard macro:** 1000 × 1000 µm, 20 MHz. A timing-only sequencer change (phase-duration
   compare without the incrementer, proven cycle-exact over 720 lockstep configurations)
   closes setup: +5.03 / +27.6 / +33.3 ns, hold +2.66 / +0.87 / +0.08 ns at ss / tt / ff.

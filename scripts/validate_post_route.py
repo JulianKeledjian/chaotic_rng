@@ -54,6 +54,9 @@ def sh(cmd, log, timeout, cwd=ROOT):
 
 def openroad(tcl_name, text, timeout=3600):
     (OUT / tcl_name).write_text(text)
+    if shutil.which("openroad"):          # already inside the ic-design image
+        return sh(["openroad", "-no_init", "-exit", str(OUT / tcl_name)],
+                  OUT / tcl_name.replace(".tcl", ".log"), timeout)
     return sh(["./run.sh", "bash", "-lc", f"openroad -no_init -exit {W}/results/post_route/{tcl_name}"],
               OUT / tcl_name.replace(".tcl", ".log"), timeout, cwd=WORKSPACE)
 
@@ -183,6 +186,13 @@ def sim_sdf(c):
 
 
 # ------------------------------------------------------------- simulation
+def interconnect_supported():
+    """Icarus supports SDF interconnect delays (-ginterconnect) from version 13."""
+    r = subprocess.run(["iverilog", "-ginterconnect", "-E", "-o", "/dev/null", "/dev/null"],
+                       capture_output=True, text=True)
+    return "Unknown/Unsupported Language generation" not in (r.stdout + r.stderr)
+
+
 def sim(name, defines, flags, files, extra_top, timeout):
     vvp = OUT / f"{name}.vvp"
     tops = ["-s", "tb_post_route"] + (["-s", extra_top] if extra_top else [])
@@ -297,11 +307,18 @@ def main():
         summary["sim_models"] = sim_models()
         for c in ("ss", "ff"):
             dropped = sim_sdf(c)
+            # Icarus 12 (the image's apt package) has no -ginterconnect: cell delays only, the
+            # INTERCONNECT entries removed (recorded as interconnect_delays = False)
+            ic = interconnect_supported()
+            if not ic:
+                f = OUT / f"routed_{c}_sim.sdf"
+                f.write_text("\n".join(l for l in f.read_text().split("\n") if "INTERCONNECT" not in l))
             r = sim(f"sdf_{c}", ["HALF_NS=25", f'SDF_FILE="{OUT / f"routed_{c}_sim.sdf"}"'],
-                    ["-gspecify", "-ginterconnect"],
+                    ["-gspecify"] + (["-ginterconnect"] if ic else []),
                     [OUT / "routed_sim.v", OUT / "primitives_sim.v", OUT / "cells_sim.v", OUT / "delay_probe.sv"],
                     "delay_probe", 6 * 3600)
             r["port_interconnects_dropped"] = dropped
+            r["interconnect_delays"] = ic
             # unannotated models give exactly 1.0 ns per arc: the probe must differ
             r["delays_annotated"] = r.get("probe_clk_to_q_ns") not in (None, 1.0) and r["sdf_errors"] == 0
             r["passed"] = r["passed"] and r["delays_annotated"]

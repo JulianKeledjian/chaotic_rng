@@ -1,4 +1,4 @@
-# First-silicon bring-up: chaotic_rng_macro (revision 12)
+# First-silicon bring-up: chaotic_rng_macro (revision 13)
 
 This is the plan for the first measurements on silicon. Host code:
 
@@ -41,7 +41,7 @@ The register map is in `docs/DIGITAL_SYSTEM.md`. Pins and supplies are in
 ```python
 from bringup import Bringup
 b = Bringup(exchange)        # exchange(frame: bytes) -> 8 bytes
-b.identify()                 # ID 0x43520C, stopped
+b.identify()                 # ID 0x43520D, stopped
 b.register_test()            # shadow write/read patterns, restored, no frame fault
 ```
 
@@ -108,6 +108,26 @@ also carries its random comparator offset, so record the spread over dice and
 temperature. Repeat with 2^6 or 2^8 decisions per bit: the codes should agree within
 one or two; a wider scatter means comparator noise dominates. Compare the coarse-bit
 statistics (`coarse_bit_o`) with and without the trim.
+
+### 3.3 Revision 13: peak and mu calibration
+
+With word 28 auto-calibrating, commit word 29 = `peak_trim(calibrate_peak=True,
+calibrate_mu=True)` (`0x071C1C`; word 30 at reset, `0x54EC1F`) with run = 1 and wait about 4 ms
+(3.3 ms of calibration at 20 MHz), then `b.calibration()` (registers `0x06`–`0x09`): the coarse code,
+the four peak codes (two per source bank) and the timer trims, each flagged calibrated.
+- Expected (post-layout simulation, `results/rev13` `pexfull_*`): peak codes about +23 / +16
+  (bank 0, q = 0 / 1) and +22 / +18 (bank 1) at typical, +45…+37 at ss, +7…+1 at ff (mismatch
+  adds about ±30 on silicon); the q = 0 codes sit about 5 above the q = 1 codes (word 30's branch
+  skew). Timer trims near coarse 4 at every corner, fine 1–9.
+- Repeat with a COMMIT of the unchanged bank at least ten times: the codes should repeat
+  within ±2 (comparator noise in the majority votes). A code at ±127 or a timer trim at
+  either end of its range means the target is out of reach (check the bias first).
+- Check the peak directly: with the observation pins (section 3) or from the coarse-bit
+  statistics, compare the map with the calibration off (word 29 = `0x010000`, codes 0) and
+  on; the trimmed map should peak at about 50 mV and its two branches meet at the decision
+  point.
+- Then cross-check the manual path: write the calibrated values back as manual codes
+  (word 29 bits 15:0, words 25/27 trims, bits 17/18 clear) and confirm the same behaviour.
 
 ## 4. First runs: bypass, then the recommended configuration
 

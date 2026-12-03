@@ -3,6 +3,9 @@
 // Revision 12: word 27 is left at reset (never written), so revision 12 must match on
 // gates 0..71 and every other output; gates 72..90 must hold the revision-11 levels
 // (fine trim 0 before the first commit, 16 after; no steering; resistor bias).
+// Revision 13: words 29/30 are left at reset too: gates 93..106 must carry the reset peak
+// trim (word 29 = 0x011c1c: +28 on both branches, so PTP = 28 from U_ROUTE to UPDATE, else 0;
+// PTN always 0); no calibration runs (word 30's branch skew acts on calibration targets only).
 // Both digital tops get the same SPI traffic and each gets a deterministic
 // latch model (decisions and resolve times depend only on the evaluation
 // count and the DAC code). Random valid configurations, mid-run commits,
@@ -54,7 +57,7 @@ module tb_pipeline_equiv;
     wire lp_a,ln_a,lp_b,ln_b;
     wire miso_a,oe_a,raw_a,mon_a,valid_a,q_a,cf_a,hf_a,cfg_a;
     wire miso_b,oe_b,raw_b,mon_b,valid_b,q_b,cf_b,hf_b,cfg_b;
-    wire [92:0] gates_a;
+    wire [106:0] gates_a;
     wire [71:0] gates_b;
     wire [4:0] phase_a,phase_b;
     wire [1:0] mode_a,mode_b;
@@ -95,7 +98,9 @@ module tb_pipeline_equiv;
 
     // ---- Every output and the correction state, both designs.
     wire [255:0] obs_a={miso_a,oe_a,raw_a,mon_a,valid_a,q_a,cf_a,hf_a,cfg_a,gates_a[71:0],phase_a,mode_a,trim_a,samples_a};
-    wire rev12_static=(gates_a[92:77]==={2'b10,4'b1010,10'b0}) && (gates_a[76:72]===5'd0 || gates_a[76:72]===5'd16);
+    wire rev12_static=(gates_a[92:77]==={2'b10,4'b1010,10'b0}) && (gates_a[76:72]===5'd0 || gates_a[76:72]===5'd16) &&
+        (gates_a[106:100]===7'd0) &&
+        (gates_a[99:93]===((gates_a[21] && a.cfg[29*24+16]) ? (a.sequencer.coarse_o ? a.cfg[29*24+8 +: 7] : a.cfg[29*24 +: 7]) : 7'd0));
     wire [255:0] obs_b={miso_b,oe_b,raw_b,mon_b,valid_b,q_b,cf_b,hf_b,cfg_b,gates_b,phase_b,mode_b,trim_b,samples_b};
     wire [511:0] state_a={a.busy,a.pending,a.arithmetic_fault,a.saturation,a.eligible,a.trained,a.coarse,
         a.probe_valid,a.probe_sign,a.probe_bit,a.generation,a.weights,a.seeds,a.correction.history,a.status,a.monitor};

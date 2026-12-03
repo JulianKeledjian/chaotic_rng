@@ -1,6 +1,6 @@
 # chaotic_rng_macro: register and interfacing guide
 
-Revision 12 (SPI device ID `0x43520C`). This guide is for whoever connects the
+Revision 13 (SPI device ID `0x43520D`). This guide is for whoever connects the
 hard macro to a chip and drives it from a host. It covers the pins and their
 timing, the SPI protocol, every register and configuration bit, the COMMIT
 procedure, the outputs and faults, and example sequences.
@@ -19,7 +19,7 @@ RTL in `rtl/digital/`. The examples of sections 3 and 8 were simulated at
 
 1. Power VDD/VDDA (3.3 V) and start `clk`, up to 20 MHz.
 2. Hold `rst_n` low, then release it. Wait at least 4 `clk` periods.
-3. Read register `0x00`: it returns `0x43520C`.
+3. Read register `0x00`: it returns `0x43520D`.
 4. Write the configuration words you need into the shadow bank (`0x10 + word`).
 5. Write `1` to register `0x02` (COMMIT).
 6. Wait until register `0x03` (accepted samples) reaches TRAIN_SAMPLES (word 4).
@@ -36,7 +36,7 @@ With the host helpers (`scripts/rng_spi.py`, `scripts/bringup.py`), where
 ```python
 from bringup import Bringup
 b = Bringup(exchange)
-b.identify()                 # ID 0x43520C, stopped
+b.identify()                 # ID 0x43520D, stopped
 b.run_profile("recommended") # stage the recommended words, COMMIT, verify
 b.wait_trained()             # sample count reaches TRAIN_SAMPLES, no faults
 ```
@@ -186,16 +186,18 @@ margin. A register access at the maximum SCLK takes about 520 T (26 µs at
 
 | Address | Access | Register |
 |---|---|---|
-| `0x00` | R | ID: `0x43520C` |
+| `0x00` | R | ID: `0x43520D` |
 | `0x01` | R | STATUS |
 | `0x02` | R/W | COMMIT: write `1` to apply the shadow bank; read for commit status |
 | `0x03` | R | Accepted sample count |
 | `0x04` | R | Current DAC trim code |
 | `0x05` | R | MONITOR |
 | `0x06` | R | Live coarse-offset trim (revision 12): bit 11 active, bit 10 calibrated, bits 9:0 signed code |
-| `0x10`–`0x2C` | R/W | Shadow configuration words 0–28 (address = `0x10 + word`) |
-| `0x2D`–`0x2F` | — | Reserved: writes rejected, reads 0 |
-| `0x30`–`0x4C` | R | Active configuration words 0–28 (address = `0x30 + word`) |
+| `0x07` | R | Live peak trim (revision 13): bit 17 active, bit 16 calibrated, bits 15:8 code for q = 1, bits 7:0 code for q = 0 (signed), folds reading bank 0 |
+| `0x08` | R | Live fold-timer trims (revision 13): bit 9 calibrated and applied, bit 8 calibrated, bits 7:5 coarse, bits 4:0 fine |
+| `0x09` | R | Live peak trim, folds reading bank 1 (revision 13): bits 15:8 code for q = 1, bits 7:0 code for q = 0 (signed) |
+| `0x10`–`0x2F` | R/W | Shadow configuration words 0–31 (address = `0x10 + word`) |
+| `0x30`–`0x4F` | R | Active configuration words 0–31 (address = `0x30 + word`) |
 | `0x50`–`0x57` | R | Live coefficients w0–w7 |
 | `0x58`–`0x5B` | R | Live stochastic LFSR states 0–3 |
 | others | — | Read 0; writes rejected |
@@ -204,8 +206,13 @@ All registers are 24 bits wide. Unused bits read 0.
 
 ### 4.1 `0x00` ID
 
-`0x43520C`: `0x4352` ("CR") followed by the revision. Earlier revisions read
-`0x435206` to `0x43520B`. Revision 12 adds configuration word 27 (μ control,
+`0x43520D`: `0x4352` ("CR") followed by the revision. Earlier revisions read
+`0x435206` to `0x43520C`. Revision 13 resizes the fold's input pairs and
+integrator sources and adds the per-branch peak trim with an automatic peak and
+μ calibration (words 29 and 30, registers `0x07`/`0x08`); unlike earlier
+revisions it does not reproduce its predecessor at reset, but the reset peak
+trim brings the typical map to revision 12's operating point (μ 1.6, peak
+50 mV). Revision 12 adds configuration word 27 (μ control,
 section 5.4) and the `VBG`/`VREF_EXT` pins; with word 27 at its reset value it
 behaves exactly as revision 11. Revision 11 has the same register map as
 revision 10; only the clock rate and the timing of the slow-path overlap option
@@ -305,6 +312,9 @@ active bank is all zero (stopped, bypass).
 | 26 | `0x2A` | Adjacent-agreement test | 10:0 | `0x000280` | max 513–1023 |
 | 27 | `0x2B` | μ control (revision 12) | 12:0 | `0x000010` | any |
 | 28 | `0x2C` | Coarse-offset trim (revision 12) | 15:0 | 0 | code −256…255; bits 15:12 ≤ 8 |
+| 29 | `0x2D` | Peak trim and calibration (revision 13) | 18:0 | `0x011C1C` | codes −127…127 (not −128); bits 17/18 not with the no-map baseline |
+| 30 | `0x2E` | Calibration targets and branch skew (revision 13) | 23:0 | `0x54EC1F` | bits 19:16 ≤ 8 |
+| 31 | `0x2F` | Peak trim, folds reading bank 1 (revision 13) | 15:0 | `0x001C1C` | codes −127…127 (not −128) |
 
 ### 5.2 Word 0: CONTROL
 
@@ -495,12 +505,108 @@ procedure.
   correction (word 16, w0) removes.
 - Recommended: `coarse_trim()` (`0x004800`, auto-calibrate, 16 decisions per bit).
 
+**Word 29: peak trim and calibration (revision 13).** Reset `0x011C1C`: the
+trim on with +28 on both branches, which puts the typical die's peak at about
+50 mV (the untrimmed revision-13 fold peaks near 92 mV); no calibration.
+
+| Bits | Field | Meaning | Reset |
+|---|---|---|---|
+| 7:0 | Code q = 0 | Signed peak-trim code (−127…127) for the folds of branch q = 0 that read bank 0 (B0 → B1); about 1.5 mV per code at the fold, a positive code lowers the peak | +28 |
+| 15:8 | Code q = 1 | The same for branch q = 1 | +28 |
+| 16 | Enable | Apply the manual codes (words 29 and 31) | 1 |
+| 17 | Auto-calibrate peak | At every start (after the word-28 calibration, before INIT) find all four codes (word 29's and word 31's): for each source bank and branch, zero that bank (CAL_Z with the bank routed, during PRESET), fold from it as in operation with that branch forced, compare the result against word 30's peak target, and search the code (8-bit successive approximation, majority of 2^n decisions per bit). Overrides bits 16:0 | 0 |
+| 18 | Auto-calibrate μ | Also set the coarse and fine fold-timer trims (words 25 bits 3:1 and 27 bits 4:0) so that a second fold from the target peak lands on word 30's second-fold target: coarse search at fine 0, then the fine search; at every trial timer value the q = 1 peak code is first re-trimmed (the peak moves with the fold time), then the peak codes are trimmed again at the final timer values. Implies bit 17. Overrides those trim fields | 0 |
+
+- **What it trims.** The map's peak is the fold's own offset. Mismatch in the
+  latch input pairs and the integrator moves it by tens of mV per die, and the
+  branches by different amounts, so the two branches meet off the decision
+  point (an "apex jump"). One code per branch removes both (results below and in
+  `docs/AUDIT_2026-11.md` §23).
+- **The trim drives** gates 93–99 (PTP, positive codes) or 100–106 (PTN,
+  negative codes) from U_ROUTE to the end of UPDATE of every fold, with the
+  code of that fold's branch.
+- **Time.** About 3.3 ms at 20 MHz with 16 decisions per step and both
+  calibrations (200 comparisons of about 20 clocks, each repeated 2^n times;
+  0.8 ms with 4 decisions per step; 0.5 ms for the peak alone), plus word 28's
+  0.1 ms. The generator does not produce
+  bits meanwhile.
+- **Re-running.** Every COMMIT with run = 1 recalibrates, including a COMMIT of
+  the unchanged shadow bank (`W 0x02 0x000001`). One calibration holds from
+  −40 to 125 °C (peak within 2–4 mV in simulation); recalibrate after a large
+  supply or bias change.
+- **Manual codes.** With bits 17/18 clear, bits 15:0 apply directly and the
+  timer trims come from words 25/27. Calibrate once, read `0x07`/`0x08`, and
+  write the results back as manual codes to skip the start-up time.
+- **Registers `0x07` / `0x09` / `0x08`** read the codes (bank 0, bank 1) and timer trims in use.
+- Recommended: `peak_trim(calibrate_peak=True, calibrate_mu=True)`
+  (`0x071C1C`) with word 28 auto-calibrating and word 30 at its reset value
+  (`cal_targets()` = `0x54EC1F`).
+
+**Word 31: peak trim for folds reading bank 1 (revision 13).** Reset
+`0x001C1C`. Bits 7:0 and 15:8 are the q = 0 and q = 1 codes, as word 29's, for
+the folds that read bank 1 (B1 → B0); word 29's codes serve the folds that read
+bank 0. Word 29's bit 16 enables both words and its bits 17/18 calibrate both.
+The extracted layout showed why: the fold's offset depends on which bank it
+reads (the two banks' switch and wiring parasitics differ): at the reset codes
+the apex jump is −13.0 mV reading bank 0 and −8.8 mV reading bank 1 (typical
+die). With a code pair per bank the two directions calibrate to within about
+1.5 mV of each other (`docs/AUDIT_2026-11.md` §23). `peak_trim_bank1()` encodes it;
+register `0x09` reads the codes in use.
+
+**Word 30: calibration targets and branch skew (revision 13).** Reset `0x54EC1F`.
+
+| Bits | Field | Meaning | Reset |
+|---|---|---|---|
+| 7:0 | Peak target | Trim-DAC codes above the word-28 zero code (about 1.6 mV per code at the coarse comparison of the extracted macro; 0.625 on the schematic): the peak the calibration aims for | 31 (50 mV) |
+| 15:8 | Second-fold target | Signed trim-DAC codes: where the second fold from the peak should land; sets μ | −20 (μ 1.6) |
+| 19:16 | n | 2^n decisions per search bit, 0–8 | 4 (16) |
+| 23:20 | Branch skew s | Signed (−8…7). The peak calibration aims the q = 0 folds at the peak target − ⌈s/2⌉ and the q = 1 folds at + ⌊s/2⌋, so in operation the apex jump moves by about s codes (1.6 mV each post-layout, 1.3–2.3 over the corners) and the mean peak stays. It acts only through the calibration; manual codes apply as written | 5 |
+
+- `cal_targets(peak_mV, mu)` computes both fields at the post-layout DAC scale:
+  on the extracted macro the second fold from a peak P lands at about
+  P (0.95 − μ) (closed-loop post-layout calibration: −26 codes gave μ 1.78–1.80 at
+  every corner); `cal_targets()` = the reset value `0x54EC1F`;
+  `cal_targets(skew=…)` sets the branch skew.
+- **Why the skew.** The calibration folds from a bank zeroed through CAL_Z. On the
+  extracted layout that zero is not the operating one: in operation the preset of
+  the destination bank couples into the floating source (+0.8 mV) and the clamp's
+  release injects on the calibration's zero, so the operating map is left with an
+  apex jump of about −9 mV after calibration, the same at every corner and in both
+  bank directions (post-layout SPICE, `results/rev13`, `docs/AUDIT_2026-11.md` §23).
+  It is systematic, not die-to-die, so a fixed skew removes most of it; the calibration
+  still removes the random part. Because the skew is a target, the search measures it
+  through the real fold (an offset added to the codes instead fell on the trim's step
+  at code 0 and over-corrected at ff/ff). Re-measure on silicon and adjust s if needed.
+- The targets are in trim-DAC codes at the coarse comparison, whose size in mV
+  follows the DAC current over the input pairs' transconductance. Across process
+  corners the calibrated peak therefore moves in mV (extracted macro, reset
+  targets: 39 mV at ss/ss, 51 mV typical, 70 mV at ff/ff) but stays at 31 codes,
+  the units the digital correction works in; μ, a ratio, moves much less.
+- **Accuracy, extracted macro (closed-loop RTL–SPICE, reset word 30, both bank
+  directions, `results/rev13` `pexfull_*`).** Apex jump −2.6 … +1.4 mV after
+  calibration (−13.1 … −7.6 mV at the reset codes); μ 1.49–1.57 (target 1.6:
+  each code of the second-fold target is about 0.04 in μ, so −21 instead of −20
+  would centre the typical die); the map's fit residual falls from 4–6.5 mV to
+  about 1 mV. Timer trims land mid-range (coarse 4).
+- **Accuracy, schematic (closed-loop RTL–SPICE, 30 Monte Carlo dies, schematic
+  targets).**
+  Peak 48.6 ± 4.3 mV and apex jump −0.3 ± 0.8 mV after calibration (untrimmed:
+  60 ± 32 mV, −2 ± 40 mV). μ after calibration 1.65 ± 0.09: the calibration
+  removes the process, supply and temperature drift of μ but not its random
+  die-to-die part, which comes from mismatch between the two branches' slopes
+  (the latch tails) and which a timer trim, common to both branches, cannot
+  correct; it measures the q = 1 branch.
+
 ### 5.5 Setting the map slope μ
 
 μ (the effective slope of the tent map) is about 1.60 at reset (typical,
-3.3 V, 25 °C) and varies from die to die with process (about 1.42–1.76 over
-the corners at reset). The tent map is chaotic for 1 < μ ≤ 2; above 2 the state
-escapes. To recentre it on a die:
+3.3 V, 25 °C) and varies from die to die with process and mismatch (revision 13:
+about 1.50–1.66 over the corners, σ about 0.07 from mismatch). The tent map is
+chaotic for 1 < μ ≤ 2; above 2 the state escapes.
+
+Revision 13: set word 29 bit 18 (with bit 17 and word 28 auto-calibrating) and
+the sequencer sets μ itself at every start (section 5.4). To set it by hand
+instead:
 1. Optionally select the reference bias first (word 27 bit 11, stopped, wait
    20 µs), so that μ no longer depends on the supply.
 2. Measure μ, for example from the coarse-bit run-length statistics or with the
@@ -660,9 +766,9 @@ The register writes are given as `W addr data` and reads as `R addr`.
 
 ```text
 rst_n low, then high; wait >= 4 clk
-R 0x00          -> 0x43520C
+R 0x00          -> 0x43520D
 R 0x01          -> run 0, no faults (generation 0, mode field 0)
-R 0x10..0x2C    -> reset shadow values (section 5.1); 0x30..0x4C read 0
+R 0x10..0x2F    -> reset shadow values (section 5.1); 0x30..0x4F read 0
 ```
 
 ### 8.2 Start with the recommended configuration
@@ -675,8 +781,12 @@ W 0x10 0x27405F   CONTROL: run, feedback, production, fast+slow learning, mode 2
 W 0x1E 0x400000   coarse run limit 64
 W 0x29 0x000019   fold one-shot on, trim 4, comparator power gate on
 W 0x2A 0x000680   adjacent-agreement test on, max 640
+W 0x2C 0x004800   coarse-offset calibration at every start, 16 decisions per bit (revision 12)
+W 0x2D 0x071C1C   peak and mu calibration at every start (revision 13)
+W 0x2E 0x54EC1F   calibration targets (= reset): peak 31 codes (50 mV), mu 1.60, 16 decisions, skew 5
 W 0x02 0x000001   COMMIT
 R 0x02            repeat until bit 0 = 0 and the generation has incremented; bit 1 must be 0
+R 0x06..0x09      after about 2 ms: the calibrated coarse code, peak codes (bank 0), timer trims, peak codes (bank 1)
 R 0x03            repeat until >= 4096 (training: about 8.4 ms at 20 MHz in mode 2)
 ```
 
@@ -738,8 +848,8 @@ file.
 
 | File | Contents |
 |---|---|
-| `scripts/rng_spi.py` | `frame()`, `RNG(exchange)` with `read`, `write`, `stage` (refuses while a COMMIT is pending), `coefficient` (bound-checked), `commit` (polls; raises on rejection or timeout) and `monitor` (decodes `0x05`), plus encoders `tails()`, `noise_monitor()`, `fold_timer()`, `agreement_test()`, `mu_control()` (word 27) and `coarse_trim()` (word 28, revision 12) |
-| `scripts/bringup.py` | `control()` CONTROL encoder; `RESET_WORDS`; profiles `bypass`, `recommended`, `mode1` and `mode3`; class `Bringup` with `identify`, `register_test`, `configure`, `run_profile`, `wait_trained` and `noise_sweep` |
+| `scripts/rng_spi.py` | `frame()`, `RNG(exchange)` with `read`, `write`, `stage` (refuses while a COMMIT is pending), `coefficient` (bound-checked), `commit` (polls; raises on rejection or timeout) and `monitor` (decodes `0x05`), plus encoders `tails()`, `noise_monitor()`, `fold_timer()`, `agreement_test()`, `mu_control()` (word 27), `coarse_trim()` (word 28, revision 12), `peak_trim()`, `peak_trim_bank1()` and `cal_targets()` (words 29/31/30, revision 13), and the decoders `decode_peak_trim()` / `decode_timer_trim()` / `decode_peak_trim_bank1()` (`0x07`/`0x08`/`0x09`) |
+| `scripts/bringup.py` | `control()` CONTROL encoder; `RESET_WORDS`; profiles `bypass`, `recommended`, `mode1` and `mode3`; class `Bringup` with `identify`, `register_test`, `configure`, `run_profile`, `calibration` (revision 13: reads back `0x06`–`0x09`), `wait_trained` and `noise_sweep` |
 | `scripts/assess_capture.py` | Statistics of a captured raw-bit file |
 
 `exchange(frame: bytes) -> bytes` must perform one 8-byte transfer under one

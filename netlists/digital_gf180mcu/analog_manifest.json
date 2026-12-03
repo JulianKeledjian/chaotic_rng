@@ -4,7 +4,7 @@
   "library": "chaotic_rng_analog.spice",
   "technology": "gf180mcu",
   "nominal_supply_V": 3.3,
-  "sha256": "94d42df174853bc9c928e5bd7b09eddbaa9258e1f6a22858f9933f5bd8c93c25",
+  "sha256": "12dcf32a4428e37536e685a939dc7c7dfb5ec0258ed1efaa8bff3a2ce4f2ba55",
   "pdk_path": "/home/julian/.ciel/ciel/gf180mcu/versions/40cee970d8a9b7eaea35a34fe7d6068f05721f0a/gf180mcuD",
   "profile": {
     "process": "gf180mcuD",
@@ -19,7 +19,13 @@
       "R_BIAS": "30k",
       "R_TRIM": "320k",
       "C_ACC": "2p",
-      "C_STATE": "0.6p"
+      "C_STATE": "0.6p",
+      "W_INPUT": "8u",
+      "L_INPUT": "0.56u",
+      "W_ICS": "24u",
+      "L_ICS": "1u",
+      "C_TMR0": "169f",
+      "C_TMR1": "55f"
     },
     "reference_ladder_outer_ratio": 32,
     "reference_decoupling_F": 1e-12,
@@ -43,7 +49,7 @@
     },
     {
       "path": "spice/common/design_params.inc",
-      "sha256": "752d6618db469da0ade050bcc7e6b38c5b65dc02d9d8891a8126bc1286c0287f"
+      "sha256": "72314bfd01fa9fae4db3bf711d10a8fc1cc3d313b62aa6895af5a632fa281c73"
     },
     {
       "path": "spice/common/generic_cmos_models.spice",
@@ -67,7 +73,7 @@
     },
     {
       "path": "spice/common/strongarm_ap.spice",
-      "sha256": "4e6d5421c02f9aafd6b9b39ab432e13677861c087e4c16c50f32b319516685ae"
+      "sha256": "b6446ad3ad1110a9e1d48f4593f9b487ce60a8b8e40d5614e8a368a190445060"
     },
     {
       "path": "spice/common/storage_banks.spice",
@@ -75,7 +81,7 @@
     },
     {
       "path": "spice/common/integration_cmfb.spice",
-      "sha256": "838ed23825f06b248548210734031027fc97d1f4e501026afa984ca770bfde38"
+      "sha256": "34949ed4b620c9e8b28968dec0acb892945842130e0443a790c8ce64137647d1"
     },
     {
       "path": "spice/common/binary_trim_dac.spice",
@@ -103,19 +109,29 @@
     },
     {
       "path": "spice/common/strongarm_fs.spice",
-      "sha256": "16b458b664f9b3fdbb3f3c943a124e4f386675d327a4e56dfbdaf1fed5010132"
+      "sha256": "1679df4dc400d6b2042e0b22c0e25c016a2cba272186fd2efe91ab81dfc64d29"
     },
     {
       "path": "spice/common/cal_zero.spice",
       "sha256": "230f407ed67ac28a082e9f531acacdee1efbc1e7bcbaa8aa584158a774773314"
+    },
+    {
+      "path": "spice/common/peak_trim.spice",
+      "sha256": "285fd930c32cdb78a1b51ad6582f90b5576436a48f94ba7e5b6d346b101f0fb5"
     }
   ],
   "profile_sha256": "05712ee70caa245094d3cfb3a55aace44227f8b9e469c0c2b7145815dcd93dfd",
   "macro_overrides": {
     "R_TRIM": "320k",
-    "C_STATE": "0.6p"
+    "C_STATE": "0.6p",
+    "W_INPUT": "8u",
+    "L_INPUT": "0.56u",
+    "W_ICS": "24u",
+    "L_ICS": "1u",
+    "C_TMR0": "169f",
+    "C_TMR1": "55f"
   },
-  "macro_overrides_sha256": "0551e8125c1e5325cd351c1838a0fb9fe152b888bcd4efbb30e51b54f28d7e82",
+  "macro_overrides_sha256": "b089bd5ff20911ff9fa22af4d98bafd78a7e25851f0d6a4d136aa88a5df4cea2",
   "pdk_files": {
     "design.ngspice": "091cb530bf85160a1f07878fb81f789ca367d018991c8ab41a584cd1a85c6692",
     "sm141064.ngspice": "6edba54d23b38a2c60f8ffdbaa3eb75a7568c615e4820808969bd1121b77b1aa",
@@ -218,6 +234,20 @@
       "REF_SEL_B",
       "CAL_Z",
       "CAL_Z_B",
+      "PTP0",
+      "PTP1",
+      "PTP2",
+      "PTP3",
+      "PTP4",
+      "PTP5",
+      "PTP6",
+      "PTN0",
+      "PTN1",
+      "PTN2",
+      "PTN3",
+      "PTN4",
+      "PTN5",
+      "PTN6",
       "B0P",
       "B0N",
       "B1P",
@@ -340,7 +370,21 @@
     "89": "REF_SEL",
     "90": "REF_SEL_B",
     "91": "CAL_Z",
-    "92": "CAL_Z_B"
+    "92": "CAL_Z_B",
+    "93": "PTP0",
+    "94": "PTP1",
+    "95": "PTP2",
+    "96": "PTP3",
+    "97": "PTP4",
+    "98": "PTP5",
+    "99": "PTP6",
+    "100": "PTN0",
+    "101": "PTN1",
+    "102": "PTN2",
+    "103": "PTN3",
+    "104": "PTN4",
+    "105": "PTN5",
+    "106": "PTN6"
   },
   "digital_inputs": {
     "latch_p_i": "LATCH_P",

@@ -8,13 +8,21 @@
  "devices": 28,
  "prims": 24,
  "dummies": 4,
- "nets_routed": 24,
- "failed": [],
+ "nets_routed": 22,
+ "failed": [
+  "net HS_N: 4 pin group(s) unreachable",
+  "net B0N: 4 pin group(s) unreachable"
+ ],
  "blocks": {
   "XBANK": [
    88.8,
    74.3
   ]
  },
- "seconds": 0.5
+ "supply_shapes": [],
+ "origin_um": [
+  0.1,
+  -15.8
+ ],
+ "seconds": 0.6
 }

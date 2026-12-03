@@ -15,7 +15,7 @@ module chaotic_rng_macro (
     always @(posedge clk or negedge rst_n)
         if (!rst_n) rst_sync <= 2'b00;
         else rst_sync <= {rst_sync[0], 1'b1};
-    wire [92:0] ctrl;
+    wire [106:0] ctrl;
     wire latch_p, latch_n;
     chaotic_rng_digital_top digital (
         .clk(clk), .rst_n(rst_sync[1]),
@@ -122,6 +122,20 @@ module chaotic_rng_macro (
         .REF_SEL_B(ctrl[90]),
         .CAL_Z(ctrl[91]),
         .CAL_Z_B(ctrl[92]),
+        .PTP0(ctrl[93]),
+        .PTP1(ctrl[94]),
+        .PTP2(ctrl[95]),
+        .PTP3(ctrl[96]),
+        .PTP4(ctrl[97]),
+        .PTP5(ctrl[98]),
+        .PTP6(ctrl[99]),
+        .PTN0(ctrl[100]),
+        .PTN1(ctrl[101]),
+        .PTN2(ctrl[102]),
+        .PTN3(ctrl[103]),
+        .PTN4(ctrl[104]),
+        .PTN5(ctrl[105]),
+        .PTN6(ctrl[106]),
         .BN(BN),
         .BP(BP),
         .BT(BT),

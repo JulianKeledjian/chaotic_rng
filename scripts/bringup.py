@@ -15,13 +15,16 @@ from __future__ import annotations
 import math
 import time
 
-from rng_spi import (RNG, RESET_TAILS, RESET_TIMER, RESET_AGREEMENT, RESET_MU, RESET_CTRIM, agreement_test,
-                     coarse_trim, fold_timer, mu_control, noise_monitor)
+from rng_spi import (RNG, RESET_TAILS, RESET_TIMER, RESET_AGREEMENT, RESET_MU, RESET_CTRIM, RESET_PEAK,
+                     RESET_TARGETS, RESET_PEAK_B1, agreement_test, coarse_trim, fold_timer, mu_control,
+                     noise_monitor, peak_trim, cal_targets, decode_peak_trim, decode_peak_trim_bank1,
+                     decode_timer_trim)
 
-DEVICE_ID = 0x43520C
+DEVICE_ID = 0x43520D
 RESET_WORDS = {0: 0x42, 1: 23, 2: 23, 3: 8, 4: 4096, 5: 0x1ACE, 6: 0xBEEF, 7: 0x5317, 8: 0xCAFE, 9: 8, 10: 2,
                11: 1, 12: 4, 13: RESET_TAILS, 14: 0, 15: 64 | (768 << 7), 24: 0x3D1898, 25: RESET_TIMER,
-               26: RESET_AGREEMENT, 27: RESET_MU, 28: RESET_CTRIM}
+               26: RESET_AGREEMENT, 27: RESET_MU, 28: RESET_CTRIM,
+               29: RESET_PEAK, 30: RESET_TARGETS, 31: RESET_PEAK_B1}
 
 # CONTROL (word 0) bits, docs/DIGITAL_SYSTEM.md
 RUN, FEEDBACK, PRODUCTION, FAST_ADAPT, SLOW_ADAPT = 1, 2, 4, 8, 16
@@ -43,9 +46,11 @@ PROFILES = {
     "bypass": {0: control(mode=0, adapt=False, background_k=0)},
     # the documented recommendation (AUDIT §12 items 1-4): mode 2, background
     # adaptation k = 4, hold on saturation, coarse escape monitor with re-INIT,
-    # agreement test, comparator power gate
+    # agreement test, comparator power gate; revision 13 (AUDIT §23): the coarse-offset,
+    # peak and mu calibrations at every start (words 28-30)
     "recommended": {0: control(mode=2), 14: 64 << 16, 25: fold_timer(True, 4, True),
-                    26: agreement_test(True, 640)},
+                    26: agreement_test(True, 640), 28: coarse_trim(), 29: peak_trim(calibrate_peak=True,
+                    calibrate_mu=True), 30: cal_targets()},
     "mode1": {0: control(mode=1)},
     "mode3": {0: control(mode=3)},
 }
@@ -104,6 +109,18 @@ class Bringup:
         # every profile starts from the reset bank so profiles do not leak into each other
         full = {**{w: v for w, v in RESET_WORDS.items() if w not in words}, **words}
         return self.configure(full)
+
+    def calibration(self):
+        """Revision 13: the live results of the start-up calibrations (registers 0x06-0x09)."""
+        c = self.rng.read(0x06)
+        coarse = c & 0x3ff
+        r = dict(step="calibration", coarse=dict(active=bool(c >> 11 & 1), calibrated=bool(c >> 10 & 1),
+                                                 code=coarse - 1024 if coarse & 0x200 else coarse),
+                 peak=decode_peak_trim(self.rng.read(0x07)), peak_bank1=decode_peak_trim_bank1(self.rng.read(0x09)),
+                 timer=decode_timer_trim(self.rng.read(0x08)))
+        r["passed"] = r["coarse"]["calibrated"] and r["peak"]["calibrated"] and r["timer"]["calibrated"]
+        self.log(r)
+        return r
 
     def wait_trained(self, timeout=10.0, poll=0.01):
         """Accepted-sample count reaches TRAIN_SAMPLES (word 4), with no faults."""

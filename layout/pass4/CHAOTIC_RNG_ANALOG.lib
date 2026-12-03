@@ -9,7 +9,7 @@ library (chaotic_rng_analog) {
   nom_temperature : 25.0 ;
   nom_voltage : 3.3 ;
   cell (CHAOTIC_RNG_ANALOG) {
-    area : 144512.0 ;
+    area : 145331.5 ;
     dont_touch : true ;
     dont_use : true ;
     interface_timing : false ;
@@ -45,6 +45,20 @@ library (chaotic_rng_analog) {
     pin (PHI_L_B) { direction : input ; capacitance : 0.010 ; }
     pin (PHI_U) { direction : input ; capacitance : 0.010 ; }
     pin (PHI_U_B) { direction : input ; capacitance : 0.010 ; }
+    pin (PTN0) { direction : input ; capacitance : 0.010 ; }
+    pin (PTN1) { direction : input ; capacitance : 0.010 ; }
+    pin (PTN2) { direction : input ; capacitance : 0.010 ; }
+    pin (PTN3) { direction : input ; capacitance : 0.010 ; }
+    pin (PTN4) { direction : input ; capacitance : 0.010 ; }
+    pin (PTN5) { direction : input ; capacitance : 0.010 ; }
+    pin (PTN6) { direction : input ; capacitance : 0.010 ; }
+    pin (PTP0) { direction : input ; capacitance : 0.010 ; }
+    pin (PTP1) { direction : input ; capacitance : 0.010 ; }
+    pin (PTP2) { direction : input ; capacitance : 0.010 ; }
+    pin (PTP3) { direction : input ; capacitance : 0.010 ; }
+    pin (PTP4) { direction : input ; capacitance : 0.010 ; }
+    pin (PTP5) { direction : input ; capacitance : 0.010 ; }
+    pin (PTP6) { direction : input ; capacitance : 0.010 ; }
     pin (REF_SEL) { direction : input ; capacitance : 0.010 ; }
     pin (REF_SEL_B) { direction : input ; capacitance : 0.010 ; }
     pin (SN0) { direction : input ; capacitance : 0.010 ; }

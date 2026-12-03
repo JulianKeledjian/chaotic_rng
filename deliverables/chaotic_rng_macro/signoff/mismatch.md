@@ -13,6 +13,15 @@ Dies are independent seeds. Coarse: tens of dies, to find blatant problems, not 
 - DAC unit current, reference mode: 25.49 ± 0.90 nA (σ), range 23.46 … 27.54 nA, N = 200
 - Settled in both modes: 200 of 200
 
+### Bandgap amplifier at four times the area (stage bias_ota4)
+
+OTA_P's five devices at MULT = 4, so four times its area and its current (the same dies otherwise):
+
+- VBG: 1.2137 ± 0.0213 V (σ), range 1.1599 … 1.2663 V, N = 200
+- Tail current, reference mode: 93.31 ± 3.75 µA (σ), range 83.29 … 104.37 µA, N = 200
+- DAC unit current, reference mode: 25.47 ± 0.54 nA (σ), range 24.26 … 26.79 nA, N = 200
+- Settled in both modes: 200 of 200
+
 ## Steering DAC (unit groups, DC)
 
 Each group's current relative to its ideal share of the 31 units; worst code step in LSB
@@ -27,13 +36,13 @@ Each group's current relative to its ideal share of the 31 units; worst code ste
 
 ## Fine fold trim
 
-- LSB: 104.2 ± 1.0 ps (σ), range 102.0 … 105.8 ps, N = 60; range (code 0 … 31): 3.229 ± 0.031 ns (σ), range 3.163 … 3.281 ns, N = 60
-- Step 15 → 16 (major transition): 1.029 ± 0.126 LSB (σ), range 0.781 … 1.265 LSB, N = 60; non-monotonic dies: 0 of 60
+- LSB: 104.2 ± 1.0 ps (σ), range 102.0 … 105.9 ps, N = 60; range (code 0 … 31): 3.229 ± 0.031 ns (σ), range 3.163 … 3.282 ns, N = 60
+- Step 15 → 16 (major transition): 1.030 ± 0.126 LSB (σ), range 0.781 … 1.265 LSB, N = 60; non-monotonic dies: 0 of 60
 
 ## Coarse comparator
 
-- Raw offset (DAC off): -8.19 ± 23.86 mV (σ), range -47.75 … 34.08 mV, N = 33; outside ±50 mV: 7
-- Calibration code (zero input): 0.0 ± 59.2 codes (σ), range -126.0 … 98.0 codes, N = 39 (about 0.63 mV per code; range ±160 searched, ±256 available); outside the search range: 1
+- Raw offset (DAC off): -8.16 ± 23.86 mV (σ), range -47.56 … 34.28 mV, N = 33; outside ±50 mV: 7
+- Calibration code (zero input): -0.1 ± 59.1 codes (σ), range -126.0 … 98.0 codes, N = 39 (about 0.63 mV per code; range ±160 searched, ±256 available); outside the search range: 1
 
 ## Return map at reset (fold apex and branch symmetry)
 
@@ -41,8 +50,25 @@ Per-branch fits over |x| ≥ 4 mV. Jump = difference of the two branches' peaks 
 fold's own offset, which the coarse trim does not remove. The coarse decisions in these decks
 follow the RTL (sign of x), so the map is measured independently of the comparator offset.
 
-- mu: 1.5921 ± 0.0675 (σ), range 1.4374 … 1.7017, N = 30
-- Peak: 97.56 ± 96.89 mV (σ), range -135.58 … 268.34 mV, N = 30
-- Slope x > 0 / x < 0: 1.7580 ± 0.0993 (σ), range 1.5520 … 1.9578, N = 30 / 1.7321 ± 0.1208 (σ), range 1.4755 … 1.9975, N = 30
-- Skew (relative slope difference): 0.0156 ± 0.0922 (σ), range -0.1404 … 0.1936, N = 30
-- Apex jump: -1.42 ± 51.06 mV (σ), range -80.84 … 110.54 mV, N = 30
+- mu: 1.5923 ± 0.0709 (σ), range 1.4372 … 1.7176, N = 30
+- Peak: 97.50 ± 96.87 mV (σ), range -135.60 … 268.30 mV, N = 30
+- Slope x > 0 / x < 0: 1.7571 ± 0.0998 (σ), range 1.5518 … 1.9675, N = 30 / 1.7313 ± 0.1219 (σ), range 1.4720 … 2.0084, N = 30
+- Skew (relative slope difference): 0.0156 ± 0.0924 (σ), range -0.1394 … 0.1946, N = 30
+- Apex jump: -1.44 ± 51.17 mV (σ), range -80.94 … 111.54 mV, N = 30
+
+## Block breakdown (return map at reset)
+
+Mismatch in one group of devices at a time, the same 10 seeds per group. Peak deviation is
+from the mismatch-free 49.70 mV. σ over the seeds; RSS = root-sum-square of the groups.
+
+| group | σ peak (mV) | σ jump (mV) | σ mu | σ skew |
+|---|---|---|---|---|
+| integrator | 48.0 | 0.0 | 0.0009 | 0.0003 |
+| buffers | 6.3 | 24.6 | 0.0068 | 0.0080 |
+| latch_input | 64.1 | 40.6 | 0.0070 | 0.0275 |
+| latch_tail | 0.3 | 0.6 | 0.0473 | 0.0761 |
+| latch_regen | 0.0 | 0.0 | 0.0004 | 0.0002 |
+| latch_steer | 0.0 | 0.0 | 0.0006 | 0.0002 |
+| switches | 1.0 | 0.0 | 0.0008 | 0.0002 |
+| bias | 0.5 | 0.0 | 0.0321 | 0.0005 |
+| **RSS** | 80.4 | 47.5 | 0.0580 | 0.0813 |

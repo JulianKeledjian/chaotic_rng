@@ -53,7 +53,8 @@ There are 97 pins: 95 signal pads on Metal3 at the edge, plus VDD/VSS as rings.
 | Nets routed | 168 | 193 |
 | Supply | VDD/VSS routed as signals to edge pads | **Rings**: VSS inner (4–7 µm from the core), VDD outer (9–12 µm), 3 µm wide. Horizontal sides on Metal5, vertical sides on Metal4, with Via4 arrays at the corners. Metal5 taps every 16 µm, and the Metal4 sides are router terminals, so every supply terminal is routed to its nearest ring point. Each ring leaves on 3 µm Metal5 stubs at 30 % and 70 % of the height on the left and right edges; the inner ring's stubs cross the outer ring's Metal4 sides. At chip level these are the analogue supply (VDDA/VSSA). |
 
-Abstracts (`gen/abstract.py`) are in `pass4/`, 371.06 × 294.0 µm:
+Abstracts (`gen/abstract.py`; pin ANTENNAGATEAREA / ANTENNADIFFAREA from the extraction in `pex/`, so run
+`build/pex.sh` first after a layout change) are in `pass4/`, 371.06 × 294.0 µm:
 - `CHAOTIC_RNG_ANALOG.gds`: origin at (0, 0), with PR_bndry and an ISOSUB (23/5) LVS marker over the whole macro.
   - ISOSUB makes the macro's substrate extract as its own VSS (VSSA at chip level) instead of the global SUB, so the chip's digital VSS stays a separate net.
   - The nine right-side pads, 0.26 µm short of the boundary, are extended to it on Metal3.

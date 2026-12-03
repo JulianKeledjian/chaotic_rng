@@ -29,6 +29,8 @@ CONTROLS = (
     "TMR_F0 TMR_F1 TMR_F2 TMR_F3 TMR_F4 "
     "STR_A0 STR_A1 STR_A2 STR_A3 STR_A4 STR_B0 STR_B1 STR_B2 STR_B3 STR_B4 "
     "BIAS_SEL BIAS_SEL_B REF_SEL REF_SEL_B CAL_Z CAL_Z_B "
+    # Revision 13 (digital-system macro): per-branch peak trim (spice/common/peak_trim.spice).
+    + " ".join(f"PTP{j}" for j in range(7)) + " " + " ".join(f"PTN{j}" for j in range(7)) + " "
     # Thermometer segments of the digital-system macro's SEGMENTED_TRIM_DAC.
     + " ".join(f"SPT{j}" for j in range(15)) + " " + " ".join(f"SNT{j}" for j in range(15)) + " "
     "Z0 Z0_B Z1 Z1_B Z2 Z2_B Z3 Z3_B E_A E_A_B R_A R_A_B E_H E_H_B"

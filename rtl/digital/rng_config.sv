@@ -20,7 +20,16 @@
 // 1 = VREF_EXT pin). Reset 0x000010 reproduces revision 11. Word 28 = coarse-offset
 // trim: [9:0] signed code (-256..255), [10] enable, [11] auto-calibrate at each start,
 // [15:12] log2 decisions per step (0..8); reset 0 (off). Register 0x06 reads the live
-// coarse trim {[11] active, [10] calibrated, [9:0] code}. Words 29..31 reserved.
+// coarse trim {[11] active, [10] calibrated, [9:0] code}.
+// Revision 13 (ID 0x43520D, docs/PROPOSAL_FOLD_OFFSET.md): word 29 = peak trim: [7:0] signed
+// code for q = 0, [15:8] for q = 1 (-127..127; -128 rejected), [16] enable, [17] auto-calibrate
+// the peak codes, [18] auto-calibrate mu (fold-timer trims) at each start. Word 30 = calibration
+// targets: [7:0] peak (trim-DAC codes above the coarse zero), [15:8] signed second-fold target,
+// [19:16] log2 decisions per step (0..8). Register 0x07 reads the live peak codes {[17] active,
+// [16] calibrated, [15:8] q = 1, [7:0] q = 0}; 0x08 the live timer trims {[9] calibrated and
+// applied, [8] calibrated, [7:5] coarse, [4:0] fine}. Calibration with the no-map baseline
+// (CONTROL 12) is rejected. Word 31 = peak trim codes for folds that read bank 1 ([7:0] q = 0,
+// [15:8] q = 1; word 29's codes serve folds that read bank 0); register 0x09 reads them back.
 `default_nettype none
 module rng_config (
     input wire clk, rst_n, write_i,
@@ -30,6 +39,9 @@ module rng_config (
     input wire safe_i,
     input wire [23:0] status_i, samples_i, monitor_i,
     input wire [11:0] ctrim_i,
+    input wire [17:0] ptrim_i,
+    input wire [15:0] ptrim1_i,
+    input wire [9:0] mucal_i,
     input wire [127:0] weights_i,
     input wire [63:0] seeds_i,
     input wire signed [9:0] trim_i,
@@ -37,7 +49,7 @@ module rng_config (
     output logic pending_o, reload_o, config_fault_o,
     output logic [7:0] generation_o
 );
-    localparam integer WORDS=32, USED=29;
+    localparam integer WORDS=32, USED=32;
     // Bits stored per word. Everything else must be written as zero.
     function automatic [23:0] word_mask(input integer i);
         case (i)
@@ -52,6 +64,9 @@ module rng_config (
             26:           word_mask=24'h0007ff; // agreement test enable, max agreements
             27:           word_mask=24'h001fff; // rev 12: ref/bias select, steering, fine trim
             28:           word_mask=24'h00ffff; // rev 12: coarse-offset trim and calibration
+            29:           word_mask=24'h07ffff; // rev 13: peak trim codes, enable, calibration
+            30:           word_mask=24'hffffff; // rev 13: calibration targets, decisions per step, branch skew
+            31:           word_mask=24'h00ffff; // rev 13: peak trim codes, folds reading bank 1
             4,5,6,7,8,9,10,11,12,16,17,18,19,20,21,22,23:
                           word_mask=24'h00ffff;
             default:      word_mask=24'h000000; // reserved
@@ -81,7 +96,11 @@ module rng_config (
             (shadow[24][17:14]<=shadow[24][21:18]) &&
             (shadow[26][9:0]>=10'd513) &&                          // agreement band
             (shadow[28][15:12]<=4'd8) &&                           // rev 12: at most 2^8 decisions per step
-            ($signed(shadow[28][9:0])>=-10'sd256) && ($signed(shadow[28][9:0])<=10'sd255);
+            ($signed(shadow[28][9:0])>=-10'sd256) && ($signed(shadow[28][9:0])<=10'sd255) &&
+            (shadow[29][7:0]!=8'h80) && (shadow[29][15:8]!=8'h80) &&      // rev 13: -127..127
+            !(shadow[0][12] && (shadow[29][17] || shadow[29][18])) &&     // no calibration without the map
+            (shadow[30][19:16]<=4'd8) &&
+            (shadow[31][7:0]!=8'h80) && (shadow[31][15:8]!=8'h80);
         for (integer j=5; j<=8; j=j+1)
             if (shadow[j]==0) valid_config=0;
         if ($signed(shadow[16][15:0])>16'sd32512 || $signed(shadow[16][15:0])< -16'sd32512)
@@ -103,13 +122,16 @@ module rng_config (
         else if (address_i>=7'h58 && address_i<=7'h5b)
             readback_o={8'b0,seeds_i[(address_i-7'h58)*16 +: 16]};
         else case (address_i)
-            7'h00: readback_o=24'h43520c;
+            7'h00: readback_o=24'h43520d;
             7'h01: readback_o=status_i;
             7'h02: readback_o={14'b0,generation_o,config_fault_o,pending_o};
             7'h03: readback_o=samples_i;
             7'h04: readback_o={{14{trim_i[9]}},trim_i};
             7'h05: readback_o=monitor_i;
             7'h06: readback_o={12'b0,ctrim_i};            // rev 12: live coarse trim
+            7'h07: readback_o={6'b0,ptrim_i};             // rev 13: live peak trim codes
+            7'h08: readback_o={14'b0,mucal_i};            // rev 13: live fold-timer trims
+            7'h09: readback_o={8'b0,ptrim1_i};            // rev 13: live peak codes, folds reading bank 1
             default: readback_o=0;
         endcase
     end
@@ -140,6 +162,13 @@ module rng_config (
             shadow[25]<=24'h000009;  // fold one-shot on, trim 4, comparator always biased
             shadow[26]<=24'h000280;  // agreement test off, max 640 of 1024
             shadow[27]<=24'h000010;  // rev 12: fine trim 16, no steering, resistor bias (= rev 11)
+            // rev 13: peak trim on with the typical codes (+28: peak about 50 mV, as revision 12),
+            // calibration off; targets 31 codes = 50 mV peak, -20 codes = second fold at mu 1.6 (post-layout),
+            // at the post-layout trim-DAC scale (1.6 mV per code at the coarse comparison; the
+            // schematic reads 0.625: results/rev13), 16 decisions per step
+            shadow[29]<=24'h011c1c;
+            shadow[30]<=24'h54ec1f;
+            shadow[31]<=24'h001c1c;  // rev 13: the same reset codes for folds reading bank 1
         end else begin
             reload_o<=0;
             if (pending_o && safe_i) begin
@@ -152,7 +181,7 @@ module rng_config (
                     if (data_i==1 && valid_config) begin
                         pending_o<=1; config_fault_o<=0;
                     end else config_fault_o<=1;
-                end else if (shadow_address && shadow_index<5'(USED)) begin
+                end else if (shadow_address) begin          // revision 13: all 32 words are used
                     for (i=0;i<USED;i=i+1)
                         if (shadow_index==5'(i)) begin
                             shadow[i]<=data_i & word_mask(i);

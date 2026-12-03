@@ -1,4 +1,70 @@
-# Digital correction system — revision 12
+# Digital correction system — revision 13
+
+## Revision 13: per-branch peak trim and the automatic peak / mu calibration, words 29–31
+
+Revision 13 (ID `0x43520D`, `docs/PROPOSAL_FOLD_OFFSET.md`, `docs/AUDIT_2026-11.md` §22–23)
+adds configuration words 29–31, registers `0x07`–`0x09` and 14 analogue controls (bus
+bits 93..106; the bus is now 107 bits). The analogue fold is resized (input pairs 8/0.56 um,
+integrator sources 24/1 um, fold-timer capacitors scaled), so revision 13 does not reproduce
+revision 12 at reset; the reset peak trim (+28 on both branches) puts the typical map at
+revision 12's operating point. With words 29/30 left at reset, gates 0..92 and every other
+output match revision 10/11/12 on every clock (`tb_pipeline_equiv`), and gates 93..106 carry
+the reset code (PTP = 28 from U_ROUTE to UPDATE, else 0).
+
+| Word 29 bits | Field | Controls | Reset |
+|---|---|---|---|
+| 7:0 | Signed peak code for folds with q = 0 that read bank 0 (−127..127; −128 rejected); about 1.6 mV per code post-layout, positive lowers the peak | 93..99 PTP0..6 (positive), 100..106 PTN0..6 (negative) | +28 |
+| 15:8 | The same for q = 1 | as above | +28 |
+| 16 | Enable the manual codes | — | 1 |
+| 17 | Auto-calibrate the peak codes at each start | — | 0 |
+| 18 | Auto-calibrate mu (the word-25 coarse and word-27 fine fold-timer trims) at each start | 67..76 (TMR_T, TMR_F) | 0 |
+
+| Word 30 bits | Field | Reset |
+|---|---|---|
+| 7:0 | Peak target: trim-DAC codes above the word-28 zero code (about 1.6 mV per code post-layout; 0.625 on the schematic) | 31 (50 mV) |
+| 15:8 | Signed second-fold target (mu): codes | −20 (mu 1.6) |
+| 19:16 | log2 decisions per search bit (0..8) | 4 |
+| 23:20 | Signed branch skew s (−8..7): the peak calibration compares q = 0 folds against the target − ⌈s/2⌉ and q = 1 folds against the target + ⌊s/2⌋ (also in the nested q = 1 re-trim) | 5 |
+
+Word 31 (`0x001C1C`): bits 7:0 / 15:8, the q = 0 / q = 1 codes for the folds that read bank 1
+(word 29's serve the folds that read bank 0); word 29's bit 16 enables both words and bits
+17/18 calibrate both. The code of a fold is selected by q and the source bank (`bank_o`).
+The calibration runs the peak steps once per source bank (four codes).
+
+Branch skew: the calibration folds from a bank zeroed through CAL_Z. Post-layout, that zero is
+not the operating one (the destination bank's preset couples into the floating source, and the
+clamp's release injects), which leaves an apex jump of about −9 mV after calibration at every
+corner and in both directions. It is systematic, so word 30's skew (reset 5, about 8 mV at tt)
+removes most of it by offsetting the two branches' calibration targets (`docs/AUDIT_2026-11.md` §23).
+
+Trim drive: from U_ROUTE to the end of UPDATE (the analogue group switches settle into VDD
+before ACT_UG opens the fold), the code of the fold's branch q drives |code| on PTP0..6 for
+a positive code and on PTN0..6 for a negative one; all fourteen are low otherwise. While
+calibrating, q is the forced branch of the step and the code is the trial.
+
+Calibration (`fcal`, after the word-28 calibration, before INIT): no new phase codes; the
+fold phases PRESET..U_RELEASE and the coarse-comparison phases C_ROUTE..C_RELEASE are reused
+with the flag `fcal` (the CALC/entropy phases and COMMIT are skipped, coarse_o, the coarse-run
+monitor and the correction see nothing):
+- fold from zero: the source bank routed as in operation; during PRESET also CAL_Z (bus bits
+  91/92), which zeroes it through the buffer-input nodes; then it floats through the fold like
+  a bank holding x = 0 (a CAL_Z-clamped input missed the layout's branch-dependent coupling
+  into the floating bank). The fold tails of the forced branch (never the first-fold code), the
+  trial or calibrated peak code;
+- mu decisions add a second fold from that bank with q = 1;
+- comparison of the bank just written, with the trim DAC at the word-28 code (if active)
+  plus the target, clamped to −256..255; decision 1 = above the target.
+Steps, each a successive approximation keeping a bit on a majority of 1 among 2^n
+decisions: 0/1 the peak code for q = 0/1 (8 bits, offset binary; code = bits − 128, 0 →
+−127), 2 the coarse timer trim at fine 0 (3 bits), 3 the fine trim (5 bits), 4/5 the peak
+codes again at the final trims. In steps 2/3 every trial timer value first re-trims the
+q = 1 peak code (a nested 8-bit search, flag `psub`, decisions against the peak target),
+then takes the mu decisions from that peak: the peak moves with the fold time, and against
+a fixed target the second fold was not monotonic in the trim (closed-loop SPICE: three of
+30 dies ran to mu 2.36 before this). Bit 17 alone runs steps 0/1; bit 18 runs all steps.
+The timer gates follow the calibrated trims afterwards (register `0x08` bit 9). A reload
+(COMMIT) clears the results; the next start recalibrates. 773 more standard cells than
+revision 12 (14,219 vs 13,446, `scripts/synth_digital.py --gf180`).
 
 ## Revision 12: tent-map slope (mu) control, word 27
 
@@ -339,7 +405,7 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 
 | Address | Access | Meaning |
 |---|---|---|
-| `00` | R | Device/revision ID `0x43520C` (revision 12; revision 11 read `0x43520B`, revision 10 `0x43520A`) |
+| `00` | R | Device/revision ID `0x43520D` (revision 13; revision 12 read `0x43520C`, revision 11 `0x43520B`, revision 10 `0x43520A`) |
 | `01` | R | Status: bit 0 run, 1 controller fault, 2 health fault, 3 configuration/frame fault, 4 saturation, 5 arithmetic busy, 6 commit pending, 8:7 mode, 16:9 generation |
 | `02` | W | Write exactly `1` to request COMMIT |
 | `02` | R | Bit 0 pending, bit 1 configuration rejection, bits 9:2 generation |
@@ -347,7 +413,10 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 | `04` | R | Signed, sign-extended actual DAC code |
 | `05` | R | Monitors: bits 11:0 last noise-monitor difference (signed), 19:12 escape count, 20 chaos (coarse run) fault, 21 noise-alive fault, 22 precharge-interlock halt, 23 adjacent-agreement fault (revision 10) |
 | `06` | R | Revision 12: live coarse-offset trim, bit 11 active, bit 10 calibrated, bits 9:0 signed code |
-| `10..2F` | R/W | Shadow words 0..31; words 29..31 reserved, writes rejected (27..31 before revision 12) |
+| `07` | R | Revision 13: live peak trim, bit 17 active, bit 16 calibrated, 15:8 code q = 1, 7:0 code q = 0 |
+| `08` | R | Revision 13: live fold-timer trims, bit 9 calibrated and applied, 8 calibrated, 7:5 coarse, 4:0 fine |
+| `09` | R | Revision 13: live peak codes for folds reading bank 1, 15:8 q = 1, 7:0 q = 0 |
+| `10..2F` | R/W | Shadow words 0..31 (29..31 reserved in revision 12, 27..31 before) |
 | `30..4F` | R | Active configuration words 0..31 |
 | `50..57` | R | Live fast then slow coefficients, signed low 16 bits |
 | `58..5B` | R | Live four LFSR states, low 16 bits |
@@ -375,6 +444,9 @@ oversampling interface has no asynchronous multi-bit configuration crossing.
 | 26 | Revision 10 adjacent-agreement test: 9:0 maximum agreements per 1024 bits (513..1023; minimum = 1024 − maximum), 10 enable | `0x000280`: off, 640 |
 | 27 | Revision 12 mu control: 4:0 fine fold trim (TMR_F0..4), 9:5 steering code, 10 steering enable, 11 BIAS_SEL, 12 REF_SEL (controls 72..90; see the revision-12 section) | `0x000010`: fine 16, no steering, resistor bias, bandgap (= revision 11) |
 | 28 | Revision 12 coarse-offset trim: 9:0 signed code (−256..255), 10 enable, 11 auto-calibrate at each start, 15:12 log2 decisions per step (0..8); CAL_Z on controls 91/92 | 0: off |
+| 29 | Revision 13 peak trim: 7:0 / 15:8 signed codes for q = 0 / 1 (−127..127), 16 enable, 17 auto-calibrate the peak, 18 auto-calibrate mu; not 17/18 with the no-map baseline (controls 93..106) | `0x011C1C`: +28 / +28, on |
+| 30 | Revision 13 calibration targets: 7:0 peak (codes), 15:8 signed second fold (codes), 19:16 log2 decisions per step (0..8), 23:20 signed branch skew (calibration targets: q = 0 −⌈s/2⌉, q = 1 +⌊s/2⌋) | `0x54EC1F`: 31, −20, 16, skew 5 |
+| 31 | Revision 13 peak codes for folds reading bank 1: 7:0 / 15:8 signed codes for q = 0 / 1 (−127..127) | `0x001C1C`: +28 / +28 |
 
 CONTROL: bit 0 run, bit 1 feedback enable, bit 2 production enable,
 bit 3 fast adaptation enable, bit 4 slow adaptation enable, bits 6:5 mode,

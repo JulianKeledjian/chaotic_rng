@@ -1,68 +1,68 @@
 {
   "inputs": {
-    "6_final.odb": "d61a59ddc4e18fb5c157c2e68a275fa40a4e009ca42338137ebc931260d8674f",
-    "6_final.sdc": "efb522fd64bff2b56e03abb673fd6814ac16b606abf7d013cbe0aff4df4f6cae",
+    "6_final.odb": "5b32db5fe4217f8f726830295d398e85f22436c0eb80c7e70d6a814a7a770c21",
+    "6_final.sdc": "df1795b25450bec05c21ae74fa16a48b57dbcdf592558c2b635b25ed5af3e654",
     "6_final.spef": "c61360e5051e973edc9c444898d5f35e46cdb8291fd9dee9bd8647c95af7de6c",
-    "6_final.v": "a7416072fc9cef13c1aa6b6ea8acb13e75a072f1d4cb53ec97a137634b9de6e7"
+    "6_final.v": "073295eb6691f36e7b1019f084a874e9edd82ff0e18a9d0a71928a31c2fa42ac"
   },
-  "testbench_sha256": "70cf7b740ce5429485608598986671e885c37936c79631f78ab9b88d7e4aca82",
+  "testbench_sha256": "d8b3c25fd3ca6ca3478384fcf9b7a7be8f19a4bb1982650b6cd8076f9927d66f",
   "zero_delay": {
     "passed": true,
-    "seconds": 124.3,
-    "result": "PASS post-route: 90839 cycles, 952 captures, clock 2.0 ns",
+    "seconds": 72.1,
+    "result": "PASS post-route: 113117 cycles, 966 captures, clock 2.0 ns",
     "sdf_errors": 0
   },
   "sta": {
     "ss": {
       "corner": "ss_125C_3v00",
       "rc": "wst",
-      "setup_ws_ns": 6.83,
+      "setup_ws_ns": 2.768,
       "setup_violations": 0,
-      "setup_worst_endpoint": "digital._24609_/D",
-      "hold_ws_ns": 2.772,
+      "setup_worst_endpoint": "digital._25712_/D",
+      "hold_ws_ns": 2.659,
       "hold_violations": 0,
-      "hold_worst_endpoint": "digital._23979_/D",
+      "hold_worst_endpoint": "digital._26071_/D",
       "controls": {
-        "count": 93,
-        "earliest_ns": 5.143,
-        "latest_ns": 7.136,
-        "spread_ns": 1.993
+        "count": 107,
+        "earliest_ns": 5.186,
+        "latest_ns": 7.639,
+        "spread_ns": 2.453
       },
-      "clock_skew_ns": 1.234
+      "clock_skew_ns": 1.661
     },
     "tt": {
       "corner": "tt_025C_3v30",
       "rc": "typ",
-      "setup_ws_ns": 28.597,
+      "setup_ws_ns": 27.076,
       "setup_violations": 0,
-      "setup_worst_endpoint": "digital._24638_/D",
-      "hold_ws_ns": 0.902,
+      "setup_worst_endpoint": "digital._25701_/D",
+      "hold_ws_ns": 0.861,
       "hold_violations": 0,
-      "hold_worst_endpoint": "digital._22699_/D",
+      "hold_worst_endpoint": "digital._26071_/D",
       "controls": {
-        "count": 93,
-        "earliest_ns": 2.631,
-        "latest_ns": 3.584,
-        "spread_ns": 0.953
+        "count": 107,
+        "earliest_ns": 2.647,
+        "latest_ns": 3.888,
+        "spread_ns": 1.241
       },
-      "clock_skew_ns": 1.174
+      "clock_skew_ns": 1.376
     },
     "ff": {
       "corner": "ff_n40C_3v60",
       "rc": "bst",
-      "setup_ws_ns": 33.541,
+      "setup_ws_ns": 32.831,
       "setup_violations": 0,
       "setup_worst_endpoint": "raw_valid_o",
-      "hold_ws_ns": 0.096,
+      "hold_ws_ns": 0.058,
       "hold_violations": 0,
-      "hold_worst_endpoint": "digital._23621_/D",
+      "hold_worst_endpoint": "digital._25026_/D",
       "controls": {
-        "count": 93,
-        "earliest_ns": 1.561,
-        "latest_ns": 2.082,
-        "spread_ns": 0.521
+        "count": 107,
+        "earliest_ns": 1.567,
+        "latest_ns": 2.3,
+        "spread_ns": 0.733
       },
-      "clock_skew_ns": 1.148
+      "clock_skew_ns": 1.267
     }
   },
   "sim_models": {
@@ -71,22 +71,24 @@
   },
   "sdf_ss": {
     "passed": true,
-    "seconds": 2153.8,
-    "result": "PASS post-route: 90839 cycles, 952 captures, clock 50.0 ns",
-    "probe_clk_to_q_ns": 1.86,
-    "probe_insertion_ns": 3.454,
+    "seconds": 851.7,
+    "result": "PASS post-route: 113117 cycles, 966 captures, clock 50.0 ns",
+    "probe_clk_to_q_ns": 1.846,
+    "probe_insertion_ns": 3.521,
     "sdf_errors": 0,
-    "port_interconnects_dropped": 33,
+    "port_interconnects_dropped": 36,
+    "interconnect_delays": true,
     "delays_annotated": true
   },
   "sdf_ff": {
     "passed": true,
-    "seconds": 2393.9,
-    "result": "PASS post-route: 90839 cycles, 952 captures, clock 50.0 ns",
-    "probe_clk_to_q_ns": 0.529,
-    "probe_insertion_ns": 1.09,
+    "seconds": 939.8,
+    "result": "PASS post-route: 113117 cycles, 966 captures, clock 50.0 ns",
+    "probe_clk_to_q_ns": 0.526,
+    "probe_insertion_ns": 1.094,
     "sdf_errors": 0,
-    "port_interconnects_dropped": 33,
+    "port_interconnects_dropped": 36,
+    "interconnect_delays": true,
     "delays_annotated": true
   }
 }

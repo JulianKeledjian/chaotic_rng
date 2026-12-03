@@ -51,11 +51,13 @@ foreach {net_name pin_name sig} {VDDA VDD POWER VSSA VSS GROUND} {
 }
 # Digital Metal5 strap stubs left between the core ring and the macro (the
 # macro blocks the rest of the strap) can coincide with an analogue strap:
-# remove any that lie left of the macro within 1 um of a VDDA/VSSA strap,
+# remove any that lie left of the macro within 3 um of a VDDA/VSSA strap
+# (revision 13: 1 um left two orphan Via4 half-arrays on the ring 1.8 um from
+# the VSSA strap, with no Metal5 wire over their 0.24 um gap: MT.2a),
 # together with their Via4 stacks onto the ring and the boundary-pin copies
 # the PDN made of them (define_pdn_grid -pins). DEF pin shapes are drawn as
 # metal in the GDS, so a leftover pin shape alone shorts VDD to VDDA.
-set gap [expr {[$tech getDbUnitsPerMicron] * 1}]
+set gap [expr {[$tech getDbUnitsPerMicron] * 3}]
 set corridors {}
 foreach n {VDDA VSSA} {
   foreach sw [[$block findNet $n] getSWires] {

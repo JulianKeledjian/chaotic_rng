@@ -237,4 +237,4 @@ Warning: No mapping for purpose 'OUTLINE' - layer is ignored (line=6, cell=, fil
 	/work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG.gds
 [INFO] All LEF cells have matching GDS/OAS cells
 [INFO] No orphan cells in the final layout
-Elapsed time: 0:11.24[h:]min:sec. CPU time: user 12.99 sys 0.39 (119%). Peak memory: 692912KB.
+Elapsed time: 0:13.76[h:]min:sec. CPU time: user 21.50 sys 0.93 (162%). Peak memory: 709848KB.

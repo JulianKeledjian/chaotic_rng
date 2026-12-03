@@ -3,7 +3,7 @@
 module tb_gate_equivalence;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
     always #1 clk=~clk;
-    wire [92:0] gates[0:1];
+    wire [106:0] gates[0:1];
     wire [4:0] phase[0:1];
     wire [1:0] mode[0:1];
     wire signed [9:0] trim[0:1];
@@ -84,6 +84,8 @@ module tb_gate_equivalence;
         wr('h1d,24'h4a14a1);             // balanced first fold
         wr('h2b,24'h1ec3);               // rev 12 word 27: steering 22, fine 3, reference bias, VREF_EXT
         wr('h2c,24'h2800);               // rev 12 word 28: auto coarse-offset calibration, 4 decisions per bit
+        wr('h2d,24'h061c1c);             // rev 13 word 29: auto peak and mu calibration
+        wr('h2e,24'hb0e61f);             // rev 13 word 30: targets 31 / -26, 1 decision per step, branch skew -5
         wr('h1e,24'h40028);              // CALC_CYCLES 40, coarse run limit 4
         wr('h1f,24'h01a010);             // RCT 16, APT max 832
         wr('h28,24'h3d1922);             // probes every 4th, delta 18, 2^6 pairs
@@ -97,6 +99,7 @@ module tb_gate_equivalence;
             if (captures-mux_start<70) $fatal(1,"rev8 overlap gen %0d coverage: %0d",g,captures-mux_start);
         end
         mux_start=captures;
+        wr('h2d,24'h011c1c);             // rev 13: calibration off (rejected with the no-map baseline)
         wr('h10,24'h1f|(2<<5)|(1<<12)|(1<<16)|(1<<15));wr('h02,1);   // no-map, hold, interlock off
         wait(samples[0]<70);
         wait(samples[0]>=70);
@@ -105,5 +108,5 @@ module tb_gate_equivalence;
         $display("PASS mapped GF180 equivalence: %0d cycles, %0d captures",cycles,captures);
         $finish;
     end
-    initial begin #2000000;$fatal(1,"equivalence watchdog");end
+    initial begin #6000000;$fatal(1,"equivalence watchdog");end   // rev 13: longer start-ups
 endmodule

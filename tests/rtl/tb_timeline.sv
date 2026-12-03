@@ -1,12 +1,19 @@
 // Gate-timeline generator for open-loop GF180 characterization decks.
 // The RTL top is configured through SPI exactly as in operation; the analogue
 // decisions it sees are supplied from a file, one {coarse,raw} pair per
-// iteration. Every clock records the registered 93-bit gate bus (revision 12).
+// iteration. Every clock records the registered 107-bit gate bus (revision 13).
 //
 // Plusargs: +decisions=FILE +trace=FILE +mode=N +iterations=K
 //           +w0..+w7=<signed Q8> +update=N +eval=N +settle=N +preset=N
 //           +train=N +adapt=<CONTROL bits 3/4> +fast_step=N +slow_step=N
 //           +timer=<word 25 hex> +tails=<word 13 hex> +mu=<word 27 hex> +ctrim=<word 28 hex> (revision 12)
+//           +peak=<word 29 hex> +pcal=<word 30 hex> +peak1=<word 31 hex> (revision 13)
+//           +from_start: record from the first clock after start (calibration phases included),
+//           not from the first INIT
+//           +caldec=FILE: the decisions of the revision-13 fold calibration's comparisons, one per
+//           line, in order (closed-loop RTL-SPICE calibration, scripts/study_rev13.py);
+//           +calstop=N: finish after the N-th calibration comparison (its C_CAPTURE recorded).
+//           With +caldec the run ends when the calibration completes ("CALDONE" and the codes).
 `timescale 1ns/1ps
 module tb_timeline;
     reg clk=0,rst_n=0,sclk=0,cs=1,mosi=0,lp=0,ln=0;
@@ -17,13 +24,16 @@ module tb_timeline;
         if (!$value$plusargs("half=%f",half)) half=1.0;
         forever #(half) clk=~clk;
     end
-    wire [92:0] gates;
+    wire [106:0] gates;
     wire [4:0] phase;
     wire [1:0] mode;
     wire signed [9:0] trim;
     wire [15:0] samples;
     wire cf,hf,cfgfault,miso,oe,raw,monitor,valid;
     reg [1:0] decisions [0:4095];
+    reg caldec [0:4095];
+    integer calidx=0, calstop=-1;
+    reg use_caldec=0, cal_was=0;
     reg [8*512-1:0] input_file,output_file;  // paths up to 512 characters
     integer fd,selected_mode=1,iterations=1,index=0,k,value,cycle=0;
     integer update=1,eval=256,settle=64,preset=100,train=0,adapt=0,fast_step=13,slow_step=1;
@@ -46,7 +56,8 @@ module tb_timeline;
         end
     endtask
     always @(negedge clk) begin
-        if (phase==4 || phase==5 || phase==22 || phase==23) begin lp=decisions[index][1];ln=~lp;end
+        if (use_caldec && dut.sequencer.fcal && (phase==4 || phase==5)) begin lp=caldec[calidx];ln=~lp;end
+        else if (phase==4 || phase==5 || phase==22 || phase==23) begin lp=decisions[index][1];ln=~lp;end
         else if (phase==11 || phase==12) begin lp=decisions[index][0];ln=~lp;end
         else begin lp=0;ln=0;end
     end
@@ -57,6 +68,18 @@ module tb_timeline;
             $fdisplay(fd,"%0d %017h %0d %0d %0d",cycle,gates,phase,trim,index);
             cycle=cycle+1;
             if (cf || hf || cfgfault) $fatal(1,"timeline controller fault");
+            if (use_caldec) begin
+                if (dut.sequencer.fcal && phase==5 && previous_phase!=5 && calidx+1==calstop) begin
+                    $fclose(fd);$display("PASS timeline calibration comparison %0d",calidx);$finish;
+                end
+                if (dut.sequencer.fcal && phase==6 && previous_phase!=6) calidx=calidx+1;
+                if (cal_was && !dut.sequencer.fcal) begin
+                    $fclose(fd);
+                    $display("CALDONE ptrim %h mucal %h comparisons %0d ptrim1 %h",dut.sequencer.ptrim_o,dut.sequencer.mucal_o,calidx,dut.sequencer.ptrim1_o);
+                    $display("PASS timeline calibration done");$finish;
+                end
+                cal_was=dut.sequencer.fcal;
+            end
             if (phase==19 && previous_phase!=19) begin
                 if (index==iterations-1) begin
                     $fclose(fd);$display("PASS timeline mode %0d",selected_mode);$finish;
@@ -81,6 +104,8 @@ module tb_timeline;
         void'($value$plusargs("fast_step=%d",fast_step));
         void'($value$plusargs("slow_step=%d",slow_step));
         $readmemh(input_file,decisions);
+        if ($value$plusargs("caldec=%s",input_file)) begin use_caldec=1; $readmemh(input_file,caldec); end
+        void'($value$plusargs("calstop=%d",calstop));
         fd=$fopen(output_file,"w");
         repeat(5) @(negedge clk);rst_n=1;
         write_reg('h11,fast_step); write_reg('h12,slow_step);
@@ -105,12 +130,17 @@ module tb_timeline;
         if ($value$plusargs("tails=%h",value)) write_reg('h1d,value[23:0]);
         if ($value$plusargs("mu=%h",value)) write_reg('h2b,value[23:0]);     // word 27 (rev 12)
         if ($value$plusargs("ctrim=%h",value)) write_reg('h2c,value[23:0]);  // word 28 (rev 12)
+        if ($value$plusargs("peak=%h",value)) write_reg('h2d,value[23:0]);   // word 29 (rev 13)
+        if ($value$plusargs("pcal=%h",value)) write_reg('h2e,value[23:0]);   // word 30 (rev 13)
+        if ($value$plusargs("peak1=%h",value)) write_reg('h2f,value[23:0]);  // word 31 (rev 13)
         write_reg('h10,24'd3|adapt|(selected_mode<<5));
         write_reg('h02,1);
     end
     // Cycle 0 is the first INIT clock, so INIT and every later phase are included.
+    reg from_start=0;
+    initial from_start=$test$plusargs("from_start");
     always @(phase) begin
-        if (phase==1 && !recording) recording=1;
+        if ((phase==1 || (from_start && phase!=0)) && !recording) recording=1;
     end
     initial begin #(20000000.0*half);$fatal(1,"timeline watchdog");end
 endmodule

@@ -6,6 +6,11 @@
 .param W_REGEN_N=2.5u
 .param W_REGEN_P=5u
 .param W_INPUT=4u
+* Revision 13: input-pair length and the integrator update sources as parameters (defaults = the
+* original sizes; the digital-system macro overrides them in configs/digital_system.json).
+.param L_INPUT={LMIN}
+.param W_ICS={6*WP_UNIT}
+.param L_ICS={LMIN}
 .param W_SWITCH=2u
 .param W_TAIL=2u
 .param R_DEG=2k

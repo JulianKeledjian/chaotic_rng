@@ -1,10 +1,10 @@
 mkdir -p /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base /work/chaotic_rng/pnr/run/reports/gf180/chaotic_rng/base
-/opt/venv/bin/python3 /opt/orfs/flow/scripts/run_command.py --log /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/generate_abstract.log --tee -- /opt/orfs/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 12  /opt/orfs/flow/scripts/generate_abstract.tcl -metrics /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/generate_abstract.json
+/opt/venv/bin/python3 /opt/orfs/flow/scripts/run_command.py --log /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/generate_abstract.log --tee -- /opt/orfs/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 64  /opt/orfs/flow/scripts/generate_abstract.tcl -metrics /work/chaotic_rng/pnr/run/logs/gf180/chaotic_rng/base/generate_abstract.json
 OpenROAD 26Q2-1164-g08f67ee5ec 
 Features included (+) or not (-): +GPU +GUI +Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
-[INFO ORD-0030] Using 12 thread(s).
+[INFO ORD-0030] Using 64 thread(s).
 load_design 6_final.odb 6_final.sdc
 read_liberty -corner wc /opt/orfs/flow/platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib.gz
 read_liberty -corner wc /work/chaotic_rng/layout/pass4/CHAOTIC_RNG_ANALOG_wc.lib
@@ -21,4 +21,4 @@ write_timing_model -scene wc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng
 write_timing_model -scene tc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/chaotic_rng_macro_tc.lib
 write_timing_model -scene bc /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/chaotic_rng_macro_bc.lib
 write_abstract_lef -bloat_occupied_layers /work/chaotic_rng/pnr/run/results/gf180/chaotic_rng/base/chaotic_rng_macro.lef
-Elapsed time: 0:13.24[h:]min:sec. CPU time: user 22.75 sys 4.35 (204%). Peak memory: 431348KB.
+Elapsed time: 0:08.44[h:]min:sec. CPU time: user 22.64 sys 69.14 (1087%). Peak memory: 478768KB.

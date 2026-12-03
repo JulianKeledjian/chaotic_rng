@@ -124,7 +124,7 @@ def verification_section():
         L += ["### Post-route verification (`scripts/validate_post_route.py`)", "",
               "| Check | Result |", "|---|---|"]
         if "zero_delay" in d:
-            L.append(f"| Routed netlist vs RTL, zero delay, all outputs and 93 controls | "
+            L.append(f"| Routed netlist vs RTL, zero delay, all outputs and 107 controls (peak / mu calibration enabled) | "
                      f"{'pass' if d['zero_delay']['passed'] else 'FAIL'}: {d['zero_delay']['result'].replace('PASS post-route: ', '')} |")
         for c, r in d.get("sta", {}).items():
             L.append(f"| STA {r['corner']}, {r['rc']} RC | setup {r['setup_ws_ns']:+.2f} ns, hold {r['hold_ws_ns']:+.2f} ns, "
@@ -147,6 +147,17 @@ def verification_section():
             s_, p_ = m["schematic"]["fit"], m["post_layout"]["fit"]
             L.append(f"| {c} | {s_['effective_slope']:.3f} / {p_['effective_slope']:.3f} | {p_['coarse_errors']} | {m['max_shift_mV']:.1f} mV |")
         L.append("")
+    r13 = ROOT / "results/rev13/README.md"
+    if r13.exists():
+        L += ["### Revision 13 fold offset: resizing, peak trim, peak / mu calibration (`scripts/study_rev13.py`)", "",
+              "Timer re-tuning, the peak trim's step and linearity, the trim-DAC scale, and the closed-loop",
+              "RTL-SPICE calibration (every search decision from a transistor-level deck of the RTL's own folds",
+              "and comparisons) on 30 Monte Carlo dies, the corners, temperature and the extracted macro, each",
+              "verified by return maps: `signoff/rev13.md`. Schematic: peak after calibration 48.6 ± 4.3 mV and",
+              "apex jump −0.3 ± 0.8 mV over 30 dies (untrimmed 60 ± 32 mV, ±40 mV). Extracted macro (tt / ss /",
+              "ff, both bank directions, reset word 30): apex jump −2.6 … +1.4 mV after calibration (−13 mV at the",
+              "reset codes), mu 1.49–1.57, map fit residual about 1 mV. The design study behind it:",
+              "`signoff/fold_offset.md`.", ""]
     mu = ROOT / "results/mu_control/README.md"
     if mu.exists():
         L += ["### Revision 12 mu control (`scripts/study_mu_control.py`)", "",
@@ -154,9 +165,8 @@ def verification_section():
               "one-shot fine trim, and return maps against the coarse, fine and steering codes, in both bias",
               "modes, schematic and post-layout, and the coarse-offset calibration: `signoff/mu_control.md`.", "",
               "### Coarse Monte Carlo (`scripts/study_mismatch.py`)", "",
-              "Mismatch only (schematic, typical): `signoff/mismatch.md`. The trims, the steering DAC and the",
-              "bias start-up are robust; the map's peak (fold offset) and the comparator offset vary strongly",
-              "with mismatch (open item, docs/AUDIT_2026-11.md §21).", ""]
+              "Mismatch only (schematic, typical, revision-12 sizes): `signoff/mismatch.md`, with the per-block",
+              "breakdown that led to revision 13 (docs/AUDIT_2026-11.md §21-23).", ""]
     tw = ROOT / "results/rev11_20mhz/maps.json"
     if False and tw.exists():
         d = json.loads(tw.read_text())
@@ -199,6 +209,8 @@ def main():
     for src, dst in ((ROOT / "results/post_route/summary.json", "post_route_summary.json"),
                      (ROOT / "results/mu_control/README.md", "mu_control.md"),
                      (ROOT / "results/mismatch/README.md", "mismatch.md"),
+                     (ROOT / "results/rev13/README.md", "rev13.md"),
+                     (ROOT / "results/fold_offset/README.md", "fold_offset.md"),
                      (ROOT / "results/post_route/TIMING.md", "TIMING.md")):
         if src.exists():
             shutil.copy2(src, OUT / "signoff" / dst)
@@ -266,8 +278,8 @@ def main():
     verification = verification_section()
     readme = f"""# chaotic_rng_macro: hard macro handoff
 
-Chaotic tent-map true random number generator, revision 12 (SPI device ID
-`0x43520C`): the analogue core (`CHAOTIC_RNG_ANALOG`) and its digital
+Chaotic tent-map true random number generator, revision 13 (SPI device ID
+`0x43520D`): the analogue core (`CHAOTIC_RNG_ANALOG`) and its digital
 correction, sequencing, health-test and SPI logic, placed and routed as one
 hard macro. All signal I/O and both supply rings reach the cell edge; chip
 aggregation (pads, ESD, fill, top-level power) is done by the integrator.
@@ -373,6 +385,9 @@ COMMIT. Reset values are in brackets.
 | 26 | Adjacent-agreement health test (revision 10): enable, limit [off, 640 of 1024] | `agreement_test()` |
 | 27 | Tent-map slope (mu) control (revision 12): fine fold trim, fold-current steering, bias select (resistor / reference), reference select (bandgap / VREF_EXT) [fine 16, off, resistor, bandgap = revision 11] | `mu_control()` |
 | 28 | Coarse-offset trim (revision 12): manual code or automatic calibration at each start (zero input through CAL_Z, successive approximation); register 0x06 reads it [off] | `coarse_trim()` |
+| 29 | Peak trim (revision 13): signed code per branch for folds reading bank 0, enable, automatic peak and mu calibration at each start; registers 0x07 / 0x08 read the codes and timer trims [+28 / +28, on, no calibration] | `peak_trim()` |
+| 30 | Calibration targets (revision 13): peak and second-fold targets in trim-DAC codes, decisions per step, signed branch skew of the two branches' targets [31, −20, 16, skew 5: 50 mV, mu 1.6, most of the systematic −9 mV post-layout jump removed] | `cal_targets()` |
+| 31 | Peak trim for folds reading bank 1 (revision 13): signed code per branch, calibrated with word 29; register 0x09 reads them [+28 / +28] | `peak_trim_bank1()` |
 
 ## Sign-off
 
@@ -382,7 +397,7 @@ COMMIT. Reset values are in brackets.
 | KLayout antenna | {counts(ant)} |
 | KLayout LVS (hierarchical, against `{NAME}.cdl`) | {lvs} |
 | Detailed-route DRC (OpenROAD) | {fmt(route_drc, 'd')} |
-| Setup, worst slack at ss/125 °C/3.0 V, 50 ns clock (ORFS) | {fmt(setup_ws, '+.2f')} ns (fmax {fmt(fmax / 1e6 if fmax else None, '.2f')} MHz) |
+| Setup, worst slack at ss/125 °C/3.0 V (ORFS, placed and routed against a 47 ns clock, 3 ns over-constrained; the 50 ns sign-off STA is under Verification) | {fmt(setup_ws, '+.2f')} ns at 47 ns (fmax {fmt(fmax / 1e6 if fmax else None, '.2f')} MHz) |
 | Hold, worst slack (ORFS, repaired at all three corners) | {fmt(hold_ws, '+.2f')} ns |
 
 {verification}
@@ -395,7 +410,7 @@ COMMIT. Reset values are in brackets.
 - **Chip-level decoupling, pads, ESD and seal ring** are chip assembly.
 - **Post-layout limits.** The analogue extraction is C-only (no wire
   resistance); post-layout return maps and the closed-loop RTL-SPICE replay
-  cover three corners (`signoff/mu_control.md`; revision-11 evidence remains
+  cover three corners (`signoff/rev13.md`, `signoff/mu_control.md`; revision-11 evidence remains
   in `results/post_layout` and `results/rev11_20mhz` in the source tree).
 
 ## Reproducing
@@ -410,8 +425,12 @@ bash work/chaotic_rng/pnr/prepare_netlist.sh            # verified gate netlist 
 bash work/chaotic_rng/pnr/signoff.sh                    # CDL, LVS, DRC, antenna, abstract
 cd work/chaotic_rng
 python3 scripts/validate_post_route.py --stage          # routed netlist vs RTL, 3-corner STA, SDF simulation
+                                                        # (SDF wire delays need Icarus Verilog >= 13 on PATH; the
+                                                        #  image's 12.0 falls back to cell delays only)
 python3 scripts/validate_digital_system.py --corners typical ff ss --clock-ns 50 --analog-netlist layout/pex/chaotic_rng_analog_pex.spice   # closed-loop replay, post-layout
 python3 scripts/study_mu_control.py --stage all         # revision 12 mu control (bias, pulse, maps, post-layout)
+python3 scripts/study_rev13.py --stage tune|lsb|mvcode|t2|cal|verify   # revision 13 calibration and closed loop
+python3 scripts/study_fold_offset.py --stage ...        # revision 13 design study (resizing, peak trim)
 python3 pnr/package.py                                  # this directory
 ```
 """

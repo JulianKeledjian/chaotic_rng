@@ -14,8 +14,7 @@
 
 namespace rng::impl {
 
-// The configuration words of rng_config.sv (revision 12: 0..28 used, 29..31
-// reserved). Defaults equal the rng_config.sv reset bank (10 MHz clock,
+// The configuration words of rng_config.sv (revision 13: all 32 used). Defaults equal the rng_config.sv reset bank (10 MHz clock,
 // revision 9: 0.6 pF banks, fold one-shot on); revision-7 timing is set
 // explicitly where needed.
 struct DigitalConfig {
@@ -44,6 +43,12 @@ struct DigitalConfig {
                                // the profile, as word 25); reset = revision 11
   uint32_t ctrim = 0;          // word 28 (rev 12): coarse-offset trim {[15:12] log2 decisions per step,
                                // [11] auto-calibrate, [10] enable, [9:0] signed code}; analogue only
+  uint32_t peak = 0x011C1C;    // word 29 (rev 13): peak trim {[18] auto mu, [17] auto peak, [16] enable,
+                               // [15:8] code q=1, [7:0] code q=0}; analogue only (the profile's peak)
+  uint32_t peak_b1 = 0x001C1C; // word 31 (rev 13): peak codes for folds reading bank 1 {[15:8] q=1, [7:0] q=0}
+  uint32_t targets = 0x54EC1F; // word 30 (rev 13): calibration targets {[23:20] signed branch skew,
+                               // [19:16] log2 decisions, [15:8] signed second-fold target,
+                               // [7:0] peak target}; analogue only
   std::array<int32_t, 8> weights{}; // signed Q8 DAC codes
   // CONTROL bits 8:7, mode-3 coefficient-stream generator:
   //   1 unbuffered MUX chain c[i+1] = lfsr[i] ? code[i] : c[i];
@@ -82,6 +87,10 @@ struct DigitalConfig {
   bool coarse_calibrate() const { return ctrim & 0x800; }
   int coarse_cal_log2() const { return int((ctrim >> 12) & 15); }
   int coarse_trim_code() const { return int(int32_t(ctrim << 22) >> 22); }
+  bool peak_calibrate() const { return peak & 0x20000; }
+  bool mu_calibrate() const { return peak & 0x40000; }
+  int peak_code(int q) const { return int(int8_t((peak >> (8 * q)) & 0xff)); }
+  int fold_cal_log2() const { return int((targets >> 16) & 15); }
   int agree_max() const { return int(agree & 0x3ff); }
   int tail(int k) const { return int((tails >> (6 * k)) & 63); } // 0 coarse, 1 entropy, 2 fold, 3 first fold
   static constexpr int BOUND[8] = {32512, 25600, 25600, 25600, 16384, 16384, 16384, 16384};
