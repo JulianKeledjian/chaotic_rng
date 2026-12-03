@@ -317,15 +317,30 @@ cell (the x coordinate on the bottom and top sides, y on the left and right).
 
 {pin_table([n for n in PURPOSE if n[0].islower()])}
 
-### Analogue observation (bottom side)
+### Analogue pins (bottom side)
 
-{pin_table(["VRP", "VCM", "VRN", "BN", "BP", "BT"])}
+{pin_table(["VRP", "VCM", "VRN", "BN", "BP", "BT", "VBG", "VREF_EXT"])}
 
-These are internal analogue nodes brought out for observation only. VRP,
-VCM and VRN are reference-buffer outputs, each decoupled with about 1 pF. BN,
-BP and BT are diode-connected bias nodes. Measure them through a
-high-impedance buffer or leave them unconnected; do not drive or load them.
-The effect of pad capacitance and ESD leakage on them has not been simulated.
+VRP, VCM, VRN, BN, BP, BT and VBG are internal analogue nodes brought out for
+observation only. VRP, VCM and VRN are reference-buffer outputs, each
+decoupled with about 1 pF. BN, BP and BT are diode-connected bias nodes.
+Measure them through a high-impedance buffer or leave them unconnected; do not
+drive or load them.
+
+VBG and VREF_EXT (revision 12) belong to the bias reference (word 27):
+- `VBG` is the on-chip bandgap, about 1.21 V while BIAS_SEL = 1 (meaningless
+  otherwise). Its source impedance is about 140 kOhm and it feeds the bias when
+  REF_SEL = 0, so any load moves the bias: observe it at 1 GOhm or more, or
+  leave it open.
+- `VREF_EXT` is an input: an external reference voltage, used only with
+  BIAS_SEL = 1 and REF_SEL = 1. The bias currents scale with it (1.2 V gives
+  the revision-11 currents; 0.6-1.6 V simulated). It is high impedance (a MOS
+  gate behind a transmission gate). Leave it open, or tie it to a quiet
+  reference, while REF_SEL = 0.
+- Details: `PROGRAMMING_GUIDE.md` sections 2.2 and 5.4.
+
+The effect of pad capacitance and ESD leakage on these pins has not been
+simulated.
 The noise-alive and chaos monitors have no pins: they are in register `0x05`
 and they gate `raw_valid_o`.
 
