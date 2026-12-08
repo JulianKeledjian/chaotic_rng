@@ -1,0 +1,215 @@
+% Functional top-level schematic of CHAOTIC_RNG_ANALOG in the style of a
+% journal figure: ideal switches, functional blocks, Times, black and white.
+% Switch timing follows rtl/digital/rng_sequencer.sv (gate assignments).
+\documentclass[border=4mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{calc,arrows.meta,positioning,fit,decorations.pathreplacing}
+\ctikzset{bipoles/length=0.9cm, monopoles/vcc/arrow=Stealth}
+\tikzset{>=Latex, every node/.style={font=\small},
+  hop/.style={preaction={draw=white,line width=4.5pt}},
+  ann/.style={font=\footnotesize,align=center},
+  ctl/.style={dashed,-{Latex[length=1.6mm]}},
+  blkf/.style={draw,thick,align=center,inner sep=2mm}}
+% one bank capacitor with its three switches.
+% \bankcol{x}{rail y}{node y}{k}{sign}{H-bus y}{W-bus y}{crossing: 1 = H crosses W, 0 = W crosses H}
+\newcommand{\bankcol}[8]{%
+  \draw (#1,#2) node[circ]{} to[nos,l_=$\phi_{P#4}$] (#1,#3) node[circ]{};
+  \node[anchor=south west,inner sep=1pt,font=\footnotesize] at (#1,#3) {$B_{#4}^{#5}$};
+  \draw (#1,#3) to[C] ++(0,-1.0) node[ground]{};
+  \draw (#1,#3) -- ++(0.75,0) to[nos,l=$\phi_{H#4}$] ++(0,-1.2) coordinate (hb);
+  \draw (#1,#3) -- ++(-0.75,0) to[nos,l_=$\phi_{W#4}$] ++(0,-1.2) coordinate (wb);
+  \ifnum#8=1
+    \draw (wb) -- (wb |- 0,#7) node[circ]{};
+    \draw[hop] (hb) -- (hb |- 0,#6) node[circ]{};
+  \else
+    \draw (hb) -- (hb |- 0,#6) node[circ]{};
+    \draw[hop] (wb) -- (wb |- 0,#7) node[circ]{};
+  \fi}
+% differential-in / differential-out transconductor triangle.
+% \gmcell{name}{x}{y}{label}: anchors name+ (upper input), name- , nameop, nameom (outputs)
+\newcommand{\gmcell}[4]{%
+  \draw[thick] (#2-0.9,#3+1.0) -- (#2+1.0,#3) -- (#2-0.9,#3-1.0) -- cycle;
+  \coordinate (#1+) at (#2-0.9,#3+0.5); \coordinate (#1-) at (#2-0.9,#3-0.5);
+  \coordinate (#1op) at (#2+0.4,#3+0.316); \coordinate (#1om) at (#2+0.4,#3-0.316);
+  \node[font=\scriptsize] at (#2-0.72,#3+0.5) {$+$}; \node[font=\scriptsize] at (#2-0.72,#3-0.5) {$-$};
+  \node[font=\footnotesize] at (#2-0.2,#3) {#4};}
+\begin{document}
+\begin{circuitikz}[line width=0.55pt]
+
+% =====================================================================  (a)
+% ---------------- capacitor banks, + half (top) and - half (bottom)
+\draw (0.1,11) -- (6.0,11);  \node[left] at (0.1,11) {$V_{RP}$};
+\draw (0.1,-1) -- (6.0,-1);  \node[left] at (0.1,-1) {$V_{RN}$};
+\draw (-0.1,7.6) -- (13.8,7.6);    % W+
+\draw (2.1,7.0) -- (9.8,7.0);      % HS+
+\draw (2.1,-4.4) -- (10.4,-4.4);   % HS-
+\draw (-0.1,-5.0) -- (14.4,-5.0);  % W-
+\bankcol{1.35}{11}{9.6}{0}{+}{7.0}{7.6}{1}
+\bankcol{4.75}{11}{9.6}{1}{+}{7.0}{7.6}{1}
+\bankcol{1.35}{-1}{-2.4}{0}{-}{-4.4}{-5.0}{0}
+\bankcol{4.75}{-1}{-2.4}{1}{-}{-4.4}{-5.0}{0}
+\node[ann] at (1.35,11.55) {bank 0};
+\node[ann] at (4.75,11.55) {bank 1};
+\node[font=\footnotesize,above] at (0.4,7.6) {$W^{+}$};
+\node[font=\footnotesize,below] at (0.4,-5.0) {$W^{-}$};
+\node[font=\footnotesize,above] at (6.2,7.0) {$HS^{+}$};
+\node[font=\footnotesize,below] at (6.2,-4.4) {$HS^{-}$};
+\node[ann,anchor=north west] at (0.2,6.55) {$C_S = 0.6$\,pF per side};
+
+% ---------------- zero-input switches
+\draw (6.8,7.0) node[circ]{} to[nos,l=$\phi_Z$] (6.8,5.7) node[below]{$V_{CM}$};
+\draw (6.8,-4.4) node[circ]{} to[nos,l_=$\phi_Z$] (6.8,-3.1) node[above]{$V_{CM}$};
+
+% ---------------- integrator sources and common-mode feedback (left)
+\draw (-3.4,7.6) -- (-0.1,7.6); \draw (-3.4,-5.0) -- (-0.1,-5.0);
+\draw (-1.6,10.6) node[vcc]{$V_{DD}$} to[cI,l=$I_\mathrm{CS}$,name=ICSP] (-1.6,9.1)
+      to[nos,l=$\phi_A$] (-1.6,7.6) node[circ]{};
+\draw (-2.0,-7.9) -- (-1.2,-7.9); \node[below] at (-1.6,-7.9) {$V_{DD}$};
+\draw (-1.6,-7.9) to[cI,l_=$I_\mathrm{CS}$,name=ICSN] (-1.6,-6.4) to[nos,l_=$\phi_A$] (-1.6,-5.0) node[circ]{};
+\node[op amp,noinv input up,scale=0.8] (CM) at (-4.4,1.3) {};
+\node[ann,below] at ([yshift=-4mm]CM.center) {CMFB};
+\coordinate (avg) at (-6.4,0 |- CM.+);
+\draw (-3.4,7.6) -- (-6.4,7.6) to[R,l_=$R$] (-6.4,4.6) -- (avg);
+\draw (-3.4,-5.0) -- (-6.4,-5.0) to[R,l=$R$] (-6.4,-2.0) -- (avg);
+\draw (avg) node[circ]{} -- (CM.+);
+\node[ann,anchor=south west] at (avg) {$\tfrac12(W^{+}\!+W^{-})$};
+\draw (CM.-) -- ++(-0.3,0) node[left,font=\footnotesize]{$V_{CM}$};
+\draw (CM.out) -- (-2.4,0 |- CM.out) node[circ](bcm){};
+\draw (bcm) -- (-2.4,9.85) -- ($(ICSP.center)+(-0.3,0)$);
+\draw (bcm) -- (-2.4,-7.15) -- ($(ICSN.center)+(-0.3,0)$);
+\draw[hop] (-2.4,7.9) -- (-2.4,7.3);  \draw (-2.4,7.9) -- (-2.4,7.3);
+\draw[hop] (-2.4,-4.7) -- (-2.4,-5.3); \draw (-2.4,-4.7) -- (-2.4,-5.3);
+\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (-2.35,2.0) {$V_{B,CM}$};
+
+% ---------------- input transconductors (normal A, anti-parallel B) and tails
+\gmcell{GA}{12.0}{5.0}{$g_{mA}$}
+\gmcell{GB}{12.0}{1.0}{$g_{mB}$}
+\draw (9.8,7.0) -- (9.8,5.5) node[circ](hpj){} -- (GA+);
+\draw (hpj) -- (9.8,0.5) -- (GB-);
+\draw (10.4,-4.4) -- (10.4,1.5) node[circ](hnj){} -- (GB+);
+\draw (hnj) -- (10.4,4.5) -- (GA-);
+\draw[hop] (10.1,0.5) -- (10.7,0.5); \draw (10.1,0.5) -- (10.7,0.5);
+% tail current sources
+\draw (11.6,4.26) to[cI,l_=$I_A$,name=TA] (11.6,3.1) node[ground]{};
+\draw (11.6,0.26) to[cI,l_=$I_B$,name=TB] (11.6,-0.9) node[ground]{};
+% outputs summed onto D+ / D-
+\draw (GAop) -- (13.8,0 |- GAop) node[circ]{};
+\draw (GBop) -- (13.8,0 |- GBop) node[circ](dpb){};
+\draw (GAom) -- (13.5,0 |- GAom); \draw[hop] (13.5,0 |- GAom) -- (14.4,0 |- GAom) node[circ](dna){};
+\draw (GBom) -- (13.5,0 |- GBom); \draw[hop] (13.5,0 |- GBom) -- (14.4,0 |- GBom) node[circ]{};
+\draw (dpb) -- (13.8,6.0);
+\draw (13.8,6.0) to[nos,l_=$\phi_U$] (13.8,7.6) node[circ]{};
+\draw (dna) -- (14.4,-2.4) to[nos,l_=$\phi_U$] (14.4,-3.8) -- (14.4,-5.0) node[circ]{};
+\node[font=\footnotesize,anchor=east] at (13.75,3.0) {$D^{+}$};
+\node[font=\footnotesize,anchor=west] at (14.45,-1.0) {$D^{-}$};
+% peak trim sinks on the write bus
+\draw (12.6,7.6) node[circ]{} to[cI,l_=$I_\mathrm{PK}^{+}$,name=PKP] (12.6,6.3) node[ground]{};
+\draw (12.2,-5.0) node[circ]{} to[cI,l_=$I_\mathrm{PK}^{-}$,name=PKN] (12.2,-6.3) node[ground]{};
+
+% ---------------- comparator route, trim DAC, regenerative latch
+\draw (13.8,5.8) node[circ]{} -- (15.0,5.8) to[nos,l=$\phi_L$] (16.4,5.8) -- (19.4,5.8);
+\draw (14.4,0.0) node[circ]{} -- (15.0,0.0) to[nos,l_=$\phi_L$] (16.4,0.0) -- (19.4,0.0);
+\draw (17.3,5.8) node[circ]{} to[cI,name=DAC] (17.3,0.0) node[circ]{};
+\node[font=\footnotesize,anchor=south east] at (17.05,3.2) {$I_\mathrm{DAC}$};
+\node[font=\footnotesize,above] at (18.1,5.8) {$L^{+}$};
+\node[font=\footnotesize,below] at (19.0,0.0) {$L^{-}$};
+\node[not port,rotate=-90,scale=1.0] (I1) at (18.6,2.9) {};
+\node[not port,rotate=90,scale=1.0]  (I2) at (19.4,2.9) {};
+\draw (I1.in) -- (18.6,5.8) node[circ]{};
+\draw (I1.out) -- (18.6,0.0) node[circ]{};
+\draw (I2.in) -- (19.4,0.0) node[circ]{};
+\draw (I2.out) -- (19.4,5.8) node[circ]{};
+\node[ann,anchor=south] at (19.0,6.1) {latch, precharged\\while $\overline{\phi_E}$};
+\draw[-{Latex[length=1.8mm]}] (19.4,5.8) -- (21.4,5.8) node[pos=.5,above,font=\footnotesize]{$q,\ b$};
+\draw (19.4,0.0) -- (20.2,0.0) |- (21.4,5.2);
+\draw[-{Latex[length=1.8mm]}] (20.95,5.2) -- (21.4,5.2);
+
+% ---------------- digital controller and its feedback outputs
+\node[blkf,minimum width=3.6cm,minimum height=9.4cm,anchor=north west] (dig) at (21.4,7.0) {};
+\node[anchor=north,align=center,font=\small] at (dig.north) {\textbf{Digital}\\[1mm]
+  \footnotesize sequencer ($\phi$'s),\\ \footnotesize LMS correction of $b$,\\
+  \footnotesize offset / peak / $\mu$\\ \footnotesize calibration, health,\\ \footnotesize SPI registers};
+\draw[-{Latex[length=1.8mm]}] (dig.east |- 0,6.2) -- ++(1.2,0) node[right,ann,align=left]{random\\bits};
+% control bus (dashed): tails, DAC code, peak code
+\draw[ctl] (21.4,-1.7) -- (13.1,-1.7) -- (13.1,0 |- TA.center) -- ($(TA.center)+(0.3,0)$);
+\draw[ctl] (13.1,0 |- TB.center) -- ($(TB.center)+(0.3,0)$);
+\draw[ctl] (13.1,-1.7) -- (13.1,0 |- PKN.center) -- ($(PKN.center)+(0.3,0)$);
+\draw[ctl] (16.6,-1.7) -- (16.6,0 |- DAC.center) -- ($(DAC.center)+(-0.3,0)$);
+\node[circ] at (13.1,0 |- TB.center) {};
+\node[circ,minimum size=2pt] at (13.1,-1.7) {};
+\node[circ,minimum size=2pt] at (16.6,-1.7) {};
+\node[ann,anchor=north] at (19.2,-1.8) {tails: mode, $q$ (fold)};
+\node[ann,anchor=south west] at (16.65,-1.65) {DAC code};
+\node[ann,anchor=north east] at (12.0,-6.55) {peak code $k_P$:\\7 b signed, during $\phi_A$};
+\draw[ctl] (13.45,0 |- PKP.center) -- ($(PKP.center)+(0.3,0)$) node[pos=0.3,above,ann,inner sep=1pt]{$k_P$};
+% timer trims and the digital fold window
+\draw[ctl] (23.4,-2.4) -- (23.4,-5.4) -- (22.2,-5.4);
+\node[ann,anchor=west] at (23.5,-4.2) {$T, F$\\($\mu$ cal.)};
+
+% ---------------- fold one-shot
+\begin{scope}[shift={(16.9,-8.4)}]
+  \draw (0,4.2) node[vcc]{$V_{DD}$} to[nos,l_=$\phi_{U}^{\,\mathrm{dig}}$] (0,2.9) to[vR,l_=$R_T(F)$] (0,1.6) node[circ](ramp){};
+  \draw (ramp) to[vC,l_=$C_T(T)$] (0,0.3) node[ground]{};
+  \node[op amp,noinv input up,scale=0.6,anchor=+] (TC) at (1.2,1.6) {};
+  \draw (ramp) -- (TC.+);
+  \draw (TC.-) -- ++(-0.25,0) node[left,font=\footnotesize]{$V_{CM}$};
+  \node[and port,scale=0.65,anchor=in 2] (AG) at (3.3,1.3) {};
+  \draw (TC.out) -- ++(0.25,0) |- (AG.in 2);
+  \node[ocirc] at ($(AG.in 2)+(-0.05,0)$) {};
+  \draw (AG.in 1) -- ++(-0.3,0) -- ++(0,0.8) node[above,font=\footnotesize]{$\phi_{U}^{\,\mathrm{dig}}$};
+  \draw[-{Latex[length=1.8mm]}] (AG.out) -- ++(0.7,0) node[right,font=\footnotesize]{$\phi_A,\ \phi_U$};
+  \node[ann,anchor=north west] at (0.6,0.6) {fold ends when ramp\\crosses $V_{CM}$:\\$T_\mathrm{fold}\approx 20$\,ns $\Rightarrow \mu$};
+  \node[draw,dashed,gray,fit={(-1.7,5.2) (5.3,-0.6)},inner sep=0pt] (os) {};
+  \node[ann,anchor=south west] at (os.north west) {fold one-shot};
+\end{scope}
+
+\node[font=\small,anchor=north] at (9.8,-9.6) {(a)};
+
+% =====================================================================  (b) timing
+\begin{scope}[shift={(1.6,-11.7)},yscale=-1]
+  % segment boundaries (x positions) and names
+  \def\xs{0,1.3,2.8,4.4,6.0,7.5,8.3,10.1,11.1,14.6,15.4}
+  \foreach \x/\n in {0.65/C\_ROUTE,2.05/C\_EVAL,3.6/{rel., CALC},5.2/E\_ROUTE,6.75/E\_EVAL,7.9/rel.,9.2/PRESET,10.6/U\_ROUTE,12.85/UPDATE,15.0/rel.}
+    \node[font=\scriptsize,rotate=0] at (\x,-0.35) {\n};
+  \foreach \x in \xs \draw[gray!60,very thin] (\x,0) -- (\x,8.3);
+  \newcommand{\row}[3]{\node[anchor=east,font=\footnotesize] at (-0.2,#1+0.05) {#2};
+     \draw #3;}
+  % rows: y is the low level, y-0.6 the high level (yscale=-1: larger y is lower)
+  \row{0.8}{$\phi_{H,\mathrm{src}}$}{(-0.1,1.15) -- (0,1.15) -- (0,0.55) -- (15.4,0.55) -- (15.4,1.15) -- (15.6,1.15)}
+  \row{1.8}{$\phi_L$}{(-0.1,2.15) -- (0,2.15) -- (0,1.55) -- (2.8,1.55) -- (2.8,2.15) -- (4.4,2.15) -- (4.4,1.55) -- (7.5,1.55) -- (7.5,2.15) -- (15.6,2.15)}
+  \row{2.8}{$\phi_E$ (eval)}{(-0.1,3.15) -- (1.3,3.15) -- (1.3,2.55) -- (2.8,2.55) -- (2.8,3.15) -- (6.0,3.15) -- (6.0,2.55) -- (7.5,2.55) -- (7.5,3.15) -- (15.6,3.15)}
+  \row{3.8}{tails A/B}{(-0.1,4.15) -- (15.6,4.15)}
+  \foreach \x/\t in {2.05/{H/L},6.75/{M/M},12.85/{$q$ ? H/L : L/H}}
+     \node[font=\scriptsize,fill=white,inner sep=1pt] at (\x,3.85) {\t};
+  \row{4.8}{$I_\mathrm{DAC}$ on}{(-0.1,5.15) -- (4.4,5.15) -- (4.4,4.55) -- (7.5,4.55) -- (7.5,5.15) -- (15.6,5.15)}
+  \row{5.8}{$\phi_{P,\mathrm{dst}}$}{(-0.1,6.15) -- (8.3,6.15) -- (8.3,5.55) -- (11.1,5.55) -- (11.1,6.15) -- (15.6,6.15)}
+  \row{6.8}{$\phi_U,\ \phi_{W,\mathrm{dst}}$}{(-0.1,7.15) -- (10.1,7.15) -- (10.1,6.55) -- (14.6,6.55) -- (14.6,7.15) -- (15.6,7.15)}
+  \row{7.8}{$\phi_A$}{(-0.1,8.15) -- (11.1,8.15) -- (11.1,7.55) -- (13.2,7.55) -- (13.2,8.15) -- (15.6,8.15)}
+  \draw[dashed,gray] (13.2,7.55) -- (14.6,7.55) -- (14.6,8.15);
+  \draw[<->] (11.1,8.55) -- (13.2,8.55) node[pos=.5,below,font=\scriptsize]{$T_\mathrm{fold}$ (one-shot)};
+  \node[font=\scriptsize,anchor=west,text=gray] at (13.3,7.95) {without one-shot};
+  % phase groups
+  \draw[decorate,decoration={brace,amplitude=4pt}] (0,-0.75) -- (2.8,-0.75) node[pos=.5,above=3pt,font=\footnotesize]{coarse: $q=\mathrm{sign}(x)$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (4.4,-0.75) -- (7.5,-0.75) node[pos=.5,above=3pt,font=\footnotesize]{entropy bit $b$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (10.1,-0.75) -- (15.4,-0.75) node[pos=.5,above=3pt,font=\footnotesize]{fold: $x[n{+}1]=P-\mu\,|x[n]|$};
+\end{scope}
+\node[font=\small,anchor=north] at (9.4,-21.3) {(b)};
+
+% caption
+\node[anchor=north west,text width=29cm,align=justify,font=\small] at (-5.4,-22.0) {%
+\textsc{Fig.~1.}\; Tent-map entropy source (CHAOTIC\_RNG\_ANALOG, GF180MCU 3.3\,V).
+(a)~Functional schematic, fully differential; the unity-gain buffers between $HS^\pm$ and the transconductors are omitted.
+The state $x$ is held on one capacitor bank and drives two transconductors; pair B has its inputs swapped, so
+$I_D^{+}-I_D^{-}=\bigl(g_m(I_A)-g_m(I_B)\bigr)(HS^{+}-HS^{-})$, with $I_A, I_B \in \{1, 3.25, 5.5\}\,I_0$ plus 5-bit steering.
+With $\phi_L$ the currents discharge the latch nodes $L^\pm$ (coarse decision $q$, or entropy bit $b$ with the trim current
+$I_\mathrm{DAC}$); with $\phi_U$ they are integrated onto the other bank, previously preset to $V_{RP}/V_{RN}$.
+Feedback paths: (i) state loop, bank $\to$ fold $\to$ other bank; (ii) fold polarity, $q$ selects the tails so that the drive is
+$\propto |x|$; (iii) CMFB, $W^\pm$ $\to$ $V_{B,CM}$ $\to$ $I_\mathrm{CS}$; (iv) digital correction and calibration, $b$ and $q$
+(with $\phi_Z$ giving a true zero input) set the DAC code, the peak code $k_P$ (peak $P$) and the timer trims $T, F$;
+(v) the one-shot ends the fold when its ramp crosses $V_{CM}$, fixing $\mu$. The banks swap roles every acquisition.
+(b)~Switch timing for one acquisition (src/dst = bank read / written).};
+\end{circuitikz}
+\end{document}

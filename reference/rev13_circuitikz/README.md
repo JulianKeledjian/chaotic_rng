@@ -10,6 +10,7 @@ with its source select, fold steering, CAL_ZERO and the peak trim.
 
 | Sheet | Content | Subcircuits |
 |---|---|---|
+| `00_functional` | Paper-style functional figure: (a) ideal switches and functional blocks, (b) switch timing per acquisition (from `rtl/digital/rng_sequencer.sv`) | — |
 | `01_top_level` | Whole macro: blocks, nets, the state loop | `CHAOTIC_RNG_ANALOG` |
 | `02_strongarm_fs` | Comparator / fold engine, transistor level | `STRONGARM_FS`, `OUTBUF` |
 | `03_state_path` | Storage banks, state buffers, zero switch, integrator + CMFB | `STORAGE_BANKS`, `UNITY_BUFFER`, `CAL_ZERO`, `INTEGRATION_CMFB` |
