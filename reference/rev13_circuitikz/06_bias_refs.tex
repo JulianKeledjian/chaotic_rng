@@ -1,0 +1,287 @@
+\documentclass[border=5mm]{standalone}
+\input{common}
+% ---- local helpers -------------------------------------------------------
+% size/name label right of a normal device's D-S line (#1 node, #2 text)
+\newcommand{\szR}[2]{\node[sz,anchor=west,align=left,inner sep=1pt] at ($(#1.D)!0.5!(#1.S)+(0.12,0)$) {#2};}
+% size/name label left of a mirrored device's D-S line
+\newcommand{\szL}[2]{\node[sz,anchor=east,align=right,inner sep=1pt] at ($(#1.D)!0.5!(#1.S)+(-0.12,0)$) {#2};}
+% diode-connected PNP: base and collector to VSS, emitter = node
+\newcommand{\pnpd}[2]{%
+  \node[pnp] (#1) at (#2) {};
+  \draw (#1.C) -- ++(0,-0.3) coordinate (#1gnd) node[ground] {};
+  \draw (#1.B) -| ($(#1gnd)+(-0.55,0)$) -- (#1gnd);}
+\tikzset{xo/.style={preaction={draw=white,line width=5pt}}}
+\newcommand{\gnd}[1]{\draw (#1) -- ++(0,-0.25) node[ground] {};}
+\newcommand{\rail}[1]{\draw (#1) -- (#1 |- railref) node[circ] {};}
+\newcommand{\dotat}[1]{\node[circ] at (#1) {};}
+\begin{document}
+\begin{circuitikz}[line width=0.6pt]
+\coordinate (railref) at (0,27);
+\sheettitle{0}{29.9}{06 / Bias and references --- BIAS\_REFS\_V12}{Bandgap $\rightarrow$ reference select $\rightarrow$ V-I converter $\rightarrow$ BN / BP / BT copies; legacy resistor bias (revision 11); VRP / VCM / VRN ladder with buffers. OTA\_P and OTA\_N at transistor level, bottom left.}
+
+% ======================= VDD rail =========================================
+\draw (0.6,27) -- (58.5,27);
+\node[anchor=south west,font=\footnotesize\bfseries] at (0.6,27.05) {VDD};
+
+% ======================= (1) start-up + disable ==========================
+\node[pmos] (MSP) at (1.5,25.5) {}; \rail{MSP.S}
+\draw[ctlw] (MSP.G) -- ++(-0.25,0) node[left,inner sep=1pt] {\ctl{BIAS\_SEL\_B}};
+\szR{MSP}{XMSP\\0.5/40}
+\node[nmos] (MSN) at (1.5,20.8) {}; \gnd{MSN.S}
+\draw[biasw] (MSN.G) -- ++(-0.25,0) node[left,inner sep=1pt] {\bias{NBS}};
+\szR{MSN}{XMSN\\8/2}
+\node[nmos,xscale=-1] (MSD) at (4.0,20.8) {}; \gnd{MSD.S}
+\draw[ctlw] (MSD.G) -- ++(0.25,0) node[anchor=north west,inner sep=1pt,yshift=-1mm] {\ctl{BIAS\_SEL\_B}};
+\szL{MSD}{XMSD\\1/0.28}
+\draw (MSP.D) -- (1.5,23.3) -- (MSN.D);
+\draw (1.5,23.3) -- (4.0,23.3) -- (MSD.D);
+\dotat{1.5,23.3} \dotat{4.0,23.3}
+\node[above,font=\scriptsize\ttfamily] at (2.75,23.3) {SU};
+\node[nmos] (MSU) at (6.6,21.9) {}; \gnd{MSU.S}
+\draw (4.0,23.3) -- (5.3,23.3) |- (MSU.G);
+\szR{MSU}{XMSU\\0.5/4}
+\node[pmos] (MPD) at (6.6,25.5) {}; \rail{MPD.S}
+\draw[ctlw] (MPD.G) -- ++(-0.25,0) node[left,inner sep=1pt] {\ctl{BIAS\_SEL}};
+\szR{MPD}{XMPD\\1/0.28}
+
+% ======================= (1) bandgap core =================================
+\node[pmos] (MD) at (9.2,25.5) {};  \rail{MD.S}
+\node[pmos] (M1) at (11.7,25.5) {}; \rail{M1.S}
+\node[pmos] (M2) at (14.2,25.5) {}; \rail{M2.S}
+\node[pmos] (M3) at (16.7,25.5) {}; \rail{M3.S}
+\szR{MD}{XMD\\4/4} \szR{M1}{XM1\\4/4} \szR{M2}{XM2\\4/4} \szR{M3}{XM3\\4/4}
+% drains first (bus crosses them)
+\pnpd{Q1}{11.7,20.0}
+\pnpd{Q2}{14.2,20.0}
+\pnpd{Q3}{16.7,20.0}
+\draw (14.2,23.3) to[R,l_={\scriptsize $R_1$ 13.4\,k}] (14.2,21.3) -- (Q2.E);
+\draw (M3.D) -- (16.7,23.3) to[R,l_={\scriptsize $R_2$ 10$\times$13.7\,k}] (16.7,21.3) -- (Q3.E);
+\node[sz,anchor=west,align=left] at ($(Q1.E)!0.5!(Q1.C)+(0.15,0)$) {Q1\\1$\times$};
+\node[sz,anchor=west,align=left] at ($(Q2.E)!0.5!(Q2.C)+(0.15,0)$) {Q2\\8$\times$};
+\node[sz,anchor=west,align=left] at ($(Q3.E)!0.5!(Q3.C)+(0.15,0)$) {Q3\\1$\times$};
+\node[sz,anchor=north west] at (11.0,18.55) {PNP 10$\times$10, diode-connected};
+\node[font=\scriptsize\ttfamily,anchor=east] at (11.65,23.0) {VA};
+\node[font=\scriptsize\ttfamily,anchor=east] at (14.15,23.6) {VB};
+\node[font=\scriptsize\ttfamily,anchor=east] at (14.15,21.15) {VC};
+\node[font=\scriptsize\ttfamily,anchor=east] at (16.65,21.15) {VD};
+% XMX + PG bus
+\node[nmos] (MX) at (9.2,21.6) {}; \gnd{MX.S}
+\szR{MX}{XMX\\2/1}
+\draw (MD.D) -- (MX.D);
+\draw (MPD.D) -- (MSU.D);
+\draw (6.6,24.0) -- (15.85,24.0);
+\foreach \m in {MD,M1,M2,M3} {\draw (\m.G) -- (\m.G |- 0,24.0) node[circ] {};}
+\dotat{6.6,24.0} \dotat{9.2,24.0}
+\draw[xo] (M1.D) -- (Q1.E); \draw[xo] (M2.D) -- (14.2,23.3);
+\node[font=\scriptsize\ttfamily\bfseries,biasc,above] at (7.9,24.0) {PG};
+% VBG output
+\draw (16.7,23.3) node[circ] {} -- (22.0,23.3);
+\node[font=\scriptsize,anchor=south] at (18.9,23.3) {\nt{VBG} $\approx$ 1.21\,V};
+\draw (18.0,23.3) node[circ] {} -- (18.0,22.3) node[ocirc] {};
+\node[note,anchor=north,align=center] at (18.0,22.15) {VBG pin (observe\\$\geq$1\,G$\Omega$; $\sim$140\,k$\Omega$)};
+
+% OTA_P (symbol) + OBG
+\node[op amp,scale=0.85] (OAP) at (4.0,16.6) {};
+\draw (OAP.-) -- ++(-0.45,0) node[left,inner sep=1pt] {\nt{VB}};
+\draw (OAP.+) -- ++(-0.45,0) node[left,inner sep=1pt] {\nt{VA}};
+\node[font=\scriptsize\bfseries,anchor=south] at (4.0,17.65) {OTA\_P};
+\node[font=\scriptsize,anchor=north] at (4.0,15.55) {tail \bias{PB = PG}};
+\draw (OAP.out) -- (7.9,16.6) node[circ] {} -- (7.9,21.6) -- (MX.G);
+\draw (7.9,16.6) -- (11.2,16.6);
+\node[font=\scriptsize\ttfamily,above] at (6.4,16.6) {OBG};
+\draw (9.4,16.6) node[circ] {} to[C,l_={\scriptsize 984\,fF}] (9.4,14.8) node[ground] {};
+\node[nmos,xscale=-1] (MOD) at (11.2,15.6) {}; \gnd{MOD.S}
+\draw (MOD.D) -- (11.2,16.6);
+\draw[ctlw] (MOD.G) -- ++(0.25,0) node[right,inner sep=1pt] {\ctl{BIAS\_SEL\_B}};
+\szL{MOD}{XMOD\\1/0.28}
+
+% NBS generator
+\node[pmos] (MNBP) at (19.8,16.6) {};
+\draw (MNBP.S) -- ++(0,0.3) node[vcc,font=\scriptsize] {VDD};
+\draw[biasw] (MNBP.G) -- ++(-0.3,0) node[left,inner sep=1pt] {\bias{PG}};
+\szR{MNBP}{XMNBP 4/4}
+\node[nmos] (MNBD) at (19.8,13.4) {}; \gnd{MNBD.S}
+\szR{MNBD}{XMNBD 2/2}
+\draw (MNBP.D) -- (MNBD.D);
+\draw (MNBD.G) -- ++(-0.3,0) |- (19.8,14.75) node[circ] {};
+\draw (19.8,14.75) -- (21.6,14.75) node[ocirc] {} node[right,align=left,inner sep=2pt] {\bias{NBS}\\[-1pt]\scriptsize$\rightarrow$ OTA\_N tail, XMSN};
+
+% ======================= (3) reference select ============================
+\draw (22.0,23.3) to[nos,l={\ctl{REF\_SEL\_B}}] (24.0,23.3) -- (25.3,23.3) node[circ] {};
+\draw (21.2,21.8) node[ocirc] {} to[nos,l_={\ctl{REF\_SEL}}] (24.0,21.8) -- (25.3,21.8) node[circ] {};
+\node[note,anchor=east,align=right] at (21.05,21.8) {\nt{VREF\_EXT}\\pin};
+\node[sz,anchor=south] at (23.0,24.1) {XTGI};
+\node[sz,anchor=north] at (23.0,21.0) {XTGE};
+\draw (25.3,23.3) -- (25.3,21.0);
+\node[font=\scriptsize\ttfamily,anchor=west] at (25.35,22.55) {VSEL};
+
+% ======================= (4) V-I converter ===============================
+\node[op amp,yscale=-1,scale=0.85] (OAN) at (28.5,21.5) {};
+\draw (25.3,21.0) -- (25.3,21.0 -| OAN.-) -- (OAN.-);
+\node[font=\scriptsize\bfseries,anchor=north] at (28.5,20.5) {OTA\_N};
+\node[font=\scriptsize,anchor=north] at (28.5,20.1) {tail \bias{NB = NBS}};
+\node[pmos,xscale=-1] (MVR) at (32.6,25.5) {}; \rail{MVR.S}
+\szL{MVR}{XMVR\\4/4}
+\draw (MVR.D) -- (32.6,23.7) node[circ] {} to[R,l={\scriptsize $R_{VR}$ 136\,k}] (32.6,21.6) node[ground] {};
+\draw (32.6,23.7) -- (26.9,23.7) |- (OAN.+);
+\node[font=\scriptsize\ttfamily,anchor=south] at (30.0,23.7) {X};
+\draw (OAN.out) -- (30.2,21.5) -- (30.2,19.6) -- (34.1,19.6) -- (34.1,25.5) -- (MVR.G);
+\node[font=\scriptsize\ttfamily\bfseries,biasc,anchor=north] at (32.1,19.6) {OVR};
+\node[note,anchor=north west,align=left] at (25.0,19.0) {$I_\text{REF} = V_\text{SEL}/R_{VR} \approx 8.9\,\mu$A\\(1.21\,V bandgap or VREF\_EXT)};
+% OVR bus, CC2, XMPD2
+\draw (34.1,24.0) node[circ] {} -- (41.0,24.0);
+\draw (35.7,24.0) node[circ] {} to[C,l={\scriptsize 984\,fF}] (35.7,27) node[circ] {};
+\node[pmos,xscale=-1] (MPD2) at (38.4,25.5) {}; \rail{MPD2.S}
+\draw (MPD2.D) -- (38.4,24.0) node[circ] {};
+\draw[ctlw] (MPD2.G) -- ++(0.25,0) node[right,inner sep=1pt] {\ctl{BIAS\_SEL}};
+\szL{MPD2}{XMPD2\\1/0.28}
+
+% ======================= (5) copies, legacy, loads ========================
+\node[pmos] (MBNR) at (42.2,25.5) {}; \rail{MBNR.S}
+\szR{MBNR}{XMBNR\\4/4 $\times$9}
+\node[pmos] (MSBNR) at (42.2,22.5) {};
+\szR{MSBNR}{XMSBNR\\8/0.28}
+\draw[ctlw] (MSBNR.G) -- ++(-0.25,0) node[left,inner sep=1pt] {\ctl{BIAS\_SEL\_B}};
+
+\node[pmos,xscale=-1] (MSBNL) at (45.6,25.5) {}; \rail{MSBNL.S}
+\szL{MSBNL}{XMSBNL\\8/0.28}
+\draw[ctlw] (MSBNL.G) -- ++(0.25,0) node[right,inner sep=1pt] {\ctl{BIAS\_SEL}};
+\draw (45.6,23.6) to[R,l={\scriptsize 29.4\,k}] (45.6,21.4) -- (45.6,20.4);
+
+\node[pmos] (MBTR) at (49.6,25.5) {}; \rail{MBTR.S}
+\szR{MBTR}{XMBTR\\4/4 $\times$1}
+\node[pmos] (MSBTR) at (49.6,22.5) {};
+\szR{MSBTR}{XMSBTR\\4/0.28}
+\draw[ctlw] (MSBTR.G) -- ++(-0.25,0) node[left,inner sep=1pt] {\ctl{BIAS\_SEL\_B}};
+\draw (MBTR.D) -- (MSBTR.S);
+\node[pmos,xscale=-1] (MSBTL) at (53.0,25.5) {}; \rail{MSBTL.S}
+\szL{MSBTL}{XMSBTL\\4/0.28}
+\draw[ctlw] (MSBTL.G) -- ++(0.25,0) node[right,inner sep=1pt] {\ctl{BIAS\_SEL}};
+\draw (MSBTL.D) -- (53.0,23.6) to[R,l={\scriptsize 4$\times$80\,k = 319\,k}] (53.0,21.4) -- (53.0,20.4);
+
+% OVR gate bus (crosses XMBNR drain and the legacy BN column)
+\draw (41.0,24.0) -- (MBTR.G |- 0,24.0);
+\draw[xo] (MBNR.D) -- (MSBNR.S); \draw[xo] (MSBNL.D) -- (45.6,23.6);
+\draw (MBNR.G) -- (MBNR.G |- 0,24.0) node[circ] {};
+\draw (MBTR.G) -- (MBTR.G |- 0,24.0) node[circ] {};
+
+% BN node + loads
+\draw (MSBNR.D) -- (42.2,20.4) -- (45.6,20.4);
+\node[nmos] (MBN) at (42.2,18.4) {}; \gnd{MBN.S}
+\draw (MBN.D) -- (42.2,20.4) node[circ] {};
+\draw (MBN.G) -- ++(-0.25,0) |- (42.2,19.6) node[circ] {};
+\szR{MBN}{XMBN\\4/0.28}
+\draw (45.6,20.4) node[circ] {} to[C,l={\scriptsize 1\,pF}] (45.6,18.4) node[ground] {};
+\draw (44.0,20.4) node[circ] {} -- (44.0,16.4) node[ocirc] {};
+\node[anchor=north,align=center,font=\scriptsize] at (44.0,16.25) {\bias{BN} $\approx$ 80\,$\mu$A diode\\latch tails, buffers,\\CMFB, timer, trims};
+% BT node + loads
+\draw (MSBTR.D) -- (49.6,20.4) -- (53.0,20.4);
+\node[nmos] (MBT) at (49.6,18.4) {}; \gnd{MBT.S}
+\draw (MBT.D) -- (49.6,20.4) node[circ] {};
+\draw (MBT.G) -- ++(-0.25,0) |- (49.6,19.6) node[circ] {};
+\szR{MBT}{XMBT\\1/0.28 $\times$1024}
+\draw (53.0,20.4) node[circ] {} to[C,l={\scriptsize 1\,pF}] (53.0,18.4) node[ground] {};
+\draw (51.4,20.4) node[circ] {} -- (51.4,16.4) node[ocirc] {};
+\node[anchor=north,align=center,font=\scriptsize] at (51.4,16.25) {\bias{BT} $\approx$ 9\,$\mu$A into $\times$1024\\unit $I_{BT}/1024$:\\trim DAC, peak trim};
+% BP generator
+\node[pmos] (MBPP) at (56.3,25.5) {}; \rail{MBPP.S}
+\szR{MBPP}{XMBP\_P\\8/0.28}
+\node[nmos] (MBPN) at (56.3,21.0) {}; \gnd{MBPN.S}
+\szR{MBPN}{XMBP\_N\\4/0.28}
+\draw[biasw] (MBPN.G) -- ++(-0.3,0) node[left,inner sep=1pt] {\bias{BN}};
+\draw (MBPP.D) -- (MBPN.D);
+\draw (MBPP.G) -- ++(-0.25,0) |- (56.3,23.6) node[circ] {};
+\draw (56.3,23.0) node[circ] {} -- (57.6,23.0);
+\draw (57.6,23.0) node[circ] {} to[C,l={\scriptsize 1\,pF}] (57.6,20.8) node[ground] {};
+\draw (57.6,23.0) -- (58.6,23.0) node[ocirc] {} node[above,inner sep=2pt] {\bias{BP}};
+\node[note,anchor=north,align=center] at (56.6,19.6) {BP: PMOS bias\\(CMFB clamp)};
+
+% ======================= insets: OTA_P, OTA_N =============================
+\begin{scope}[shift={(0.6,0.4)}]
+  \draw[grp] (-0.3,-0.4) rectangle (8.4,11.3);
+  \node[anchor=north west,font=\small\bfseries] at (-0.1,11.2) {OTA\_P};
+  \draw (0.3,10.2) -- (6.2,10.2) node[right,font=\scriptsize] {VDD};
+  \node[pmos] (PT) at (3.0,9.0) {}; \draw (PT.S) -- (3.0,10.2) node[circ] {};
+  \draw[biasw] (PT.G) -- ++(-0.25,0) node[left,inner sep=1pt] {\bias{PB = PG}};
+  \szR{PT}{XMT 4/4}
+  \draw (PT.D) -- (3.0,7.8) node[circ] {};
+  \draw (1.6,7.8) -- (4.4,7.8);
+  \node[pmos] (P1) at (1.6,6.6) {}; \node[pmos,xscale=-1] (P2) at (4.4,6.6) {};
+  \draw (P1.S) -- (1.6,7.8); \draw (P2.S) -- (4.4,7.8);
+  \draw (P1.G) -- ++(-0.25,0) node[left,inner sep=1pt,font=\scriptsize] {INL\,(+) = \nt{VA}};
+  \draw (P2.G) -- ++(0.25,0) node[right,inner sep=1pt,font=\scriptsize] {INR\,($-$) = \nt{VB}};
+  \node[sz,anchor=south] at (3.0,6.75) {XM1/2 8/2};
+  \node[nmos,xscale=-1] (N3) at (1.6,3.4) {}; \node[nmos] (N4) at (4.4,3.4) {};
+  \draw (P1.D) -- (N3.D); \draw (P2.D) -- (N4.D);
+  \draw (N3.G) -- (N4.G);
+  \draw (1.6,4.8) node[circ] {} -- (3.0,4.8) -- (3.0,3.4) node[circ] {};
+  \node[font=\scriptsize\ttfamily,anchor=east] at (1.55,4.95) {NL};
+  \draw (4.4,4.8) node[circ] {} -- (6.4,4.8) node[ocirc] {} node[right,font=\scriptsize] {OUT = \nt{OBG}};
+  \gnd{N3.S} \gnd{N4.S}
+  \node[sz,anchor=north] at (3.0,2.5) {XM3/4 4/2};
+  \node[note,anchor=north west] at (-0.1,1.4) {Output on the INR drain:\\INL = (+), INR = ($-$).};
+\end{scope}
+\begin{scope}[shift={(10.0,0.4)}]
+  \draw[grp] (-0.3,-0.4) rectangle (8.4,11.3);
+  \node[anchor=north west,font=\small\bfseries] at (-0.1,11.2) {OTA\_N};
+  \draw (0.3,10.2) -- (6.2,10.2) node[right,font=\scriptsize] {VDD};
+  \node[pmos,xscale=-1] (Q3p) at (1.6,9.0) {}; \node[pmos] (Q4p) at (4.4,9.0) {};
+  \draw (Q3p.S) -- (1.6,10.2) node[circ] {}; \draw (Q4p.S) -- (4.4,10.2) node[circ] {};
+  \draw (Q3p.G) -- (Q4p.G);
+  \draw (1.6,7.6) node[circ] {} -- (3.0,7.6) -- (3.0,9.0) node[circ] {};
+  \node[font=\scriptsize\ttfamily,anchor=east] at (1.55,7.45) {NL};
+  \node[sz,anchor=north] at (3.0,10.05) {XM3/4 4/2};
+  \node[nmos] (N1) at (1.6,6.0) {}; \node[nmos,xscale=-1] (N2) at (4.4,6.0) {};
+  \draw (Q3p.D) -- (N1.D); \draw (Q4p.D) -- (N2.D);
+  \draw (4.4,7.6) node[circ] {} -- (6.4,7.6) node[ocirc] {} node[right,font=\scriptsize] {OUT = \nt{OVR}};
+  \draw (N1.G) -- ++(-0.25,0) node[left,inner sep=1pt,font=\scriptsize] {INL\,(+) = \nt{X}};
+  \draw (N2.G) -- ++(0.25,0) node[right,inner sep=1pt,font=\scriptsize] {INR\,($-$) = \nt{VSEL}};
+  \node[sz,anchor=north] at (3.0,5.85) {XM1/2 8/1};
+  \draw (N1.S) -- (1.6,4.4) -- (4.4,4.4) -- (N2.S);
+  \node[nmos] (NT) at (3.0,3.0) {}; \draw (NT.D) -- (3.0,4.4) node[circ] {};
+  \draw[biasw] (NT.G) -- ++(-0.25,0) node[left,inner sep=1pt] {\bias{NB = NBS}};
+  \szR{NT}{XMT 4/2}
+  \gnd{NT.S}
+  \node[note,anchor=north west] at (-0.1,1.4) {Output on the INR drain:\\INL = (+), INR = ($-$).};
+\end{scope}
+
+% ======================= (6) reference ladder + buffers ===================
+\begin{scope}[shift={(23.0,0.0)}]
+  \draw[grp] (-0.8,0.0) rectangle (14.6,11.7);
+  \node[anchor=north west,font=\small\bfseries] at (1.9,11.6) {Reference ladder and buffers};
+  \draw (1.0,10.9) node[vcc,font=\scriptsize] {VDD} to[R,l_={\scriptsize 4$\times$80\,k = 320\,k}] (1.0,8.7)
+        to[R,l_={\scriptsize 10\,k}] (1.0,6.2) to[R,l_={\scriptsize 10\,k}] (1.0,3.7)
+        to[R,l_={\scriptsize 320\,k}] (1.0,1.5) node[ground] {};
+  \foreach \y/\c/\n/\v [count=\i] in {8.7/8.2/VRP/1.70, 6.2/5.7/VCM/1.65, 3.7/3.2/VRN/1.60} {
+    \node[op amp,yscale=-1,scale=0.7] (B\i) at (5.4,\c) {};
+    \draw (1.0,\y) node[circ] {} -- (3.4,\y) |- (B\i.+);
+    \node[font=\scriptsize\ttfamily,anchor=south] at (2.3,\y) {\n\_RAW};
+    \draw (B\i.out) -- (7.6,\c) node[circ] {} -- (7.6,\c-0.75) -- (4.05,\c-0.75) |- (B\i.-);
+    \draw (7.6,\c) -- (9.8,\c) node[circ] {} to[C,l={\scriptsize 1\,pF}] (9.8,\c-1.4) node[ground] {};
+    \draw (9.8,\c) -- (11.2,\c) node[ocirc] {} node[right,font=\scriptsize] {\textbf{\n} \v\,V};
+    \node[font=\scriptsize,biasc,anchor=south] at (5.4,\c+0.55) {BN};
+  }
+  \node[note,anchor=north west,align=left] at (4.2,10.9) {XBRP / XBRC / XBRN = REFERENCE\_BUFFER\\= UNITY\_BUFFER (sheet 03), biased by BN};
+\end{scope}
+
+% ======================= mode table + notes ==============================
+\node[anchor=north west,align=left,font=\footnotesize] at (39.0,11.6) {%
+  \textbf{Bias mode (word 27; change only while stopped, wait $\geq$20\,$\mu$s)}\\[1mm]
+  \begin{tabular}{@{}lll@{}}
+  \ttfamily BIAS\_SEL & \ttfamily REF\_SEL & BN / BT source\\\hline
+  0 & -- & legacy resistors from VDD (rev.~11); $\mu$ moves $\approx -19$\,\%/V\\
+  1 & 0 & on-chip bandgap VBG $\to$ V-I ($\approx$40\,$\mu$A extra)\\
+  1 & 1 & VREF\_EXT pin $\to$ V-I ($I \propto V_\text{REF\_EXT}$; 1.2\,V = rev.~11)\\
+  \end{tabular}\\[2mm]
+  \textbf{Notes}\\
+  $\bullet$ BIAS\_SEL = 0: XMPD / XMPD2 pull PG and OVR to VDD, XMOD grounds OBG,\\
+  \phantom{$\bullet$ }XMSD holds SU low; the bandgap and V-I are off.\\
+  $\bullet$ Start-up: XMSP (0.5/40, weak) lifts SU $\to$ XMSU pulls PG down;\\
+  \phantom{$\bullet$ }once NBS rises, XMSN (8/2) pulls SU back to VSS.\\
+  $\bullet$ Copies: BN = 9 $\times$ $I_\text{REF}$, BT = 1 $\times$ $I_\text{REF}$ (PMOS 4/4 matched to XMVR).\\
+  $\bullet$ VBG: $\Delta V_{BE}$ across $R_1$ (Q2 = 8 $\times$ Q1) mirrored into $R_2$ + Q3.\\
+  $\bullet$ Ladder taps: $3.3\,\text{V} \times 320/660,\;330/660,\;340/660$.};
+
+\sheetfoot{0}{-1.2}
+\end{circuitikz}
+\end{document}

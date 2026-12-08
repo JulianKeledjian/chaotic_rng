@@ -1,0 +1,195 @@
+\documentclass[border=5mm]{standalone}
+\input{common}
+\usetikzlibrary{decorations.pathreplacing}
+\begin{document}
+\begin{circuitikz}[line width=.6pt]
+\sheettitle{0}{29.2}{05 / Current DACs --- comparator trim DAC and integrator peak trim}{SEGMENTED\_TRIM\_DAC steers BT-mirrored units into the latch sensing nodes LP/LN; PEAK\_TRIM sinks a signed current from the write bus W\_P/W\_N during the fold.}
+
+% ======================================================================
+% Panel A: SEGMENTED_TRIM_DAC
+% ======================================================================
+\node[anchor=west,font=\large\bfseries] at (0,26.2) {A.\ SEGMENTED\_TRIM\_DAC};
+\draw[black!30] (0,25.75) -- (39.5,25.75);
+
+% --- transistor-level DAC_SLICE
+\node[anchor=west,font=\small\bfseries] at (0,25.2) {DAC\_SLICE (one cell, all devices $\times m$)};
+\foreach \n/\x/\g/\t in {MSP/1.8/SP/LP,MSN/5.0/SN/LN,MSD/8.2/ET\_B/VCM}{
+  \node[nmos] (\n) at (\x,21.6) {};
+  \draw (\n.D) -- (\x,23.6) node[ocirc] {} node[above,font=\small\ttfamily] {\t};
+  \draw (\n.S) -- (\x,20.2);
+  \draw[ctlw] (\n.G) -- ++(-.3,0) node[left] {\ctl{\g}};
+  \node[sz,anchor=west] at ([xshift=.4mm,yshift=1.5mm]\n.east) {X\n};
+  \node[sz,anchor=west] at ([xshift=.4mm,yshift=-1.5mm]\n.east) {0.5/0.28};
+}
+\draw (1.8,20.2) -- (8.2,20.2); \fill (5.0,20.2) circle(1.4pt);
+\node[font=\scriptsize\ttfamily,anchor=south west] at (5.02,20.2) {NC};
+\node[nmos] (MI) at (5.0,19.1) {};
+\draw (MI.D) -- (5.0,20.2);
+\draw (MI.S) node[ground] {};
+\draw[biasw] (MI.G) -- ++(-.4,0) node[left] {\bias{BT}};
+\node[sz,anchor=west] at ([xshift=.4mm]MI.east) {XMI 1/0.28 $\times m$};
+\node[note,anchor=north west] at (0,17.95) {ET\,=\,1: unit current $m\cdot I_{BT}/1024$ goes to LP (SP) or LN (SN).\\
+ET\,=\,0 (ET\_B\,=\,1): dumped into VCM, so BT and LP/LN\\ see the same load whether the DAC is on or off.};
+
+% --- array view
+\def\yLP{24.4}\def\yVC{23.7}\def\yLN{19.0}
+\def\bw{1.3}\def\bt{22.7}\def\bb{20.3}
+\node[anchor=west,font=\small\bfseries] at (12.2,25.2) {Array: 5 binary + 15 thermometer + 1 fixed};
+\draw (12.2,\yLP) node[ocirc] {} node[left,font=\small\ttfamily] {LP} -- (33.2,\yLP);
+\draw[biasw] (12.2,\yVC) node[ocirc] {} node[left,font=\small\ttfamily,text=biasc] {VCM} -- (33.2,\yVC);
+\draw (12.2,\yLN) node[ocirc] {} node[left,font=\small\ttfamily] {LN} -- (31.4,\yLN);
+\foreach \i/\m/\c in {0/1/0,1/2/1,2/4/2,3/8/3,4/16/4}{
+  \pgfmathsetmacro{\x}{13.0+1.75*\i}
+  \draw[fill=blkfill,rounded corners=.6mm] (\x,\bb) rectangle ++(\bw,\bt-\bb);
+  \node[font=\small] at (\x+\bw/2,\bt-.45) {$\times\m$};
+  \node[align=center,inner sep=0] at (\x+\bw/2,\bb+.75) {\ctl{SP\c}\\[-1mm]\ctl{SN\c}};
+  \draw[xover] (\x+.3,\bt) -- (\x+.3,\yLP); \fill (\x+.3,\yLP) circle(1.3pt);
+  \draw[biasw] (\x+1.0,\bt) -- (\x+1.0,\yVC); \fill[biasc] (\x+1.0,\yVC) circle(1.3pt);
+  \draw (\x+.65,\bb) -- (\x+.65,\yLN); \fill (\x+.65,\yLN) circle(1.3pt);
+}
+\foreach \i/\c in {5/0,6/1,8/14}{
+  \pgfmathsetmacro{\x}{13.0+1.75*\i}
+  \draw[fill=blkfill,rounded corners=.6mm] (\x,\bb) rectangle ++(\bw,\bt-\bb);
+  \node[font=\small] at (\x+\bw/2,\bt-.45) {$\times32$};
+  \node[align=center,inner sep=0] at (\x+\bw/2,\bb+.75) {\ctl{SPT\c}\\[-1mm]\ctl{SNT\c}};
+  \draw[xover] (\x+.3,\bt) -- (\x+.3,\yLP); \fill (\x+.3,\yLP) circle(1.3pt);
+  \draw[biasw] (\x+1.0,\bt) -- (\x+1.0,\yVC); \fill[biasc] (\x+1.0,\yVC) circle(1.3pt);
+  \draw (\x+.65,\bb) -- (\x+.65,\yLN); \fill (\x+.65,\yLN) circle(1.3pt);
+}
+\node[font=\Large] at (13.0+1.75*7+.65,21.5) {$\cdots$};
+\node[sz] at (13.0+1.75*7+.65,20.6) {T2\ldots T13};
+% fixed unit
+\pgfmathsetmacro{\xf}{13.0+1.75*9+.2}
+\draw[fill=blkfill,rounded corners=.6mm] (\xf,\bb) rectangle ++(\bw,\bt-\bb);
+\node[font=\small] at (\xf+\bw/2,\bt-.45) {FIX};
+\node[align=center,inner sep=0] at (\xf+\bw/2,\bb+.75) {\ctl{ET}\\[-1mm]\ctl{ET\_B}};
+\draw[xover] (\xf+.3,\bt) -- (\xf+.3,\yLP); \fill (\xf+.3,\yLP) circle(1.3pt);
+\draw[biasw] (\xf+1.0,\bt) -- (\xf+1.0,\yVC); \fill[biasc] (\xf+1.0,\yVC) circle(1.3pt);
+\node[sz,anchor=north] at (\xf+\bw/2,\bb-.05) {$\times1$, LP only};
+% braces
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (13.0,18.6) -- (13.0+1.75*4+\bw,18.6)
+  node[midway,below=4pt,font=\scriptsize,align=center] {binary slices X0\ldots X4\\bits 4:0 of the command};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (13.0+1.75*5,18.6) -- (13.0+1.75*8+\bw,18.6)
+  node[midway,below=4pt,font=\scriptsize,align=center] {15 segments XT0\ldots XT14, 32 units each\\thermometer code of bits 8:5};
+\node[note,anchor=west] at (33.4,\yLP) {$\to$ STRONGARM\_FS sensing node LP};
+\node[note,anchor=west] at (33.4,\yVC) {$\leftrightarrow$ VCM (dump)};
+\node[note,anchor=west] at (31.6,\yLN) {$\to$ STRONGARM\_FS sensing node LN};
+\node[note,anchor=north west,text width=8.4cm] at (31.2,22.9) {Every slice shares BT (sink gates) and ET\_B (dump gates).\\
+Total $31 + 15\cdot32 + 1 = 512$ units of $I_{BT}/1024$ (BT diode is 1/0.28\,$\times$1024, $I_{BT}\approx 9$\,\textmu A).\\
+Command $= 256 + \text{trim}$; the current difference into LP/LN shifts the entropy comparison threshold. Thermometer segments cut the major-carry step error (2.6 $\to$ 0.9\,mV $\sigma$).};
+
+% ======================================================================
+% Panel B: PEAK_TRIM
+% ======================================================================
+\node[anchor=west,font=\large\bfseries] at (0,15.6) {B.\ PEAK\_TRIM};
+\draw[black!30] (0,15.15) -- (39.5,15.15);
+
+% --- reference: BT x27 -> PMOS mirror -> NMOS diode x16 (NPT)
+\draw (1.0,10.4) -- (7.0,10.4); \draw (4.0,10.4) node[vdd] {VDD};
+\node[pmos,xscale=-1] (MPD) at (2.5,9.2) {};
+\node[pmos] (MPM) at (5.5,9.2) {};
+\draw (MPD.S) -- (2.5,10.4) node[circ] {};
+\draw (MPM.S) -- (5.5,10.4) node[circ] {};
+\draw (MPD.G) -- (MPM.G);
+\draw (MPD.D) -- (2.5,7.7) node[circ] {} -- (3.85,7.7) -- (3.85,9.2) node[circ] {};
+\node[font=\scriptsize\ttfamily,anchor=east] at (2.45,6.2) {NR};
+\node[nmos] (MRB) at (2.5,2.6) {};
+\draw (MRB.D) -- (2.5,7.7);
+\draw (MRB.S) node[ground] {};
+\draw[biasw] (MRB.G) -- ++(-.35,0) node[left] {\bias{BT}};
+\node[nmos,xscale=-1] (MDD) at (5.5,2.6) {};
+\draw (MPM.D) -- (5.5,4.4) node[circ] {} -- (MDD.D);
+\draw (MDD.S) node[ground] {};
+\draw (5.5,4.4) -- (7.0,4.4) -- (7.0,2.6) node[circ] {};
+\node[font=\scriptsize\ttfamily,anchor=south west] at (5.55,4.4) {NPT};
+\node[sz,anchor=east] at (1.6,9.6) {XMPD};
+\node[sz,anchor=east] at (1.6,9.25) {4/1.12};
+\node[sz,anchor=west] at (6.4,9.6) {XMPM};
+\node[sz,anchor=west] at (6.4,9.25) {4/1.12};
+\node[sz,anchor=north] at (2.2,1.25) {XMRB 1/0.28 $\times$27};
+\node[sz,anchor=north] at (5.9,0.8) {XMDD 4/1.12 $\times$16};
+
+% NPT gate line to bit cell sink
+\draw (MDD.G) -- (10.55,2.6);
+
+% --- bit cell k
+\draw[grp] (8.0,0.15) rectangle (19.6,7.75);
+\node[anchor=north east,font=\small\bfseries] at (19.5,1.0) {bit $k$, $k = 0\ldots6$};
+\node[nmos] (MIk) at (11.5,2.6) {};
+\draw (MIk.S) node[ground] {};
+\node[sz,anchor=west] at ([xshift=.4mm]MIk.east) {XMI$k$ 4/1.12 $\times2^k$};
+\draw (MIk.D) -- (11.5,4.0);
+\draw (9.5,4.0) -- (17.6,4.0); \fill (11.5,4.0) circle(1.4pt); \fill (12.6,4.0) circle(1.4pt);
+\node[font=\scriptsize\ttfamily,anchor=north] at (14.2,3.95) {NU$k$};
+% steer switches
+\node[nmos] (MSPk) at (9.5,5.4) {};
+\draw (MSPk.S) -- (9.5,4.0);
+\draw[ctlw] (MSPk.G) -- ++(-.25,0) node[left] {\ctl{PTP$k$}};
+\node[nmos] (MSNk) at (12.6,5.4) {};
+\draw (MSNk.S) -- (12.6,4.0);
+\draw[ctlw] (MSNk.G) -- ++(-.25,0) node[left] {\ctl{PTN$k$}};
+\node[sz,anchor=west] at ([xshift=.3mm,yshift=1.4mm]MSPk.east) {XMSP$k$};
+\node[sz,anchor=west] at ([xshift=.3mm,yshift=-1.4mm]MSPk.east) {0.5/0.28};
+\node[sz,anchor=west] at ([xshift=.3mm,yshift=1.4mm]MSNk.east) {XMSN$k$};
+\node[sz,anchor=west] at ([xshift=.3mm,yshift=-1.4mm]MSNk.east) {0.5/0.28};
+% dump series pair
+\node[nmos] (MDAk) at (17.6,5.0) {};
+\node[nmos] (MDBk) at (17.6,6.75) {};
+\draw (MDAk.S) -- (17.6,4.0);
+\draw (MDAk.D) -- (MDBk.S);
+\node[font=\scriptsize\ttfamily,anchor=west] at (17.65,5.88) {ND$k$};
+\node[sz,anchor=west] at ([xshift=.3mm,yshift=-1mm]MDAk.east) {XMDA$k$ 1/0.28};
+\node[sz,anchor=west] at ([xshift=.3mm,yshift=1mm]MDBk.east) {XMDB$k$ 1/0.28};
+\node[american not port,scale=.5,anchor=out] (IPk) at (15.6,5.0) {};
+\node[american not port,scale=.5,anchor=out] (INk) at (15.6,6.75) {};
+\draw[ctlw] (IPk.out) -- (MDAk.G);
+\draw[ctlw] (INk.out) -- (MDBk.G);
+\draw[ctlw] (IPk.in) -- ++(-.2,0) node[left] {\ctl{PTP$k$}};
+\draw[ctlw] (INk.in) -- ++(-.2,0) node[left] {\ctl{PTN$k$}};
+\node[sz,anchor=north] at (IPk.south) {XIP$k$};
+\node[sz,anchor=north] at (INk.south) {XIN$k$};
+\node[font=\scriptsize\ttfamily,text=ctlc,anchor=south] at (16.1,5.0) {PTPB$k$};
+\node[font=\scriptsize\ttfamily,text=ctlc,anchor=south] at (16.1,6.75) {PTNB$k$};
+% buses MD / MN / MP
+\def\yMD{8.0}\def\yMN{8.6}\def\yMP{9.2}
+\draw (MSPk.D) -- (9.5,\yMP) -- (20.0,\yMP);
+\draw (MSNk.D) -- (12.6,\yMN) -- (26.7,\yMN);
+\draw (MDBk.D) -- (17.6,\yMD) -- (31.6,\yMD);
+\node[font=\scriptsize\ttfamily,anchor=south west] at (9.55,\yMP) {MP};
+\node[font=\scriptsize\ttfamily,anchor=south west] at (12.65,\yMN) {MN};
+\node[font=\scriptsize\ttfamily,anchor=south west] at (17.65,\yMD) {MD};
+\node[note,anchor=north west] at (8.1,13.2) {MP, MN, MD are shared by all seven bits\\
+(XMI$k$: $\times$1, 2, 4, 8, 16, 32, 64; 127 LSB full scale).};
+
+% --- BN cascodes
+\foreach \n/\x/\y in {MCP/20.0/\yMP,MCN/26.7/\yMN,MCD/31.6/\yMD}{
+  \node[nmos] (\n) at (\x,10.5) {};
+  \draw (\n.S) -- (\x,\y) node[circ] {};
+  \draw[biasw] (\n.G) -- ++(-.3,0) node[left] {\bias{BN}};
+  \node[sz,anchor=west] at ([xshift=.3mm,yshift=-1.5mm]\n.east) {X\n\ 4/0.28};
+}
+\draw (MCD.D) -- (31.6,13.8) node[vdd] {VDD};
+% output steering Y_P
+\foreach \Y/\c/\xo/\xd/\out/\no/\nd in {P/MCP/19.3/20.7/W\_P/MOP/MDP, N/MCN/26.0/27.4/W\_N/MON/MDN}{
+  \draw (\c.D) -- (\xo+.7,11.7) node[circ] {};
+  \draw (\xo,11.7) -- (\xd,11.7);
+  \node[font=\scriptsize\ttfamily,anchor=north west] at (\xo+.72,11.68) {Y\_\Y};
+  \node[nmos] (\no) at (\xo,12.85) {};
+  \node[nmos,xscale=-1] (\nd) at (\xd,12.85) {};
+  \draw (\no.S) -- (\xo,11.7); \draw (\nd.S) -- (\xd,11.7);
+  \draw (\no.D) -- (\xo,14.1) node[ocirc] {} node[above,font=\small\ttfamily] {\out};
+  \draw (\nd.D) -- (\xd,13.8) node[vdd] {};
+  \draw[ctlw] (\no.G) -- ++(-.2,0) node[left] {\ctl{ACT\_UG}};
+  \draw[ctlw] (\nd.G) -- ++(.2,0) node[right] {\ctl{ACT\_UG\_B}};
+  \node[sz,anchor=north east] at ([xshift=-.05cm,yshift=-.15cm]\no.G) {X\no};
+  \node[sz,anchor=north west] at ([xshift=.05cm,yshift=-.15cm]\nd.G) {X\nd};
+}
+\node[note,anchor=north west,text width=8.6cm] at (33.6,14.4) {XMOP/XMDP/XMON/XMDN: 1/0.28 (2$\times$W\_PTS).\\
+\textbf{Steering.} Bit $k$ sinks $2^k I_{LSB}$ from MP (PTP$k$\,=\,1, positive code) or MN (PTN$k$\,=\,1, negative code); with both 0 it is dumped through XMDA$k$/XMDB$k$ (gates $\overline{\text{PTP}k}$, $\overline{\text{PTN}k}$) to MD.\\
+BN cascodes isolate the sinks; MD returns to VDD, so every sink always conducts.\\
+During the fold (ACT\_UG\,=\,1, timer-gated ACT\_U) Y\_P/Y\_N pull from W\_P/W\_N; otherwise they are dumped into VDD.\\[1mm]
+$I_{LSB} = I_{BT}\cdot\frac{27}{1024}\cdot\frac{1}{16}\approx 15$\,nA. One code $\approx$1.5\,mV at the fold; a positive code lowers the map peak. Codes come from word 29 (bank 0) / word 31 (bank 1) per branch q.};
+
+\sheetfoot{0}{-1.4}
+\end{circuitikz}
+\end{document}

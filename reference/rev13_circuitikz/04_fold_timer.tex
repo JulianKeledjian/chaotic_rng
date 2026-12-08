@@ -1,0 +1,190 @@
+\documentclass[border=5mm]{standalone}
+\input{common}
+\begin{document}
+\begin{circuitikz}[line width=.6pt]
+\sheettitle{-1}{26.5}{04 / FOLD\_TIMER --- fold one-shot}{Trimmed RC ramp from ACT\_U; a 5T comparator against VCM ends the fold by gating PHI\_U / ACT\_U (PHI\_UG, ACT\_UG feed INTEGRATION\_CMFB and PEAK\_TRIM).}
+
+% ======================================================================
+% RC chain
+% ======================================================================
+\def\yc{20}\def\yp{22.2}
+\node[pmos] (MSW) at (1.5,21.3) {};
+\node[sz,anchor=north east] at (1.0,20.85) {XMSW 4/0.28};
+\draw (MSW.S) node[vdd] {VDD};
+\draw[ctlw] (MSW.G) -- ++(-.4,0) node[left] {\ctl{ACT\_U\_B}};
+\draw (MSW.D) |- (3,\yc) node[circ] {};
+\node[below left,font=\scriptsize\ttfamily] at (3,\yc) {NS};
+
+\foreach \k/\rs/\rh/\fb in {0/4/77/0,1/4/29.5/0,2/4/10.4/0,3/8/23.5/0,4/16/50/0}{
+  \pgfmathsetmacro{\xa}{3+3.6*\k}
+  \pgfmathsetmacro{\xb}{\xa+3.6}
+  \pgfmathsetmacro{\xs}{\xa+1.5}
+  \pgfmathsetmacro{\xm}{\xa+0.75}
+  \draw (\xa,\yc) to[R, l_={$R_{TS\k}$ \rs\,k$\Omega$}] (\xb,\yc);
+  \draw (\xa,\yc) -- (\xa,\yp) to[nos, l_=\ctl{TFB\k}] (\xs,\yp)
+        to[R, l={$R_{TH\k}$ \rh\,k$\Omega$}] (\xb,\yp) -- (\xb,\yc);
+  \fill (\xa,\yp) circle(1.4pt); \fill (\xb,\yp) circle(1.4pt);
+  \node[circ] at (\xb,\yc) {};
+  \node[font=\scriptsize\ttfamily,anchor=north west,inner sep=1pt] at (\xs,\yp-.08) {NH\k};
+  \node[font=\scriptsize\ttfamily,below,inner sep=1.5pt] at (\xb,\yc-.05) {NF\k};
+  \node[american not port, rotate=-90, scale=.55] (IF\k) at (\xm,23.55) {};
+  \draw[ctlw] (IF\k.out) -- (\xm,22.45);
+  \draw[ctlw] (IF\k.in) -- ++(0,.35) node[above] {\ctl{TMR\_F\k}};
+  \node[sz,anchor=west] at (\xm+.3,23.6) {XIF\k};
+}
+\node[note,anchor=north west] at (3.2,18.6) {Stage $k$: $R_{TSk}$ in series; $R_{THk}$ is added in parallel when TMR\_F$k$\,=\,0 (TG XTF$k$, 1/0.28 N, 2/0.28 P, driven by the local inverter XIF$k$).\\
+F$k$\,=\,1 opens the bypass $\Rightarrow$ larger R $\Rightarrow$ longer fold. Steps $\Delta R\approx$ 0.2 / 0.5 / 1.1 / 2.0 / 3.9\,k$\Omega$ (binary fine trim, word 27 bits 4:0).\\
+$R_{TH0}$ is two 38.5\,k$\Omega$ segments in series (XRTH0A/B). All resistors ppolyf\_u\_1k, W\,=\,1\,\textmu m.};
+
+% R_TMF and RAMP rail
+\draw (21,\yc) to[R, l_={$R_{TMF}$ 6.1\,k$\Omega$}] (23.8,\yc) node[circ] (RAMPn) {};
+\node[above,font=\small\ttfamily\bfseries] at (23.8,\yc+.05) {RAMP};
+\draw (23.8,\yc) -- (40.6,\yc);
+
+% RAMP reset
+\node[nmos] (MRST) at (25.3,18.8) {};
+\draw (MRST.D) -- (25.3,\yc) node[circ] {};
+\draw (MRST.S) node[ground] {};
+\draw[ctlw] (MRST.G) -- ++(-.3,0) node[left] {\ctl{PHI\_U\_B}};
+\node[sz,anchor=west] at ([xshift=.5mm,yshift=-1mm]MRST.east) {XMRST 2/0.28};
+
+% fixed C_T
+\draw (28.3,\yc) node[circ] {} to[C, l={$C_T$ 161\,fF}] (28.3,17.9) node[ground] {};
+
+% switched caps
+\foreach \k/\x/\c/\w in {0/30.6/50/2,1/35.6/104/4,2/40.6/211/8}{
+  \draw (\x,\yc) node[circ] {} to[C, l={$C_{T\k}$ \c\,fF}] (\x,18.35);
+  \fill (\x,18.35) circle(1.4pt);
+  \node[font=\scriptsize\ttfamily,anchor=east] at (\x-.05,18.15) {NT\k};
+  \node[nmos] (MT\k) at (\x,16.95) {};
+  \draw (MT\k.D) -- (\x,18.35) -- (\x+1.05,18.35);
+  \draw (MT\k.S) node[ground] {};
+  \draw[ctlw] (MT\k.G) -- ++(-.25,0) node[left] {\ctl{TMR\_T\k}};
+  \node[nmos,xscale=-1] (MR\k) at (\x+1.05,16.95) {};
+  \draw (MR\k.D) -- (\x+1.05,18.35);
+  \draw (MR\k.S) node[ground] {};
+  \draw[ctlw] (MR\k.G) -- ++(.2,0) node[anchor=south west,inner sep=1pt,yshift=.6mm] {\ctl{PHI\_U\_B}};
+  \node[sz,anchor=north] at (\x+.5,15.95) {XMT\k\ \w/0.28,\ XMRT\k\ 1/0.28};
+}
+\node[note,anchor=north west] at (24.4,15.35) {Coarse trim TMR\_T2:0 (word 25 bits 3:1) adds 50/104/211\,fF to RAMP: $\approx$1.75\,ns per code.\\
+Bottom plates NT$k$ and RAMP are reset to VSS while PHI\_U\,=\,0.};
+
+% ======================================================================
+% 5T comparator
+% ======================================================================
+\def\yv{14.9}
+\draw (3.6,\yv) -- (10.4,\yv);
+\draw (7,\yv) node[vdd] {VDD};
+\node[pmos,xscale=-1] (MPD) at (5,13.9) {};
+\node[pmos] (MPO) at (9,13.9) {};
+\draw (MPD.S) -- (5,\yv) node[circ] {};
+\draw (MPO.S) -- (9,\yv) node[circ] {};
+\draw (MPD.G) -- (MPO.G);
+\draw (MPD.D) -- (5,12.4) node[circ] {} -- (6.25,12.4) -- (6.25,13.9) node[circ] {};
+\node[font=\scriptsize\ttfamily,anchor=north east] at (4.95,12.38) {NM};
+\node[nmos] (MNR) at (5,10.9) {};
+\node[nmos,xscale=-1] (MNP) at (9,10.9) {};
+\draw (MNR.D) -- (5,12.4);
+\draw (MNP.D) -- (MPO.D);
+\draw (MNR.S) |- (7,9.4) node[circ] {} -| (MNP.S);
+\node[font=\scriptsize\ttfamily,anchor=south west] at (7,9.4) {CT};
+\draw[biasw] (MNR.G) -- ++(-.35,0) node[left] {\bias{VCM}};
+\draw (MNP.G) -- ++(.35,0) node[right,font=\scriptsize\ttfamily\bfseries] {RAMP};
+\node[nmos] (MTL) at (7,8.45) {};
+\draw (MTL.D) -- (7,9.4);
+\draw[biasw] (MTL.G) -- ++(-.35,0) node[left] {\bias{BN}};
+\node[nmos] (MTE) at (7,6.55) {};
+\draw (MTL.S) -- (MTE.D);
+\node[font=\scriptsize\ttfamily,anchor=west] at (7.05,7.5) {NTL};
+\draw (MTE.S) node[ground] {};
+\node[sz,anchor=east] at (4.0,14.25) {XMPD 4/0.56};
+\node[sz,anchor=west] at (10.0,14.25) {XMPO 4/0.56};
+\node[sz,anchor=east] at (4.0,11.3) {XMNR 4/0.56};
+\node[sz,anchor=west] at (10.0,11.4) {XMNP 4/0.56};
+\node[sz,anchor=west] at (7.95,8.25) {XMTL 2/0.28};
+\node[sz,anchor=west] at (7.95,6.35) {XMTE 4/0.28};
+
+% TEN NAND
+\node[american nand port, scale=.75] (XNG) at (4.3,6.55) {};
+\draw (XNG.out) -- (MTE.G);
+\node[font=\scriptsize\ttfamily,above] at (5.55,6.55) {TEN};
+\draw[ctlw] (XNG.in 1) -- ++(-.45,0) node[left] {\ctl{PHI\_U\_B}};
+\draw[ctlw] (XNG.in 2) -- ++(-.45,0) node[left] {\ctl{TMR\_PG}};
+\node[sz,below] at (4.2,6.05) {XNG};
+
+% ======================================================================
+% Logic
+% ======================================================================
+\draw (9,12.4) node[circ] {} -- (11.6,12.4);
+\node[font=\scriptsize\ttfamily,above] at (10.4,12.4) {OC};
+\node[american not port, scale=.75, anchor=in] (XI1) at (11.6,12.4) {};
+\node[sz,below] at (XI1.south) {XI1};
+\node[american nand port, scale=.75] (XNS) at (16.2,11.6) {};
+\draw (XI1.out) -- ++(.5,0) |- (XNS.in 2);
+\node[font=\scriptsize\ttfamily,above] at (13.75,12.4) {EXP};
+\draw[ctlw] (XNS.in 1) -- ++(-.35,0) |- ++(0,1.4) node[left] {\ctl{TMR\_EN}};
+\node[sz,below] at (XNS.south) {XNS};
+\draw (XNS.out) -- (19.2,11.6) node[circ] {};
+\node[font=\scriptsize\ttfamily,above] at (18.4,11.6) {STOP\_B};
+
+\node[american nand port, scale=.75] (XNP) at (21.2,13.35) {};
+\node[american nand port, scale=.75] (XNA) at (21.2,9.85) {};
+\draw (19.2,11.6) |- (XNP.in 2);
+\draw (19.2,11.6) |- (XNA.in 1);
+\draw[ctlw] (XNP.in 1) -- ++(-.3,0) |- ++(0,.65) node[left] {\ctl{PHI\_U}};
+\draw[ctlw] (XNA.in 2) -- ++(-.3,0) |- ++(0,-.65) node[left] {\ctl{ACT\_U}};
+\node[sz,below] at (XNP.south) {XNP};
+\node[sz,above] at (XNA.north) {XNA};
+
+\node[american not port, scale=.75, anchor=in] (XIP) at (23.6,13.35) {};
+\node[american not port, scale=.75, anchor=in] (XIA) at (23.6,9.85) {};
+\draw (XNP.out) -- (XIP.in);
+\draw (XNA.out) -- (XIA.in);
+\node[sz,below] at (XIP.south) {XIP};
+\node[sz,above] at (XIA.north) {XIA};
+\draw (XIP.out) -- (27.4,13.35) node[ocirc] {} node[right,font=\small\ttfamily] {PHI\_UG};
+\draw (XIA.out) -- (27.4,9.85) node[ocirc] {} node[right,font=\small\ttfamily] {ACT\_UG};
+\draw (23.2,13.35) node[circ] {} |- (27.4,14.35) node[ocirc] {} node[right,font=\small\ttfamily] {PHI\_UG\_B};
+\draw (23.2,9.85) node[circ] {} |- (27.4,8.85) node[ocirc] {} node[right,font=\small\ttfamily] {ACT\_UG\_B};
+\node[note,anchor=north west] at (30.6,12.9) {PHI\_UG\,=\,PHI\_U$\cdot$STOP\_B\\ACT\_UG\,=\,ACT\_U$\cdot$STOP\_B\\STOP\_B\,=\,$\overline{\text{TMR\_EN}\cdot\text{EXP}}$\\EXP\,=\,1 when RAMP\,$>$\,VCM\\[1mm]
+PHI\_UG $\to$ D$\to$W route TGs (INTEGRATION\_CMFB)\\ACT\_UG $\to$ integrator sources and CMFB tail,\\ \hphantom{ACT\_UG $\to$ }PEAK\_TRIM output switches};
+
+% gate library note
+\node[note,anchor=north west] at (11.2,8.6) {NAND2: PMOS 2/0.28 $\times$2 parallel,\\ NMOS 2/0.28 $\times$2 series. INV: 1/0.28 N, 2/0.28 P.};
+
+% ======================================================================
+% Notes
+% ======================================================================
+\node[note,anchor=north west,text width=10.2cm] at (-1,4.7) {\textbf{Operation.} ACT\_U\,=\,1 turns XMSW on and RAMP charges through $R\approx$\,42\,k$\Omega$ (36\,k chain + $R_{TMF}$) into $C_T$\,+\,switched caps. When RAMP crosses VCM (1.65\,V) the comparator trips, STOP\_B falls and PHI\_UG / ACT\_UG end the fold, even though the digital UPDATE window is still open. PHI\_U\,=\,0 discharges RAMP.\\[1mm]
+\textbf{Trims.} Pulse $\approx 12.8 + 1.75\cdot$T\,ns at typical (word 25 bits 3:1, T\,=\,4 $\Rightarrow\approx$19.8\,ns); fine trim $\approx$0.105\,ns/code over F\,=\,0\ldots31 (word 27). Longer fold $\Rightarrow$ larger $\mu$.\\[1mm]
+\textbf{Power gate} TMR\_PG\,=\,1: TEN\,=\,PHI\_U, comparator biased only during the fold window. TMR\_EN\,=\,0 disables the one-shot (fold lasts UPDATE).};
+
+% ======================================================================
+% Timing sketch
+% ======================================================================
+\begin{scope}[shift={(14.6,0)}]
+\node[font=\small\bfseries,anchor=west] at (0,7.35) {Timing (one fold)};
+\def\ta{3.2}\def\tb{9.2}\def\tc{17}
+\draw[black!25] (\ta,0) -- (\ta,6.9); \draw[black!25] (\tc,0) -- (\tc,6.9);
+\draw[dashed,ctlc!70] (\tb,0) -- (\tb,6.9);
+% PHI_U / ACT_U
+\node[anchor=east,font=\scriptsize\ttfamily] at (2.9,5.95) {PHI\_U, ACT\_U};
+\draw[ctlc,thick] (.3,5.6) -- (\ta,5.6) -- (\ta,6.3) -- (\tc,6.3) -- (\tc,5.6) -- (19,5.6);
+% RAMP
+\node[anchor=east,font=\scriptsize\ttfamily] at (2.9,3.6) {RAMP};
+\draw[biasc,dashed] (3.0,4.0) -- (19,4.0) node[right,font=\scriptsize\ttfamily] {VCM};
+\draw[thick] (.3,3.2) -- (\ta,3.2)
+  plot[domain=0:13.8,samples=40] ({\ta+\x},{3.2+1.6*(1-exp(-\x/8.66))}) -- (\tc,3.2) -- (19,3.2);
+% STOP_B
+\node[anchor=east,font=\scriptsize\ttfamily] at (2.9,2.15) {STOP\_B};
+\draw[thick] (.3,2.5) -- (\tb,2.5) -- (\tb,1.8) -- (\tc+.15,1.8) -- (\tc+.15,2.5) -- (19,2.5);
+% PHI_UG / ACT_UG
+\node[anchor=east,font=\scriptsize\ttfamily] at (2.9,0.6) {PHI\_UG, ACT\_UG};
+\draw[thick] (.3,0.25) -- (\ta,0.25) -- (\ta,0.95) -- (\tb,0.95) -- (\tb,0.25) -- (19,0.25);
+\draw[<->] (\ta,-.25) -- node[below,font=\scriptsize] {fold $\approx$ 12.8\,+\,1.75\,T ns} (\tb,-.25);
+\draw[<->] (\tb,-.25) -- node[below,font=\scriptsize] {rest of UPDATE (quiet)} (\tc,-.25);
+\end{scope}
+
+\sheetfoot{-1}{-1.9}
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,201 @@
+\documentclass[border=5mm]{standalone}
+\input{common}
+% control-pin stub: \cin{x}{y}{dir angle}{length}{label}
+\newcommand{\cin}[5]{\pgfmathtruncatemacro{\opp}{mod(#3+180,360)}%
+  \draw[ctlw,-{Latex[length=1.6mm]}] ($(#1,#2)+(#3:#4)$) node[anchor=\opp,inner sep=1.5pt,align=center,text=ctlc,font=\scriptsize\ttfamily]{#5} -- (#1,#2);}
+% bias/ref stub into a block: \bin{x}{y}{dir}{label}
+\newcommand{\bin}[4]{\pgfmathtruncatemacro{\opp}{mod(#3+180,360)}%
+  \draw[biasw] (#1,#2) -- ++(#3:0.45) node[anchor=\opp,inner sep=1.5pt]{\bias{#4}};}
+\begin{document}
+\begin{circuitikz}[line width=0.6pt]
+\sheettitle{-8}{27.0}{01 \,/\, CHAOTIC\_RNG\_ANALOG --- top level (revision 13)}%
+{Tent-map entropy source: state on ping-pong capacitor banks, one StrongARM comparator used for coarse sign, entropy bit and the fold. 224 MOS. Detail on sheets 02--06.}
+
+% ---------------------------------------------------------------- BIAS
+\node[blk,minimum width=5.6cm,minimum height=9.6cm,anchor=north west] (bias) at (-8,21.2) {};
+\node[anchor=north,font=\bfseries] at (bias.north) {BIAS\_REFS\_V12};
+\node[anchor=north,note,text width=5.1cm,align=left] at ([yshift=-6mm]bias.north) {%
+ bandgap (VBG $\approx$1.21\,V) or VREF\_EXT\\
+ $\rightarrow$ V--I: $I_\mathrm{REF}=V_\mathrm{SEL}/136\,\mathrm{k}\Omega\approx 8.9\,\mu$A\\
+ $\rightarrow$ \bias{BN} $\approx$80\,\textmu A, \bias{BT} $\approx$9\,\textmu A, \bias{BP}\\[1mm]
+ BIAS\_SEL\,=\,0: legacy resistors from VDD\\[1mm]
+ ladder 320k/10k/10k/320k + 3 unity\\ buffers, 1\,pF decap each:\\
+ \bias{VRP} 1.70\,V \; \bias{VCM} 1.65\,V \; \bias{VRN} 1.60\,V\\[1mm]
+ sheet 06};
+\cin{-8}{13.6}{180}{0.7}{BIAS\_SEL\\BIAS\_SEL\_B}
+\cin{-8}{12.6}{180}{0.7}{REF\_SEL\\REF\_SEL\_B}
+\draw (-8,14.8) -- ++(-0.8,0) node[ocirc]{} node[left]{\nt{VREF\_EXT}};
+\draw (-8,15.6) -- ++(-0.8,0) node[ocirc]{} node[left]{\nt{VBG}};
+\node[note,anchor=east] at (-9.6,16.4) {analogue pins};
+% outputs on right edge
+\foreach \y/\n in {13.0/BN,12.5/BP,12.0/BT,14.2/VCM}{
+  \draw[biasw] (-2.4,\y) -- ++(0.6,0) node[right,inner sep=1.5pt]{\bias{\n}};}
+
+% ---------------------------------------------------------------- STORAGE BANKS (mini schematic)
+\node[grp,minimum width=10.3cm,minimum height=9.6cm,anchor=north west] (bankbox) at (-0.4,21.2) {};
+\node[anchor=north west,font=\bfseries] at (bankbox.north west) {\;STORAGE\_BANKS};
+\node[anchor=north east,note] at (bankbox.north east) {sheet 03\;};
+% buses first: VRP/VRN rails, HS read bus, W write bus
+\draw[biasw] (-2.4,20.2) -- (8.2,20.2);  \node[above right,inner sep=1pt] at (-2.4,20.2) {\bias{VRP}};
+\draw[biasw] (-2.4,19.6) -- (8.2,19.6);  \node[below right,inner sep=1pt] at (-2.4,19.6) {\bias{VRN}};
+\draw (1.35,15.5) -- (12.0,15.5);  \node[above,inner sep=1pt] at (11.2,15.5) {}; % HS_P
+\draw (3.65,15.0) -- (12.0,15.0);  % HS_N
+\draw (0.65,12.9) -- (9.3,12.9);   % W_P
+\draw (2.95,12.4) -- (9.7,12.4);   % W_N
+\node[above,inner sep=1pt] at (9.2,15.5) {\nt{HS\_P}};
+\node[below,inner sep=1pt] at (9.2,15.0) {\nt{HS\_N}};
+\node[above,inner sep=1pt] at (8.4,12.9) {\nt{W\_P}};
+\node[below,inner sep=1pt] at (8.4,12.4) {\nt{W\_N}};
+% one capacitor side: \bankside{x}{name}{rail y}{bank}{H/W bus y: HS, W}{P-side?}
+\newcommand{\bankside}[6]{%
+  \ifnum#6=1 \draw (#1,20.2) node[circ]{} -- (#1,19.3); \draw[xover] (#1,19.8) -- (#1,19.3);
+  \else \draw (#1,19.6) node[circ]{} -- (#1,19.3); \fi
+  \draw (#1,19.3) to[nos,l=\ctl{P#4}] (#1,18.0) -- (#1,17.6) node[circ](n#2){};
+  \node[right,inner sep=1.5pt] at (n#2) {\nt{#2}};
+  \draw (n#2) -- ++(-1.0,0) to[C] ++(0,-1.2) node[ground,scale=.6]{};
+  \node[anchor=east,inner sep=1pt,font=\scriptsize] at ($(n#2)+(-1.3,-0.6)$) {.59p};
+  \draw (n#2) -- (#1,17.3) node[circ]{};
+  \draw (#1-0.35,17.3) -- (#1+0.35,17.3);
+  \draw (#1+0.35,17.3) to[nos,l=\ctl{H#4}] (#1+0.35,16.0) -- (#1+0.35,15.5);
+  \ifnum#6=1 \node[circ] at (#1+0.35,15.5) {};
+  \else \draw[xover] (#1+0.35,15.7) -- (#1+0.35,15.0) node[circ]{}; \fi
+  \draw (#1-0.35,17.3) -- (#1-0.35,16.0); \draw[xover] (#1-0.35,16.0) -- (#1-0.35,14.7);
+  \draw (#1-0.35,14.7) to[nos,l_=\ctl{W#4}] (#1-0.35,13.4) -- (#1-0.35,12.9);
+  \ifnum#6=1 \node[circ] at (#1-0.35,12.9) {};
+  \else \draw[xover] (#1-0.35,13.1) -- (#1-0.35,12.4) node[circ]{}; \fi}
+\bankside{1.0}{B0P}{20.2}{0}{}{1}
+\bankside{3.3}{B0N}{19.6}{0}{}{0}
+\bankside{5.6}{B1P}{20.2}{1}{}{1}
+\bankside{7.9}{B1N}{19.6}{1}{}{0}
+\node[note,anchor=north west,text width=8.9cm] at (-0.3,11.45) {%
+ Ping-pong: one bank is read (H$\to$HS) while the other is preset to VRP/VRN (P) and then written (W).
+ Banks swap every acquisition. Caps 0.59\,pF MIM to VSS; switches are CMOS TGs (2/0.28 N, 4/0.28 P).};
+
+% ---------------------------------------------------------------- CAL_ZERO
+\draw[biasw] (10.4,18.6) -- (12.6,18.6) node[right,inner sep=1pt]{\bias{VCM}};
+\draw (10.8,15.5) node[circ]{} to[nos,l=\ctl{CAL\_Z}] (10.8,18.6) node[circ]{};
+\draw (11.8,15.0) node[circ]{} -- (11.8,15.3);
+\draw[xover] (11.8,15.3) -- (11.8,15.9);
+\draw (11.8,15.9) to[nos,l_=\ctl{CAL\_Z}] (11.8,18.6) node[circ]{};
+\node[grp,fit={(10.3,15.7) (12.5,19.0)},inner sep=1mm] (calz) {};
+\node[anchor=south,font=\footnotesize\bfseries] at (calz.north) {CAL\_ZERO};
+
+% ---------------------------------------------------------------- STATE BUFFERS
+\draw (12.0,15.5) -- (13.0,15.5) -- (13.0,16.6) -- (14.0,16.6);
+\node[op amp,noinv input up,scale=0.62,anchor=+] (BUFP) at (14.0,16.6) {};
+\draw (BUFP.-) -- ++(-0.25,0) |- ([yshift=-5mm]BUFP.out) -- (BUFP.out);
+\node[font=\scriptsize,above,inner sep=1pt] at ([yshift=4mm]BUFP.center) {XBUFP};
+\draw (12.0,15.0) -- (13.4,15.0) -- (13.4,13.2) -- (14.0,13.2);
+\node[op amp,noinv input up,scale=0.62,anchor=+] (BUFN) at (14.0,13.2) {};
+\draw (BUFN.-) -- ++(-0.25,0) |- ([yshift=-5mm]BUFN.out) -- (BUFN.out);
+\node[font=\scriptsize,above,inner sep=1pt] at ([yshift=4mm]BUFN.center) {XBUFN};
+\node[note,anchor=south,align=center] at (15.4,17.9) {UNITY\_BUFFER $\times$2\\(\bias{BN}), sheet 03};
+\draw (BUFP.out) -- (BUFP.out -| 17.6,0) coordinate (hp);
+\draw (BUFN.out) -- (BUFN.out -| 17.6,0) coordinate (hn);
+\node[above,inner sep=1pt] at ($(BUFP.out)!.5!(hp)$) {\nt{H\_P}};
+\node[above,inner sep=1pt] at ($(BUFN.out)!.5!(hn)$) {\nt{H\_N}};
+
+% ---------------------------------------------------------------- STRONGARM latch
+\node[blk,minimum width=6.4cm,minimum height=8.0cm,anchor=north west] (latch) at (17.6,19.2) {};
+\node[anchor=north,font=\bfseries] at (latch.north) {STRONGARM\_FS};
+\node[anchor=north,note,text width=5.8cm] at ([yshift=-5.5mm]latch.north) {%
+ cross-coupled core, sensing nodes LP/LN, precharge PC\_B\\[1mm]
+ pair A (H$_P\!\to$D$_P$, H$_N\!\to$D$_N$), 8/0.56, $R_\mathrm{deg}$ 2\,k\\
+ pair B anti-parallel (H$_N\!\to$D$_P$, H$_P\!\to$D$_N$)\\[1mm]
+ tails TA, TB: L/M/H = 1\,:\,3.25\,:\,5.5 (\bias{BN})\\
+ 5-bit fold steering TA$\leftrightarrow$TB\\[1mm]
+ coarse A=H,B=L $\;\to q=\mathrm{sign}(x)$\\
+ entropy A=M,B=M + trim DAC $\to$ raw bit\\
+ fold: $q$=1 A=H,B=L;\; $q$=0 A=L,B=H\\[1mm]
+ PHI\_L: LP$\leftrightarrow$D$_P$, LN$\leftrightarrow$D$_N$ \hfill sheet 02};
+
+\draw[ctlw,-{Latex[length=1.6mm]}] (16.6,10.3) -| (18.4,11.2);
+\node[anchor=east,align=right,inner sep=1.5pt] at (16.6,10.3) {\ctl{PC\_B, PHI\_L, PHI\_L\_B}\\\ctl{E\_AL/AM/AH, E\_BL/BM/BH}\\\ctl{STR\_A0..4, STR\_B0..4}};
+\bin{20.4}{11.2}{-90}{BN}
+% outputs
+\draw (24.0,16.6) -- (25.6,16.6) node[ocirc]{} node[right]{\nt{LATCH\_P}};
+\draw (24.0,15.4) -- (25.6,15.4) node[ocirc]{} node[right]{\nt{LATCH\_N}};
+\node[note,anchor=north west] at (24.2,15.0) {to digital\\(latch\_p\_i / latch\_n\_i)};
+
+% ---------------------------------------------------------------- TRIM DAC
+\node[blk,minimum width=6.4cm,minimum height=3.4cm,anchor=north west] (dac) at (17.6,25.4) {};
+\node[anchor=north,font=\bfseries] at (dac.north) {SEGMENTED\_TRIM\_DAC};
+\node[anchor=north,note,text width=5.9cm] at ([yshift=-5.5mm]dac.north) {%
+ 5 binary slices (1..16 u) + 15$\times$32 u thermometer + 1 fixed u;
+ unit = $I_\mathrm{BT}/1024$ sink, steered to LP, LN or VCM (disabled). Command 256+trim. \hfill sheet 05};
+\draw (19.6,22.0) -- (19.6,19.2) node[pos=.5,left,inner sep=1pt]{\nt{LP}};
+\draw (22.0,22.0) -- (22.0,19.2) node[pos=.5,right,inner sep=1pt]{\nt{LN}};
+\cin{17.6}{24.6}{180}{0.6}{SP0..4, SPT0..14\\SN0..4, SNT0..14\\ET, ET\_B}
+\bin{24.0}{24.0}{0}{BT}
+\bin{24.0}{23.3}{0}{VCM}
+
+% ---------------------------------------------------------------- INTEGRATOR
+\node[blk,minimum width=6.4cm,minimum height=4.2cm,anchor=north west] (int) at (17.6,9.0) {};
+\node[anchor=north,font=\bfseries] at (int.north) {INTEGRATION\_CMFB};
+\node[anchor=north,note,text width=5.9cm] at ([yshift=-5.5mm]int.north) {%
+ PHI\_UG: TG D$_P\!\to$W$_P$, D$_N\!\to$W$_N$\\
+ ACT\_UG: PMOS sources 24/1 into W$_P$, W$_N$;\\
+ CMFB (W$_P$,W$_N$ vs VCM) sets B\_CM;\\
+ idle: B\_CM clamped to BP \hfill sheet 03};
+\draw (19.6,11.2) -- (19.6,9.0) node[pos=.45,left,inner sep=1pt]{\nt{D\_P}};
+\draw (22.0,11.2) -- (22.0,9.0) node[pos=.45,right,inner sep=1pt]{\nt{D\_N}};
+\bin{24.0}{5.4}{0}{BN}
+\bin{24.0}{5.0}{0}{BP}
+\bin{21.0}{4.8}{-90}{VCM}
+\draw (22.6,4.8) -- ++(0,-0.6) node[ocirc]{} node[below]{\nt{B\_CM}};
+% W bus back to the banks (the state loop)
+\draw (17.6,7.6) -- (9.3,7.6) node[pos=.06,above,inner sep=1pt]{\nt{W\_P}};
+\draw (17.6,6.6) -- (9.7,6.6) node[pos=.06,below,inner sep=1pt]{\nt{W\_N}};
+\draw (9.3,12.9) -- (9.3,7.6);
+\draw[xover] (9.3,12.6) -- (9.3,12.2);
+\draw (9.7,12.4) -- (9.7,6.6);
+\node[note,anchor=east,align=right] at (9.1,9.6) {state loop:\\integrator $\to$ W bus\\$\to$ bank being written};
+
+% ---------------------------------------------------------------- PEAK TRIM
+\node[blk,minimum width=5.0cm,minimum height=3.4cm,anchor=north west] (pt) at (10.6,5.6) {};
+\node[anchor=north,font=\bfseries] at (pt.north) {PEAK\_TRIM};
+\node[anchor=north,note,text width=4.6cm] at ([yshift=-5.5mm]pt.north) {%
+ 7-bit signed sink, $\times 2^k$; PTP$k\to$W$_P$, PTN$k\to$W$_N$, else dump; only while ACT\_UG. Sets the map peak. \hfill sheet 05};
+\draw (12.0,7.6) node[circ]{} -- (12.0,6.8); \draw[xover] (12.0,6.8) -- (12.0,5.6);
+\draw (13.0,6.6) node[circ]{} -- (13.0,5.6);
+\cin{10.6}{3.6}{180}{0.6}{PTP0..6\\PTN0..6}
+\bin{13.0}{2.2}{-90}{BT}
+\bin{14.2}{2.2}{-90}{BN}
+
+% ---------------------------------------------------------------- FOLD TIMER
+\node[blk,minimum width=6.0cm,minimum height=5.2cm,anchor=north west] (tmr) at (27.4,9.0) {};
+\node[anchor=north,font=\bfseries] at (tmr.north) {FOLD\_TIMER};
+\node[anchor=north,note,text width=5.5cm] at ([yshift=-5.5mm]tmr.north) {%
+ ACT\_U starts an RC ramp (5-stage trimmed R, 161\,fF + 3 switched C);
+ comparator RAMP$>$VCM ends the fold:\\
+ PHI\_UG = PHI\_U$\cdot\overline{\mathrm{STOP}}$, ACT\_UG = ACT\_U$\cdot\overline{\mathrm{STOP}}$\\
+ pulse $\approx$12.8+1.75$\cdot$T ns; fine F $\approx$0.1\,ns/code\\
+ TMR\_EN=0: fold lasts UPDATE clocks \hfill sheet 04};
+\cin{33.4}{8.0}{0}{0.6}{PHI\_U, PHI\_U\_B\\ACT\_U, ACT\_U\_B}
+\cin{33.4}{5.6}{0}{0.6}{TMR\_EN, TMR\_PG\\TMR\_T0..2\\TMR\_F0..4}
+\bin{29.0}{3.8}{-90}{BN}
+\bin{30.2}{3.8}{-90}{VCM}
+\draw[ctlw,-{Latex[length=1.6mm]}] (27.4,7.6) -- (24.0,7.6) node[pos=.5,above,inner sep=1pt]{\ctl{PHI\_UG, \_B}};
+\draw[ctlw,-{Latex[length=1.6mm]}] (27.4,6.6) -- (24.0,6.6) node[pos=.5,below,inner sep=1pt]{\ctl{ACT\_UG, \_B}};
+\draw[ctlw] (26.4,6.6) node[circ]{} -- (26.4,1.2) -- (9.6,1.2) -- (9.6,2.8);
+\draw[ctlw,-{Latex[length=1.6mm]}] (9.6,2.8) -- (10.6,2.8);
+\node[above,inner sep=1pt] at (17.0,1.2) {\ctl{ACT\_UG, ACT\_UG\_B}};
+
+% ---------------------------------------------------------------- explanation panel
+\node[anchor=north west,text width=10.2cm,align=left,inner sep=0,font=\footnotesize] at (27.4,25.4) {%
+\textbf{State loop (one acquisition)}\\[1mm]
+$x[n]$ = differential voltage on the source bank.\\[1mm]
+\begin{tabular}{@{}l@{\;\;}l@{}}
+C\_ROUTE/EVAL & H$_\mathrm{src}$: bank $\to$ HS $\to$ buffers $\to$ latch;\\ & tails A=H,B=L: $q=\mathrm{sign}(x)$\\
+E\_SETTLE/EVAL & tails A=M,B=M, DAC on LP/LN: raw bit\\
+PRESET & P$_\mathrm{dst}$: destination bank $\leftarrow$ VRP/VRN (+100\,mV)\\
+U\_ROUTE/UPDATE & PHI\_L off, PHI\_U on: D $\to$ W $\to$ dst bank;\\ & tails by $q$ $\Rightarrow$ $I_{D_P}\!-\!I_{D_N}\propto|x|$;\\ & timer ends the fold\\
+U\_RELEASE & isolate; swap banks\\
+\end{tabular}\\[2mm]
+Result: $x[n{+}1] = P - \mu\,|x[n]|$ (tent map).\\
+$\mu$: fold time (timer T, F) and steering STR; peak $P$: PEAK\_TRIM; fold-point offset: coarse trim via CAL\_ZERO + DAC.\\[2mm]
+\textbf{Observation pins} (also LVS ports): B0P/B0N, B1P/B1N, HS\_P/N, H\_P/N, D\_P/N, LP/LN, W\_P/N, B\_CM, BN, BP, BT, VRP, VCM, VRN.};
+
+\sheetfoot{-8}{-0.6}
+\end{circuitikz}
+\end{document}

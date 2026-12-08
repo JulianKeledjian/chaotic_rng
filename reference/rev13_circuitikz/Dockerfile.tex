@@ -1,0 +1,7 @@
+# Throwaway TeX Live image for building these sheets (not part of ic-design).
+#   docker build -t texbuild:local -f Dockerfile.tex .
+FROM ubuntu:24.04
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+      --no-install-recommends texlive-latex-extra texlive-pictures \
+      texlive-fonts-recommended lmodern poppler-utils pdf2svg \
+ && rm -rf /var/lib/apt/lists/*

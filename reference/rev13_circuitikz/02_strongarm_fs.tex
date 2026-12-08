@@ -1,0 +1,239 @@
+\documentclass[border=5mm]{standalone}
+\input{common}
+% --- local helpers -------------------------------------------------------
+% \szr{node}{text}: size label right of a device; \szl: left of it
+\newcommand{\szr}[2]{\node[sz,anchor=west,align=left] at ([xshift=1mm]#1.east) {#2};}
+\newcommand{\szl}[2]{\node[sz,anchor=east,align=right] at ([xshift=-1mm]#1.west) {#2};}
+\newcommand{\jn}[1]{\fill #1 circle(1.6pt);}
+\begin{document}
+\begin{circuitikz}[line width=.6pt]
+\sheettitle{-5}{31.6}{02 / STRONGARM\_FS \,--\, comparator and fold engine}
+  {One physical latch: regenerative core, precharge, PHI\_L routes, normal pair A, anti-parallel pair B, three switched tails per pair, 5-bit fold steering, output buffers. 47 MOS.}
+
+% ======================= supply rail ======================================
+\draw (-2,27) -- (38,27);
+\draw (18,27) -- (18,27.6) node[vcc]{VDD};
+
+% ======================= regenerative core ================================
+\node[pmos,xscale=-1] (MPP) at (12,25) {};
+\node[pmos]           (MPN) at (24,25) {};
+\node[nmos,xscale=-1] (MNP) at (12,20.3) {};
+\node[nmos]           (MNN) at (24,20.3) {};
+\draw (MPP.S) -- (12,27); \jn{(12,27)}
+\draw (MPN.S) -- (24,27); \jn{(24,27)}
+\draw (MPP.D) -- (MNP.D);
+\draw (MPN.D) -- (MNN.D);
+\node[sz,anchor=east] at (11.3,25.3) {MPP};\node[sz,anchor=east] at (11.3,24.8) {\wl{5}{0.28}};
+\node[sz,anchor=west] at (24.7,25.3) {MPN};\node[sz,anchor=west] at (24.7,24.8) {\wl{5}{0.28}};
+\node[sz,anchor=east] at (11.3,20.6) {MNP};\node[sz,anchor=east] at (11.3,20.1) {\wl{2.5}{0.28}};
+\node[sz,anchor=west] at (24.7,20.6) {MNN};\node[sz,anchor=west] at (24.7,20.1) {\wl{2.5}{0.28}};
+% gate columns: x=14 carries ON (gates of OP side), x=22 carries OP
+\draw (MPP.G) -| (14,22) ; \draw (MNP.G) -| (14,22);
+\draw (MPN.G) -| (22,22.6); \draw (MNN.G) -| (22,22.6);
+% OP -> x=22 (crosses x=14), ON -> x=14 (crosses x=22)
+\draw (12,22.6) -- (22,22.6); \jn{(12,22.6)}\jn{(22,22.6)}
+\draw (24,22) -- (14,22);     \jn{(24,22)}\jn{(14,22)}
+\node[anchor=south,font=\small\bfseries] at (16.6,22.6) {OP};
+\node[anchor=north,font=\small\bfseries] at (19.4,22) {ON};
+\node[note,anchor=north] at (18,21.2) {cross-coupled:\\gates of MPP/MNP = ON\\gates of MPN/MNN = OP};
+
+% ======================= precharge PMOS ===================================
+\node[pmos]           (PR2) at (5,25) {};
+\node[pmos]           (PR0) at (8,25) {};
+\node[pmos,xscale=-1] (PR1) at (28,25) {};
+\node[pmos,xscale=-1] (PR3) at (31,25) {};
+\foreach \m/\x in {PR2/5,PR0/8,PR1/28,PR3/31}{\draw (\m.S) -- (\x,27); \jn{(\x,27)}}
+\draw[ctlw] (PR2.G) -- ++(-.35,0) node[left]{\ctl{PC\_B}};
+\draw[ctlw] (PR0.G) -- ++(-.35,0) node[left]{\ctl{PC\_B}};
+\draw[ctlw] (PR1.G) -- ++(.35,0) node[right]{\ctl{PC\_B}};
+\draw[ctlw] (PR3.G) -- ++(.35,0) node[right]{\ctl{PC\_B}};
+\node[sz,anchor=west,align=left] at (5.55,24.0) {MPR2\\\wl{4}{0.28}};
+\node[sz,anchor=west,align=left] at (8.55,24.0) {MPR0\\\wl{4}{0.28}};
+\node[sz,anchor=east,align=right] at (27.45,24.0) {MPR1\\\wl{4}{0.28}};
+\node[sz,anchor=east,align=right] at (30.45,24.0) {MPR3\\\wl{4}{0.28}};
+% PR0 -> OP, PR1 -> ON
+\draw (PR0.D) -- (8,22.6); \jn{(8,22.6)}
+\draw (PR1.D) -- (28,22); \jn{(28,22)}
+% PR2 -> LP, PR3 -> LN (drawn before the OP/ON extensions so those bridge them)
+\draw (PR2.D) -- (5,18.5);
+\draw (PR3.D) -- (31,18.5);
+
+% ======================= output buffers (OUTBUF = INV) ====================
+\node[pmos,xscale=-1] (BPP) at (-1,25) {};
+\node[nmos,xscale=-1] (BPN) at (-1,20.3) {};
+\draw (BPP.S) -- (-1,27); \jn{(-1,27)}
+\draw (BPP.D) -- (BPN.D);
+\draw (BPN.S) node[ground]{};
+\draw (BPP.G) -| (0.6,22.6); \draw (BPN.G) -| (0.6,22.6);
+\draw (8,22.6) -- (0.6,22.6); \jn{(0.6,22.6)}
+\draw (12,22.6) -- (8,22.6);
+\draw (-1,21.8) -- (-3.6,21.8) node[ocirc]{} node[left,font=\small\bfseries]{LATCH\_P};\jn{(-1,21.8)}
+\node[sz,anchor=east,align=right] at (-1.6,25.5) {XOP: INV\\P \wl{2}{0.28}};
+\node[sz,anchor=east,align=right] at (-1.6,20.0) {N \wl{1}{0.28}};
+
+\node[pmos] (BNP) at (37,25) {};
+\node[nmos] (BNN) at (37,20.3) {};
+\draw (BNP.S) -- (37,27); \jn{(37,27)}
+\draw (BNP.D) -- (BNN.D);
+\draw (BNN.S) node[ground]{};
+\draw (BNP.G) -| (35.4,22); \draw (BNN.G) -| (35.4,22);
+\draw (28,22) -- (35.4,22); \jn{(35.4,22)}
+\draw (24,22) -- (28,22);
+\draw (37,22.8) -- (39.6,22.8) node[ocirc]{} node[right,font=\small\bfseries]{LATCH\_N};\jn{(37,22.8)}
+\node[sz,anchor=west,align=left] at (37.6,25.5) {XON: INV\\P \wl{2}{0.28}};
+\node[sz,anchor=west,align=left] at (37.6,20.0) {N \wl{1}{0.28}};
+\draw (38,27) -- (37,27);
+
+% ======================= LP / LN sensing nodes ============================
+\draw (MNP.S) -- (12,18.5);
+\draw (MNN.S) -- (24,18.5);
+\draw (5,18.5) -- (12,18.5); \jn{(12,18.5)}\jn{(9.5,18.5)}
+\draw (31,18.5) -- (24,18.5); \jn{(24,18.5)}\jn{(26.5,18.5)}
+\node[anchor=south,font=\small\bfseries] at (6.4,18.5) {LP};
+\node[anchor=south,font=\small\bfseries] at (29.6,18.5) {LN};
+\draw (9.5,18.5) to[C,l_={$C_{LP}$ 55\,fF}] (9.5,16.6) node[ground]{};
+\draw (26.5,18.5) to[C,l={$C_{LN}$ 55\,fF}] (26.5,16.6) node[ground]{};
+% LP/LN ports (trim-DAC current enters here)
+\draw (5,18.5) -- (5,17.2) -- (-3.6,17.2) node[ocirc]{} node[left,align=right,font=\small]{\textbf{LP}\\[-1pt]\scriptsize$\leftarrow$ trim DAC};
+\jn{(5,18.5)}
+\draw (31,18.5) -- (31,17.2) -- (39.6,17.2) node[ocirc]{} node[right,align=left,font=\small]{\textbf{LN}\\[-1pt]\scriptsize$\leftarrow$ trim DAC};
+\jn{(31,18.5)}
+
+% ======================= PHI_L routes (TG) ================================
+\draw (12,18.5) to[nos,l_=\ctl{PHI\_L}] (12,15.3) -- (12,13.5);
+\draw (24,18.5) to[nos,l=\ctl{PHI\_L}] (24,15.3) -- (24,12.5);
+\node[sz,anchor=west,align=left] at (12.5,16.1) {XTGLP\\TG \wl{2}{0.28} N,\, \wl{4}{0.28} P};
+\node[sz,anchor=east,align=right] at (23.5,16.1) {XTGLN\\TG \wl{2}{0.28} N,\, \wl{4}{0.28} P};
+
+% ======================= input pairs ======================================
+\node[nmos]           (MAP) at (8,10.5) {};
+\node[nmos]           (MAN) at (13,10.5) {};
+\node[nmos,xscale=-1] (MBP) at (23,10.5) {};
+\node[nmos,xscale=-1] (MBN) at (28,10.5) {};
+\draw (MAP.G) -- ++(-.35,0) node[left,font=\small\bfseries]{H\_P};
+\draw (MAN.G) -- ++(-.35,0) node[left,font=\small\bfseries]{H\_N};
+\draw (MBP.G) -- ++(.35,0) node[right,font=\small\bfseries]{H\_N};
+\draw (MBN.G) -- ++(.35,0) node[right,font=\small\bfseries]{H\_P};
+\node[sz,anchor=west,align=left] at (8.55,10.75) {MAP\\\wl{8}{0.56}};
+\node[sz,anchor=west,align=left] at (13.55,10.75) {MAN\\\wl{8}{0.56}};
+\node[sz,anchor=east,align=right] at (22.45,10.75) {MBP\\\wl{8}{0.56}};
+\node[sz,anchor=east,align=right] at (27.45,10.75) {MBN\\\wl{8}{0.56}};
+% drains: D_P = MAP + MBP (y=13.5), D_N = MAN + MBN (y=12.5)
+\draw (MAN.D) -- (13,12.5);
+\draw (MBN.D) -- (28,12.5);
+\draw (13,12.5) -- (39.6,12.5) node[ocirc]{} node[right,align=left,font=\small]{\textbf{D\_N}\\[-1pt]\scriptsize$\rightarrow$ integrator (PHI\_UG)};
+\draw (MAP.D) -- (8,13.5);
+\draw (MBP.D) -- (23,13.5);
+\draw (-3.6,13.5) node[ocirc]{} node[left,align=right,font=\small]{\textbf{D\_P}\\[-1pt]\scriptsize integrator (PHI\_UG) $\leftarrow$} -- (23,13.5);
+\jn{(8,13.5)}\jn{(12,13.5)}\jn{(24,12.5)}\jn{(28,12.5)}
+\node[note,anchor=north] at (18,14.9) {pair B gates reversed: same drain nodes};
+% degeneration
+\draw (MAP.S) to[R,l_={2\,k$\Omega$}] (8,7.2);
+\draw (MAN.S) to[R,l_={2\,k$\Omega$}] (13,7.2);
+\draw (MBP.S) to[R,l={2\,k$\Omega$}] (23,7.2);
+\draw (MBN.S) to[R,l={2\,k$\Omega$}] (28,7.2);
+\node[sz] at (9.2,8.25) {XRAM};\node[sz] at (14.2,8.25) {XRAN};
+\node[sz] at (21.8,8.25) {XRBP};\node[sz] at (26.8,8.25) {XRBN};
+
+% ======================= tails ============================================
+\draw (2.6,7.2) -- (15,7.2); \draw (21,7.2) -- (33.4,7.2);
+\node[anchor=south,font=\small\bfseries] at (4.2,7.2) {TA};
+\node[anchor=south,font=\small\bfseries] at (31.8,7.2) {TB};
+\jn{(8,7.2)}\jn{(13,7.2)}\jn{(23,7.2)}\jn{(28,7.2)}
+% tail A: L M H at x = 3, 6.5, 10 ; tail B: H M L at x = 26, 29.5, 33
+\foreach \x/\lv/\w [count=\i] in {2.6/L/2,6/M/6.5,9.6/H/11}{
+  \node[nmos] (SA\i) at (\x,5.2) {};
+  \node[nmos] (IA\i) at (\x,2.6) {};
+  \draw (SA\i.D) -- (\x,7.2);
+  \draw (SA\i.S) -- (IA\i.D);
+  \draw (IA\i.S) node[ground]{};
+  \draw[ctlw] (SA\i.G) -- ++(-.3,0) node[left]{\ctl{E\_A\lv}};
+  \draw[biasw] (IA\i.G) -- ++(-.3,0) node[left]{\bias{BN}};
+  \node[sz,anchor=west] at (\x+.55,5.2) {\wl{4}{0.28}};
+  \node[sz,anchor=west] at (\x+.55,2.6) {\wl{\w}{0.28}};
+}
+\jn{(6,7.2)}
+\foreach \x/\lv/\w [count=\i] in {33.4/L/2,30/M/6.5,26.4/H/11}{
+  \node[nmos,xscale=-1] (SB\i) at (\x,5.2) {};
+  \node[nmos,xscale=-1] (IB\i) at (\x,2.6) {};
+  \draw (SB\i.D) -- (\x,7.2);
+  \draw (SB\i.S) -- (IB\i.D);
+  \draw (IB\i.S) node[ground]{};
+  \draw[ctlw] (SB\i.G) -- ++(.3,0) node[right]{\ctl{E\_B\lv}};
+  \draw[biasw] (IB\i.G) -- ++(.3,0) node[right]{\bias{BN}};
+  \node[sz,anchor=east] at (\x-.55,5.2) {\wl{4}{0.28}};
+  \node[sz,anchor=east] at (\x-.55,2.6) {\wl{\w}{0.28}};
+}
+\jn{(30,7.2)}\jn{(26.4,7.2)}\jn{(9.6,7.2)}
+\node[note,anchor=north,align=center] at (6,1.4) {tail A: XMSAL/AM/AH over XMIAL/AM/AH\\mirror ratio 1 : 3.25 : 5.5 of BN};
+\node[note,anchor=north,align=center] at (30,1.4) {tail B: XMSBL/BM/BH over XMIBL/BM/BH\\mirror ratio 1 : 3.25 : 5.5 of BN};
+
+% ======================= fold steering (STR) ==============================
+\node[nmos]           (STA) at (15,5.2) {};
+\node[nmos,xscale=-1] (STB) at (21,5.2) {};
+\node[nmos]           (STU) at (18,2.6) {};
+\draw (STA.D) -- (15,7.2);
+\draw (STB.D) -- (21,7.2);
+\draw (STA.S) |- (18,3.95) -| (STB.S);
+\draw (STU.D) -- (18,3.95); \jn{(18,3.95)}
+\draw (STU.S) node[ground]{};
+\draw[ctlw] (STA.G) -- ++(-.3,0) node[left]{\ctl{STR\_Ak}};
+\draw[ctlw] (STB.G) -- ++(.3,0) node[right]{\ctl{STR\_Bk}};
+\draw[biasw] (STU.G) -- ++(-.3,0) node[left]{\bias{BN}};
+\node[sz,anchor=west,align=left] at (15.5,5.35) {XMSAk\\\wl{0.5}{0.28}\,$\times2^k$};
+\node[sz,anchor=east,align=right] at (20.5,5.35) {XMSBk\\\wl{0.5}{0.28}\,$\times2^k$};
+\node[sz,anchor=west,align=left] at (18.55,2.6) {XMSUk\\\wl{0.5}{2.87}\,$\times2^k$};
+\node[anchor=south] at (18,4.0) {\nt{NSUk}};
+\draw[grp] (12.65,1.1) rectangle (23.35,6.75);
+\node[note,anchor=north,align=center] at (18,1.0) {fold steering, bits $k=0\ldots4$ (weights 1, 2, 4, 8, 16)\\each unit current goes to TA or TB: moves current between pairs};
+
+% ======================= non-junction crossings (bridges) =================
+\draw[xover] (14,22.25) -- (14,22.95);   % OP line over ON gate column
+\draw[xover] (22,21.65) -- (22,22.35);   % ON line over OP gate column
+\draw[xover] (5,22.25) -- (5,22.95);     % OP line over PR2 drain (LP)
+\draw[xover] (31,21.65) -- (31,22.35);   % ON line over PR3 drain (LN)
+\draw[xover] (22.65,12.5) -- (23.35,12.5); % MBP drain over D_N
+\jn{(8,22.6)}\jn{(28,22)}\jn{(12,22.6)}\jn{(22,22.6)}\jn{(24,22)}\jn{(14,22)}
+
+% ======================= side panel =======================================
+\node[anchor=north west,align=left,text width=12.2cm,inner sep=0,font=\small] at (43.6,28.4) {%
+\textbf{Tail selects per comparison / fold}\\[1.5mm]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\hline
+Phase & tail A & tail B\\\hline
+Coarse ($q=\mathrm{sign}\,x$) & H & L\\
+Entropy (raw bit) & M & M\\
+Fold, $q=1$ & H & L\\
+Fold, $q=0$ & L & H\\\hline
+\end{tabular}\\[1.5mm]
+L / M / H: one E\_x branch enabled per tail (1 : 3.25 : 5.5).\\
+Fold steering (word 27, STR\_A/B$k$) moves current\\
+between TA and TB at constant total, lowering $\mu$.\\[3mm]
+\textbf{Signal path}\\[1mm]
+Pair A ($+g_m$): MAP gate H\_P $\rightarrow$ D\_P; MAN gate H\_N $\rightarrow$ D\_N.\\
+Pair B ($-g_m$): MBP gate H\_N $\rightarrow$ D\_P; MBN gate H\_P $\rightarrow$ D\_N.\\
+$i_{D_P}-i_{D_N}\;\propto\;(g_{mA}-g_{mB})\,(H_P-H_N)$, sign set by\\
+which tail is high, so the fold drive is $\propto |x|$.\\[3mm]
+\textbf{Phases}\\[1mm]
+\ctl{PC\_B}=0: OP, ON, LP, LN precharged to VDD.\\
+\ctl{PHI\_L}=1 (compare): drains D\_P/D\_N discharge LP/LN;\\
+\quad the regenerative pair resolves OP/ON.\\
+\ctl{PHI\_L}=0 (fold): the latch is isolated; D\_P/D\_N\\
+\quad drive the write bus through the integrator.\\[3mm]
+\textbf{Top-level connections}\\[1mm]
+H\_P/H\_N $\leftarrow$ state buffers XBUFP/XBUFN (sheet 03).\\
+LP/LN $\leftarrow$ SEGMENTED\_TRIM\_DAC current (sheet 05).\\
+D\_P/D\_N $\rightarrow$ INTEGRATION\_CMFB TGs on PHI\_UG $\rightarrow$\\
+\quad W\_P/W\_N (sheet 03).\\
+LATCH\_P/N $\rightarrow$ digital (latch\_p\_i / latch\_n\_i).\\
+\bias{BN} $\leftarrow$ BIAS\_REFS\_V12 (sheet 06).\\[3mm]
+\textbf{Device count}\\[1mm]
+core 4 + precharge 4 + TG 4 + pairs 4 + tails 12\\
++ steering 15 (5 bits $\times$ 3) + OUTBUF 4 = 47 MOS;\\
+plus 4 poly resistors and 2 MIM capacitors.};
+\draw[black!30] (42.6,28.4) -- (42.6,0);
+
+\sheetfoot{-5}{-1.6}
+\end{circuitikz}
+\end{document}

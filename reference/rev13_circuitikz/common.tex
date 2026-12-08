@@ -1,0 +1,41 @@
+% Shared preamble for the revision-13 CHAOTIC_RNG_ANALOG sheets.
+% Each sheet: \documentclass[border=5mm]{standalone} \input{common} ...
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{calc,arrows.meta,positioning,fit,backgrounds}
+
+\definecolor{ctlc}{RGB}{170,30,30}     % digital controls from analog_ctrl_o
+\definecolor{biasc}{RGB}{20,70,170}    % bias nets BN/BP/BT, references
+\definecolor{blkfill}{RGB}{244,246,250}
+\definecolor{notec}{RGB}{90,90,90}
+
+\ctikzset{tripoles/mos style/arrows, tripoles/pmos style/emptycircle,
+          bipoles/length=1.0cm, monopoles/vcc/arrow=Stealth}
+\tikzset{
+  >=Latex,
+  every node/.style={font=\small},
+  blk/.style={draw,thick,rounded corners=1.5mm,fill=blkfill,align=center,inner sep=2.5mm},
+  grp/.style={draw=black!35,dashed,rounded corners=2mm},
+  note/.style={font=\footnotesize,align=left,text=notec},
+  sz/.style={font=\scriptsize,text=notec},           % W/L annotations
+  ctlw/.style={ctlc},                                  % control wire
+  biasw/.style={biasc},                                % bias wire
+  xover/.style={preaction={draw=white,line width=4.5pt}}, % non-junction crossing
+}
+% Text helpers
+\newcommand{\ctl}[1]{\textcolor{ctlc}{\scriptsize\ttfamily #1}}      % control label
+\newcommand{\bias}[1]{\textcolor{biasc}{\scriptsize\ttfamily #1}}    % bias label
+\newcommand{\nt}[1]{{\scriptsize\ttfamily #1}}                       % net label
+\newcommand{\wl}[2]{{\scriptsize\textcolor{notec}{#1/#2}}}           % W/L
+% Sheet title: \sheettitle{x}{y}{Title}{Subtitle}
+\newcommand{\sheettitle}[4]{%
+  \node[anchor=north west,font=\LARGE\bfseries,inner sep=0] (sheetT) at (#1,#2) {#3};
+  \node[anchor=north west,font=\normalsize,text=notec,inner sep=0] at ([yshift=-2mm]sheetT.south west) {#4};}
+% Footer legend line: \sheetfoot{x}{y}
+\newcommand{\sheetfoot}[2]{%
+  \node[anchor=south west,note,inner sep=0] at (#1,#2) {CHAOTIC\_RNG\_ANALOG rev.~13 \;|\; GF180MCU-D 3.3\,V \;|\;
+  \textcolor{ctlc}{red}: digital control \;|\; \textcolor{biasc}{blue}: bias \;|\;
+  switch labelled X = CMOS transmission gate (N gate X, P gate X\_B) \;|\;
+  W/L in \textmu m \;|\; NMOS body VSS, PMOS well VDD \;|\; source: netlists/digital\_gf180mcu/chaotic\_rng\_analog.spice};}
