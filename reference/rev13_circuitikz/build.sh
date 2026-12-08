@@ -32,3 +32,5 @@ if [[ -n "${ALL:-}" ]]; then
     -c 'pdfunite $(ls pdf/0*.pdf) chaotic_rng_analog_rev13.pdf'
 fi
 echo "built: ${SHEETS[*]}"
+# drawing-convention check (1 mm grid, 1 pt / 2.5 pt strokes)
+( cd "$HERE" && python3 check_grid.py $(printf 'svg/%s.svg ' "${SHEETS[@]}") ) || echo "grid/stroke check: violations (see above)"

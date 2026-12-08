@@ -7,9 +7,9 @@
 \usepackage{amsmath}
 \usepackage[american]{circuitikz}
 \usetikzlibrary{calc,arrows.meta,positioning,fit,decorations.pathreplacing}
-\ctikzset{bipoles/length=0.9cm, monopoles/vcc/arrow=Stealth}
+\input{gridstyle}
+\ctikzset{monopoles/vcc/arrow=Stealth}
 \tikzset{>=Latex, every node/.style={font=\small},
-  hop/.style={preaction={draw=white,line width=4.5pt}},
   ann/.style={font=\footnotesize,align=center},
   ctl/.style={dashed,-{Latex[length=1.6mm]}},
   blkf/.style={draw,thick,align=center,inner sep=2mm}}
@@ -19,8 +19,8 @@
   \draw (#1,#2) node[circ]{} to[nos,l_=$\phi_{P#4}$] (#1,#3) node[circ]{};
   \node[anchor=south west,inner sep=1pt,font=\footnotesize] at (#1,#3) {$B_{#4}^{#5}$};
   \draw (#1,#3) to[C] ++(0,-1.0) node[ground]{};
-  \draw (#1,#3) -- ++(0.75,0) to[nos,l=$\phi_{H#4}$] ++(0,-1.2) coordinate (hb);
-  \draw (#1,#3) -- ++(-0.75,0) to[nos,l_=$\phi_{W#4}$] ++(0,-1.2) coordinate (wb);
+  \draw (#1,#3) -- ++(0.8,0) to[nos,l=$\phi_{H#4}$] ++(0,-1.2) coordinate (hb);
+  \draw (#1,#3) -- ++(-0.8,0) to[nos,l_=$\phi_{W#4}$] ++(0,-1.2) coordinate (wb);
   \ifnum#8=1
     \draw (wb) -- (wb |- 0,#7) node[circ]{};
     \draw[hop] (hb) -- (hb |- 0,#6) node[circ]{};
@@ -31,28 +31,28 @@
 % differential-in / differential-out transconductor triangle.
 % \gmcell{name}{x}{y}{label}: anchors name+ (upper input), name- , nameop, nameom (outputs)
 \newcommand{\gmcell}[4]{%
-  \draw[thick] (#2-0.9,#3+1.0) -- (#2+1.0,#3) -- (#2-0.9,#3-1.0) -- cycle;
-  \coordinate (#1+) at (#2-0.9,#3+0.5); \coordinate (#1-) at (#2-0.9,#3-0.5);
-  \coordinate (#1op) at (#2+0.4,#3+0.316); \coordinate (#1om) at (#2+0.4,#3-0.316);
-  \node[font=\scriptsize] at (#2-0.72,#3+0.5) {$+$}; \node[font=\scriptsize] at (#2-0.72,#3-0.5) {$-$};
+  \draw[thick] (#2-1.0,#3+1.0) -- (#2+1.0,#3) -- (#2-1.0,#3-1.0) -- cycle;
+  \coordinate (#1+) at (#2-1.0,#3+0.5); \coordinate (#1-) at (#2-1.0,#3-0.5);
+  \coordinate (#1op) at (#2+0.4,#3+0.3); \coordinate (#1om) at (#2+0.4,#3-0.3);
+  \node[font=\scriptsize] at (#2-0.8,#3+0.5) {$+$}; \node[font=\scriptsize] at (#2-0.8,#3-0.5) {$-$};
   \node[font=\footnotesize] at (#2-0.2,#3) {#4};}
 \begin{document}
-\begin{circuitikz}[line width=0.55pt]
+\begin{circuitikz}
 
 % =====================================================================  (a)
 % ---------------- capacitor banks, + half (top) and - half (bottom)
 \draw (0.1,11) -- (6.0,11);  \node[left] at (0.1,11) {$V_{RP}$};
 \draw (0.1,-1) -- (6.0,-1);  \node[left] at (0.1,-1) {$V_{RN}$};
 \draw (-0.1,7.6) -- (13.8,7.6);    % W+
-\draw (2.1,7.0) -- (9.8,7.0);      % HS+
-\draw (2.1,-4.4) -- (10.4,-4.4);   % HS-
+\draw (2.2,7.0) -- (9.8,7.0);      % HS+
+\draw (2.2,-4.4) -- (10.4,-4.4);   % HS-
 \draw (-0.1,-5.0) -- (14.4,-5.0);  % W-
-\bankcol{1.35}{11}{9.6}{0}{+}{7.0}{7.6}{1}
-\bankcol{4.75}{11}{9.6}{1}{+}{7.0}{7.6}{1}
-\bankcol{1.35}{-1}{-2.4}{0}{-}{-4.4}{-5.0}{0}
-\bankcol{4.75}{-1}{-2.4}{1}{-}{-4.4}{-5.0}{0}
-\node[ann] at (1.35,11.55) {bank 0};
-\node[ann] at (4.75,11.55) {bank 1};
+\bankcol{1.4}{11}{9.6}{0}{+}{7.0}{7.6}{1}
+\bankcol{4.8}{11}{9.6}{1}{+}{7.0}{7.6}{1}
+\bankcol{1.4}{-1}{-2.4}{0}{-}{-4.4}{-5.0}{0}
+\bankcol{4.8}{-1}{-2.4}{1}{-}{-4.4}{-5.0}{0}
+\node[ann] at (1.4,11.6) {bank 0};
+\node[ann] at (4.8,11.6) {bank 1};
 \node[font=\footnotesize,above] at (0.4,7.6) {$W^{+}$};
 \node[font=\footnotesize,below] at (0.4,-5.0) {$W^{-}$};
 \node[font=\footnotesize,above] at (6.2,7.0) {$HS^{+}$};
@@ -65,12 +65,12 @@
 
 % ---------------- integrator sources and common-mode feedback (left)
 \draw (-3.4,7.6) -- (-0.1,7.6); \draw (-3.4,-5.0) -- (-0.1,-5.0);
-\draw (-1.6,10.6) node[vcc]{$V_{DD}$} to[cI,l=$I_\mathrm{CS}$,name=ICSP] (-1.6,9.1)
+\draw (-1.6,10.6) node[vcc]{$V_{DD}$} to[cI,l=$I_\mathrm{CS}$,name=ICSP] (-1.6,9.0)
       to[nos,l=$\phi_A$] (-1.6,7.6) node[circ]{};
-\draw (-2.0,-7.9) -- (-1.2,-7.9); \node[below] at (-1.6,-7.9) {$V_{DD}$};
-\draw (-1.6,-7.9) to[cI,l_=$I_\mathrm{CS}$,name=ICSN] (-1.6,-6.4) to[nos,l_=$\phi_A$] (-1.6,-5.0) node[circ]{};
-\node[op amp,noinv input up,scale=0.8] (CM) at (-4.4,1.3) {};
-\node[ann,below] at ([yshift=-4mm]CM.center) {CMFB};
+\draw (-2.0,-7.8) -- (-1.2,-7.8); \node[below] at (-1.6,-7.8) {$V_{DD}$};
+\draw (-1.6,-7.8) to[cI,l_=$I_\mathrm{CS}$,name=ICSN] (-1.6,-6.4) to[nos,l_=$\phi_A$] (-1.6,-5.0) node[circ]{};
+\node[op amp,noinv input up] (CM) at (-4.4,1.3) {};
+\node[ann,below] at ([yshift=-7mm]CM.center) {CMFB};
 \coordinate (avg) at (-6.4,0 |- CM.+);
 \draw (-3.4,7.6) -- (-6.4,7.6) to[R,l_=$R$] (-6.4,4.6) -- (avg);
 \draw (-3.4,-5.0) -- (-6.4,-5.0) to[R,l=$R$] (-6.4,-2.0) -- (avg);
@@ -78,8 +78,8 @@
 \node[ann,anchor=south west] at (avg) {$\tfrac12(W^{+}\!+W^{-})$};
 \draw (CM.-) -- ++(-0.3,0) node[left,font=\footnotesize]{$V_{CM}$};
 \draw (CM.out) -- (-2.4,0 |- CM.out) node[circ](bcm){};
-\draw (bcm) -- (-2.4,9.85) -- ($(ICSP.center)+(-0.3,0)$);
-\draw (bcm) -- (-2.4,-7.15) -- ($(ICSN.center)+(-0.3,0)$);
+\draw (bcm) -- (-2.4,9.8) -- (-1.9,9.8);
+\draw (bcm) -- (-2.4,-7.1) -- (-1.9,-7.1);
 \draw[hop] (-2.4,7.9) -- (-2.4,7.3);  \draw (-2.4,7.9) -- (-2.4,7.3);
 \draw[hop] (-2.4,-4.7) -- (-2.4,-5.3); \draw (-2.4,-4.7) -- (-2.4,-5.3);
 \node[font=\footnotesize,anchor=south west,inner sep=1pt] at (-2.35,2.0) {$V_{B,CM}$};
@@ -93,8 +93,8 @@
 \draw (hnj) -- (10.4,4.5) -- (GA-);
 \draw[hop] (10.1,0.5) -- (10.7,0.5); \draw (10.1,0.5) -- (10.7,0.5);
 % tail current sources
-\draw (11.6,4.26) to[cI,l_=$I_A$,name=TA] (11.6,3.1) node[ground]{};
-\draw (11.6,0.26) to[cI,l_=$I_B$,name=TB] (11.6,-0.9) node[ground]{};
+\draw (11.6,4.3) to[cI,l_=$I_A$,name=TA] (11.6,3.1) node[ground]{};
+\draw (11.6,0.3) to[cI,l_=$I_B$,name=TB] (11.6,-0.9) node[ground]{};
 % outputs summed onto D+ / D-
 \draw (GAop) -- (13.8,0 |- GAop) node[circ]{};
 \draw (GBop) -- (13.8,0 |- GBop) node[circ](dpb){};
@@ -106,8 +106,8 @@
 \node[font=\footnotesize,anchor=east] at (13.75,3.0) {$D^{+}$};
 \node[font=\footnotesize,anchor=west] at (14.45,-1.0) {$D^{-}$};
 % peak trim sinks on the write bus
-\draw (12.6,7.6) node[circ]{} to[cI,l_=$I_\mathrm{PK}^{+}$,name=PKP] (12.6,6.3) node[ground]{};
-\draw (12.2,-5.0) node[circ]{} to[cI,l_=$I_\mathrm{PK}^{-}$,name=PKN] (12.2,-6.3) node[ground]{};
+\draw (12.6,7.6) node[circ]{} to[cI,l_=$I_\mathrm{PK}^{+}$,name=PKP] (12.6,6.2) node[ground]{};
+\draw (12.2,-5.0) node[circ]{} to[cI,l_=$I_\mathrm{PK}^{-}$,name=PKN] (12.2,-6.4) node[ground]{};
 
 % ---------------- comparator route, trim DAC, regenerative latch
 \draw (13.8,5.8) node[circ]{} -- (15.0,5.8) to[nos,l=$\phi_L$] (16.4,5.8) -- (19.4,5.8);
@@ -153,12 +153,11 @@
 \begin{scope}[shift={(16.9,-8.4)}]
   \draw (0,4.2) node[vcc]{$V_{DD}$} to[nos,l_=$\phi_{U}^{\,\mathrm{dig}}$] (0,2.9) to[vR,l_=$R_T(F)$] (0,1.6) node[circ](ramp){};
   \draw (ramp) to[vC,l_=$C_T(T)$] (0,0.3) node[ground]{};
-  \node[op amp,noinv input up,scale=0.6,anchor=+] (TC) at (1.2,1.6) {};
-  \draw (ramp) -- (TC.+);
-  \draw (TC.-) -- ++(-0.25,0) node[left,font=\footnotesize]{$V_{CM}$};
-  \node[and port,scale=0.65,anchor=in 2] (AG) at (3.3,1.3) {};
-  \draw (TC.out) -- ++(0.25,0) |- (AG.in 2);
-  \node[ocirc] at ($(AG.in 2)+(-0.05,0)$) {};
+  \node[op amp,scale=0.5,anchor=-] (TC) at (1.2,1.6) {};
+  \draw (ramp) -- (TC.-);
+  \draw (TC.+) -- ++(-0.3,0) node[left,font=\footnotesize]{$V_{CM}$};
+  \node[and port,anchor=in 2] (AG) at (3.1,1.4) {};
+  \draw (TC.out) -- (AG.in 2);
   \draw (AG.in 1) -- ++(-0.3,0) -- ++(0,0.8) node[above,font=\footnotesize]{$\phi_{U}^{\,\mathrm{dig}}$};
   \draw[-{Latex[length=1.8mm]}] (AG.out) -- ++(0.7,0) node[right,font=\footnotesize]{$\phi_A,\ \phi_U$};
   \node[ann,anchor=north west] at (0.6,0.6) {fold ends when ramp\\crosses $V_{CM}$:\\$T_\mathrm{fold}\approx 20$\,ns $\Rightarrow \mu$};
@@ -178,18 +177,18 @@
   \newcommand{\row}[3]{\node[anchor=east,font=\footnotesize] at (-0.2,#1+0.05) {#2};
      \draw #3;}
   % rows: y is the low level, y-0.6 the high level (yscale=-1: larger y is lower)
-  \row{0.8}{$\phi_{H,\mathrm{src}}$}{(-0.1,1.15) -- (0,1.15) -- (0,0.55) -- (15.4,0.55) -- (15.4,1.15) -- (15.6,1.15)}
-  \row{1.8}{$\phi_L$}{(-0.1,2.15) -- (0,2.15) -- (0,1.55) -- (2.8,1.55) -- (2.8,2.15) -- (4.4,2.15) -- (4.4,1.55) -- (7.5,1.55) -- (7.5,2.15) -- (15.6,2.15)}
-  \row{2.8}{$\phi_E$ (eval)}{(-0.1,3.15) -- (1.3,3.15) -- (1.3,2.55) -- (2.8,2.55) -- (2.8,3.15) -- (6.0,3.15) -- (6.0,2.55) -- (7.5,2.55) -- (7.5,3.15) -- (15.6,3.15)}
-  \row{3.8}{tails A/B}{(-0.1,4.15) -- (15.6,4.15)}
+  \row{0.8}{$\phi_{H,\mathrm{src}}$}{(-0.1,1.1) -- (0,1.1) -- (0,0.5) -- (15.4,0.5) -- (15.4,1.1) -- (15.6,1.1)}
+  \row{1.8}{$\phi_L$}{(-0.1,2.1) -- (0,2.1) -- (0,1.5) -- (2.8,1.5) -- (2.8,2.1) -- (4.4,2.1) -- (4.4,1.5) -- (7.5,1.5) -- (7.5,2.1) -- (15.6,2.1)}
+  \row{2.8}{$\phi_E$ (eval)}{(-0.1,3.1) -- (1.3,3.1) -- (1.3,2.5) -- (2.8,2.5) -- (2.8,3.1) -- (6.0,3.1) -- (6.0,2.5) -- (7.5,2.5) -- (7.5,3.1) -- (15.6,3.1)}
+  \row{3.8}{tails A/B}{(-0.1,4.1) -- (15.6,4.1)}
   \foreach \x/\t in {2.05/{H/L},6.75/{M/M},12.85/{$q$ ? H/L : L/H}}
      \node[font=\scriptsize,fill=white,inner sep=1pt] at (\x,3.85) {\t};
-  \row{4.8}{$I_\mathrm{DAC}$ on}{(-0.1,5.15) -- (4.4,5.15) -- (4.4,4.55) -- (7.5,4.55) -- (7.5,5.15) -- (15.6,5.15)}
-  \row{5.8}{$\phi_{P,\mathrm{dst}}$}{(-0.1,6.15) -- (8.3,6.15) -- (8.3,5.55) -- (11.1,5.55) -- (11.1,6.15) -- (15.6,6.15)}
-  \row{6.8}{$\phi_U,\ \phi_{W,\mathrm{dst}}$}{(-0.1,7.15) -- (10.1,7.15) -- (10.1,6.55) -- (14.6,6.55) -- (14.6,7.15) -- (15.6,7.15)}
-  \row{7.8}{$\phi_A$}{(-0.1,8.15) -- (11.1,8.15) -- (11.1,7.55) -- (13.2,7.55) -- (13.2,8.15) -- (15.6,8.15)}
-  \draw[dashed,gray] (13.2,7.55) -- (14.6,7.55) -- (14.6,8.15);
-  \draw[<->] (11.1,8.55) -- (13.2,8.55) node[pos=.5,below,font=\scriptsize]{$T_\mathrm{fold}$ (one-shot)};
+  \row{4.8}{$I_\mathrm{DAC}$ on}{(-0.1,5.1) -- (4.4,5.1) -- (4.4,4.5) -- (7.5,4.5) -- (7.5,5.1) -- (15.6,5.1)}
+  \row{5.8}{$\phi_{P,\mathrm{dst}}$}{(-0.1,6.1) -- (8.3,6.1) -- (8.3,5.5) -- (11.1,5.5) -- (11.1,6.1) -- (15.6,6.1)}
+  \row{6.8}{$\phi_U,\ \phi_{W,\mathrm{dst}}$}{(-0.1,7.1) -- (10.1,7.1) -- (10.1,6.5) -- (14.6,6.5) -- (14.6,7.1) -- (15.6,7.1)}
+  \row{7.8}{$\phi_A$}{(-0.1,8.1) -- (11.1,8.1) -- (11.1,7.5) -- (13.2,7.5) -- (13.2,8.1) -- (15.6,8.1)}
+  \draw[dashed,gray] (13.2,7.5) -- (14.6,7.5) -- (14.6,8.1);
+  \draw[<->] (11.1,8.5) -- (13.2,8.5) node[pos=.5,below,font=\scriptsize]{$T_\mathrm{fold}$ (one-shot)};
   \node[font=\scriptsize,anchor=west,text=gray] at (13.3,7.95) {without one-shot};
   % phase groups
   \draw[decorate,decoration={brace,amplitude=4pt}] (0,-0.75) -- (2.8,-0.75) node[pos=.5,above=3pt,font=\footnotesize]{coarse: $q=\mathrm{sign}(x)$};

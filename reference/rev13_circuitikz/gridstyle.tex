@@ -1,0 +1,33 @@
+% Geometry and stroke conventions shared by every sheet (input after circuitikz).
+%
+%  * Grid: every wire vertex, junction and component pin lies on a 1 mm grid.
+%    Coordinates are in cm with at most one decimal (0.1 cm = 1 mm).
+%  * Strokes: thin lines 1 pt, thick lines 2.5 pt (PostScript points, 1/72 in,
+%    so the PDF/SVG carry exactly 1 and 2.5).
+%
+% Symbol geometry (bipoles/length = 1 cm) chosen so every pin is on grid when
+% the symbol's centre is on grid:
+%   nmos/pmos (height 1.2): D/S at +-6 mm, G at -7 mm       (scale 1 only)
+%   pnp (height 1.2):       E/C at +-6 mm, B at -6 mm       (scale 1 only)
+%   op amp (1.6 x 1.2):     +/- at (-8, -+4) mm, out (8, 0)  (scale 1 or 0.5)
+%   not port:               in/out at -+5 mm                (scale 1 only)
+%   and/nand port:          place with anchor=out on grid; in 1/in 2 at (-11, +-2) mm
+% Two-terminal parts (R, C, switches, sources) are on grid when their end
+% points are. Do not use transform shape / scale on scopes or other node scales.
+\ctikzset{bipoles/length=1.0cm,
+  tripoles/nmos/height=1.2, tripoles/pmos/height=1.2, tripoles/pnp/height=1.2,
+  tripoles/op amp/width=1.6, tripoles/op amp/height=1.2, tripoles/op amp/input height=0.6667,
+  thickness=2.5, bipoles/thickness=2.5, tripoles/thickness=2.5, quadpoles/thickness=2.5,
+  multipoles/thickness=2.5, monopoles/ground/thickness=2.5, monopoles/rground/thickness=2.5}
+\tikzset{
+  every picture/.append style={line width=1bp, execute at begin picture={\gridorigin}},
+  ultra thin/.style={line width=1bp}, very thin/.style={line width=1bp},
+  thin/.style={line width=1bp}, semithick/.style={line width=1bp},
+  thick/.style={line width=2.5bp}, very thick/.style={line width=2.5bp},
+  ultra thick/.style={line width=2.5bp},
+  hop/.style={preaction={draw=white,line width=5bp}},
+  xover/.style={preaction={draw=white,line width=5bp}},
+}
+% Invisible origin marker for check_grid.py: put \gridorigin first in each picture.
+\definecolor{gridorigin}{RGB}{255,254,253}
+\newcommand{\gridorigin}{\draw[gridorigin,line width=1bp] (0,0) -- (0,0.1);}

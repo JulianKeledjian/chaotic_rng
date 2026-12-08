@@ -9,11 +9,11 @@
   \draw (#1,18) to[nos,l=\ctl{#3}] (#1,19.3);   \vx{#1}{19.3}{#6}   \node[circ] at (#1,#6) {};
   \draw (#1+1,18) to[nos,l=\ctl{#4}] (#1+1,19.3); \vx{#1+1}{19.3}{#7} \node[circ] at (#1+1,#7) {};
   \draw (#1+2,18) to[nos,l=\ctl{#5}] (#1+2,16.7); \vx{#1+2}{16.7}{#8} \node[circ] at (#1+2,#8) {};
-  \draw (#1+1,18) node[circ]{} to[C] (#1+1,16.95) node[ground]{};
+  \draw (#1+1,18) node[circ]{} to[C] (#1+1,17.0) node[ground]{};
   \node[font=\scriptsize,anchor=east] at (#1+0.62,17.45) {#9};
   \node[font=\footnotesize\bfseries\ttfamily,anchor=south] at (#1+1.5,18.02) {#2};}
 \begin{document}
-\begin{circuitikz}[line width=0.6pt]
+\begin{circuitikz}
 \sheettitle{0}{27.4}{03 / State path: storage banks, state buffers, CAL\_ZERO, integrator + CMFB}%
 {STORAGE\_BANKS (XBANK), UNITY\_BUFFER (XBUFP, XBUFN), CAL\_ZERO (XCALZ), INTEGRATION\_CMFB (XINT) \,---\, the loop that stores $x[n]$ and integrates $x[n{+}1]$}
 
@@ -49,16 +49,16 @@
 \draw[grp] (19.2,18.1) rectangle (22.1,22.9);
 \node[anchor=north west,font=\footnotesize\bfseries] at (19.25,24.0) {CAL\_ZERO};
 \node[anchor=north west,note] at (19.25,23.55) {(XCALZ) TG 1/0.28, 2/0.28};
-\draw (20,20.2) node[circ]{} to[nos,l=\ctl{CAL\_Z}] (20,18.75) node[below]{\bias{VCM}};
-\draw (21,20.8) node[circ]{} to[nos,l_=\ctl{CAL\_Z}] (21,22.25) node[above]{\bias{VCM}};
+\draw (20,20.2) node[circ]{} to[nos,l=\ctl{CAL\_Z}] (20,18.7) node[below]{\bias{VCM}};
+\draw (21,20.8) node[circ]{} to[nos,l_=\ctl{CAL\_Z}] (21,22.3) node[above]{\bias{VCM}};
 
 % =========================================================================
 % STATE BUFFERS
 % =========================================================================
 % XBUFN as a symbol
-\node[op amp,scale=0.8] (BN) at (27.6,24.6) {};
+\node[op amp] (BN) at (27.6,24.6) {};
 \draw (23.2,20.8) |- (BN.+);
-\draw (BN.out) -- ++(0.5,0) coordinate(bno) node[circ]{} |- ++(-2.3,0.95) coordinate(bnt) |- (BN.-);
+\draw (BN.out) -- (28.9,24.6) coordinate(bno) node[circ]{} -- (28.9,25.8) -- (26.4,25.8) -- (26.4,25.0) -- (BN.-);
 \draw (bno) -- (40,24.6) node[ocirc]{} node[right,align=left]{\nt{H\_N}\\[-1pt]\scriptsize to latch (02)};
 \node[anchor=west,font=\scriptsize,align=left] at (26.2,23.45) {XBUFN\,: same circuit};
 \node[anchor=north west,align=left,text width=9.4cm] at (30.3,27.1) {\footnotesize\textbf{UNITY\_BUFFER} (two-stage, Miller-compensated follower), drawn once below.\\
@@ -75,8 +75,8 @@
   \draw (MPL.S) -- (2,7.6) node[circ]{};  \draw (MPR.S) -- (5,7.6) node[circ]{};
   \draw (MPL.D) -- (MNL.D); \draw (MPR.D) -- (MNR.D);
   \draw (MPL.G) -- (MPR.G);
-  \draw (3.2,6.5) node[circ]{} -- (3.2,5.25) -- (2,5.25) node[circ]{};
-  \node[font=\scriptsize\ttfamily,anchor=east] at (1.95,5.25) {NL};
+  \draw (3.2,6.5) node[circ]{} -- (3.2,5.3) -- (2,5.3) node[circ]{};
+  \node[font=\scriptsize\ttfamily,anchor=east] at (1.95,5.3) {NL};
   \node[sz,anchor=east] at (1.85,6.85) {MPL};   \node[sz,anchor=east] at (1.85,6.15) {8/0.56};
   \node[sz,anchor=west] at (5.1,6.85) {MPR};   \node[sz,anchor=west] at (5.1,6.15) {8/0.56};
   \node[sz,anchor=west] at (2.1,4.35) {MNL};   \node[sz,anchor=west] at (2.1,3.65) {4/0.56};
@@ -99,9 +99,9 @@
   \node[sz,anchor=west] at (9.6,6.85) {MOP};   \node[sz,anchor=west] at (9.6,5.95) {8/0.28};
   \node[sz,anchor=west] at (9.6,3.35) {MON};   \node[sz,anchor=west] at (9.6,2.65) {2/0.28};
   % NR to output gate, Miller RC
-  \draw (5,5.25) node[circ]{} -- (8.3,5.25) |- (MOP.G);
-  \node[font=\scriptsize\ttfamily,anchor=south] at (5.6,5.25) {NR};
-  \draw (6.6,5.25) node[circ]{} -- (6.6,4.4) to[R,l_={\scriptsize $R_Z$ 5k}] (7.95,4.4) to[C,l_={\scriptsize $C_C$ 94f}] (9.5,4.4) node[circ]{};
+  \draw (5,5.3) node[circ]{} -- (8.3,5.3) -- (8.3,6.5) -- (8.8,6.5);
+  \node[font=\scriptsize\ttfamily,anchor=south] at (5.6,5.3) {NR};
+  \draw (6.6,5.3) node[circ]{} -- (6.6,4.4) to[R,l_={\scriptsize $R_Z$ 5k}] (8.0,4.4) to[C,l_={\scriptsize $C_C$ 94f}] (9.5,4.4) node[circ]{};
   % output and unity feedback
   \draw (9.5,4.4) -- (11.3,4.4) node[circ]{} -- (14.5,4.4) node[ocirc]{} node[right,align=left]{\nt{H\_P}\\[-1pt]\scriptsize to latch (02)};
   \node[font=\scriptsize\ttfamily,anchor=south] at (10.6,4.4) {OUT};
@@ -158,18 +158,18 @@
   \node[font=\scriptsize\ttfamily,anchor=north] at (12.25,4.35) {NTAIL};
   \draw (MS1.D) -- (11,8.1) -- (13.5,8.1) -- (MS2.D);
   \draw (MR1.D) -- (16.5,8.1) -- (19,8.1) -- (MR2.D);
-  \node[pmos,xscale=-1] (MCL) at (12.25,9.6) {};
-  \node[pmos] (MCR) at (17.75,9.6) {};
-  \draw (MCL.D) -- (12.25,8.1) node[circ]{};
-  \draw (MCR.D) -- (17.75,8.1) node[circ]{};
+  \node[pmos,xscale=-1] (MCL) at (12.2,9.6) {};
+  \node[pmos] (MCR) at (17.8,9.6) {};
+  \draw (MCL.D) -- (12.2,8.1) node[circ]{};
+  \draw (MCR.D) -- (17.8,8.1) node[circ]{};
   \draw (MCL.S) node[vdd]{};  \draw (MCR.S) node[vdd]{};
   \draw (MCL.G) -- (MCR.G);
-  \draw (13.6,9.6) node[circ]{} -- (13.6,8.6) -- (12.25,8.6) node[circ]{};
+  \draw (13.6,9.6) node[circ]{} -- (13.6,8.6) -- (12.2,8.6) node[circ]{};
   \node[font=\scriptsize\ttfamily,anchor=east] at (12.2,8.45) {NSIG};
   \node[sz,anchor=east] at (12.15,9.95) {MCML};  \node[sz,anchor=east] at (12.15,9.25) {8/0.28};
   \node[sz,anchor=west] at (17.85,9.95) {MCMR};  \node[sz,anchor=west] at (17.85,9.25) {8/0.28};
   % B_CM node: C_CM, clamp to BP
-  \draw (17.75,8.6) node[circ]{} -- (21,8.6) node[circ]{} to[nos,l=\ctl{ACT\_UG\_B}] (22.8,8.6) -- (23.2,8.6) node[right]{\bias{BP}};
+  \draw (17.8,8.6) node[circ]{} -- (21,8.6) node[circ]{} to[nos,l=\ctl{ACT\_UG\_B}] (22.8,8.6) -- (23.2,8.6) node[right]{\bias{BP}};
   \node[font=\scriptsize\ttfamily,anchor=south] at (19.9,8.6) {B\_CM};
   \draw (21,8.6) to[C,l={\scriptsize $C_{CM}$ 192f}] (21,7.0) node[ground]{};
   \node[note,anchor=north west] at (23.0,8.1) {XCLAMP: parks B\_CM at BP\\when the integrator is idle};

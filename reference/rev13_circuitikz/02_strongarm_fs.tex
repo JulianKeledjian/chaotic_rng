@@ -6,7 +6,7 @@
 \newcommand{\szl}[2]{\node[sz,anchor=east,align=right] at ([xshift=-1mm]#1.west) {#2};}
 \newcommand{\jn}[1]{\fill #1 circle(1.6pt);}
 \begin{document}
-\begin{circuitikz}[line width=.6pt]
+\begin{circuitikz}
 \sheettitle{-5}{31.6}{02 / STRONGARM\_FS \,--\, comparator and fold engine}
   {One physical latch: regenerative core, precharge, PHI\_L routes, normal pair A, anti-parallel pair B, three switched tails per pair, 5-bit fold steering, output buffers. 47 MOS.}
 
@@ -43,14 +43,14 @@
 \node[pmos,xscale=-1] (PR1) at (28,25) {};
 \node[pmos,xscale=-1] (PR3) at (31,25) {};
 \foreach \m/\x in {PR2/5,PR0/8,PR1/28,PR3/31}{\draw (\m.S) -- (\x,27); \jn{(\x,27)}}
-\draw[ctlw] (PR2.G) -- ++(-.35,0) node[left]{\ctl{PC\_B}};
-\draw[ctlw] (PR0.G) -- ++(-.35,0) node[left]{\ctl{PC\_B}};
-\draw[ctlw] (PR1.G) -- ++(.35,0) node[right]{\ctl{PC\_B}};
-\draw[ctlw] (PR3.G) -- ++(.35,0) node[right]{\ctl{PC\_B}};
-\node[sz,anchor=west,align=left] at (5.55,24.0) {MPR2\\\wl{4}{0.28}};
-\node[sz,anchor=west,align=left] at (8.55,24.0) {MPR0\\\wl{4}{0.28}};
-\node[sz,anchor=east,align=right] at (27.45,24.0) {MPR1\\\wl{4}{0.28}};
-\node[sz,anchor=east,align=right] at (30.45,24.0) {MPR3\\\wl{4}{0.28}};
+\draw[ctlw] (PR2.G) -- ++(-.4,0) node[left]{\ctl{PC\_B}};
+\draw[ctlw] (PR0.G) -- ++(-.4,0) node[left]{\ctl{PC\_B}};
+\draw[ctlw] (PR1.G) -- ++(.4,0) node[right]{\ctl{PC\_B}};
+\draw[ctlw] (PR3.G) -- ++(.4,0) node[right]{\ctl{PC\_B}};
+\node[sz,anchor=west,align=left] at (5.6,24.0) {MPR2\\\wl{4}{0.28}};
+\node[sz,anchor=west,align=left] at (8.6,24.0) {MPR0\\\wl{4}{0.28}};
+\node[sz,anchor=east,align=right] at (27.4,24.0) {MPR1\\\wl{4}{0.28}};
+\node[sz,anchor=east,align=right] at (30.4,24.0) {MPR3\\\wl{4}{0.28}};
 % PR0 -> OP, PR1 -> ON
 \draw (PR0.D) -- (8,22.6); \jn{(8,22.6)}
 \draw (PR1.D) -- (28,22); \jn{(28,22)}
@@ -110,14 +110,14 @@
 \node[nmos]           (MAN) at (13,10.5) {};
 \node[nmos,xscale=-1] (MBP) at (23,10.5) {};
 \node[nmos,xscale=-1] (MBN) at (28,10.5) {};
-\draw (MAP.G) -- ++(-.35,0) node[left,font=\small\bfseries]{H\_P};
-\draw (MAN.G) -- ++(-.35,0) node[left,font=\small\bfseries]{H\_N};
-\draw (MBP.G) -- ++(.35,0) node[right,font=\small\bfseries]{H\_N};
-\draw (MBN.G) -- ++(.35,0) node[right,font=\small\bfseries]{H\_P};
-\node[sz,anchor=west,align=left] at (8.55,10.75) {MAP\\\wl{8}{0.56}};
-\node[sz,anchor=west,align=left] at (13.55,10.75) {MAN\\\wl{8}{0.56}};
-\node[sz,anchor=east,align=right] at (22.45,10.75) {MBP\\\wl{8}{0.56}};
-\node[sz,anchor=east,align=right] at (27.45,10.75) {MBN\\\wl{8}{0.56}};
+\draw (MAP.G) -- ++(-.4,0) node[left,font=\small\bfseries]{H\_P};
+\draw (MAN.G) -- ++(-.4,0) node[left,font=\small\bfseries]{H\_N};
+\draw (MBP.G) -- ++(.4,0) node[right,font=\small\bfseries]{H\_N};
+\draw (MBN.G) -- ++(.4,0) node[right,font=\small\bfseries]{H\_P};
+\node[sz,anchor=west,align=left] at (8.6,10.8) {MAP\\\wl{8}{0.56}};
+\node[sz,anchor=west,align=left] at (13.6,10.8) {MAN\\\wl{8}{0.56}};
+\node[sz,anchor=east,align=right] at (22.4,10.8) {MBP\\\wl{8}{0.56}};
+\node[sz,anchor=east,align=right] at (27.4,10.8) {MBN\\\wl{8}{0.56}};
 % drains: D_P = MAP + MBP (y=13.5), D_N = MAN + MBN (y=12.5)
 \draw (MAN.D) -- (13,12.5);
 \draw (MBN.D) -- (28,12.5);
@@ -132,8 +132,8 @@
 \draw (MAN.S) to[R,l_={2\,k$\Omega$}] (13,7.2);
 \draw (MBP.S) to[R,l={2\,k$\Omega$}] (23,7.2);
 \draw (MBN.S) to[R,l={2\,k$\Omega$}] (28,7.2);
-\node[sz] at (9.2,8.25) {XRAM};\node[sz] at (14.2,8.25) {XRAN};
-\node[sz] at (21.8,8.25) {XRBP};\node[sz] at (26.8,8.25) {XRBN};
+\node[sz] at (9.2,8.3) {XRAM};\node[sz] at (14.2,8.3) {XRAN};
+\node[sz] at (21.8,8.3) {XRBP};\node[sz] at (26.8,8.3) {XRBN};
 
 % ======================= tails ============================================
 \draw (2.6,7.2) -- (15,7.2); \draw (21,7.2) -- (33.4,7.2);
@@ -149,8 +149,8 @@
   \draw (IA\i.S) node[ground]{};
   \draw[ctlw] (SA\i.G) -- ++(-.3,0) node[left]{\ctl{E\_A\lv}};
   \draw[biasw] (IA\i.G) -- ++(-.3,0) node[left]{\bias{BN}};
-  \node[sz,anchor=west] at (\x+.55,5.2) {\wl{4}{0.28}};
-  \node[sz,anchor=west] at (\x+.55,2.6) {\wl{\w}{0.28}};
+  \node[sz,anchor=west] at (\x+.6,5.2) {\wl{4}{0.28}};
+  \node[sz,anchor=west] at (\x+.6,2.6) {\wl{\w}{0.28}};
 }
 \jn{(6,7.2)}
 \foreach \x/\lv/\w [count=\i] in {33.4/L/2,30/M/6.5,26.4/H/11}{
@@ -161,8 +161,8 @@
   \draw (IB\i.S) node[ground]{};
   \draw[ctlw] (SB\i.G) -- ++(.3,0) node[right]{\ctl{E\_B\lv}};
   \draw[biasw] (IB\i.G) -- ++(.3,0) node[right]{\bias{BN}};
-  \node[sz,anchor=east] at (\x-.55,5.2) {\wl{4}{0.28}};
-  \node[sz,anchor=east] at (\x-.55,2.6) {\wl{\w}{0.28}};
+  \node[sz,anchor=east] at (\x-.6,5.2) {\wl{4}{0.28}};
+  \node[sz,anchor=east] at (\x-.6,2.6) {\wl{\w}{0.28}};
 }
 \jn{(30,7.2)}\jn{(26.4,7.2)}\jn{(9.6,7.2)}
 \node[note,anchor=north,align=center] at (6,1.4) {tail A: XMSAL/AM/AH over XMIAL/AM/AH\\mirror ratio 1 : 3.25 : 5.5 of BN};
@@ -174,25 +174,25 @@
 \node[nmos]           (STU) at (18,2.6) {};
 \draw (STA.D) -- (15,7.2);
 \draw (STB.D) -- (21,7.2);
-\draw (STA.S) |- (18,3.95) -| (STB.S);
-\draw (STU.D) -- (18,3.95); \jn{(18,3.95)}
+\draw (STA.S) |- (18,4.0) -| (STB.S);
+\draw (STU.D) -- (18,4.0); \jn{(18,4.0)}
 \draw (STU.S) node[ground]{};
 \draw[ctlw] (STA.G) -- ++(-.3,0) node[left]{\ctl{STR\_Ak}};
 \draw[ctlw] (STB.G) -- ++(.3,0) node[right]{\ctl{STR\_Bk}};
 \draw[biasw] (STU.G) -- ++(-.3,0) node[left]{\bias{BN}};
-\node[sz,anchor=west,align=left] at (15.5,5.35) {XMSAk\\\wl{0.5}{0.28}\,$\times2^k$};
-\node[sz,anchor=east,align=right] at (20.5,5.35) {XMSBk\\\wl{0.5}{0.28}\,$\times2^k$};
-\node[sz,anchor=west,align=left] at (18.55,2.6) {XMSUk\\\wl{0.5}{2.87}\,$\times2^k$};
-\node[anchor=south] at (18,4.0) {\nt{NSUk}};
-\draw[grp] (12.65,1.1) rectangle (23.35,6.75);
+\node[sz,anchor=west,align=left] at (15.6,5.4) {XMSAk\\\wl{0.5}{0.28}\,$\times2^k$};
+\node[sz,anchor=east,align=right] at (20.4,5.4) {XMSBk\\\wl{0.5}{0.28}\,$\times2^k$};
+\node[sz,anchor=west,align=left] at (18.6,2.6) {XMSUk\\\wl{0.5}{2.87}\,$\times2^k$};
+\node[anchor=south east] at (18,4.0) {\nt{NSUk}};
+\draw[grp] (12.6,1.1) rectangle (23.4,6.8);
 \node[note,anchor=north,align=center] at (18,1.0) {fold steering, bits $k=0\ldots4$ (weights 1, 2, 4, 8, 16)\\each unit current goes to TA or TB: moves current between pairs};
 
 % ======================= non-junction crossings (bridges) =================
-\draw[xover] (14,22.25) -- (14,22.95);   % OP line over ON gate column
-\draw[xover] (22,21.65) -- (22,22.35);   % ON line over OP gate column
-\draw[xover] (5,22.25) -- (5,22.95);     % OP line over PR2 drain (LP)
-\draw[xover] (31,21.65) -- (31,22.35);   % ON line over PR3 drain (LN)
-\draw[xover] (22.65,12.5) -- (23.35,12.5); % MBP drain over D_N
+\draw[xover] (14,22.3) -- (14,22.9);   % OP line over ON gate column
+\draw[xover] (22,21.7) -- (22,22.3);   % ON line over OP gate column
+\draw[xover] (5,22.3) -- (5,22.9);     % OP line over PR2 drain (LP)
+\draw[xover] (31,21.7) -- (31,22.3);   % ON line over PR3 drain (LN)
+\draw[xover] (22.7,12.5) -- (23.3,12.5); % MBP drain over D_N
 \jn{(8,22.6)}\jn{(28,22)}\jn{(12,22.6)}\jn{(22,22.6)}\jn{(24,22)}\jn{(14,22)}
 
 % ======================= side panel =======================================

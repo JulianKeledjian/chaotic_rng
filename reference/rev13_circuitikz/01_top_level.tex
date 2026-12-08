@@ -7,7 +7,7 @@
 \newcommand{\bin}[4]{\pgfmathtruncatemacro{\opp}{mod(#3+180,360)}%
   \draw[biasw] (#1,#2) -- ++(#3:0.45) node[anchor=\opp,inner sep=1.5pt]{\bias{#4}};}
 \begin{document}
-\begin{circuitikz}[line width=0.6pt]
+\begin{circuitikz}
 \sheettitle{-8}{27.0}{01 \,/\, CHAOTIC\_RNG\_ANALOG --- top level (revision 13)}%
 {Tent-map entropy source: state on ping-pong capacitor banks, one StrongARM comparator used for coarse sign, entropy bit and the fold. 224 MOS. Detail on sheets 02--06.}
 
@@ -38,10 +38,10 @@
 % buses first: VRP/VRN rails, HS read bus, W write bus
 \draw[biasw] (-2.4,20.2) -- (8.2,20.2);  \node[above right,inner sep=1pt] at (-2.4,20.2) {\bias{VRP}};
 \draw[biasw] (-2.4,19.6) -- (8.2,19.6);  \node[below right,inner sep=1pt] at (-2.4,19.6) {\bias{VRN}};
-\draw (1.35,15.5) -- (12.0,15.5);  \node[above,inner sep=1pt] at (11.2,15.5) {}; % HS_P
-\draw (3.65,15.0) -- (12.0,15.0);  % HS_N
-\draw (0.65,12.9) -- (9.3,12.9);   % W_P
-\draw (2.95,12.4) -- (9.7,12.4);   % W_N
+\draw (1.4,15.5) -- (12.0,15.5);  \node[above,inner sep=1pt] at (11.2,15.5) {}; % HS_P
+\draw (3.7,15.0) -- (12.0,15.0);  % HS_N
+\draw (0.6,12.9) -- (9.3,12.9);   % W_P
+\draw (2.9,12.4) -- (9.7,12.4);   % W_N
 \node[above,inner sep=1pt] at (9.2,15.5) {\nt{HS\_P}};
 \node[below,inner sep=1pt] at (9.2,15.0) {\nt{HS\_N}};
 \node[above,inner sep=1pt] at (8.4,12.9) {\nt{W\_P}};
@@ -55,14 +55,14 @@
   \draw (n#2) -- ++(-1.0,0) to[C] ++(0,-1.2) node[ground,scale=.6]{};
   \node[anchor=east,inner sep=1pt,font=\scriptsize] at ($(n#2)+(-1.3,-0.6)$) {.59p};
   \draw (n#2) -- (#1,17.3) node[circ]{};
-  \draw (#1-0.35,17.3) -- (#1+0.35,17.3);
-  \draw (#1+0.35,17.3) to[nos,l=\ctl{H#4}] (#1+0.35,16.0) -- (#1+0.35,15.5);
-  \ifnum#6=1 \node[circ] at (#1+0.35,15.5) {};
-  \else \draw[xover] (#1+0.35,15.7) -- (#1+0.35,15.0) node[circ]{}; \fi
-  \draw (#1-0.35,17.3) -- (#1-0.35,16.0); \draw[xover] (#1-0.35,16.0) -- (#1-0.35,14.7);
-  \draw (#1-0.35,14.7) to[nos,l_=\ctl{W#4}] (#1-0.35,13.4) -- (#1-0.35,12.9);
-  \ifnum#6=1 \node[circ] at (#1-0.35,12.9) {};
-  \else \draw[xover] (#1-0.35,13.1) -- (#1-0.35,12.4) node[circ]{}; \fi}
+  \draw (#1-0.4,17.3) -- (#1+0.4,17.3);
+  \draw (#1+0.4,17.3) to[nos,l=\ctl{H#4}] (#1+0.4,16.0) -- (#1+0.4,15.5);
+  \ifnum#6=1 \node[circ] at (#1+0.4,15.5) {};
+  \else \draw[xover] (#1+0.4,15.7) -- (#1+0.4,15.0) node[circ]{}; \fi
+  \draw (#1-0.4,17.3) -- (#1-0.4,16.0); \draw[xover] (#1-0.4,16.0) -- (#1-0.4,14.7);
+  \draw (#1-0.4,14.7) to[nos,l_=\ctl{W#4}] (#1-0.4,13.4) -- (#1-0.4,12.9);
+  \ifnum#6=1 \node[circ] at (#1-0.4,12.9) {};
+  \else \draw[xover] (#1-0.4,13.1) -- (#1-0.4,12.4) node[circ]{}; \fi}
 \bankside{1.0}{B0P}{20.2}{0}{}{1}
 \bankside{3.3}{B0N}{19.6}{0}{}{0}
 \bankside{5.6}{B1P}{20.2}{1}{}{1}
@@ -82,12 +82,12 @@
 
 % ---------------------------------------------------------------- STATE BUFFERS
 \draw (12.0,15.5) -- (13.0,15.5) -- (13.0,16.6) -- (14.0,16.6);
-\node[op amp,noinv input up,scale=0.62,anchor=+] (BUFP) at (14.0,16.6) {};
-\draw (BUFP.-) -- ++(-0.25,0) |- ([yshift=-5mm]BUFP.out) -- (BUFP.out);
+\node[op amp,noinv input up,scale=0.5,anchor=+] (BUFP) at (14.0,16.6) {};
+\draw (BUFP.-) -- ++(-0.2,0) |- ([yshift=-4mm]BUFP.out) -- (BUFP.out);
 \node[font=\scriptsize,above,inner sep=1pt] at ([yshift=4mm]BUFP.center) {XBUFP};
 \draw (12.0,15.0) -- (13.4,15.0) -- (13.4,13.2) -- (14.0,13.2);
-\node[op amp,noinv input up,scale=0.62,anchor=+] (BUFN) at (14.0,13.2) {};
-\draw (BUFN.-) -- ++(-0.25,0) |- ([yshift=-5mm]BUFN.out) -- (BUFN.out);
+\node[op amp,noinv input up,scale=0.5,anchor=+] (BUFN) at (14.0,13.2) {};
+\draw (BUFN.-) -- ++(-0.2,0) |- ([yshift=-4mm]BUFN.out) -- (BUFN.out);
 \node[font=\scriptsize,above,inner sep=1pt] at ([yshift=4mm]BUFN.center) {XBUFN};
 \node[note,anchor=south,align=center] at (15.4,17.9) {UNITY\_BUFFER $\times$2\\(\bias{BN}), sheet 03};
 \draw (BUFP.out) -- (BUFP.out -| 17.6,0) coordinate (hp);

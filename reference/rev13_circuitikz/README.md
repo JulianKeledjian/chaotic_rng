@@ -22,6 +22,15 @@ Outputs: `pdf/<sheet>.pdf`, `svg/<sheet>.svg`, `png/<sheet>.png` and the
 combined `chaotic_rng_analog_rev13.pdf`. Build with `./build.sh`. It runs
 `pdflatex` in a throwaway TeX Live container; see `Dockerfile.tex`.
 
+Drawing rules (`gridstyle.tex`, enforced by `check_grid.py`, which `build.sh` runs on every SVG):
+- **Grid:** every wire vertex, junction dot, open terminal and component pin is on a 1 mm grid. Coordinates are in cm with one decimal.
+- **Symbol geometry:** symbol sizes are chosen so pins land on the grid:
+  - MOS height 1.2, giving D/S at ±6 mm and G at −7 mm;
+  - op amps 16 × 12 mm, at scale 1 or 0.5;
+  - logic gates placed by their output anchor.
+- **Strokes:** thin lines are 1 pt and thick lines (component bodies, block outlines) are 2.5 pt, in PostScript points.
+- **Exemptions:** TeX typographic rules (overbars, fraction bars, table rules) and arrowhead outlines are exempt. So is artwork inside transistor symbols; their pins are still checked.
+
 Conventions: black = analogue signal, blue = bias, red = digital control from
 `analog_ctrl_o`. A switch symbol labelled `X` is a CMOS transmission gate (`TG`):
 NMOS gate `X`, PMOS gate `X_B`. NMOS bodies are tied to VSS and PMOS wells to
