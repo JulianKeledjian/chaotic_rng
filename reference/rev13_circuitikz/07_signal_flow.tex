@@ -1,0 +1,224 @@
+% Signal-flow (discrete-time) block diagram of the revision-13 chaotic RNG:
+% analogue tent map and comparators per acquisition n, digital decision-feedback
+% correction with LMS, start-up calibration, output selection and monitors.
+% Sources: rtl/digital/*.sv (digital_correction, rng_sequencer, chaotic_rng_digital_top,
+% rng_health, noise_monitor), docs/DIGITAL_SYSTEM.md, netlists/digital_gf180mcu/chaotic_rng_analog.spice.
+% Same journal style as 00_functional (Times, black and white).
+\documentclass[border=4mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage[american]{circuitikz}
+\usetikzlibrary{calc,arrows.meta,positioning,fit}
+\input{gridstyle}
+\tikzset{>=Latex, every node/.style={font=\small},
+  sig/.style={-{Latex[length=1.6mm]}},
+  par/.style={-{Latex[length=1.6mm]},dashed},                 % parameter / calibration input
+  dist/.style={-{Latex[length=1.6mm]},dash pattern=on 1bp off 1.5bp}, % parasitic
+  ann/.style={font=\footnotesize,align=center},
+  sml/.style={font=\scriptsize,inner sep=1pt},
+  blk/.style={draw,thick,align=center,inner sep=1mm,outer sep=0,font=\footnotesize},
+  region/.style={draw=black!45,dashed}}
+% adder / multiplier: \opnode{name}{x}{y}{symbol}, radius 3 mm
+\newcommand{\opnode}[4]{\node[circle,draw,thick,minimum size=6mm,inner sep=0,outer sep=0] (#1) at (#2,#3) {$#4$};}
+% gain triangle pointing right: \gain{x0}{x1}{y}{half height}{label}
+\newcommand{\gain}[5]{%
+  \draw[thick] (#1,#3+#4) -- (#2,#3) -- (#1,#3-#4) -- cycle;
+  \node at ({#1+(#2-#1)/3},#3) {$#5$};}
+% decision (sign) block, 14 x 10 mm, centred at (x,y)
+\newcommand{\cmpblk}[2]{%
+  \draw[thick] (#1-0.7,#2-0.5) rectangle (#1+0.7,#2+0.5);
+  \draw (#1-0.4,#2-0.2) -- (#1,#2-0.2) -- (#1,#2+0.2) -- (#1+0.4,#2+0.2);}
+\begin{document}
+\begin{circuitikz}
+
+% ===================================================================== regions
+\draw[region] (-1.6,5.0) rectangle (19.0,15.4);
+\node[ann,anchor=north west,align=left] at (-1.4,15.3)
+  {\textbf{Analogue} (CHAOTIC\_RNG\_ANALOG): continuous amplitude, one sample per acquisition $n$};
+\draw[region] (-1.6,-4.8) -- (28.4,-4.8) -- (28.4,15.4) -- (19.4,15.4) -- (19.4,4.6) -- (-1.6,4.6) -- cycle;
+\node[ann,anchor=south west,align=left] at (-1.4,-4.7) {\textbf{Digital} (chaotic\_rng\_digital\_top, \texttt{clk})};
+
+% ===================================================================== tent map
+% state feedback x[n] -> fold
+\draw[sig] (9.6,12) node[circ]{} -- (9.6,14.4) -- (0.2,14.4) -- (0.2,12) -- (0.9,12);
+\opnode{M1}{1.2}{12}{\times}
+\draw[sig] (1.5,12) -- (2.6,12) node[pos=.5,above,sml]{$|x[n]|$};
+\gain{2.6}{4.0}{12}{0.6}{\mu}
+\draw[par] (2.9,13.4) node[above,sml]{$T,F,S$} -- (2.9,12.47);
+\draw[sig] (4.0,12) -- (5.5,12) node[pos=.45,above,sml]{$\mu|x[n]|$};
+\node[sml] at (5.35,11.75) {$-$};
+\opnode{S1}{5.8}{12}{+}
+\draw[sig] (5.8,13.4) node[above,sml]{$u[n]$} -- (5.8,12.3);
+\node[blk,minimum width=2.0cm,minimum height=0.8cm] (P) at (5.8,10.6) {$P_{\tilde q,\beta}$};
+\draw[sig] (5.8,11.0) -- (5.8,11.7);
+\draw[par] (7.8,10.6) node[right,sml]{$k_P[\tilde q,\beta]$} -- (6.8,10.6);
+\draw[sig] (3.8,10.6) node[left,sml]{$\beta[n]{=}n \bmod 2$} -- (4.8,10.6);
+\draw[sig] (6.1,12) -- (7.2,12) node[pos=.5,above,sml]{$x[n{+}1]$};
+\node[blk,minimum width=1.6cm,minimum height=1.0cm] (Z) at (8.0,12) {$z^{-1}$};
+\node[sml,anchor=south] at (8.0,12.55) {ping-pong banks $C_S$};
+\draw (8.8,12) -- (10.4,12) node[circ]{};
+
+% ===================================================================== coarse comparator
+\draw[sig] (10.4,12) -- (11.7,12) node[pos=.5,above,sml]{$x[n]$};
+\opnode{SC}{12.0}{12}{+}
+\draw[dist] (12.0,13.4) node[above,sml]{$v_{\mathrm{os},c}$} -- (12.0,12.3);
+\draw[par] (12.0,10.6) node[below,sml]{$c_0$ (DAC, coarse phase)} -- (12.0,11.7);
+\node[sml] at (11.75,11.55) {$-$};
+\draw[sig] (12.3,12) -- (13.2,12);
+\cmpblk{13.9}{12}
+\node[sml,anchor=south] at (13.9,12.5) {coarse};
+\draw (14.6,12) -- (16.0,12) node[circ]{} node[pos=.5,above,sml]{$\tilde q[n]$};
+\draw (16.0,12) -- (18.6,12) node[circ]{} -- (20.8,12) node[circ]{} -- (22.4,12) node[circ]{};
+\draw[sig] (22.4,12) -- (24.0,12);
+% fold polarity and peak select: q bus
+\draw[sig] (16.0,12) -- (16.0,9.8) -- (1.2,9.8) -- (1.2,11.7);
+\draw[sig] (5.8,9.8) node[circ]{} -- (5.8,10.2);
+\node[sml,anchor=north] at (8.6,9.75) {fold polarity: $\tilde q\,x=|x|$};
+
+% ===================================================================== entropy comparator
+\draw[dist,hop] (10.4,12) -- (10.4,7.4) -- (11.0,7.4);
+\gain{11.0}{12.0}{7.4}{0.4}{\varepsilon}
+\draw[sig] (12.0,7.4) -- (12.5,7.4);
+\opnode{SE1}{12.8}{7.4}{+}
+\draw[dist] (12.8,8.6) node[above,sml]{$\theta[n]$} -- (12.8,7.7);
+\draw[sig] (13.1,7.4) -- (13.9,7.4);
+\opnode{SE2}{14.2}{7.4}{+}
+\draw[sig] (14.2,8.6) node[above,sml]{$n_c[n]$} -- (14.2,7.7);
+\node[sml] at (13.95,6.95) {$-$};
+\draw[sig] (14.5,7.4) -- (15.2,7.4);
+\cmpblk{15.9}{7.4}
+\node[sml,anchor=south] at (15.9,7.9) {entropy};
+\draw (16.6,7.4) -- (17.6,7.4) node[circ]{} node[pos=.5,above,sml]{$\tilde b[n]$};
+\draw (17.6,7.4) -- (21.0,7.4) node[circ]{} -- (21.6,7.4) node[circ]{};
+\draw[sig] (21.6,7.4) -- (24.0,7.4);
+% trim DAC
+\node[blk,minimum width=2.0cm,minimum height=0.8cm] (DAC) at (14.2,5.8) {trim DAC $\Delta$};
+\draw[sig] (14.2,6.2) -- (14.2,7.1);
+
+% ===================================================================== DFE: delay line and bands
+\draw[sig] (17.6,7.4) -- (17.6,3.4) -- (17.1,3.4);
+\node[blk,minimum width=1.0cm,minimum height=0.8cm] at (16.6,3.4) {$z^{-1}$};
+\draw (16.1,3.4) -- (15.2,3.4) node[circ]{};
+\draw[sig] (15.2,3.4) -- (14.5,3.4);
+\node[blk,minimum width=1.0cm,minimum height=0.8cm] at (14.0,3.4) {$z^{-1}$};
+\draw (13.5,3.4) -- (12.8,3.4) node[circ]{};
+\draw[sig] (12.8,3.4) -- (12.1,3.4);
+\foreach \x/\k/\L/\lags in {11.0/0/4/{3--6},8.2/1/8/{7--14},5.4/2/16/{15--30},2.6/3/32/{31--62}}
+  \node[blk,minimum width=2.2cm,minimum height=1.0cm,inner sep=0.5mm] at (\x,3.4)
+    {$s_\k/\L$\\[-1pt]{\scriptsize lags \lags}};
+\draw[sig] (9.9,3.4) -- (9.3,3.4);
+\draw[sig] (7.1,3.4) -- (6.5,3.4);
+\draw[sig] (4.3,3.4) -- (3.7,3.4);
+\node[sml,anchor=south] at (15.2,3.45) {$\tilde b[n{-}1]$};
+\node[sml,anchor=south] at (12.8,3.45) {$\tilde b[n{-}2]$};
+% weights
+\draw[region] (1.6,1.0) rectangle (19.4,2.2);
+\draw[sig,hop] (18.6,12) -- (18.6,1.9);
+\draw[sig] (15.2,3.4) -- (15.2,1.9);
+\draw[sig] (12.8,3.4) -- (12.8,1.9);
+\foreach \x in {11.0,8.2,5.4,2.6} \draw[sig] (\x,2.9) -- (\x,1.9);
+\foreach \x/\w in {18.6/3,15.2/1,12.8/2,11.0/4,8.2/5,5.4/6,2.6/7} {
+  \opnode{W\w}{\x}{1.6}{\times}
+  \node[sml,anchor=east] at (\x-0.32,1.45) {$w_\w$};}
+% fast chain
+\draw[sig] (18.6,1.3) -- (18.6,0) -- (15.5,0);
+\draw[sig] (15.2,1.3) -- (15.2,0.3);
+\opnode{F1}{15.2}{0}{+}
+\draw[sig] (14.9,0) -- (13.1,0);
+\draw[sig] (12.8,1.3) -- (12.8,0.3);
+\opnode{F2}{12.8}{0}{+}
+\draw[sig] (12.8,-0.3) -- (12.8,-1.4) -- (1.9,-1.4);
+\node[sml,anchor=north] at (10.6,-1.45) {fast sum $F[n]$ (modes 1--3)};
+% slow chain
+\draw[sig] (11.0,1.3) -- (11.0,0) -- (8.5,0);
+\draw[sig] (8.2,1.3) -- (8.2,0.3);
+\opnode{S5}{8.2}{0}{+}
+\draw[sig] (7.9,0) -- (5.7,0);
+\draw[sig] (5.4,1.3) -- (5.4,0.3);
+\opnode{S6}{5.4}{0}{+}
+\draw[sig] (5.1,0) -- (2.9,0);
+\draw[sig] (2.6,1.3) -- (2.6,0.3);
+\opnode{S7}{2.6}{0}{+}
+\draw[sig] (2.3,0) -- (1.6,0) -- (1.6,-1.1);
+\node[sml,anchor=east] at (1.55,-0.55) {$S[n]$};
+\node[sml] at (6.6,-0.65) {slow sum (modes 2, 3); mode 2: exact products, mode 3: stochastic replay over $2^W$ clocks};
+% total, rounding, range
+\opnode{ST}{1.6}{-1.4}{+}
+\draw[sig] (1.6,-2.6) node[below,sml]{$w_0$} -- (1.6,-1.7);
+\draw[sig] (1.3,-1.4) -- (-0.4,-1.4) -- (-0.4,0.0);
+\node[blk,minimum width=1.6cm,minimum height=0.8cm] at (-0.4,0.4) {round};
+\draw[sig] (-0.4,0.8) -- (-0.4,1.8);
+\node[blk,minimum width=1.6cm,minimum height=0.8cm] at (-0.4,2.2) {$|c|\le 200$};
+\draw[sig] (-0.4,2.6) -- (-0.4,5.8) -- (13.2,5.8);
+\node[sml,anchor=east] at (-0.45,3.6) {$c[n]$};
+\node[sml,anchor=south] at (6.6,5.8) {$c[n]$, integer DAC code, $-200\ldots200$ (command $256+c$)};
+
+% ===================================================================== LMS and calibration
+\node[blk,minimum width=7.2cm,minimum height=1.8cm,align=left] at (16.0,-3.4) {%
+  \textbf{sign-error LMS} (while $n<N_\mathrm{train}$, then every $2^K$ or frozen)\\[1pt]
+  $w_k \leftarrow w_k+\mu_f\,\tilde b[n]\,f_k[n],\quad f=(1,\ \tilde b[n{-}1],\ \tilde b[n{-}2],\ \tilde q[n])$\\[1pt]
+  $w_{4+k} \leftarrow w_{4+k}+\bigl\lfloor \mu_s\,\tilde b[n]\,s_k[n]/L_k \bigr\rceil,\quad k=0\ldots3$};
+\draw[sig,thick] (19.0,-2.5) -- (19.0,1.0);
+\node[sml,anchor=west] at (19.05,-0.9) {$w_0\ldots w_7$};
+\draw[sig] (21.0,7.4) -- (21.0,-3.4) -- (19.6,-3.4);
+\node[sml,anchor=south] at (20.3,-3.4) {$\tilde b[n]$};
+\node[blk,minimum width=8.4cm,minimum height=1.8cm,align=left,text width=8.2cm] at (7.6,-3.4) {%
+  \textbf{start-up calibration} (successive approximation on majorities of $2^m$ coarse decisions $\tilde q$;
+  bank input zeroed through $\phi_Z$, branch $\tilde q$ forced)\\[1pt]
+  \scriptsize offset: $c_0$ centres the coarse threshold (word 28)\\
+  peak: $k_P[\tilde q,\beta]$ puts $P$ on target, per branch and bank (words 29--31)\\
+  slope: $T, F$ put the second fold on the $\mu$ target (words 25, 27; re-trims $k_P$)};
+
+% ===================================================================== output select and monitors
+\node[xor port,anchor=out] (XO) at (23.0,9.6) {};
+\draw (20.8,12) |- (XO.in 1);
+\draw (21.6,7.4) |- (XO.in 2);
+\draw[sig] (XO.out) -- (24.0,9.6);
+\node[sml,anchor=south] at (23.5,9.6) {$b\oplus q$};
+\draw[thick] (24.0,6.8) -- (25.2,7.4) -- (25.2,12.0) -- (24.0,12.6) -- cycle;
+\node[sml] at (24.3,12.0) {1};
+\node[sml] at (24.3,9.6) {2};
+\node[sml] at (24.3,7.4) {0};
+\draw[sig] (24.6,6.0) node[below,sml]{CONTROL[11:10]} -- (24.6,7.1);
+\draw (25.2,9.6) -- (26.0,9.6) node[circ]{};
+\draw[sig] (26.0,9.6) -- (28.8,9.6) node[pos=.6,above,sml]{raw\_bit\_o};
+\draw[sig] (26.0,9.6) -- (26.0,13.0);
+\draw[sig] (22.4,12) -- (22.4,13.0);
+\node[blk,minimum width=6.0cm,minimum height=2.0cm,align=left] at (24.8,14.0) {%
+  \textbf{monitors} (sticky faults gate the output)\\
+  \scriptsize health: repetition, proportion, lag-1 agreement\\
+  \scriptsize noise alive: S-curve probes at $c[n]\pm\delta$\\
+  \scriptsize chaos: run length of $\tilde q$};
+\draw[sig] (27.8,14.0) -- (28.8,14.0);
+\node[sml,anchor=south west] at (27.85,14.05) {raw\_valid\_o};
+
+\node[blk,minimum width=6.0cm,minimum height=3.0cm,align=left] at (25.0,1.6) {%
+  \textbf{one acquisition $n$}\\[1pt]
+  \scriptsize 1.\ coarse comparison: $\tilde q[n]$\\
+  \scriptsize 2.\ compute $c[n]$ from $\tilde b[n{-}1]\ldots\tilde b[n{-}62]$, $\tilde q[n]$\\
+  \scriptsize 3.\ entropy comparison: $\tilde b[n]$, DAC at $c[n]$\\
+  \scriptsize 4.\ fold: $x[n{+}1]$ into the other bank; banks swap};
+\node[blk,minimum width=6.0cm,minimum height=2.4cm,align=left] at (25.0,-2.6) {%
+  \textbf{SPI registers, COMMIT}\\[1pt]
+  \scriptsize mode, $\mu_f$, $\mu_s$, $N_\mathrm{train}$, initial $w_k$,\\
+  \scriptsize phase timing, $T,F,S$, $k_P$, $c_0$, output select,\\
+  \scriptsize monitor limits; calibration enables};
+
+% ===================================================================== caption
+\node[anchor=north west,text width=29.6cm,align=justify,font=\small] at (-1.6,-5.3) {%
+\textsc{Fig.~2.}\; Signal flow of the revision-13 tent-map generator, one sample per acquisition $n$.
+Bipolar signals: $\tilde q=2q-1$, $\tilde b=2b-1$; each decision block outputs the sign of its input.
+Solid: signal; dashed: parameter or calibration input; dotted: parasitic.
+\emph{Analogue loop:} $x[n{+}1]=P_{\tilde q[n],\beta[n]}-\mu\,\tilde q[n]\,x[n]+u[n]$, i.e.\ the tent map $P-\mu|x|$ with the fold polarity taken from the coarse decision
+$\tilde q[n]=\operatorname{sgn}(x[n]+v_{\mathrm{os},c}-\Delta_c c_0)$. The delay is the pair of ping-pong banks; $\mu$ is set by the fold one-shot ($T,F$) and current steering $S$;
+the peak $P$ (preset $V_{RP}-V_{RN}$ less the integrated peak-trim current) has one code per fold branch $\tilde q$ and source bank $\beta$; $u[n]$ is the state noise.
+\emph{Entropy comparison:} balanced tails, so the state enters only through the leakage $\varepsilon$;
+$\tilde b[n]=\operatorname{sgn}(n_c[n]+\theta[n]+\varepsilon x[n]-\Delta c[n])$, where $n_c$ is comparator thermal noise and $\theta$ the offset, decision memory and drift to be cancelled.
+\emph{Correction:} $c[n]=\operatorname{clip}_{\pm200}\operatorname{round}\bigl(w_0+w_1\tilde b[n{-}1]+w_2\tilde b[n{-}2]+w_3\tilde q[n]+\textstyle\sum_{k}w_{4+k}s_k[n]/L_k\bigr)$
+with octave band sums $s_k$ (lags 3--6, 7--14, 15--30, 31--62; $L_k=4,8,16,32$); the weights are Q8 and $c$ is in DAC codes;
+mode 0 sets $c\equiv0$ with the DAC off, mode 1 uses $F$ only. $|c|>200$ halts the sequencer (arithmetic fault).
+The LMS drives $E[\tilde b\,f_k]$ and $E[\tilde b\,s_k]$ to zero. The calibrations run once at each start, before the first fold.
+raw\_valid\_o also requires run, production, training complete and no SPI/configuration or control fault.};
+\end{circuitikz}
+\end{document}
