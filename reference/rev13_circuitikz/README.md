@@ -18,6 +18,7 @@ with its source select, fold steering, CAL_ZERO and the peak trim.
 | `05_current_dacs` | Comparator trim DAC and integrator peak trim | `SEGMENTED_TRIM_DAC`, `DAC_SLICE`, `DAC_FIXED_PLUS`, `PEAK_TRIM` |
 | `06_bias_refs` | Bandgap, V-I converter, legacy resistors, reference ladder | `BIAS_REFS_V12`, `OTA_P`, `OTA_N`, `REFERENCE_BUFFER` |
 | `07_signal_flow` | Signal-processing block diagram of the whole generator, per acquisition n: tent-map loop, coarse and entropy comparators, decision-feedback correction (fast taps, octave band sums), sign-error LMS, start-up calibration, output select and monitors (from `rtl/digital/` and `docs/DIGITAL_SYSTEM.md`) | — |
+| `08_signal_flow_blocks` | The same signal flow with blocks and signal names only: no annotations, caption, calibration, acquisition-order or register blocks | — |
 
 Outputs: `pdf/<sheet>.pdf`, `svg/<sheet>.svg`, `png/<sheet>.png` and the
 combined `chaotic_rng_analog_rev13.pdf`. Build with `./build.sh`. It runs
